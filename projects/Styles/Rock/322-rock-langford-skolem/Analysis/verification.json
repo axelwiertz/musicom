@@ -1,0 +1,111 @@
+{
+  "project": "322-rock-langford-skolem",
+  "report": {
+    "phase1": {
+      "tracks": 1,
+      "track_len": 76800,
+      "zero_drift": true,
+      "pitched": 644,
+      "drum": 0,
+      "off120": 631,
+      "off240": 634,
+      "scale_violations": 259,
+      "non_resolving": 0,
+      "strong_violations": 2,
+      "voice_audits": {
+        "voice0": {
+          "notes": 644,
+          "untagged_out_of_scale": 259,
+          "tagged_non_resolving": 0,
+          "strong_violations": 2,
+          "passes": false
+        }
+      }
+    },
+    "perfect": {
+      "tracks": 5,
+      "track_len": 76800,
+      "zero_drift": true,
+      "pitched": 2080,
+      "drum": 486,
+      "off120": 0,
+      "off240": 320,
+      "scale_violations": 0,
+      "non_resolving": 0,
+      "strong_violations": 0,
+      "voice_audits": {
+        "voice0": {
+          "notes": 640,
+          "untagged_out_of_scale": 0,
+          "tagged_non_resolving": 0,
+          "strong_violations": 0,
+          "passes": true
+        },
+        "voice1": {
+          "notes": 960,
+          "untagged_out_of_scale": 0,
+          "tagged_non_resolving": 0,
+          "strong_violations": 0,
+          "passes": true
+        },
+        "voice2": {
+          "notes": 360,
+          "untagged_out_of_scale": 0,
+          "tagged_non_resolving": 0,
+          "strong_violations": 0,
+          "passes": true
+        },
+        "voice3": {
+          "notes": 120,
+          "untagged_out_of_scale": 0,
+          "tagged_non_resolving": 0,
+          "strong_violations": 0,
+          "passes": true
+        }
+      }
+    },
+    "humanized": {
+      "tracks": 5,
+      "track_len": 76800,
+      "zero_drift": true,
+      "pitched": 2080,
+      "drum": 486,
+      "off120": 2272,
+      "off240": 2289,
+      "scale_violations": 0,
+      "non_resolving": 0,
+      "strong_violations": 0,
+      "voice_audits": {
+        "voice0": {
+          "notes": 640,
+          "untagged_out_of_scale": 0,
+          "tagged_non_resolving": 0,
+          "strong_violations": 0,
+          "passes": true
+        },
+        "voice1": {
+          "notes": 960,
+          "untagged_out_of_scale": 0,
+          "tagged_non_resolving": 0,
+          "strong_violations": 0,
+          "passes": true
+        },
+        "voice2": {
+          "notes": 360,
+          "untagged_out_of_scale": 0,
+          "tagged_non_resolving": 0,
+          "strong_violations": 0,
+          "passes": true
+        },
+        "voice3": {
+          "notes": 120,
+          "untagged_out_of_scale": 0,
+          "tagged_non_resolving": 0,
+          "strong_violations": 0,
+          "passes": true
+        }
+      }
+    }
+  },
+  "verdict": "PASS"
+}

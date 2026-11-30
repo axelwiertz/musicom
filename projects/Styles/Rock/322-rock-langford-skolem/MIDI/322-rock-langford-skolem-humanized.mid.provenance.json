@@ -1,0 +1,243 @@
+{
+  "artifact": "322-rock-langford-skolem-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 322 (phase=2 + humanization) (method 144 LSPC)",
+  "sources": [
+    "/opt/data/projects/Styles/Rock/322-rock-langford-skolem/MIDI/322-rock-langford-skolem-perfect.mid"
+  ],
+  "parameters": {
+    "bpm": 120,
+    "key": "E",
+    "mode": "ionian",
+    "style": "rock",
+    "form": "verse-chorus (4+8+8+8+8+4 = 40 bars)",
+    "bars": 40,
+    "method": "144 LSPC",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "harmonizer": "functional (template; I-V-vi-IV)",
+    "progression": [
+      "Emaj7",
+      "B7",
+      "C#m7",
+      "Amaj7",
+      "Emaj7",
+      "B7",
+      "C#m7",
+      "Amaj7",
+      "Emaj7",
+      "B7",
+      "C#m7",
+      "Amaj7",
+      "Emaj7",
+      "B7",
+      "C#m7",
+      "Amaj7",
+      "Emaj7",
+      "B7",
+      "C#m7",
+      "Amaj7",
+      "Emaj7",
+      "B7",
+      "C#m7",
+      "Amaj7",
+      "Emaj7",
+      "B7",
+      "C#m7",
+      "Amaj7",
+      "Emaj7",
+      "B7",
+      "C#m7",
+      "Amaj7",
+      "Emaj7",
+      "B7",
+      "C#m7",
+      "Amaj7",
+      "Emaj7",
+      "B7",
+      "C#m7",
+      "Amaj7"
+    ],
+    "langford_base": [
+      1,
+      4,
+      1,
+      5,
+      7,
+      8,
+      4,
+      3,
+      6,
+      5,
+      2,
+      3,
+      7,
+      2,
+      8,
+      6
+    ],
+    "langford_reversed": [
+      6,
+      8,
+      2,
+      7,
+      3,
+      2,
+      5,
+      6,
+      3,
+      4,
+      8,
+      7,
+      5,
+      1,
+      4,
+      1
+    ],
+    "lag_spectrum": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "voices": [
+      [
+        "Lead",
+        "Distortion Guitar",
+        30
+      ],
+      [
+        "Rhythm",
+        "Overdriven Guitar",
+        29
+      ],
+      [
+        "Bass",
+        "Electric Bass",
+        33
+      ],
+      [
+        "Pad",
+        "Rock Organ",
+        18
+      ],
+      [
+        "Drums",
+        "Drum Kit",
+        0
+      ]
+    ],
+    "humanize_seed": 93817,
+    "raw_seed": 2026113023,
+    "humanize_profiles": {
+      "Lead": {
+        "timing_sigma_ms": 8.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Rhythm": {
+        "timing_sigma_ms": 8.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bass": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Pad": {
+        "timing_sigma_ms": 8.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Drums": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      }
+    },
+    "phase": 2,
+    "version": "humanized",
+    "humanize_stats": {
+      "Lead": {
+        "seed": 9475517.0,
+        "n_notes": 640.0,
+        "mean_abs_shift_ticks": 5.069,
+        "max_abs_shift_ticks": 20.0,
+        "mean_abs_vel_delta": 4.766,
+        "timing_sigma_ticks": 7.68
+      },
+      "Rhythm": {
+        "seed": 9475518.0,
+        "n_notes": 960.0,
+        "mean_abs_shift_ticks": 5.966,
+        "max_abs_shift_ticks": 20.0,
+        "mean_abs_vel_delta": 4.643,
+        "timing_sigma_ticks": 7.68
+      },
+      "Bass": {
+        "seed": 9475519.0,
+        "n_notes": 360.0,
+        "mean_abs_shift_ticks": 7.744,
+        "max_abs_shift_ticks": 20.0,
+        "mean_abs_vel_delta": 3.028,
+        "timing_sigma_ticks": 4.8
+      },
+      "Pad": {
+        "seed": 9475520.0,
+        "n_notes": 120.0,
+        "mean_abs_shift_ticks": 4.483,
+        "max_abs_shift_ticks": 13.0,
+        "mean_abs_vel_delta": 3.517,
+        "timing_sigma_ticks": 7.68
+      },
+      "Drums": {
+        "seed": 9475521.0,
+        "n_notes": 486.0,
+        "mean_abs_shift_ticks": 1.245,
+        "max_abs_shift_ticks": 5.0,
+        "mean_abs_vel_delta": 3.319,
+        "timing_sigma_ticks": 1.92
+      }
+    }
+  },
+  "notes": "Humanized layer (style rock + per-instrument DNA).",
+  "sha256": "efc0167c9e07804d164a5a0e895e7d00b7b896ae23f621576ef731946e949cc7",
+  "bytes": 19864,
+  "created_utc": "2026-11-30T23:13:26.746576+00:00",
+  "provenance_version": "1.0"
+}

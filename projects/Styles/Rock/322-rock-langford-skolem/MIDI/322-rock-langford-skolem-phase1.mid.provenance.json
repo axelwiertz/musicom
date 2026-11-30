@@ -1,0 +1,42 @@
+{
+  "artifact": "322-rock-langford-skolem-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 322 (phase=1 raw, method 144 Langford-Skolem)",
+  "sources": [],
+  "parameters": {
+    "bpm": 120,
+    "bars": 40,
+    "seed": 2026113023,
+    "phase": 1,
+    "quantized": false,
+    "key": "E major (ionian)",
+    "form": "verse-chorus (4+8+8+8+8+4 = 40 bars)",
+    "style": "rock",
+    "method": "144 LSPC (Langford-Skolem distance-pairing)",
+    "langford_base": [
+      1,
+      4,
+      1,
+      5,
+      7,
+      8,
+      4,
+      3,
+      6,
+      5,
+      2,
+      3,
+      7,
+      2,
+      8,
+      6
+    ],
+    "n_symbols": 8,
+    "density": 1.0
+  },
+  "notes": "Raw Langford slot->register walk, off-grid, float pitch + chromatic jitter, single voice, pre-rules.",
+  "sha256": "5c148c0eb964d968083a3841f19ea1186f50bd3c6aec50cac8c15f9b98ae62d3",
+  "bytes": 4754,
+  "created_utc": "2026-11-30T23:13:26.314476+00:00",
+  "provenance_version": "1.0"
+}
