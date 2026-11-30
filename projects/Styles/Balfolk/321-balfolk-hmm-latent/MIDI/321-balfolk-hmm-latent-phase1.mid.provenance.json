@@ -1,0 +1,24 @@
+{
+  "artifact": "321-balfolk-hmm-latent-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 321 (phase=1 raw, method 086 HMM-C)",
+  "sources": [],
+  "parameters": {
+    "bpm": 118,
+    "bars": 32,
+    "seed": 20261130,
+    "phase": 1,
+    "quantized": false,
+    "key": "D major (ionian)",
+    "form": "strophic (4x8 = 32 bars)",
+    "style": "balfolk",
+    "method": "086 HMM-C (hidden Markov chain over tonal functions)",
+    "hidden_states": 7,
+    "emitted_degrees": 192
+  },
+  "notes": "Raw HMM latent-state degree walk, off-grid, float pitch + chromatic jitter, single voice, pre-rules.",
+  "sha256": "6ef37796076d6e7a0511edea5557de1052f0743ba4614b06069fdccc18cffa52",
+  "bytes": 1736,
+  "created_utc": "2026-11-30T20:47:43.394504+00:00",
+  "provenance_version": "1.0"
+}

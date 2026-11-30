@@ -1,0 +1,512 @@
+{
+  "artifact": "321-balfolk-hmm-latent-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 321 (phase=2 strict chord discipline) (method 086 HMM-C)",
+  "sources": [
+    "/opt/data/projects/Styles/Balfolk/321-balfolk-hmm-latent/MIDI/321-balfolk-hmm-latent-phase1.mid"
+  ],
+  "parameters": {
+    "bpm": 118,
+    "key": "D",
+    "mode": "ionian",
+    "style": "balfolk",
+    "form": "strophic (4x8 = 32 bars)",
+    "bars": 32,
+    "method": "086 HMM-C",
+    "layer": "concrete",
+    "paradigm": "Stochastic",
+    "harmonizer": "method:086 (HMM latent-state tonal-function chain)",
+    "progression": [
+      "Dmaj7",
+      "Gmaj7",
+      "Dmaj7",
+      "A7",
+      "F#m7",
+      "Dmaj7",
+      "A7",
+      "Dmaj7",
+      "A7",
+      "F#m7",
+      "Em7",
+      "A7",
+      "F#m7",
+      "Em7",
+      "A7",
+      "Dmaj7",
+      "A7",
+      "Dmaj7",
+      "Gmaj7",
+      "C#m7b5",
+      "Dmaj7",
+      "Em7",
+      "A7",
+      "Dmaj7",
+      "F#m7",
+      "Bm7",
+      "Em7",
+      "A7",
+      "Dmaj7",
+      "Em7",
+      "A7",
+      "Dmaj7"
+    ],
+    "transition_weights": {
+      "1": [
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "2": [
+        [
+          5,
+          4
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "3": [
+        [
+          6,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "4": [
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "5": [
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "6": [
+        [
+          4,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "7": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    },
+    "hidden_path": [
+      1,
+      4,
+      1,
+      5,
+      3,
+      1,
+      5,
+      1,
+      5,
+      3,
+      2,
+      5,
+      3,
+      2,
+      5,
+      1,
+      5,
+      1,
+      4,
+      7,
+      1,
+      2,
+      5,
+      1,
+      3,
+      6,
+      2,
+      5,
+      1,
+      2,
+      5,
+      1
+    ],
+    "emitted_degrees": [
+      0,
+      6,
+      6,
+      6,
+      4,
+      6,
+      2,
+      0,
+      0,
+      6,
+      3,
+      2,
+      2,
+      6,
+      2,
+      6,
+      2,
+      4,
+      4,
+      3,
+      1,
+      3,
+      4,
+      1,
+      2,
+      1,
+      4,
+      6,
+      1,
+      5,
+      3,
+      4,
+      2,
+      4,
+      6,
+      6,
+      1,
+      3,
+      6,
+      1,
+      1,
+      5,
+      0,
+      1,
+      0,
+      6,
+      6,
+      4,
+      6,
+      3,
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      6,
+      4,
+      4,
+      5,
+      1,
+      1,
+      5,
+      3,
+      2,
+      3,
+      5,
+      4,
+      3,
+      3,
+      3,
+      4,
+      2,
+      1,
+      4,
+      1,
+      2,
+      4,
+      1,
+      1,
+      3,
+      5,
+      5,
+      1,
+      1,
+      6,
+      6,
+      1,
+      3,
+      3,
+      2,
+      0,
+      0,
+      0,
+      4,
+      1,
+      3,
+      4,
+      4,
+      4,
+      3,
+      6,
+      6,
+      4,
+      4,
+      6,
+      5,
+      2,
+      3,
+      3,
+      5,
+      3,
+      0,
+      1,
+      3,
+      3,
+      5,
+      6,
+      2,
+      4,
+      0,
+      6,
+      0,
+      2,
+      2,
+      2,
+      0,
+      3,
+      3,
+      1,
+      3,
+      2,
+      4,
+      6,
+      5,
+      3,
+      3,
+      4,
+      6,
+      0,
+      0,
+      4,
+      2,
+      3,
+      1,
+      4,
+      2,
+      2,
+      1,
+      2,
+      0,
+      1,
+      4,
+      1,
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      3,
+      3,
+      4,
+      1,
+      1,
+      3,
+      3,
+      0,
+      1,
+      5,
+      2,
+      0,
+      6,
+      6,
+      1,
+      1,
+      5,
+      3,
+      1,
+      6,
+      0,
+      6,
+      1,
+      0,
+      1,
+      2,
+      4,
+      0,
+      1,
+      2,
+      0
+    ],
+    "gate": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "voices": [
+      [
+        "Lead",
+        "Fiddle",
+        110
+      ],
+      [
+        "Pad",
+        "String Ensemble",
+        48
+      ],
+      [
+        "Bass",
+        "Double Bass",
+        43
+      ],
+      [
+        "Arp",
+        "Dulcimer",
+        15
+      ],
+      [
+        "Drums",
+        "Drum Kit",
+        0
+      ]
+    ],
+    "humanize_seed": 2214,
+    "raw_seed": 20261130,
+    "humanize_profiles": {
+      "Lead": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Pad": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bass": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Arp": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Drums": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      }
+    },
+    "phase": 2,
+    "version": "perfect",
+    "off_grid": 0,
+    "scale_violations": 0,
+    "chord_violations": 0
+  },
+  "notes": "Grid-locked perfect layer (32-bar balfolk, 5 voices).",
+  "sha256": "53a5b953059ed845d95d373195a8770b235504aa5f704d07b05fa5b3460fbb6d",
+  "bytes": 7540,
+  "created_utc": "2026-11-30T20:47:43.532068+00:00",
+  "provenance_version": "1.0"
+}

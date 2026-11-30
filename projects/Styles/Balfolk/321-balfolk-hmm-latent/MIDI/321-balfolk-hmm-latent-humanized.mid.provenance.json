@@ -1,0 +1,551 @@
+{
+  "artifact": "321-balfolk-hmm-latent-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 321 (phase=2 + humanization) (method 086 HMM-C)",
+  "sources": [
+    "/opt/data/projects/Styles/Balfolk/321-balfolk-hmm-latent/MIDI/321-balfolk-hmm-latent-perfect.mid"
+  ],
+  "parameters": {
+    "bpm": 118,
+    "key": "D",
+    "mode": "ionian",
+    "style": "balfolk",
+    "form": "strophic (4x8 = 32 bars)",
+    "bars": 32,
+    "method": "086 HMM-C",
+    "layer": "concrete",
+    "paradigm": "Stochastic",
+    "harmonizer": "method:086 (HMM latent-state tonal-function chain)",
+    "progression": [
+      "Dmaj7",
+      "Gmaj7",
+      "Dmaj7",
+      "A7",
+      "F#m7",
+      "Dmaj7",
+      "A7",
+      "Dmaj7",
+      "A7",
+      "F#m7",
+      "Em7",
+      "A7",
+      "F#m7",
+      "Em7",
+      "A7",
+      "Dmaj7",
+      "A7",
+      "Dmaj7",
+      "Gmaj7",
+      "C#m7b5",
+      "Dmaj7",
+      "Em7",
+      "A7",
+      "Dmaj7",
+      "F#m7",
+      "Bm7",
+      "Em7",
+      "A7",
+      "Dmaj7",
+      "Em7",
+      "A7",
+      "Dmaj7"
+    ],
+    "transition_weights": {
+      "1": [
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "2": [
+        [
+          5,
+          4
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "3": [
+        [
+          6,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "4": [
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "5": [
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "6": [
+        [
+          4,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "7": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    },
+    "hidden_path": [
+      1,
+      4,
+      1,
+      5,
+      3,
+      1,
+      5,
+      1,
+      5,
+      3,
+      2,
+      5,
+      3,
+      2,
+      5,
+      1,
+      5,
+      1,
+      4,
+      7,
+      1,
+      2,
+      5,
+      1,
+      3,
+      6,
+      2,
+      5,
+      1,
+      2,
+      5,
+      1
+    ],
+    "emitted_degrees": [
+      0,
+      6,
+      6,
+      6,
+      4,
+      6,
+      2,
+      0,
+      0,
+      6,
+      3,
+      2,
+      2,
+      6,
+      2,
+      6,
+      2,
+      4,
+      4,
+      3,
+      1,
+      3,
+      4,
+      1,
+      2,
+      1,
+      4,
+      6,
+      1,
+      5,
+      3,
+      4,
+      2,
+      4,
+      6,
+      6,
+      1,
+      3,
+      6,
+      1,
+      1,
+      5,
+      0,
+      1,
+      0,
+      6,
+      6,
+      4,
+      6,
+      3,
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      6,
+      4,
+      4,
+      5,
+      1,
+      1,
+      5,
+      3,
+      2,
+      3,
+      5,
+      4,
+      3,
+      3,
+      3,
+      4,
+      2,
+      1,
+      4,
+      1,
+      2,
+      4,
+      1,
+      1,
+      3,
+      5,
+      5,
+      1,
+      1,
+      6,
+      6,
+      1,
+      3,
+      3,
+      2,
+      0,
+      0,
+      0,
+      4,
+      1,
+      3,
+      4,
+      4,
+      4,
+      3,
+      6,
+      6,
+      4,
+      4,
+      6,
+      5,
+      2,
+      3,
+      3,
+      5,
+      3,
+      0,
+      1,
+      3,
+      3,
+      5,
+      6,
+      2,
+      4,
+      0,
+      6,
+      0,
+      2,
+      2,
+      2,
+      0,
+      3,
+      3,
+      1,
+      3,
+      2,
+      4,
+      6,
+      5,
+      3,
+      3,
+      4,
+      6,
+      0,
+      0,
+      4,
+      2,
+      3,
+      1,
+      4,
+      2,
+      2,
+      1,
+      2,
+      0,
+      1,
+      4,
+      1,
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      3,
+      3,
+      4,
+      1,
+      1,
+      3,
+      3,
+      0,
+      1,
+      5,
+      2,
+      0,
+      6,
+      6,
+      1,
+      1,
+      5,
+      3,
+      1,
+      6,
+      0,
+      6,
+      1,
+      0,
+      1,
+      2,
+      4,
+      0,
+      1,
+      2,
+      0
+    ],
+    "gate": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "voices": [
+      [
+        "Lead",
+        "Fiddle",
+        110
+      ],
+      [
+        "Pad",
+        "String Ensemble",
+        48
+      ],
+      [
+        "Bass",
+        "Double Bass",
+        43
+      ],
+      [
+        "Arp",
+        "Dulcimer",
+        15
+      ],
+      [
+        "Drums",
+        "Drum Kit",
+        0
+      ]
+    ],
+    "humanize_seed": 2214,
+    "raw_seed": 20261130,
+    "humanize_profiles": {
+      "Lead": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Pad": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bass": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Arp": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Drums": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      }
+    },
+    "phase": 2,
+    "version": "humanized",
+    "humanize_stats": {
+      "Lead": {
+        "seed": 223614,
+        "n_notes": 192,
+        "mean_abs_shift_ticks": 6.255,
+        "max_abs_shift_ticks": 23,
+        "mean_abs_vel_delta": 4.448,
+        "timing_sigma_ticks": 8.496
+      },
+      "Pad": {
+        "seed": 223615,
+        "n_notes": 96,
+        "mean_abs_shift_ticks": 3.813,
+        "max_abs_shift_ticks": 18,
+        "mean_abs_vel_delta": 4.448,
+        "timing_sigma_ticks": 8.496
+      },
+      "Bass": {
+        "seed": 223616,
+        "n_notes": 96,
+        "mean_abs_shift_ticks": 8.312,
+        "max_abs_shift_ticks": 38,
+        "mean_abs_vel_delta": 4.927,
+        "timing_sigma_ticks": 9.44
+      },
+      "Arp": {
+        "seed": 223617,
+        "n_notes": 192,
+        "mean_abs_shift_ticks": 5.385,
+        "max_abs_shift_ticks": 21,
+        "mean_abs_vel_delta": 3.87,
+        "timing_sigma_ticks": 8.496
+      },
+      "Drums": {
+        "seed": 223618,
+        "n_notes": 256,
+        "mean_abs_shift_ticks": 1.207,
+        "max_abs_shift_ticks": 5,
+        "mean_abs_vel_delta": 3.199,
+        "timing_sigma_ticks": 1.888
+      }
+    }
+  },
+  "notes": "Humanized layer (style balfolk + per-instrument DNA).",
+  "sha256": "4d43778f2365eb3f23bfcec6af9cf9bf58c59893f1574696a8c446a0146ab022",
+  "bytes": 7542,
+  "created_utc": "2026-11-30T20:47:43.532668+00:00",
+  "provenance_version": "1.0"
+}

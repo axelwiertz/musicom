@@ -1,0 +1,41 @@
+{
+  "soundfont": "/opt/data/micromamba/envs/musicom/share/soundfonts/FluidR3_GM.sf2",
+  "style": "balfolk",
+  "target_lufs": -16.0,
+  "phase1": {
+    "lufs": -16.01,
+    "true_peak_db": -1.0,
+    "target_lufs": -16.0,
+    "silence_ratio": 0.1896,
+    "rms_mean": 0.0865,
+    "rms_max": 0.1195,
+    "wav_bytes": 11898156,
+    "ogg_bytes": 537826,
+    "wav": "/opt/data/projects/Styles/Balfolk/321-balfolk-hmm-latent/Audio/321-balfolk-hmm-latent-phase1.wav",
+    "ogg": "/opt/data/projects/Styles/Balfolk/321-balfolk-hmm-latent/Audio/321-balfolk-hmm-latent-phase1.ogg"
+  },
+  "perfect": {
+    "lufs": -16.0,
+    "true_peak_db": -3.18,
+    "target_lufs": -16.0,
+    "silence_ratio": 0.0605,
+    "rms_mean": 0.0908,
+    "rms_max": 0.132,
+    "wav_bytes": 12204588,
+    "ogg_bytes": 461229,
+    "wav": "/opt/data/projects/Styles/Balfolk/321-balfolk-hmm-latent/Audio/321-balfolk-hmm-latent-perfect.wav",
+    "ogg": "/opt/data/projects/Styles/Balfolk/321-balfolk-hmm-latent/Audio/321-balfolk-hmm-latent-perfect.ogg"
+  },
+  "humanized": {
+    "lufs": -16.0,
+    "true_peak_db": -3.5,
+    "target_lufs": -16.0,
+    "silence_ratio": 0.0609,
+    "rms_mean": 0.0909,
+    "rms_max": 0.1507,
+    "wav_bytes": 12214316,
+    "ogg_bytes": 463052,
+    "wav": "/opt/data/projects/Styles/Balfolk/321-balfolk-hmm-latent/Audio/321-balfolk-hmm-latent-humanized.wav",
+    "ogg": "/opt/data/projects/Styles/Balfolk/321-balfolk-hmm-latent/Audio/321-balfolk-hmm-latent-humanized.ogg"
+  }
+}

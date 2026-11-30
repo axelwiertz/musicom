@@ -14,7 +14,7 @@ import pytest
 
 from rules.harmony import (
     degree_offset, infer_mode, parse_degree, progression_roots,
-    tonic_offset,
+    tonic_offset, degree_intervals, chord_interval, DIATONIC_QUALITY7,
 )
 from workflows.paths import progression_roots as paths_progression_roots
 
@@ -130,3 +130,33 @@ def test_paths_reexport_matches_canonical():
 def test_empty_progression_rejected():
     with pytest.raises(ValueError):
         progression_roots([], 4, "C")
+
+
+# ------------------------------------------------- degree intervals (dim 5th) --
+
+def test_chord_interval_fifth_dim_on_seventh_degree():
+    """The bug: `root + 7` for the bass fifth, which mis-pitches vii°'s
+    diminished fifth (+6, out of key) — 321-balfolk-hmm-latent bar 19."""
+    assert chord_interval(1, 2) == 7     # maj  -> perfect 5th
+    assert chord_interval(4, 2) == 7     # maj  -> perfect 5th
+    assert chord_interval(5, 2) == 7     # maj  -> perfect 5th
+    assert chord_interval(2, 2) == 7     # min  -> perfect 5th
+    assert chord_interval(7, 2) == 6     # dim  -> DIMINISHED fifth (the fix)
+
+
+def test_degree_intervals_seventh_forms():
+    assert degree_intervals(7) == (0, 3, 6)
+    assert degree_intervals(7, sevenths=True) == (0, 3, 6, 10)  # half_dim7
+    assert degree_intervals(5, sevenths=True) == (0, 4, 7, 10)  # dom7
+    assert degree_intervals(1, sevenths=True) == (0, 4, 7, 11)  # maj7
+
+
+def test_degree_intervals_rejects_out_of_range():
+    for bad in (0, 8, -1):
+        with pytest.raises(ValueError):
+            degree_intervals(bad)
+
+
+def test_diatonic_quality_seven_maps():
+    assert DIATONIC_QUALITY7[7] == "half_dim7"
+    assert DIATONIC_QUALITY7[5] == "dom7"

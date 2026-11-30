@@ -1,0 +1,133 @@
+{
+  "style": "balfolk",
+  "genre": "Balfolk",
+  "project": "321-balfolk-hmm-latent",
+  "method": "086 HMM-C",
+  "layer": "concrete",
+  "form": "strophic",
+  "key": "D major (ionian)",
+  "bpm": 118,
+  "bars": 32,
+  "progression": [
+    "Dmaj7",
+    "Gmaj7",
+    "Dmaj7",
+    "A7",
+    "F#m7",
+    "Dmaj7",
+    "A7",
+    "Dmaj7",
+    "A7",
+    "F#m7",
+    "Em7",
+    "A7",
+    "F#m7",
+    "Em7",
+    "A7",
+    "Dmaj7",
+    "A7",
+    "Dmaj7",
+    "Gmaj7",
+    "C#m7b5",
+    "Dmaj7",
+    "Em7",
+    "A7",
+    "Dmaj7",
+    "F#m7",
+    "Bm7",
+    "Em7",
+    "A7",
+    "Dmaj7",
+    "Em7",
+    "A7",
+    "Dmaj7"
+  ],
+  "raw_events": 192,
+  "phase1_path": "/opt/data/projects/Styles/Balfolk/321-balfolk-hmm-latent/MIDI/321-balfolk-hmm-latent-phase1.mid",
+  "perfect_path": "/opt/data/projects/Styles/Balfolk/321-balfolk-hmm-latent/MIDI/321-balfolk-hmm-latent-perfect.mid",
+  "humanized_path": "/opt/data/projects/Styles/Balfolk/321-balfolk-hmm-latent/MIDI/321-balfolk-hmm-latent-humanized.mid",
+  "off_grid": 0,
+  "scale_violations": 0,
+  "chord_violations": 0,
+  "tiered_audit": {
+    "Lead": {
+      "audible": 192,
+      "strong_ok": 64,
+      "weak_in_scale": 128,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Pad": {
+      "audible": 96,
+      "strong_ok": 96,
+      "weak_in_scale": 0,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bass": {
+      "audible": 96,
+      "strong_ok": 64,
+      "weak_in_scale": 32,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Arp": {
+      "audible": 192,
+      "strong_ok": 64,
+      "weak_in_scale": 128,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    }
+  },
+  "hz_seed": 2214,
+  "hz": {
+    "Lead": {
+      "seed": 223614,
+      "n_notes": 192,
+      "mean_abs_shift_ticks": 6.255,
+      "max_abs_shift_ticks": 23,
+      "mean_abs_vel_delta": 4.448,
+      "timing_sigma_ticks": 8.496
+    },
+    "Pad": {
+      "seed": 223615,
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 3.813,
+      "max_abs_shift_ticks": 18,
+      "mean_abs_vel_delta": 4.448,
+      "timing_sigma_ticks": 8.496
+    },
+    "Bass": {
+      "seed": 223616,
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 8.312,
+      "max_abs_shift_ticks": 38,
+      "mean_abs_vel_delta": 4.927,
+      "timing_sigma_ticks": 9.44
+    },
+    "Arp": {
+      "seed": 223617,
+      "n_notes": 192,
+      "mean_abs_shift_ticks": 5.385,
+      "max_abs_shift_ticks": 21,
+      "mean_abs_vel_delta": 3.87,
+      "timing_sigma_ticks": 8.496
+    },
+    "Drums": {
+      "seed": 223618,
+      "n_notes": 256,
+      "mean_abs_shift_ticks": 1.207,
+      "max_abs_shift_ticks": 5,
+      "mean_abs_vel_delta": 3.199,
+      "timing_sigma_ticks": 1.888
+    }
+  }
+}

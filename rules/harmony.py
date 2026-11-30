@@ -178,6 +178,43 @@ def progression_roots(progression, total_bars: int, key: str,
             for b in range(total_bars)]
 
 
+# Diatonic chord quality per scale degree (major scale spelling), by degree
+# index 1..7. Triad + 7th forms. The 7th of V is dominant (dom7); the 7th of
+# vii is half-diminished (half_dim7) — its FIFTH is a diminished 5th (+6), not
+# the perfect 5th (+7) that a naive `root + 7` bass builder assumes.
+DIATONIC_QUALITY = {
+    1: "maj", 2: "min", 3: "min", 4: "maj", 5: "maj", 6: "min", 7: "dim",
+}
+DIATONIC_QUALITY7 = {
+    1: "maj7", 2: "min7", 3: "min7", 4: "maj7", 5: "dom7", 6: "min7",
+    7: "half_dim7",
+}
+
+
+def degree_intervals(degree_index: int, sevenths: bool = False) -> Tuple[int, ...]:
+    """Semitone intervals from root for a diatonic degree (index 1..7).
+
+    Canonical source of truth for "what are the chord tones of degree N".
+    Use this (or ``chord_interval``) instead of hand-rolling interval tuples
+    in bespoke builders — degree 7 is half-diminished and MUST yield a +6
+    fifth, which a hardcoded `root + 7` gets wrong.
+    """
+    q = DIATONIC_QUALITY7 if sevenths else DIATONIC_QUALITY
+    if degree_index not in q:
+        raise ValueError(f"degree_index must be 1..7, got {degree_index!r}")
+    return QUALITY_INTERVALS[q[degree_index]]
+
+
+def chord_interval(degree_index: int, position: int,
+                   sevenths: bool = False) -> int:
+    """The `position`-th chord interval of a diatonic degree (0=root, 2=fifth).
+
+    Replaces hardcoded intervals like `root + 7` (perfect 5th) which break on
+    the vii° diminished fifth (+6). e.g. ``chord_interval(7, 2)`` -> 6.
+    """
+    return degree_intervals(degree_index, sevenths=sevenths)[position]
+
+
 def chord_tones(degree: str, root_midi: int) -> List[int]:
     """Pitch classes of a chord built on `root_midi` for a scale degree.
 
