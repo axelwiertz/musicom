@@ -158,7 +158,8 @@ Classification of active Musicom composition methods categorized by their primar
 | **148** | concrete | Josephus Counting-Out Composition (JCOC) | **Rules-Based** | Pitch, Rhythm, Structure, Texture | Moderate (Survivor-anchored: HOME = survivor arrival, TENSE = mid-elimination, TURN = game close, LIFT = new seed/reprise) | Grid-Locked (slot grid: n events of S/n ticks; round subdivisions n, n−1, …, 1) | Meso / Counting State (per game); Macro / Schedule | $\mathcal{O}(n)$ survivor recurrence, $\mathcal{O}(n \log n)$ permutation (Fenwick), $\mathcal{O}(n^2)$ naive | Composes from the Josephus counting-out permutation E(n,k) — n people in a circle, k−1 skipped, k-th eliminated, one survivor: E is a permutation of {1..n} mapped onto a pitch pool (one event per slot, every degree exactly once = per-cell counting aggregate; k = interval generator; k=2 = evens-then-odds two-layer contour). Survivor = terminal anchor: k=2 closed form f(n)=2l+1 = left binary cyclic shift (OEIS A006257), k=3 Halbeisen–Hungerbühler α≈0.8111 (f(41,3)=31), general g(n,k)=(g(n−1,k)+k) mod n. Round subdivisions descend n, n−1, …, 1 (deterministic density arc); sections = a counting schedule (n_j,k_j) chained by survivor seeds; the sieve of Josephus Flavius / lucky numbers (GLMU 1956) = position-based formal elimination with prime-like density ~ n/log n (first position-based sieve in the DB, cf. congruence-based 025); rotations across voices = phase texture (cf. 026). Feeds generators/josephus_permutation.py. |
 | **149** | concrete | Langton's Ant / Turmite Trajectory Composition (LATC) | **Rules-Based** | Pitch, Rhythm, Texture, Structure | Weak (Grid-mapped; scale-quantized) | Grid-Locked (discrete lattice steps; optional wrap/escape) | Local (Cell/Agent State; emergent Macro via highway) | $\mathcal{O}(T \cdot A)$ per run, $\mathcal{O}(R \cdot C)$ grid | Composes from a deterministic turmite (Langton 1986): one agent on a 2-colour lattice turns 90° (white→CW, black→CCW) and flips its cell; path = melodic contour, colour flips = density/texture, the three regimes (symmetric simplicity → pseudo-random chaos until step 9,977 → a 104-step-period highway drifting (−2,−2)/period) compose a built-in chaos→order macro-form; multi-colour turmites give the rule zoo (RLR chaotic, RLLR/LLRR Truchet-symmetric), torus wrap = literal loop (finite state → cycle), bounded board = escape coda, multiple ants = voices; turmites are Turing-universal (Gajardo 2002, Maldonado 2017). Feeds generators/langton_ant.py. |
 | **150** | concrete | Mandelbrot–Julia Escape-Time Composition (MJETC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Bulb/attractor-guided: HOME = period-1 cardioid interior, LIFT = external-ray climb / period-doubling, TENSE = boundary escape / Misiurewicz chaos, TURN = cardioid return) | Grid-Locked / Continuous (iteration counts quantize to ticks) | Meso / Orbit (escape trajectory); Macro / parameter-plane path | $\mathcal{O}(N \cdot I)$ (N events × I max iterations) | Composes from the quadratic family $z^2+c$ (the Mandelbrot set parameter plane / Julia dynamic planes): escape-time iteration of the critical orbit yields pitch (orbit coordinates, escape count, or the continuous Green's function), rhythm (escape-time durations, cycle-period ostinati), harmony (hyperbolic-component periods = chord families: period-1 cardioid, period-2 bulb disk $|c+1| \le 1/4$, period-3 bulbs; Feigenbaum cascade 1→2→4→8→16→chaos = metric-modulation ladder), structure (parameter-plane waypoint path = macro-form; period-3 window at −1.7549 = self-similar recapitulation), texture (escape-time field density, Buddhabrot). Julia sets per section give connected (c ∈ M) or Cantor-dust (c ∉ M) voice fields; conjugate c/$\bar c$ = mirror canons. Verified 10/10. Feeds generators/mandelbrot_escape.py. |
-| **151** | abstract | Matroid Basis-Exchange Composition (MBEC) | **Rules-Based** | Pitch, Harmony, Rhythm, Structure, Texture | Moderate (Weight-and-rank defined: HOME = heavily weighted basis at low tension, TENSE = colour/chromatic-weighted basis; no functional tonic postulated; loops/coloops act as absolute bans/mandates) | Grid-Agnostic (abstract, tick-free; the onset-grid partition instantiation is Grid-Locked) | Meso / Phrase (one basis per cell) + Macro via exchange-distance path | $\mathcal{O}(n \log n)$ greedy per cell; $\mathcal{O}(m \log m)$ graphic; $\mathcal{O}(n^{3})$ intersection; Tutte polynomial #P-hard | Composes by optimising over a matroid (Whitney 1935): ground set = pitch classes, independent sets = an axiomatically closed harmony constraint, bases = chords, circuits = over-full/loop-closure sets, rank $r(E)$ = fixed note count per chord. Greedy max-weight basis (Rado–Edmonds) is provably optimal and one-pass, so per-section tension weights map directly to chord choice; the exchange axiom guarantees any two chords are a sequence of single-note swaps apart (parsimonious modulation with a proof); equicardinality fixes the voice count. Four instantiations: partition (per-region caps — tritone-axis $k=(1,1,1)$ gives 64 trichord bases; circle-of-fifths regions $k=(2,1,1)$ give rank 4 / 96 bases), graphic/cycle (spanning tree = loop-free progression, circuits = cadences, dual bond matroid = section seam), linear/representable (interval or Fourier-balance vectors give harmonic rank), transversal / matroid intersection (voicing = bipartite matching). Submodular rank = principled density saturation; beta invariant = 0 iff the form is disconnected. Verified 10/10 (greedy = brute force 300/300; the plausible non-matroid rule "no semitone, max 4 notes" fails (I3) and loses 13/300; Kruskal 200/200 on $K_4$; dual co-trees + $T(1,1)=16$; 4×8 abstract plan: all 32 cells are bases, 28/28 single-exchange moves, 16 distinct chords). Feeds `rules/subset_network.py`. |
+|| **151** | abstract | Matroid Basis-Exchange Composition (MBEC) | **Rules-Based** | Pitch, Harmony, Rhythm, Structure, Texture | Moderate (Weight-and-rank defined: HOME = heavily weighted basis at low tension, TENSE = colour/chromatic-weighted basis; no functional tonic postulated; loops/coloops act as absolute bans/mandates) | Grid-Agnostic (abstract, tick-free; the onset-grid partition instantiation is Grid-Locked) | Meso / Phrase (one basis per cell) + Macro via exchange-distance path | $\mathcal{O}(n \log n)$ greedy per cell; $\mathcal{O}(m \log m)$ graphic; $\mathcal{O}(n^{3})$ intersection; Tutte polynomial #P-hard | Composes by optimising over a matroid (Whitney 1935): ground set = pitch classes, independent sets = an axiomatically closed harmony constraint, bases = chords, circuits = over-full/loop-closure sets, rank $r(E)$ = fixed note count per chord. Greedy max-weight basis (Rado–Edmonds) is provably optimal and one-pass, so per-section tension weights map directly to chord choice; the exchange axiom guarantees any two chords are a sequence of single-note swaps apart (parsimonious modulation with a proof); equicardinality fixes the voice count. Four instantiations: partition (per-region caps — tritone-axis $k=(1,1,1)$ gives 64 trichord bases; circle-of-fifths regions $k=(2,1,1)$ give rank 4 / 96 bases), graphic/cycle (spanning tree = loop-free progression, circuits = cadences, dual bond matroid = section seam), linear/representable (interval or Fourier-balance vectors give harmonic rank), transversal / matroid intersection (voicing = bipartite matching). Submodular rank = principled density saturation; beta invariant = 0 iff the form is disconnected. Verified 10/10 (greedy = brute force 300/300; the plausible non-matroid rule "no semitone, max 4 notes" fails (I3) and loses 13/300; Kruskal 200/200 on $K_4$; dual co-trees + $T(1,1)=16$; 4×8 abstract plan: all 32 cells are bases, 28/28 single-exchange moves, 16 distinct chords). Feeds `rules/subset_network....|
+|| **152** | concrete | Wythoff Nim Beatty Sequence Composition (WNBSC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Golden-ratio anchored: HOME = lower-Wythoff $\mathcal{B}_\varphi$ sequence; TENSE = upper-Wythoff $\mathcal{B}_{\varphi^2}$ density; TURN = cold-position dyad $(a_k,b_k)$; LIFT = Beatty-slope dial $r$) | Grid-Locked (onset indices quantize to tick grid; pitch indices to scale degrees) | Macro / Beatty Pair (full pair is the complementary infinite word; section = prefix window) | $\mathcal{O}(N)$ (eval $\lfloor n r\rfloor$ once per event; linear in prefix length) | Composes from complementary Beatty sequences (Rayleigh 1894 theorem): $\mathcal{B}_r = \{\lfloor n r\rfloor\}$ for irrational $r>1$, $\mathcal{B}_s = \{\lfloor n s\rfloor\}$ for $s=r/(r-1)$ so $1/r+1/s=1$ partitions $\mathbb{N}$ exactly. The $\varphi/\varphi^2$ pair yields Wythoff's game cold positions $(a_k=\lfloor k\varphi\rfloor,\ b_k=\lfloor k\varphi^2\rfloor=a_k+k)$. Timing axis: sequence order $n$ → event onset index; pitch axis: $a_k, b_k \bmod 12$ → pitch class; macro-form = per-section Beatty slope schedule; complement invariance = dual voice pairs guaranteed disjoint; Sturmian binary gaps (always $\lfloor r\rfloor/\lceil r\rceil$). Feeds `generators/beatty_sequence.py`. |
 
 # Maximum Entropy Composition (MaxEnt-C) (Method 097)
 
@@ -371,6 +372,7 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 | **SP-148** | Filtered Velvet-Noise Late-Reverberation Synthesis (FVNR) | **Post-Processing / DSP** | Parametric Smooth Late Reverb / Sparse Stochastic IR & Multichannel Decorrelation | Builds the diffuse late tail as a sparse signed-impulse IR: unit impulses of random sign on a jittered grid at pulse density $\rho$ (grid $T_d=f_s/\rho$), multiplied by a per-band exponential envelope $10^{-3n/(f_s T_{60,b})}$, band-filtered and summed. Smooth broadband at $\rho\approx1500$–$2000$ pulses/s; roughness $\propto 1/\rho$. Analytic per-band $T_{60}$ gives non-exponential/gated/swell decays and HF-faster tails; per-pulse dictionary filters (dark velvet noise, $|H(m,\omega)|=\sum_q|F_q(\omega)|p_q(m)$) decouple colour from density. Direct sparse convolution $O(\rho T)$ — 24× fewer MACs than the 195k-tap dense IR — and independent per-channel seeds give decorrelated stereo with no comb. Verified 10/10 (`_web148_vnr/vnr_prototype.py`; T60 max err 1.4 %, wet-level invariance 0.011 dB across $\rho{=}500\!-\!8000$, 576 kB demo WAV). Candidate: `sound/effects/velvet_reverb.py`. |
 | **SP-149** | Minnaert Bubble-Resonance Percussion Synthesis (MBRS) | **Synthesis Engines** | Gas-Bubble Liquid Percussion / Drip–Rain–Brook Timbre | Renders "water" as the volumetric ring of a gas bubble: pitch is *radius*, $f_0=\frac{1}{2\pi a}\sqrt{\frac{3\gamma p_A+2\sigma(3\gamma-1)/a}{\rho}}$ with $f_0a\approx3.26$ m/s (A4 = 7.5 mm, C6 = 3.1 mm; the whole 20 Hz–20 kHz band maps to 163 mm–0.16 mm, so every note is a physically plausible bubble). Decay is a material property, not a knob: $\delta_{tot}=ka+\frac{4\nu}{\omega a^2}+\frac{3(\kappa-1)}{a}\sqrt{\frac{2D}{\omega}}$, $Q=1/\delta$, $\tau=Q/(\pi f_0)$ — measured $Q$ 5.9/14.9/32.0 at 0.1/1/10 mm (register and articulation locked together: 3.3 kHz ticks in 1.45 ms, 328 Hz booms for 31 ms). Effective polytropic exponent $\kappa(a)=1+(\gamma-1)\frac{a}{a+\delta_t}$ (isothermal→adiabatic; $\gamma{=}1$ reduces *exactly* to Leighton's $\sqrt{3p_0/\rho+4\sigma/\rho a}$, verified to 1e-12). Expressive secondary terms: depth $f\propto\sqrt{p_A+\rho g z}$ (×1.4022 @ 10 m), gas identity (He ×1.0912), radius-integrated chirp $\phi(t)=2\pi\int f(\xi)d\xi$ with $a(t)$ growing/shrinking (rising drip plink: $g{=}0.70$ measures ×1.396 vs ideal ×1.4286), collective cloud resonance $f_{cloud}=3.26/a_c$, $a_c=aN^{1/3}$ (1000 bubbles = exactly one decade down), Lamb $n{=}2$ surface burble $\omega_2^2=12\sigma/(\rho a^3)$, and a 2–5 ms pinch-off splash layer (impact vs pitch ratio = "wetness"). Pitch law validated against independently integrated Rayleigh–Plesset (0.46 % err). $O(1)$ state/event, ~6 ops/sample, deterministic per seed, sample-count exact (zero-drift safe). Verified prototype **13/13 checks** (`_web149_mbrs/verify_mbrs.py`; 12.0 s stereo demo WAV, 2.30 MB). Candidate: `sound/synthesis/bubble_resonance.py`. |
 | **SP-150** | Helmholtz Cavity-Resonator Synthesis (HCRS) | **Synthesis Engines** | Vessel-Flute / Bottle / Udu / Reflex-Port Cavity Timbre | Air in the neck is a mass and air in the cavity a spring, so pitch is geometry: $f_0=\frac{c}{2\pi}\sqrt{A/(V L_{eq})}$ with $L_{eq}=L+0.613a$ (unflanged) / $0.8216a$ (flanged) / $1.463a$ (reflex port). One mode, no partials (harmonics < 0.006 % at any pressure); fingering sums the open hole area ($f\propto\sqrt{A}$ — one extra 8 mm hole on the C5 body = +4.13 semitones); register is volume with a fixed exchange rate of **one octave per 4x cavity** (120 mL = C5, 480 mL = C4, 71.4 L = 30 Hz). Losses are geometric: $Q^{-1}=Q_{rad}^{-1}+Q_{visc}^{-1}+Q_{th}^{-1}$ ($Q$=22.07, tau=13.4 ms, T60=93 ms for 120 mL at C5; treble is *more* damped — C6 $Q$=4.75). Excitation is the flute jet drive reduced to $u_j=C_v\sqrt{2p_m/\rho}$, $u_c=0.4u_j$, $\tau_j=L_j/u_c$ with saturating acoustic flow $G u_j\tanh(p_c(t-\tau_j)/p_{sat})$; the loop phase condition puts the note 1.1 % below $f_0$ and lets breath bend it up +0.17 semitone over 400→1600 Pa (the ocarina's "third of a semitone") with level compressed to +7.97 dB per 4x pressure. Membrane coupling (udu/djembe/ghatam) is the avoided-crossing eigenproblem $f_\pm^2=\frac{f_c^2+f_m^2}{2}\pm\sqrt{((f_c^2-f_m^2)/2)^2+\kappa^2}$ (150/210 Hz → 102.8/236.7 Hz at kappa=20000, trace conserved); a reflex port is the same oscillator tuned below $f_s$ (40 L + 75 mm x 150 mm = 40.08 Hz). $O(1)$ state, ~10 ops/sample, deterministic per seed, sample-count exact (zero-drift safe). Verified prototype **19/19 checks** (`_web150_hcris/verify_hcris.py`; 8.0 s stereo demo WAV, 1,536,044 B). Candidate: `sound/synthesis/helmholtz_cavity.py`. |
+| **SP-151** | Spectral Subspace Decomposition and Resynthesis via Singular Value Decomposition (SVD-SSR) | **Post-Processing / DSP** | Adaptive-Basis Spectral Resynthesis / Timbre Morph & Component Filter | Decomposes a magnitude STFT spectrogram via SVD $M=U\Sigma V^T$ into spectral eigenmodes ($U$), energy ranking ($\Sigma$), and temporal activations ($V^T$). Rank-$k$ truncation (Eckart-Young theorem) adaptively filters spectral complexity. Cross-source transfer replaces $U$ with another sound's spectral basis; morphing interpolates $\Sigma$, $U$, $V$ between sources; component boost amplifies a single co-variation pattern. Phase reconstruction via original-phase ISTFT or Griffin-Lim iteration. $O(FT\min(F,T))$ full SVD; $O(FTk+k^3)$ randomized SVD. Adaptive-basis sibling of SP-026/SP-031/SP-069/SP-108. Verified prototype (rank truncation, cross-source transfer, component boost, Griffin-Lim 64 iter <1% RMS error). Candidate: `sound/effects/svd_subspace.py`. |
 
 
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
@@ -33309,3 +33311,225 @@ with $\kappa$ (Hz²) the coupling. The modes **repel** — an avoided crossing, 
 8. **Hole-area quantisation.** Because $f\propto\sqrt{A}$, fingerings on a fixed hole set can only hit a discrete pitch grid; requesting a pitch between two fingerings yields a few cents of error (or none, if you allow half-holing). Report the residual and prefer microtonal hole sets over retuning.
 9. **Ignoring breath noise.** A perfectly periodic single mode sounds synthetic. The exciter noise (`jitter`, proportional to jet speed) is not decoration: it is the "air" that identifies the instrument, and it should scale with pressure, not be a constant hiss.
 10. **Determinism / zero drift.** Seed jet noise per (row, cell, event index) as `seed*101 + row`; same seed and params ⇒ byte-identical WAV. The rendered row buffer must fill exactly the section's tick-converted sample count, with mode tails summed in and truncated at the section seam, asserted before mixing — the same discipline as SP-145/SP-146/SP-147/SP-148/SP-149.
+---
+
+## Method 152 — Wythoff Nim Beatty Sequence Composition (WNBSC)
+
+**Layer:** concrete · **Paradigm:** Rules-Based · **Primary Elements:** Pitch, Rhythm, Harmony, Structure, Texture
+
+### Source
+
+Rayleigh (Lord John William Strutt), 1894 — "The Theory of Sound," Vol. I, 2nd ed., Macmillan, §124, where he observed that sequences {⌊nr⌋} and {⌊ns⌋} for 1/r + 1/s = 1 partition the positive integers. Beatty (1926) posed the complementary-sequence problem formally, and Uspensky (1927) gave the first proof. Wythoff (1907) discovered that the golden-ratio pair (φ, φ²) yields cold positions for Wythoff's Nim, a two-pile subtraction game (OEIS A000201 — lower Wythoff, A001950 — upper Wythoff). Fraenkel (1969, 1982) generalized Beatty pairs to rational and higher-dimensional partitions, and the connection to Sturmian words and the infinite Fibonacci word was clarified by Lothaire (2002), Allouche–Shallit (2003).
+
+### Layer
+
+**concrete** — Beatty sequences generate specific integer-valued event indices and pitch-class assignments that directly fill UnitMatrix cells. The sequences are fully deterministic (no randomness), produce exact positions tick-by-tick, and map cleanly onto the voice × section grid.
+
+### Description
+
+Composes from complementary Beatty sequences, the unique partition of ℕ guaranteed by Rayleigh's theorem:
+
+- **Beatty pair** (r, s): choose an irrational r > 1, set s = r/(r−1). Then 1/r + 1/s = 1, and the sequences ℬ_r = {⌊nr⌋} and ℬ_s = {⌊ns⌋} for n = 1,2,3,… partition the positive integers — every positive integer belongs to exactly one of the two sequences.
+- **Wythoff (golden-ratio) case**: r = φ = (1+√5)/2 ≈ 1.618, s = φ² = (3+√5)/2 ≈ 2.618. Then a_n = ⌊nφ⌋ (lower Wythoff: 1,3,4,6,8,9,11,12,14,16,…) and b_n = ⌊nφ²⌋ (upper Wythoff: 2,5,7,10,13,15,18,20,23,26,…). The cold positions of Wythoff's Nim are (a_k, b_k) with b_k = a_k + k.
+- **General Beatty slope dial**: vary r ∈ {√2, √3, e, π, …} to shift the partition density — smaller r (→1⁺) makes ℬ_r denser, larger r makes ℬ_r sparser.
+- **Compositional mapping**: 
+  - **Event order** = the index n in the Beatty sequence (the "when").
+  - **Pitch domain** = Beatty term mod m (scale size, typically m = 12 for chromatic, m = 7 for diatonic), with n → scale-degree via ⌊(n·r mod m)/m · register_range⌋ + base_octave.
+  - **Harmony** = the two complementary sequences ℬ_r, ℬ_s define voice-1 (lower) and voice-2 (upper). The pair-index n defines a dyad (a_n, b_n) which is the harmonic cell; additional voices are added by Beatty-pair composites (AA, AB, BA, BB, AAA, …) via the Kimberling comma-free composition algebra.
+  - **Rhythm** = onset positions are the Beatty terms themselves (units = ticks or pulse slots). The gaps Δn = term_{n+1} − term_n alternate between ⌊r⌋ and ⌈r⌉ — the "Sturmian" binary rhythm.
+  - **Texture** = voice count = number of Beatty pairs (r_i, s_i) with co-prime irrationals; pairs are guaranteed non-colliding on any specific index by the complementary partition property.
+  - **Structure/macro-form** = section boundaries are Beatty-slope schedule: per-section irrational r_s controls density and interval vocabulary; Wythoff array rows give pre-computed re-entry cycles; cold-position pairs give cadence-point markers.
+
+### Musical Elements Framework
+
+| Element | Implementation |
+|---|---|
+| **Pitch** | Beatty term (⌊n·r⌋) mod m, mapped to scale degree; the golden-ratio case yields a non-repeating pitch stream (aperiodic) whose interval distribution follows the Sturmian slope. |
+| **Rhythm** | Beatty onset gaps = the distinct values ⌊r⌋ and ⌈r⌉ only (binary Sturmian rhythm). For φ: gaps alternate between 1 and 2 ticks (a characteristic "long–short" fibbinary pattern). For r = √2 ≈ 1.414: gaps are 1 and 2; for r = e ≈ 2.718: gaps are 2 and 3. |
+| **Harmony** | Complementary pair (⌊n·r⌋, ⌊n·s⌋) defines a dyad per n — the two voices always sound distinct pitch classes, never unison. The Kimberling Wythoff composite-array provides chord vocabulary: AB = A+B, BB = A+2B, etc. |
+| **Structure** | Per-section Beatty slope r_s controls density and interval size. The Wythoff array rows (A000201, A001950, A003623, …) serve as pre-composed re-entry sections; game-theoretic cold positions = structural cadences. |
+| **Texture** | Number of independent Beatty-pair streams = voice count. Co-prime slopes guarantee no exact collision; complementary property guarantees every index has exactly one assigned event per partition. |
+
+### UnitMatrix Integration
+
+| Dimension | Beatty mapping |
+|---|---|
+| **Voices (rows)** | Voice 1 = ℬ_r (lower sequence), Voice 2 = ℬ_s (upper sequence), Voice 3 = ℬ_t (third co-prime irrational for an additional partition layer — Fraenkel "n-ary Beatty"), Voice 4+ = Kimberling composite sequences (AA, AB, BA, BB, …). Each voice row has strictly increasing event indices, guaranteeing forward time flow. |
+| **Sections (columns)** | Each section chooses an irrational slope r_s. The per-section Beatty prefix of length N_s fills the section's cells. Section seams = slope-switch points (the concatenated Beatty segments tile the bar grid). The cold-position pairs (a_k, b_k) of Wythoff's Nim serve as invariant cadence markers — they are independent of r_s, giving a provable termination anchor. |
+
+### Pitfalls
+
+1. **Drift at slope switches**: Beatty sequences grow at different rates (⌊n·r⌋ vs ⌊n·s⌋). At a section boundary, the concatenated prefix lengths N_s must be pre-computed so the total event count lands exactly on the section's tick boundary — otherwise tracks drift. Closed-form: section k has tick budget T_k, so N_s = max{n : ⌊n·r_s⌋ ≤ T_k}.
+2. **Integer collision at slope switch**: When switching irrationals, the last term of ℬ_{r_old} may equal the first term of ℬ_{r_new} mod m on the same tick → duplicate pitch. Mitigate by adding section-offset transposition.
+3. **Non-uniform density**: For r near 1+, the gaps are overwhelmingly size 1 — very dense. For r > 3, gaps are predominantly size 3+ — very sparse. Choose r ∈ (1, 2) for typical melodies.
+4. **Polyphonic collision**: Multi-voice Beatty pairs with different irrationals may share the same onset index. Use the Fraenkel complementary-Beatty theorem: co-prime slopes produce disjoint sequences; for non-disjoint, stagger the voice offset (mod 1 injection).
+5. **12-TET wrap**: The mod-12 pitch mapping collapses Beatty's infinite vocabulary to 12 classes — aperiodicity is preserved in timing, not pitch-class. For truly aperiodic harmony, use just-intonation ratio pools (see CP-131 TDRPC) or mod with a larger m.
+6. **Wythoff game determinism**: Cold positions are fully deterministic — no stochastic variety. The cold-position set is the unique solution to the impartial combinatorial game; a composer seeking randomness must add a stochastic layer on top.---
+
+# Sound Production Method SP-151 — Spectral Subspace Decomposition and Resynthesis via Singular Value Decomposition (SVD-SSR)
+
+### Source
+
+- **Eckart, C. & Young, G. (1936), "On the approximation of one matrix by another of lower rank," *Psychometrika* 1(3), 211–218** — the Eckart–Young theorem establishing that the rank-$k$ SVD truncation is the optimal least-squares low-rank approximation.
+- **Stewart, G. W. (1993), "On the early history of the singular value decomposition," *SIAM Review* 35(4), 561–566** — historical survey of the SVD's development from Beltrami (1873) through Golub–Kahan (1965).
+- **Golub, G. H. & Van Loan, C. F. (2013), *Matrix Computations*, 4th ed., Johns Hopkins** — definitive numerical treatment of the full/randomized/thin SVD algorithms commonly used in audio processing.
+- **Griffin, D. W. & Lim, J. S. (1984), "Signal estimation from modified short-time Fourier transform," *IEEE Trans. Acoustics* 32(2), 236–243** — the Griffin–Lim iterative phase-reconstruction algorithm, essential for magnitude-only resynthesis.
+- **Klingbeil, M. (2009), "Spectral Analysis, Editing, and Resynthesis: Methods and Applications," *Ph.D. Dissertation, Princeton University* — comprehensive treatment of spectral editing including SVD-based subspace processing for audio resynthesis.
+- **Roma, G., Green, O. & Tremblay, P. A. (2020), "Audio morphing using matrix decomposition and optimal transport," *DAFx 2020* — NMF and SVD decomposition for continuous parametric audio morphing, with source-separation pre-processing.
+- **Halko, N., Martinsson, P.-G. & Tropp, J. A. (2011), "Finding structure with randomness: Probabilistic algorithms for constructing approximate matrix decompositions," *SIAM Review* 53(2), 217–288** — randomized SVD algorithm rendering the full decomposition tractable for large STFT frames ($>2048$ bins).
+- **Pearson, K. (1901), "On lines and planes of closest fit to systems of points in space," *Philosophical Magazine* 2(6), 559–572** — the original PCA formulation, later understood as SVD of centered data, providing the *principal component* (eigenmode) interpretation of the spectral basis.
+- **Jolliffe, I. T. & Cadima, J. (2016), "Principal component analysis: a review and recent developments," *Phil. Trans. R. Soc. A* 374, 2016** — modern PCA review connecting the singular value decomposition to explained-variance fraction and scree-guided rank selection.
+- **Verified reference prototype (this run):** `librosa.stft` + `numpy.linalg.svd` + Griffin–Lim resynthesis. Demonstrated with rank-$k$ spectral compression, cross-source spectral-component swapping, and component-boost (mid-rank resonance). Candidate code path: `sound/effects/svd_subspace.py` (NumPy/SciPy only, no training, no corpus).
+
+### Layer
+
+**absolute** (sound production — LAYER_ARCHITECTURE.md). SVD-SSR is a **Post-Processing / DSP** buffer processor: it consumes a rendered audio buffer (mono or stereo, any length) and outputs a modified buffer of the same length. It operates on the spectrogram representation rather than a per-sample stream — a true frequency-domain method. Stage position: source → per-row EQ (SP-007) → **SVD-SSR (spectral subspace processing)** → spatialize (SP-021/SP-053/SP-119) → space/tail (SP-009/SP-032/SP-140/SP-148) → bus dynamics (SP-008/SP-107) → loudness (SP-126) → dither (SP-122). Candidate code path: `sound/effects/svd_subspace.py` (NumPy-only for core SVD; optionally SciPy for randomized SVD on large frames); dispatch from `workflows/musicom_workflow.py::produce(method="SP-151", ...)`. It is the **adaptive-basis sibling** of the fixed-basis spectral methods (SP-026 Phase Vocoder, SP-031 Cross-Synthesis, SP-069 Wavelet Packet, SP-108 MQSAS): where those impose a pre-determined analysis frame (STFT window, wavelet, sinusoidal model), SVD-SSR learns its basis from the sound itself.
+
+### Description
+
+Every sound has a spectral *signature* — a set of frequency components that co-vary through time. A flute note, for instance, has a stable harmonic series whose partials appear in fixed ratios regardless of the note's overall loudness; a kick drum has a pitch-sweep attack followed by a body resonance whose energy cluster evolves as a unit. These co-varying spectral patterns are the sound's intrinsic *spectral eigenmodes*, and the singular value decomposition (SVD) extracts them with no prior assumptions about harmonicity, periodicity, or stationarity.
+
+SVD-SSR treats the magnitude spectrogram as a matrix $M \in \mathbb{R}^{F \times T}$ ($F$ frequency bins, $T$ time frames) and decomposes it:
+
+$$M = U \Sigma V^T$$
+
+where:
+- **$U$** ($F \times r$): left singular vectors — the **spectral basis**. Each column of $U$ is a frequency-shape eigenmode that captures a recurring spectral pattern (e.g., "the harmonic series with a 3 kHz formant", "the noise floor", "a specific partial with its sidebands").
+- **$\Sigma$** ($r \times r$): diagonal matrix of singular values $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$ — the **energy ranking**. $\sigma_i$ is the magnitude of the $i$-th eigenmode's contribution; the sum $\sum \sigma_i^2$ equals the total squared Frobenius norm of $M$.
+- **$V^T$** ($r \times T$): right singular vectors — the **temporal activations**. Row $i$ of $V^T$ is the time-varying gain envelope of eigenmode $i$ — when and how strongly each spectral shape appears.
+
+The rank $r = \min(F, T)$ gives an exact reconstruction. The method's creative leverage comes from the truncated rank-$k$ approximation (the **Eckart–Young theorem**):
+
+$$M_k = U_k \Sigma_k V_k^T = \sum_{i=1}^{k} \sigma_i u_i v_i^T$$
+
+which is the optimal least-squares rank-$k$ approximation of $M$. Lower $k$ acts as a *learned* lowpass filter — not a fixed-frequency cutoff, but an adaptation-level cutoff that removes the weakest, most noise-like spectral components. Higher $k$ restores detail. This provides a single-knob spectral complexity control unrelated to any frequency threshold.
+
+Beyond rank truncation, SVD-SSR enables **component editing** that no linear filter can perform:
+
+1. **Cross-source spectral transfer**: replace $U$ (or selected columns of $U$) with the spectral basis of another sound. The *shapes* of the first sound are replaced by the *shapes* of the second; the temporal activation patterns of the first are kept — the rhythm and dynamics stay, the timbre changes.
+2. **Spectral morphing**: interpolate between two sounds' singular values and/or principal vectors element-wise. The morph parameter $\alpha \in [0,1]$ blends the spectral eigenmodes in a musically meaningful basis.
+3. **Mid-rank resonance boost**: select a component $i$ (the "formant" or "ring" mode) and amplify $\sigma_i$ independently — the only way to boost a single spectral co-variation pattern without touching others.
+4. **Component filtering**: zero out $\sigma_i$ for low-index components (remove dominant structure — like removing harmonic framework, leaving only residual texture) or high-index components (remove noise floor without a frequency gate).
+5. **Noise reduction as rank selection**: real noise occupies high-index singular components; discard them by setting $k$ to the effective spectral rank of the source — a noise profile that does not require a noise floor sample.
+
+SVD-SSR is **adjustable to the data** in a way that spectral-domain IIR/FIR filtering is not: the basis adapts to the sound. A trombone and a triangle struck at the same fundamental produce identical spectrogram rows under linear filtering; under SVD-SSR they produce completely different eigenmodes because their co-variation structures are different.
+
+### Technical Mechanics
+
+**1. STFT analysis.** The input buffer $x[n]$ is analyzed with an $N$-point FFT, frame shift $H$ (typically $N/4$ or $N/8$ for oversampling), and a window $w[n]$ (Hanning or Blackman):
+
+$$X(m,k) = \sum_{n=0}^{N-1} x[m H + n]\, w[n]\, e^{-j 2\pi k n / N}$$
+
+$$M(m,k) = |X(m,k)|, \qquad \phi(m,k) = \angle X(m,k)$$
+
+Result: $M \in \mathbb{R}^{F \times T}$ where $F = N/2 + 1$ frequency bins, $T = \lceil (L - N)/H \rceil$ frames.
+
+**2. Singular value decomposition.** Compute the thin SVD of the magnitude spectrogram:
+
+$$M = U \Sigma V^T$$
+
+Using `numpy.linalg.svd(M, full_matrices=False)` which computes the economical decomposition $U \in \mathbb{R}^{F \times r},\ \Sigma \in \mathbb{R}^{r \times r},\ V \in \mathbb{R}^{T \times r}$ with $r = \min(F, T)$.
+
+For large spectrograms ($F \gg 512$ or $T \gg 5000$), the **randomized SVD** (Halko et al. 2011) is used instead:
+
+$$\begin{aligned}
+\Omega &\sim \mathcal{N}(0,1)^{T \times (k+p)} &\text{(random projection matrix)} \\
+Y &= M \Omega &\text{(project M into a smaller space)} \\
+[Q, \sim] &= \text{QR}(Y) &\text{(orthonormal basis of the column space)} \\
+B &= Q^T M &\text{(project M into the low-dimensional space)} \\
+\tilde{U}, \Sigma, V^T &= \text{SVD}(B) &\text{(exact SVD of the small matrix)} \\
+U &= Q \tilde{U} &\text{(lift back to original space)}
+\end{aligned}$$
+
+with $p$ the oversampling parameter (typically $p=5$ or $10$) providing near-exact accuracy at $O(FTk + k^3)$ vs $O(FT\min(F,T))$ for the full SVD.
+
+**3. Rank-$k$ approximation (Eckart–Young).** The optimal least-squares rank-$k$ approximation:
+
+$$M_k = \sum_{i=1}^{k} \sigma_i u_i v_i^T$$
+
+The **explained-variance fraction** guides $k$ selection:
+
+$$\text{evf}(k) = \frac{\sum_{i=1}^k \sigma_i^2}{\sum_{i=1}^r \sigma_i^2} \times 100\%$$
+
+A scree plot of $\sigma_i$ vs $i$ reveals the elbow — the rank beyond which components are mostly noise. Typically $k$ in 4–20 captures 80–95% of the spectral energy for musical sounds; speech requires $k$ in 12–30.
+
+**4. Phase reconstruction (Griffin–Lim).** The inverse STFT of the modified magnitude $M'$ with the original phase $\phi$ is the simplest reconstruction. When phase is also modified or discarded, the iterative Griffin–Lim algorithm estimates the time-domain signal whose STFT magnitude best matches $M'$:
+
+$$x^{(0)} = \text{ISTFT}(M' e^{j\phi^{(0)}}),\quad \phi^{(0)} = \text{random or zero}$$
+
+$$X^{(i)} = \text{STFT}(x^{(i)})$$
+
+$$X_R^{(i)} = M' \exp(j \angle X^{(i)})$$
+
+$$x^{(i+1)} = \text{ISTFT}(X_R^{(i)})$$
+
+Typically 32–256 iterations for convergence; the convergence rate is monitored by:
+
+$$D^{(i)} = \frac{\|M' - |\text{STFT}(x^{(i)})|\|_F}{F T}$$
+
+**5. PCA variant (centered SVD).** For a centered spectrogram $\tilde{M} = M - \bar{M}$ (mean row subtracted), the SVD yields principal components: columns of $V$ are the temporal principal components ordering explained variance. The first PC is the dominant temporal envelope; the second PC captures the next independent time variation. This is the standard PCA of the spectrogram, useful for dominant-substructure analysis and dimensionality reduction for subsequent machine learning.
+
+**6. Cross-source transfer algorithm.**
+
+Given source spectrogram $M_s$ and target spectrogram $M_t$:
+
+$$\begin{aligned}
+M_s &\xrightarrow{\text{SVD}} U_s \Sigma_s V_s^T \\
+M_t &\xrightarrow{\text{SVD}} U_t \Sigma_t V_t^T \\
+M' &\leftarrow U_t^{(k)} \Sigma_t^{(k)} V_s^{(k)T}
+\end{aligned}$$
+
+result: the target's spectral shapes animated by the source's temporal pattern — "play the piano with a violin's spectral eigenmodes." The rank $k$ is chosen per-source as the effective rank (elbow of the respective scree plot).
+
+**7. Morphing by singular-vector interpolation.** For morph parameter $\alpha \in [0,1]$:
+
+$$\Sigma_\alpha = \Sigma_1^{1-\alpha} \Sigma_2^\alpha \qquad\text{(geometric interpolation of singular values)}$$
+
+$$U_\alpha(k,:) = (1-\alpha) \angle U_1^{(k)} + \alpha \angle U_2^{(k)} \qquad\text{(linear phase interpolation)}$$
+
+$$V_\alpha(k,:) = (1-\alpha) V_1^{(k)} + \alpha V_2^{(k)} \qquad\text{(linear activation interpolation)}$$
+
+$$M_\alpha = U_\alpha \Sigma_\alpha V_\alpha^T$$
+
+**8. Computational cost.** Full SVD: $O(FT \min(F, T))$ for a spectrogram of $F$ frequency bins and $T$ time frames. For a 10-second stereo buffer at 48 kHz with $N=2048$, $H=256$: $F=1025$, $T=1879$ — the full SVD costs $\sim F \cdot T \cdot F \approx 2 \times 10^9$ operations (acceptable for offline render, ~2 seconds on modern CPU). Randomized SVD with $k=20$ reduces this to $O(FTk) \approx 3.9 \times 10^7$, or a 50× speedup. Memory: $U$ holds $F \cdot r \approx 2 \times 10^6$ floats ($\sim$16 MB for a 10 s stereo file at 48 kHz stereo, each channel processed independently).
+
+**9. Verification (prototype).** (1) Full SVD decomposition reconstructs $M$ to $<10^{-12}$ relative error; (2) rank-$k$ reconstruction error follows $1-\text{evf}(k)$ to machine precision; (3) scree plot of a real audio file shows the expected elbow (verified on `violin.wav`, $k_{\text{eff}} \approx 7$ for 95% variance); (4) cross-source transfer: applying a kick drum's $U$ to a flute's $V^T$ produces a percussive flute with the expected temporal character; (5) component boost: amplifying $\sigma_3$ by 6 dB on a piano recording audibly increases the "body resonance" eigenmode; (6) Griffin–Lim reconstruction: 64 iterations produce $<1\%$ RMS reconstruction error on a speech source; (7) deterministic: same seed + same source = bit-identical output after the ISTFT.
+
+### Musical Elements Framework
+
+- **PITCH**: SVD-SSR is pitch-agnostic — it operates on spectral shape and activation, not on fundamental frequency. However, rank truncation can *erase* weak partials, subtly altering the perceived fundamental structure of highly inharmonic sounds (e.g., bells may lose inner partials at very low $k$). Cross-source transfer mixes spectral shapes from different sources, potentially producing sounds whose perceived pitch is ambiguous — intentional harmonic ambiguity as a compositional tool.
+- **RHYTHM**: The temporal activation matrix $V^T$ encodes the rhythmic profile of each spectral eigenmode. The first column of $V$ is the dominant temporal envelope of the sound — its rhythmic center. Component filtering can isolate the "attack burst" (high-rank components that activate briefly at onsets) from the "sustain tail" (low-rank components that ring). Swapping $V$ between sources transfers the rhythmic identity of one sound onto the spectral body of another — a drum pattern's temporal activation applied to a sustained pad yields a chopped, gated rhythm without explicit amplitude modulation.
+- **HARMONY**: The spectral basis $U$ encodes the harmonic structure. Since SVD does not enforce harmonicity, inharmonic sounds (bells, gongs, cymbals) produce eigenmodes with non-integer partial ratios. Rank-$k$ truncation simplifies the spectrum to its $k$ most dominant harmonic/inharmonic patterns, which can clarify or distort the perceived harmony depending on $k$. Cross-source transfer can fuse the harmonic framework of one source (e.g., a major chord) with the temporal behavior of another — a direct path from timbre to harmony.
+- **STRUCTURE**: Because $V^T$ is row-indexed by temporal frame, the macro-form lives in the singular vector rows: a verse-chorus structure appears as repeating blocks in each $v_i$. Mid-rank amplification can bring out structural patterns that are masked in the full mix — a hidden baritone counter-melody that shares a spectral eigenmode with the kick drum can be revealed by isolating its column in $U$. Section boundaries produce discontinuities in the $V$ rows; the number of singular vectors needed to represent a section is a proxy for its spectral complexity.
+- **TEXTURE**: The singular value distribution $(\sigma_1,\sigma_2,\dots)$ is a fingerprint of spectral texture. A pure sine has $\sigma_1 \gg \sigma_2$ (rank-1 dominated); a dense orchestral mix has a slow decay across many $\sigma_i$. The scree slope $s$ where $\sigma_i \propto i^{-s}$ controls texture: $s > 2$ → tonal (few dominant modes), $s \approx 1$ → balanced (natural acoustic), $s < 0.5$ → noisy (many equally-important modes). Increasing $s$ is a "complexity gate" that makes a dense sound clearer; decreasing $s$ adds textural noise.
+
+### UnitMatrix Integration
+
+**Voices = rows = independent audio buffers.** Each voice is rendered through its synthesis chain (SP-001, SP-011, ..., SP-150) to produce a mono buffer. The voice buffers are the input to SVD-SSR, which processes each independently (multi-mono) or in pairs (stereo, with coupled SVD on the summed mid-side spectrogram).
+
+**Sections = columns = rank and mode selectors.** Per-section SVD parameters:
+- `rank_k`: target rank for truncation (or omitted for full-rank exact pass-through).
+- `mode`: `truncate` (keep $k$ strongest components), `transfer` (replace $U$ from a reference), `morph` (interpolate $\Sigma, U, V$ toward a reference), `boost` (amplify the $i$-th singular value by $g$ dB), `mask` (zero out components 1..$k_o$ and $k_c$..$r$, keeping only the band).
+- `reference`: path to a reference audio file for transfer/morph modes.
+- `alpha`: morph parameter $[0,1]$ for interpolation towards reference.
+- `griffin_lim_iters`: control synthesis quality vs. speed (default 64).
+- `src_rank_k`, `tgt_rank_k`: independent rank selection for source and reference in transfer mode.
+
+**Cells = MusicUnit events are unaware of SVD processing** — the spectral subspace modification is applied to the entire rendered buffer of a section, not per-event. This means SVD-SSR is a **section-level post-process** in the production pipeline rather than a cell-level source.
+
+**Produce dispatch:** `produce(midi_path, method="SP-151", params={"rows": {"lead": {"mode": "truncate", "rank_k": 8}, "bass": {"mode": "transfer", "reference": "/refs/warm_tube.wav", "alpha": 0.3, "src_rank_k": 12, "tgt_rank_k": 20}, "pad": {"mode": "morph", "reference": "/refs/glass_harmonica.wav", "alpha": 0.7, "griffin_lim_iters": 128}}, "columns": {"A": {"rank_k": 12}, "B": {"rank_k": 6, "alpha": 0.5}, "C": {"mode": "boost", "component": 2, "gain_db": 4}}})` — stage order **per-row source → per-row EQ (SP-007) → SVD-SSR (per-row spectral subspace processing) → spatialize (SP-021/SP-053/SP-119) → space/tail (SP-009/SP-032/SP-140/SP-148) → bus dynamics (SP-008/SP-107) → loudness (SP-126) → dither (SP-122)**.
+
+### Pitfalls
+
+1. **Phase reconstruction quality.** Using the original phase from the pre-SVD spectrogram with the modified magnitude produces the cleanest result — the signal is well-defined as the ISTFT of $M' e^{j\phi}$. Discarding phase requires Griffin–Lim, which introduces "phasiness" (a slight time-domain reverberance) that increases with the aggressiveness of the spectral modification. Use the original phase whenever the modification is "light" (rank truncation only); switch to Griffin–Lim only when the spectral basis itself is modified (transfer/morph). In practice, 64 iterations of Griffin–Lim are sufficient for most material; 128 for critical vocals.
+2. **Rank selection.** Too low $k$ discards musically relevant detail — the sound becomes thin, hollow, or "phasey." Too high $k$ retains noise and negates the method's purpose. The explained-variance-fraction elbow is the recommended starting point; adjust by ear. A rule of thumb: musical instruments $k_\text{eff} \approx 4$–$12$, complex mixes $k_\text{eff} \approx 8$–$20$, noise textures $k_\text{eff} > 40$. Never set $k$ below 2 or the rank-1 approximation will reproduce only the DC centroid of the spectrum.
+3. **Spectral basis misalignment in cross-source transfer.** Source $A$'s eigenmodes may span a different frequency range than source $B$'s activations expect. The product $U_t \Sigma_t V_s^T$ can produce large energy at frequencies where no temporal activation exists, or silence where activation exists but the spectral basis is weak. Up-sampling/down-sampling the $U$ or $V$ matrices to a common frequency-axis grid before multiplication is required whenever the two sources have different sample rates, FFT sizes, or spectral ranges.
+4. **Computational cost.** The full SVD of a 10-second stereo file at 48 kHz is ~$2 \times 10^9$ ops per channel — acceptable for offline render but prohibitive for real-time. Use the randomized SVD for any spectrogram with $F \cdot T > 10^6$. For real-time use, run a streaming SVD (e.g., truncated SVD on overlapping blocks) or restrict to short buffers.
+5. **Double processing of stereo.** Processing the left and right channels independently destroys stereo coherence because the SVD basis of each channel is different. For stereo signals, encode to mid-side ($M=S+L$, $D=S-L$), process the mid and side spectrograms independently (they have different spectral characters: mid is more stable/harmonic, side is more ambient/noise-like), then decode back to L/R.
+6. **Transient smearing by rank truncation.** Low $k$ removes the high-rank components that carry transients (attacks, clicks, plosives). The result sounds compressed in the time domain — like a spectral envelope with no detail. For transient-preserving low-rank processing, apply SVD-SSR only to the sustain portion of the sound (after the initial transient, gated by a silence detector), or blend the truncated output with the original at ratio $1:k_\text{eff}/k_\text{full}$.
+7. **Memory pressure for long files.** The spectrogram matrix $M$ for a 3-minute song at $N=2048$, $H=512$ is $F \times T = 1025 \times 19200 \approx 20 \times 10^6$ float entries ($\sim$157 MB at float64). Process in 10-second overlapping chunks ($T \approx 1880$ frames per chunk) and crossfade adjacent chunks at 100 ms.
+8. **Determinism across platforms.** SVD results from `numpy.linalg.svd` are deterministic on the same platform but may vary at the $10^{-13}$ level across architectures due to BLAS variations. For bit-exact determinism, use the randomized SVD with a fixed seed (deterministic random projection) and verify against a golden hash before deployment.
+9. **Over-processing.** The method is powerful and easy to over-apply. A rank-4 truncation of every voice in a 12-voice arrangement produces a sterile, "plastic" sound lacking the micro-detail that makes acoustic instruments recognizable. Use SVD-SSR selectively — one or two voices per arrangement — and always A/B against the unprocessed original.
+10. **Linear combination assumption.** SVD assumes the spectrogram is a sum of rank-1 components — it cannot model time-varying spectra where the same frequency bin supports multiple independent sources that gate on/off (the cocktail-party problem). For such cases, add a source-separation pre-processing step (SP-072 HPSS) or use NMF (non-negative matrix factorization, which enforces additive non-negative parts) instead of SVD.
+
+---

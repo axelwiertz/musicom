@@ -2866,3 +2866,56 @@ transpose quirk, unlike GM31). Remaining sibling candidates: GM63 Synth
 Brass 2, GM37 Slap Bass 2, GM112 Tinkle Bell, GM118 Synth Drum, GM80/81 Lead
 square/saw (program collision with the Vocal talkbox/singing-saw stand-ins
 must be resolved first), GM119 Reverse Cymbal, GM91–103 pads/FX block.
+
+**Synth Brass 2 added** (2026-12-01): GM63, **Synth-family twelfth entry** — the
+softer/darker analog synth brass sibling: a detuned saw stack through a
+lower-cutoff filter (2100 Hz vs GM62's 2800 Hz) with less resonance (0.30 vs
+0.45) and a slower attack envelope (0.04 s vs 0.015 s) — the mellow/smooth
+brass voice of 80s ballad pads and film-score beds (Roland JX-8P / Juno-106
+"Brass 2" patch = the "JP8 brass" sound). Files: instrument.md +
+synth_brass_2.py; verified end-to-end UnitMatrixComposer (1 bar, 1 section,
+Synth Brass 2 **SOLO** on ch0 — sustained Cmaj7 chord C4-E4-G4-B4 held the
+full bar — + drum-kit context on ch9; NO second melodic patch on the same
+pitches, per the 2026-09-01 comb-filter rule) → **zero-drift ✓** → MIDI
+**162 bytes** → FluidSynth WAV **792,108 bytes** SOLO (FluidR3 via
+`discover_soundfont()`) ✓; RenderPipeline stems on disk
+`track00_Synth_Brass_2.wav` (792,108 B) + `track01_Drums.wav` (787,756 B) ✓;
+stem label `GM_PROGRAMS[63]` = **"Synth Brass 2"** → sanitized
+`Synth_Brass_2` — **no quirk**; FluidR3 preset 63 = **"Synth Brass 2"**
+(verified from phdr — exact match); solo-render spectral 4–8 kHz buzz **1.5%**
+(clean single voice); PolySynth smoke test C4 peak **0.776** with sustain_rms
+**0.225** (sustains — the pad holds, unlike marimba's fast decay).
+Range 36–96 (C2–C7), sweet spot 55–79 (G3–G5), solo 48–84 (C3–C6); zones low
+36–55 / mid 56–71 / high 72–84 / top_ext 85–96. Synthesis: **PolySynth
+primary** (`sound/synthesis/polysynth.py` PolyVoice — polyBLEP subtractive
+architecture 3 osc + 24dB filter + ADSR: saw core + ±5-cent detuned saw
+(narrower than GM62's 7c for rounder blend) + thin square sub (level 0.20 vs
+0.25), low-pass **2100 Hz** (rounder than GM62's 2800), resonance 0.30 (vs
+0.45 — less peak), env attack **0.040 s** (slower than GM62's 0.015 — the
+swell gate), decay 0.25, sustain 0.80, release **0.40 s** (longer than GM62's
+0.25 — pads tail), **2 unison voices**), **PhaseModSynth secondary** (saw
+carrier, ratio 1.0, depth **2.5** — more gentle than GM62's 3.2), **Additive
+tertiary** (weights [1.0, 0.88, 0.65, 0.42, 0.25, 0.14, 0.08, 0.04] — darker
+top than GM62). Production: REVERB_TAIL **2.6 s** (longer than GM62's 2.2 —
+pads need room bloom), EQ cut 300 Hz −2.5 dB, boost 2.4 kHz +2.0 dB (round
+brass band — lower than GM62's 2.8 kHz), 8 kHz +1.0 dB air shelf, PAN centre.
+Registration proof: `by_name('synth brass 2')` / `by_name('Synth Brass 2')` →
+Synth Brass 2, `by_program(63)` → Synth Brass 2 (distinct from `by_program(62)`
+Synth Brass 1), `in_sweet_spot(67)` = True, `in_sweet_spot(24)` = False,
+`stem_label = 'Synth_Brass_2'`; `registry_table()` row "| Synth | Synth Brass
+2 | 63 | 36–96 | harmony, pad, lead, accent, countermelody, texture |";
+convenience constant `SYNTH_BRASS_2`; registry load count now **103 keys**.
+Role: **harmony/pad** (sustained brass-pad chords — the default voice: warm,
+blendable, fills without cutting), lead (round synth-brass leads), accent (sfz
+hits, marcato downbeats, brass swells), countermelody (long-note counterlines
+under a brighter lead), texture (layering under string pads for hybrid
+synth/acoustic warmth) — NOT a stab-by-stab comp voice (use GM62 for funk/disco
+stabs — GM63's attack is too slow for crisp 16th-note comping), NOT a bass
+voice, NOT acoustic brass substitute. A/B vs GM62: attack 15 ms vs **40 ms**,
+filter 2800 Hz vs **2100 Hz**, resonance 0.45 vs **0.30**, character aggressive
+stab vs **round warm pad**. Do not unison-double a second melodic patch on the
+same pitches (comb-filter rule). Completes the synth-brass pair: GM62 + **GM63**
+now both registered. Remaining sibling candidates: GM37 Slap Bass 2, GM112
+Tinkle Bell, GM118 Synth Drum, GM80/81 Lead square/saw (program collision with
+the Vocal talkbox/singing-saw stand-ins must be resolved first), GM119 Reverse
+Cymbal, GM91–103 pads/FX block.

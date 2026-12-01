@@ -120,6 +120,7 @@ _INSTRUMENT_MODULES = {
     "Synth.synth_voice.synth_voice": "synth_voice",
     "Synth.calliope.calliope": "calliope",
     "Synth.warm_pad.warm_pad": "warm_pad",
+    "Synth.synth_brass_2.synth_brass_2": "synth_brass_2",
     "Synth.orchestra_hit.orchestra_hit": "orchestra_hit",
 }
 
@@ -381,6 +382,7 @@ POLYSYNTH_PAD = ALL_INSTRUMENTS["polysynth_pad"]
 SYNTH_STRINGS_1 = ALL_INSTRUMENTS["synth_strings_1"]
 SYNTH_STRINGS_2 = ALL_INSTRUMENTS["synth_strings_2"]
 SYNTH_BRASS_1 = ALL_INSTRUMENTS["synth_brass_1"]
+SYNTH_BRASS_2 = ALL_INSTRUMENTS["synth_brass_2"]
 SYNTH_VOICE = ALL_INSTRUMENTS["synth_voice"]
 CALIOPE = ALL_INSTRUMENTS["calliope"]
 WARM_PAD = ALL_INSTRUMENTS["warm_pad"]
@@ -830,6 +832,20 @@ if __name__ == "__main__":
     print("  SYNTH_BRASS_1.range_min =", SYNTH_BRASS_1.range_min,
           "SYNTH_BRASS_1.range_max =", SYNTH_BRASS_1.range_max)
     print("  SYNTH_BRASS_1.stem_label =", repr(SYNTH_BRASS_1.stem_label))
+    print()
+    print("=== Synth Brass 2 (GM63) ===")
+    print("  SYNTH_BRASS_2.midi_program =", SYNTH_BRASS_2.midi_program, "(should be 63)")
+    print("  by_name('synth brass 2') =", by_name("synth brass 2"))
+    print("  by_name('Synth Brass 2') =", by_name("Synth Brass 2"))
+    print("  by_program(63) =", by_program(63))
+    print("  by_program(62) =", by_program(62), "(distinct: synth brass 1)")
+    print("  SYNTH_BRASS_2.in_sweet_spot(67) =", SYNTH_BRASS_2.in_sweet_spot(67))
+    print("  SYNTH_BRASS_2.in_sweet_spot(24) =", SYNTH_BRASS_2.in_sweet_spot(24))
+    print("  SYNTH_BRASS_2.range_min =", SYNTH_BRASS_2.range_min,
+          "SYNTH_BRASS_2.range_max =", SYNTH_BRASS_2.range_max)
+    print("  SYNTH_BRASS_2.stem_label =", repr(SYNTH_BRASS_2.stem_label))
+    print("  SYNTH_BRASS_2.synthesis =", repr(SYNTH_BRASS_2.synthesis))
+    print("  SYNTH_BRASS_2.polysynth_defaults =", SYNTH_BRASS_2.polysynth_defaults)
     print()
     print("=== Overdriven Guitar (GM29) ===")
     print("  OVERDRIVEN_GUITAR.midi_program =", OVERDRIVEN_GUITAR.midi_program, "(should be 29)")
