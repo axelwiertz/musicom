@@ -1,0 +1,140 @@
+{
+  "style": "folk",
+  "genre": "Folk",
+  "project": "323-folk-fhn-neural-spiking",
+  "method": "037 FHNS",
+  "layer": "concrete",
+  "form": "strophic",
+  "key": "D major (ionian)",
+  "bpm": 108,
+  "bars": 32,
+  "progression": [
+    "Dmaj7",
+    "A7",
+    "Bm7",
+    "Gmaj7",
+    "Dmaj7",
+    "A7",
+    "Bm7",
+    "Gmaj7",
+    "Dmaj7",
+    "A7",
+    "Bm7",
+    "Gmaj7",
+    "Dmaj7",
+    "A7",
+    "Bm7",
+    "Gmaj7",
+    "Dmaj7",
+    "A7",
+    "Bm7",
+    "Gmaj7",
+    "Dmaj7",
+    "A7",
+    "Bm7",
+    "Gmaj7",
+    "Dmaj7",
+    "A7",
+    "Bm7",
+    "Gmaj7",
+    "Dmaj7",
+    "A7",
+    "Bm7",
+    "Gmaj7"
+  ],
+  "fhn_eps": {
+    "0": 0.05,
+    "1": 0.08,
+    "2": 0.13,
+    "3": 0.08
+  },
+  "raw_events": 160,
+  "phase1_path": "/opt/data/projects/Styles/Folk/323-folk-fhn-neural-spiking/MIDI/323-folk-fhn-neural-spiking-phase1.mid",
+  "perfect_path": "/opt/data/projects/Styles/Folk/323-folk-fhn-neural-spiking/MIDI/323-folk-fhn-neural-spiking-perfect.mid",
+  "humanized_path": "/opt/data/projects/Styles/Folk/323-folk-fhn-neural-spiking/MIDI/323-folk-fhn-neural-spiking-humanized.mid",
+  "off_grid": 0,
+  "off16_grid": 0,
+  "scale_violations": 0,
+  "chord_violations": 0,
+  "tiered_audit": {
+    "Lead": {
+      "audible": 152,
+      "strong_ok": 8,
+      "weak_in_scale": 144,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Rhythm": {
+      "audible": 768,
+      "strong_ok": 192,
+      "weak_in_scale": 576,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bass": {
+      "audible": 160,
+      "strong_ok": 64,
+      "weak_in_scale": 96,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Pad": {
+      "audible": 96,
+      "strong_ok": 96,
+      "weak_in_scale": 0,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    }
+  },
+  "hz_seed": 46264,
+  "hz": {
+    "Lead": {
+      "seed": 4672664.0,
+      "n_notes": 152.0,
+      "mean_abs_shift_ticks": 4.625,
+      "max_abs_shift_ticks": 15.0,
+      "mean_abs_vel_delta": 5.21,
+      "timing_sigma_ticks": 7.776
+    },
+    "Rhythm": {
+      "seed": 4672665.0,
+      "n_notes": 768.0,
+      "mean_abs_shift_ticks": 5.129,
+      "max_abs_shift_ticks": 20.0,
+      "mean_abs_vel_delta": 4.895,
+      "timing_sigma_ticks": 7.776
+    },
+    "Bass": {
+      "seed": 4672666.0,
+      "n_notes": 160.0,
+      "mean_abs_shift_ticks": 8.7,
+      "max_abs_shift_ticks": 24.0,
+      "mean_abs_vel_delta": 5.425,
+      "timing_sigma_ticks": 8.64
+    },
+    "Pad": {
+      "seed": 4672667.0,
+      "n_notes": 96.0,
+      "mean_abs_shift_ticks": 3.135,
+      "max_abs_shift_ticks": 15.0,
+      "mean_abs_vel_delta": 4.104,
+      "timing_sigma_ticks": 7.776
+    },
+    "Drums": {
+      "seed": 4672668.0,
+      "n_notes": 384.0,
+      "mean_abs_shift_ticks": 1.07,
+      "max_abs_shift_ticks": 5.0,
+      "mean_abs_vel_delta": 3.201,
+      "timing_sigma_ticks": 1.728
+    }
+  }
+}

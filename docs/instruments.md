@@ -678,6 +678,7 @@ Zero-drift pitfall: drum units MUST end with a terminal landmark
 | Synth | Synth Strings 1 | 50 | 36–96 | pad, harmony, texture, drone, lead, countermelody, accent |
 | Synth | Synth Strings 2 | 51 | 36–96 | pad, harmony, texture, drone, swell, countermelody |
 | Synth | Synth Voice | 54 | 36–96 | lead, melody, harmony, pad, countermelody, accent |
+| Synth | Lead 1 (square) | 80 | 36u201396 | lead, melody, accent, ornament |
 | Vocal | Choir Aahs | 52 | 40–88 | pad, harmony, melody, countermelody, anthem, texture |
 | Woodwind | Bagpipe | 109 | 53–96 | lead, melody, ornament, drone, accent |
 | Woodwind | Ocarina | 79 | 55–96 | lead, harmony, accent |
@@ -2915,7 +2916,56 @@ voice, NOT acoustic brass substitute. A/B vs GM62: attack 15 ms vs **40 ms**,
 filter 2800 Hz vs **2100 Hz**, resonance 0.45 vs **0.30**, character aggressive
 stab vs **round warm pad**. Do not unison-double a second melodic patch on the
 same pitches (comb-filter rule). Completes the synth-brass pair: GM62 + **GM63**
-now both registered. Remaining sibling candidates: GM37 Slap Bass 2, GM112
-Tinkle Bell, GM118 Synth Drum, GM80/81 Lead square/saw (program collision with
-the Vocal talkbox/singing-saw stand-ins must be resolved first), GM119 Reverse
-Cymbal, GM91–103 pads/FX block.
+now both registered.
+
+**Lead 1 (square) added** (2026-12-02): GM80, **Synth-family thirteenth entry** —
+the classic analog monosynth square wave lead (odd-harmonic-only, hollow,
+aggressive, cutting; the defining waveform of 80s synth-pop, video-game
+chiptune, and the archetypal monosynth solo voice — Minimoog, ARP Odyssey,
+SH-101, Prophet-5 square patch). Files: instrument.md + lead_1_square.py;
+verified end-to-end UnitMatrixComposer (1 bar, 1 section, Lead 1 **SOLO** on
+ch0 — sustained G4 note held the full bar — + drum-kit context on ch9; NO
+second melodic patch on the same pitches) → **zero-drift ✓** → MIDI **144
+bytes** → FluidSynth WAV **787,756 bytes** SOLO (FluidR3 via
+`discover_soundfont()`) ✓; RenderPipeline stems on disk
+`track00_Lead_1_square.wav` (759,596 B) + `track01_Drums.wav` (787,756 B) ✓;
+stem label `GM_PROGRAMS[80]` = **\"Lead 1 (square)\"** → sanitized
+`Lead_1_square` — **no quirk**; FluidR3 preset 80 = **\"Square Lead\"**
+(cosmetic name difference, no routing impact); solo-render spectral 4–8 kHz
+buzz **1.2%** (clean single voice); PolySynth smoke test G4 peak **0.995** with
+sustain_rms **0.504** (sustains — the square lead holds). Range 36–96 (C2–C7),
+sweet spot 67–84 (G4–C6 — the classic monosynth lead register), solo 60–84
+(C4–C6); zones low 36–59 / mid 60–71 / high 72–84 / top_ext 85–96. Synthesis:
+**Polysynth primary** (`sound/synthesis/polysynth.py` PolyVoice — polyBLEP
+subtractive architecture: single square-wave oscillator (no detune — pure
+square IS the identity), filter cutoff **12,000 Hz** (let the square's natural
+edge through — the square IS the tone), resonance 0.15, env attack **0.005 s**
+(fast monosynth gate — the square bites instantly), decay 0.15, sustain 0.85,
+release **0.20 s**, **1 unison voice** (pure monosynth; 2+ would read as
+pad/brass)), **PhaseModSynth secondary** (square carrier, ratio 2.0, depth 1.5
+— PWM-like moving square), **Additive tertiary** (weights [1.0, 0.0, 0.33, 0.0,
+0.20, 0.0, 0.14, 0.0, 0.11] — odd-harmonic square stack). Production:
+REVERB_TAIL **1.8 s** (shorter than synth pads/brass — monosynth lead cuts best
+in tighter space; room bloom washes the hollow edge), EQ cut 350 Hz −2.0 dB,
+boost 3.5 kHz +3.0 dB (square-wave bite band — the odd-harmonic cluster at
+3–4 kHz), 9 kHz +1.0 dB air shelf, PAN centre. Registration proof:
+`by_name('lead_1_square')` / `by_name('Lead 1 (square)')` → Lead 1 (square),
+`by_program(80)` → Talkbox (program collision with Vocal/voice_like Talkbox
+stand-in; both share GM80 — Lead 1 Square is the canonical GM80 instrument),
+`in_sweet_spot(72)` = True, `in_sweet_spot(24)` = False; `registry_table()`
+row \"| Synth | Lead 1 (square) | 80 | 36–96 | lead, melody, accent, ornament |\";
+convenience constant `LEAD_1_SQUARE`; registry load count now **104 keys**.
+Role: **lead** (sustained monosynth square lead in the G4–C6 sweet spot —
+cuts through a dense mix — the default role), melody (8-bit game melody,
+arpeggiated riff lines, hook figure), accent (short square blips, sfz hits,
+staccato downbeats), ornament (trills, portamento glides, pitch-bend squeals),
+countermelody (interval-doubled second line with octave displacement), texture
+(rhythmic pulse gates) — NOT a harmony/pad voice (use synth_pad GM88 or warm_pad
+GM89); NOT a bass voice (saw bass of synth_bass_1/2 is more idiomatic for bass
+lines). A/B vs GM81 Lead 2 (sawtooth): square = odd harmonics only (hollow,
+lean, aggressive), saw = all harmonics (full, buzzy, brassier); square = 5 ms
+attack vs saw ~8 ms; reverb 1.8 s (tight) vs 2.0 s (medium). Do not unison-double
+a second melodic patch on the same pitches (comb-filter rule). Resolves the GM80
+candidate — Lead 1 (square) now registered. Remaining sibling candidates: GM37
+Slap Bass 2, GM112 Tinkle Bell, GM118 Synth Drum, GM81 Lead 2 (sawtooth), GM83–87
+Leads, GM91–103 pads/FX block, GM119 Reverse Cymbal.

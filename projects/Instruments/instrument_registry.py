@@ -122,6 +122,7 @@ _INSTRUMENT_MODULES = {
     "Synth.warm_pad.warm_pad": "warm_pad",
     "Synth.synth_brass_2.synth_brass_2": "synth_brass_2",
     "Synth.orchestra_hit.orchestra_hit": "orchestra_hit",
+    "Synth.lead_1_square.lead_1_square": "lead_1_square",
 }
 
 _FIELDS = (
@@ -387,6 +388,7 @@ SYNTH_VOICE = ALL_INSTRUMENTS["synth_voice"]
 CALIOPE = ALL_INSTRUMENTS["calliope"]
 WARM_PAD = ALL_INSTRUMENTS["warm_pad"]
 ORCHESTRA_HIT = ALL_INSTRUMENTS["orchestra_hit"]
+LEAD_1_SQUARE = ALL_INSTRUMENTS["lead_1_square"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
 # key is the umbrella (vox humana); each member is also addressable directly.
 VOICE_LIKE = ALL_INSTRUMENTS["voice_like"]
@@ -742,6 +744,13 @@ if __name__ == "__main__":
     print("  by_program(74) =", by_program(74))
     print("  RECORDER.in_sweet_spot(79) =", RECORDER.in_sweet_spot(79))
     print("  RECORDER.in_sweet_spot(40) =", RECORDER.in_sweet_spot(40))
+    print()
+    print("  LEAD_1_SQUARE.midi_program =", LEAD_1_SQUARE.midi_program, "(should be 80)")
+    print("  by_name('lead_1_square') =", by_name("lead_1_square"))
+    print("  by_name('Lead 1 (square)') =", by_name("Lead 1 (square)"))
+    print("  by_program(80) =", by_program(80))
+    print("  LEAD_1_SQUARE.in_sweet_spot(72) =", LEAD_1_SQUARE.in_sweet_spot(72))
+    print("  LEAD_1_SQUARE.in_sweet_spot(24) =", LEAD_1_SQUARE.in_sweet_spot(24))
     print()
     print("  TENOR_SAX.midi_program =", TENOR_SAX.midi_program, "(should be 66)")
     print("  by_name('tenor sax') =", by_name("tenor sax"))

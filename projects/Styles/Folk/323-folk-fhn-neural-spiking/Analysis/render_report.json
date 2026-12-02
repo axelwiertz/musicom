@@ -1,0 +1,41 @@
+{
+  "soundfont": "/opt/data/micromamba/envs/musicom/share/soundfonts/FluidR3_GM.sf2",
+  "style": "folk",
+  "target_lufs": -16.0,
+  "phase1": {
+    "lufs": -16.0,
+    "true_peak_db": -2.57,
+    "target_lufs": -16.0,
+    "silence_ratio": 0.1169,
+    "rms_mean": 0.0983,
+    "rms_max": 0.145,
+    "wav_bytes": 13005100,
+    "ogg_bytes": 585166,
+    "wav": "/opt/data/projects/Styles/Folk/323-folk-fhn-neural-spiking/Audio/323-folk-fhn-neural-spiking-phase1.wav",
+    "ogg": "/opt/data/projects/Styles/Folk/323-folk-fhn-neural-spiking/Audio/323-folk-fhn-neural-spiking-phase1.ogg"
+  },
+  "perfect": {
+    "lufs": -16.0,
+    "true_peak_db": -4.07,
+    "target_lufs": -16.0,
+    "silence_ratio": 0.0434,
+    "rms_mean": 0.1095,
+    "rms_max": 0.137,
+    "wav_bytes": 13055788,
+    "ogg_bytes": 505385,
+    "wav": "/opt/data/projects/Styles/Folk/323-folk-fhn-neural-spiking/Audio/323-folk-fhn-neural-spiking-perfect.wav",
+    "ogg": "/opt/data/projects/Styles/Folk/323-folk-fhn-neural-spiking/Audio/323-folk-fhn-neural-spiking-perfect.ogg"
+  },
+  "humanized": {
+    "lufs": -16.0,
+    "true_peak_db": -3.18,
+    "target_lufs": -16.0,
+    "silence_ratio": 0.046,
+    "rms_mean": 0.1101,
+    "rms_max": 0.1438,
+    "wav_bytes": 13088300,
+    "ogg_bytes": 508995,
+    "wav": "/opt/data/projects/Styles/Folk/323-folk-fhn-neural-spiking/Audio/323-folk-fhn-neural-spiking-humanized.wav",
+    "ogg": "/opt/data/projects/Styles/Folk/323-folk-fhn-neural-spiking/Audio/323-folk-fhn-neural-spiking-humanized.ogg"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "artifact": "323-folk-fhn-neural-spiking-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 323 (phase=1 raw, method 037 FHN neural spiking)",
+  "sources": [],
+  "parameters": {
+    "bpm": 108,
+    "bars": 32,
+    "seed": 2026120123,
+    "phase": 1,
+    "quantized": false,
+    "key": "D major (ionian)",
+    "form": "strophic (8+8+8+8 = 32 bars)",
+    "style": "folk",
+    "method": "037 FHNS (FitzHugh-Nagumo neural spiking)",
+    "fhn": {
+      "I": 0.7,
+      "a": 0.7,
+      "b": 0.8,
+      "eps_by_verse": {
+        "0": 0.05,
+        "1": 0.08,
+        "2": 0.13,
+        "3": 0.08
+      }
+    }
+  },
+  "notes": "Raw FHN spike-train -> diatonic run, off-grid float onsets + reset-voltage chromatic jitter, single voice, pre-rules.",
+  "sha256": "5c2d779ec3f0bc7b691955f605c27e3ca7029fea6d5238203bc421698cb074ac",
+  "bytes": 1607,
+  "created_utc": "2026-12-01T23:07:54.937500+00:00",
+  "provenance_version": "1.0"
+}

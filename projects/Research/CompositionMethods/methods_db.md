@@ -160,6 +160,7 @@ Classification of active Musicom composition methods categorized by their primar
 | **150** | concrete | Mandelbrot–Julia Escape-Time Composition (MJETC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Bulb/attractor-guided: HOME = period-1 cardioid interior, LIFT = external-ray climb / period-doubling, TENSE = boundary escape / Misiurewicz chaos, TURN = cardioid return) | Grid-Locked / Continuous (iteration counts quantize to ticks) | Meso / Orbit (escape trajectory); Macro / parameter-plane path | $\mathcal{O}(N \cdot I)$ (N events × I max iterations) | Composes from the quadratic family $z^2+c$ (the Mandelbrot set parameter plane / Julia dynamic planes): escape-time iteration of the critical orbit yields pitch (orbit coordinates, escape count, or the continuous Green's function), rhythm (escape-time durations, cycle-period ostinati), harmony (hyperbolic-component periods = chord families: period-1 cardioid, period-2 bulb disk $|c+1| \le 1/4$, period-3 bulbs; Feigenbaum cascade 1→2→4→8→16→chaos = metric-modulation ladder), structure (parameter-plane waypoint path = macro-form; period-3 window at −1.7549 = self-similar recapitulation), texture (escape-time field density, Buddhabrot). Julia sets per section give connected (c ∈ M) or Cantor-dust (c ∉ M) voice fields; conjugate c/$\bar c$ = mirror canons. Verified 10/10. Feeds generators/mandelbrot_escape.py. |
 || **151** | abstract | Matroid Basis-Exchange Composition (MBEC) | **Rules-Based** | Pitch, Harmony, Rhythm, Structure, Texture | Moderate (Weight-and-rank defined: HOME = heavily weighted basis at low tension, TENSE = colour/chromatic-weighted basis; no functional tonic postulated; loops/coloops act as absolute bans/mandates) | Grid-Agnostic (abstract, tick-free; the onset-grid partition instantiation is Grid-Locked) | Meso / Phrase (one basis per cell) + Macro via exchange-distance path | $\mathcal{O}(n \log n)$ greedy per cell; $\mathcal{O}(m \log m)$ graphic; $\mathcal{O}(n^{3})$ intersection; Tutte polynomial #P-hard | Composes by optimising over a matroid (Whitney 1935): ground set = pitch classes, independent sets = an axiomatically closed harmony constraint, bases = chords, circuits = over-full/loop-closure sets, rank $r(E)$ = fixed note count per chord. Greedy max-weight basis (Rado–Edmonds) is provably optimal and one-pass, so per-section tension weights map directly to chord choice; the exchange axiom guarantees any two chords are a sequence of single-note swaps apart (parsimonious modulation with a proof); equicardinality fixes the voice count. Four instantiations: partition (per-region caps — tritone-axis $k=(1,1,1)$ gives 64 trichord bases; circle-of-fifths regions $k=(2,1,1)$ give rank 4 / 96 bases), graphic/cycle (spanning tree = loop-free progression, circuits = cadences, dual bond matroid = section seam), linear/representable (interval or Fourier-balance vectors give harmonic rank), transversal / matroid intersection (voicing = bipartite matching). Submodular rank = principled density saturation; beta invariant = 0 iff the form is disconnected. Verified 10/10 (greedy = brute force 300/300; the plausible non-matroid rule "no semitone, max 4 notes" fails (I3) and loses 13/300; Kruskal 200/200 on $K_4$; dual co-trees + $T(1,1)=16$; 4×8 abstract plan: all 32 cells are bases, 28/28 single-exchange moves, 16 distinct chords). Feeds `rules/subset_network....|
 || **152** | concrete | Wythoff Nim Beatty Sequence Composition (WNBSC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Golden-ratio anchored: HOME = lower-Wythoff $\mathcal{B}_\varphi$ sequence; TENSE = upper-Wythoff $\mathcal{B}_{\varphi^2}$ density; TURN = cold-position dyad $(a_k,b_k)$; LIFT = Beatty-slope dial $r$) | Grid-Locked (onset indices quantize to tick grid; pitch indices to scale degrees) | Macro / Beatty Pair (full pair is the complementary infinite word; section = prefix window) | $\mathcal{O}(N)$ (eval $\lfloor n r\rfloor$ once per event; linear in prefix length) | Composes from complementary Beatty sequences (Rayleigh 1894 theorem): $\mathcal{B}_r = \{\lfloor n r\rfloor\}$ for irrational $r>1$, $\mathcal{B}_s = \{\lfloor n s\rfloor\}$ for $s=r/(r-1)$ so $1/r+1/s=1$ partitions $\mathbb{N}$ exactly. The $\varphi/\varphi^2$ pair yields Wythoff's game cold positions $(a_k=\lfloor k\varphi\rfloor,\ b_k=\lfloor k\varphi^2\rfloor=a_k+k)$. Timing axis: sequence order $n$ → event onset index; pitch axis: $a_k, b_k \bmod 12$ → pitch class; macro-form = per-section Beatty slope schedule; complement invariance = dual voice pairs guaranteed disjoint; Sturmian binary gaps (always $\lfloor r\rfloor/\lceil r\rceil$). Feeds `generators/beatty_sequence.py`. |
+|| **153** | concrete | Fibonacci-Golden Section Composition (FGSC) | **Rules-Based** | Structure, Pitch, Rhythm, Texture | Moderate (Proportion-guided: HOME = φ-anchor/tonic seed; TENSE = Fibonacci interval accumulation; TURN = GS section return/climax; LIFT = Lucas sequence dial) | Grid-Locked / Continuous (Fibonacci durations quantize to tick grid; GS proportions work in continuous time) | Macro/Form (Fibonacci section lengths; GS climax placement at D/φ) | $\mathcal{O}(N)$ (Fibonacci recurrence + Schillinger pitch mapping; linear in N events) | Generates macro-form, pitch intervals, durations, and attack densities from the Fibonacci recurrence $F_n = F_{n-1}+F_{n-2}$ and golden ratio φ = (1+√5)/2. Climax at GS point ~61.8% of total duration; section lengths = Fibonacci/Lucas numbers; pitch = Schillinger alternating Fibonacci-semitone mapping; rhythm = Fibonacci-duration notes and attack-count bars; texture density = Fibonacci-numbered active voices. Bartók–Debussy–Stockhausen–Schillinger tradition. Feeds `generators/fibonacci_golden.py`. |
 
 # Maximum Entropy Composition (MaxEnt-C) (Method 097)
 
@@ -372,7 +373,8 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 | **SP-148** | Filtered Velvet-Noise Late-Reverberation Synthesis (FVNR) | **Post-Processing / DSP** | Parametric Smooth Late Reverb / Sparse Stochastic IR & Multichannel Decorrelation | Builds the diffuse late tail as a sparse signed-impulse IR: unit impulses of random sign on a jittered grid at pulse density $\rho$ (grid $T_d=f_s/\rho$), multiplied by a per-band exponential envelope $10^{-3n/(f_s T_{60,b})}$, band-filtered and summed. Smooth broadband at $\rho\approx1500$–$2000$ pulses/s; roughness $\propto 1/\rho$. Analytic per-band $T_{60}$ gives non-exponential/gated/swell decays and HF-faster tails; per-pulse dictionary filters (dark velvet noise, $|H(m,\omega)|=\sum_q|F_q(\omega)|p_q(m)$) decouple colour from density. Direct sparse convolution $O(\rho T)$ — 24× fewer MACs than the 195k-tap dense IR — and independent per-channel seeds give decorrelated stereo with no comb. Verified 10/10 (`_web148_vnr/vnr_prototype.py`; T60 max err 1.4 %, wet-level invariance 0.011 dB across $\rho{=}500\!-\!8000$, 576 kB demo WAV). Candidate: `sound/effects/velvet_reverb.py`. |
 | **SP-149** | Minnaert Bubble-Resonance Percussion Synthesis (MBRS) | **Synthesis Engines** | Gas-Bubble Liquid Percussion / Drip–Rain–Brook Timbre | Renders "water" as the volumetric ring of a gas bubble: pitch is *radius*, $f_0=\frac{1}{2\pi a}\sqrt{\frac{3\gamma p_A+2\sigma(3\gamma-1)/a}{\rho}}$ with $f_0a\approx3.26$ m/s (A4 = 7.5 mm, C6 = 3.1 mm; the whole 20 Hz–20 kHz band maps to 163 mm–0.16 mm, so every note is a physically plausible bubble). Decay is a material property, not a knob: $\delta_{tot}=ka+\frac{4\nu}{\omega a^2}+\frac{3(\kappa-1)}{a}\sqrt{\frac{2D}{\omega}}$, $Q=1/\delta$, $\tau=Q/(\pi f_0)$ — measured $Q$ 5.9/14.9/32.0 at 0.1/1/10 mm (register and articulation locked together: 3.3 kHz ticks in 1.45 ms, 328 Hz booms for 31 ms). Effective polytropic exponent $\kappa(a)=1+(\gamma-1)\frac{a}{a+\delta_t}$ (isothermal→adiabatic; $\gamma{=}1$ reduces *exactly* to Leighton's $\sqrt{3p_0/\rho+4\sigma/\rho a}$, verified to 1e-12). Expressive secondary terms: depth $f\propto\sqrt{p_A+\rho g z}$ (×1.4022 @ 10 m), gas identity (He ×1.0912), radius-integrated chirp $\phi(t)=2\pi\int f(\xi)d\xi$ with $a(t)$ growing/shrinking (rising drip plink: $g{=}0.70$ measures ×1.396 vs ideal ×1.4286), collective cloud resonance $f_{cloud}=3.26/a_c$, $a_c=aN^{1/3}$ (1000 bubbles = exactly one decade down), Lamb $n{=}2$ surface burble $\omega_2^2=12\sigma/(\rho a^3)$, and a 2–5 ms pinch-off splash layer (impact vs pitch ratio = "wetness"). Pitch law validated against independently integrated Rayleigh–Plesset (0.46 % err). $O(1)$ state/event, ~6 ops/sample, deterministic per seed, sample-count exact (zero-drift safe). Verified prototype **13/13 checks** (`_web149_mbrs/verify_mbrs.py`; 12.0 s stereo demo WAV, 2.30 MB). Candidate: `sound/synthesis/bubble_resonance.py`. |
 | **SP-150** | Helmholtz Cavity-Resonator Synthesis (HCRS) | **Synthesis Engines** | Vessel-Flute / Bottle / Udu / Reflex-Port Cavity Timbre | Air in the neck is a mass and air in the cavity a spring, so pitch is geometry: $f_0=\frac{c}{2\pi}\sqrt{A/(V L_{eq})}$ with $L_{eq}=L+0.613a$ (unflanged) / $0.8216a$ (flanged) / $1.463a$ (reflex port). One mode, no partials (harmonics < 0.006 % at any pressure); fingering sums the open hole area ($f\propto\sqrt{A}$ — one extra 8 mm hole on the C5 body = +4.13 semitones); register is volume with a fixed exchange rate of **one octave per 4x cavity** (120 mL = C5, 480 mL = C4, 71.4 L = 30 Hz). Losses are geometric: $Q^{-1}=Q_{rad}^{-1}+Q_{visc}^{-1}+Q_{th}^{-1}$ ($Q$=22.07, tau=13.4 ms, T60=93 ms for 120 mL at C5; treble is *more* damped — C6 $Q$=4.75). Excitation is the flute jet drive reduced to $u_j=C_v\sqrt{2p_m/\rho}$, $u_c=0.4u_j$, $\tau_j=L_j/u_c$ with saturating acoustic flow $G u_j\tanh(p_c(t-\tau_j)/p_{sat})$; the loop phase condition puts the note 1.1 % below $f_0$ and lets breath bend it up +0.17 semitone over 400→1600 Pa (the ocarina's "third of a semitone") with level compressed to +7.97 dB per 4x pressure. Membrane coupling (udu/djembe/ghatam) is the avoided-crossing eigenproblem $f_\pm^2=\frac{f_c^2+f_m^2}{2}\pm\sqrt{((f_c^2-f_m^2)/2)^2+\kappa^2}$ (150/210 Hz → 102.8/236.7 Hz at kappa=20000, trace conserved); a reflex port is the same oscillator tuned below $f_s$ (40 L + 75 mm x 150 mm = 40.08 Hz). $O(1)$ state, ~10 ops/sample, deterministic per seed, sample-count exact (zero-drift safe). Verified prototype **19/19 checks** (`_web150_hcris/verify_hcris.py`; 8.0 s stereo demo WAV, 1,536,044 B). Candidate: `sound/synthesis/helmholtz_cavity.py`. |
-| **SP-151** | Spectral Subspace Decomposition and Resynthesis via Singular Value Decomposition (SVD-SSR) | **Post-Processing / DSP** | Adaptive-Basis Spectral Resynthesis / Timbre Morph & Component Filter | Decomposes a magnitude STFT spectrogram via SVD $M=U\Sigma V^T$ into spectral eigenmodes ($U$), energy ranking ($\Sigma$), and temporal activations ($V^T$). Rank-$k$ truncation (Eckart-Young theorem) adaptively filters spectral complexity. Cross-source transfer replaces $U$ with another sound's spectral basis; morphing interpolates $\Sigma$, $U$, $V$ between sources; component boost amplifies a single co-variation pattern. Phase reconstruction via original-phase ISTFT or Griffin-Lim iteration. $O(FT\min(F,T))$ full SVD; $O(FTk+k^3)$ randomized SVD. Adaptive-basis sibling of SP-026/SP-031/SP-069/SP-108. Verified prototype (rank truncation, cross-source transfer, component boost, Griffin-Lim 64 iter <1% RMS error). Candidate: `sound/effects/svd_subspace.py`. |
+|| **SP-151** | Spectral Subspace Decomposition and Resynthesis via Singular Value Decomposition (SVD-SSR) | **Post-Processing / DSP** | Adaptive-Basis Spectral Resynthesis / Timbre Morph & Component Filter | Decomposes a magnitude STFT spectrogram via SVD $M=U\Sigma V^T$ into spectral eigenmodes ($U$), energy ranking ($\Sigma$), and temporal activations ($V^T$). Rank-$k$ truncation (Eckart-Young theorem) adaptively filters spectral complexity. Cross-source transfer replaces $U$ with another sound's spectral basis; morphing interpolates $\Sigma$, $U$, $V$ between sources; component boost amplifies a single co-variation pattern. Phase reconstruction via original-phase ISTFT or Griffin-Lim iteration. $O(FT\min(F,T))$ full SVD; $O(FTk+k^3)$ randomized SVD. Adaptive-basis sibling of SP-026/SP-031/SP-069/SP-108. Verified prototype (rank truncation, cross-source transfer, component boost, Griffin-Lim 64 iter <1% RMS error). Candidate: `sound/effects/svd_subspace.py`. |
+|| **SP-152** | Triode Vacuum Tube Preamplifier Modeling (TVTPM) | **Post-Processing / DSP** | Analog Tube Saturation / Harmonic Enrichment & Dynamic Compression | Models a Class-A common-cathode triode gain stage via the Koren five-parameter equations ($\mu$, $K_p$, $K_{g1}$, $K_{vb}$, $E_x$) solved with Newton-Raphson in the plate-load algebraic loop. Grid conduction, Miller capacitance, cathode bypass, coupling-cap DC block, and power-supply sag give frequency-dependent saturation with dominant 2nd harmonic (4:1 even/odd ratio at moderate drive). Pre-configured tube types (12AX7/12AU7/12AT7/ECC88/6DJ8) per voice; per-section drive, VBB, bias, and sag. $O(N)$ per sample (3-5 NR iterations), requires 2x oversampling. The dedicated tube-circuit sibling of SP-051 (WDF general framework) and the nonlinear overdrive counterpart of SP-029 (subtractive filter saturation). Candidate: `sound/effects/tube_preamp.py`. |
 
 
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
@@ -33532,4 +33534,285 @@ $$M_\alpha = U_\alpha \Sigma_\alpha V_\alpha^T$$
 9. **Over-processing.** The method is powerful and easy to over-apply. A rank-4 truncation of every voice in a 12-voice arrangement produces a sterile, "plastic" sound lacking the micro-detail that makes acoustic instruments recognizable. Use SVD-SSR selectively — one or two voices per arrangement — and always A/B against the unprocessed original.
 10. **Linear combination assumption.** SVD assumes the spectrogram is a sum of rank-1 components — it cannot model time-varying spectra where the same frequency bin supports multiple independent sources that gate on/off (the cocktail-party problem). For such cases, add a source-separation pre-processing step (SP-072 HPSS) or use NMF (non-negative matrix factorization, which enforces additive non-negative parts) instead of SVD.
 
----
+# Fibonacci-Golden Section Composition (FGSC) (Method 153)
+
+### Source
+Lendvai, E. (1971). *Béla Bartók: An Analysis of His Music.* London: Kahn and Averill. — Howat, R. (1983). *Debussy in Proportion: A Musical Analysis.* Cambridge: Cambridge University Press. — Howat, R. (1983). "Bartók, Lendvai and the Principles of Proportional Analysis." *Music Analysis* 2(1), 69–95. — Schillinger, J. (1941). *The Schillinger System of Musical Composition.* New York: Carl Fischer. — Schillinger, J. (1948). *The Mathematical Basis of the Arts.* New York: Philosophical Library. — Kramer, J. (1973). "The Fibonacci Series in Twentieth-Century Music." *Journal of Music Theory* 17(1), 110–148. — Livio, M. (2002). *The Golden Ratio: The Story of Phi.* New York: Broadway Books. — Bachmann, T. (1979). "Music Through Fibonaccian Numbers and The Golden Mean." *The Fibonacci Quarterly* 17.
+
+### Layer
+**concrete** — generates concrete bar-lengths, note durations, pitch intervals, and attack densities that fill UnitMatrix cells. The Fibonacci recurrence and golden-section proportion directly produce event-level parameters (pitch, onset, duration, velocity) without requiring an intermediate abstract subset design. Feeds generators/ via generators/fibonacci_golden.py.
+
+### Paradigm
+**Rules-Based** — the golden ratio φ = (1+√5)/2 and the Fibonacci recurrence F_n = F_{n-1} + F_{n-2} are deterministic mathematical rules. Every parameter (pitch, duration, density, form placement) is a closed-form function of the Fibonacci/Lucas numbers, with no stochastic element, no nature-inspired dynamics beyond the mathematical—and no learned parameters. The method is a conscious compositional framework in the Bartók–Debussy–Stockhausen–Schillinger tradition.
+
+### Description
+**Fibonacci-Golden Section Composition (FGSC)** composes musical structure, pitch material, rhythm, and texture from the Fibonacci sequence and the golden ratio φ. It is historically grounded in the proportional analyses of Bartók's *Music for Strings, Percussion and Celesta* (1936), Debussy's *La Mer* and *Reflets dans l'eau* (Howat 1983), Stockhausen's *Klavierstück IX* and *Adieu* (Kramer 1973), and Schillinger's mathematical system (1941).
+
+The method operates at three levels of musical structure:
+
+**1. Macro-Form (Golden Section proportion)**
+The total piece duration D (in bars or ticks) is divided at the golden section point:
+- GS ≈ D × 1/φ ≈ D × 0.618 (the "climax point")
+- GS' ≈ D × (1 − 1/φ) ≈ D × 0.382 (the complementary division)
+
+Climaxes, recapitulations, and formal pivots are placed at one or both of these points. For multi-section forms, each section length L_s is drawn from the Fibonacci series:
+- L_s ∈ {1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, …}
+- The Lucas series L_n = L_{n-1} + L_{n-2} (starting 1, 3, 4, 7, 11, 18, 29, 47, 76, 123, …) provides an alternative set of proportional numbers (used by Bartók in his Turkish folk-song transcriptions, per Howat's manuscript evidence).
+- Section transitions occur at Fibonacci-numbered bars from the start; the formal arc is a sequence of Fibonacci bar-counts.
+
+**2. Pitch (Schillinger Fibonacci Intervals)**
+Schillinger's method maps the Fibonacci sequence to semitone intervals with alternating direction:
+- Starting from a seed pitch p_0, the sequence p_{k+1} = p_k ± F_k (mod 12) generates pitch-class trajectories.
+- F_k ∈ {1, 1, 2, 3, 5, 8, 13, …} where 13 ≡ 1 (mod 12), so the sequence cycles through the 12 pitch classes.
+- Direction alternates: p_{k+1} = p_k + F_k (up), p_{k+2} = p_{k+1} − F_{k+1} (down), alternating continuously.
+- The interval vector for a Fibonacci melody is provably non-repeating until the octave equivalence closes the cycle (the sequence is aperiodic within mod 12 until it exhausts available intervals).
+- Alternative: map Fibonacci numbers directly to scale degrees within a mode (e.g., C major: 1→C, 2→D, 3→E, 5→G, 8→C, 13→D, …), which naturally weights tonic/dominant over chromatic notes.
+
+**3. Rhythm (Fibonacci Durations and Attack Density)**
+- Bar durations (continuous time, grid-quantizable) are Fibonacci-integer multiples of a base unit (e.g., 1, 2, 3, 5, 8, 13 sixteenth-notes).
+- Note durations within a bar follow Fibonacci values: Stockhausen's *Klavierstück IX* uses Fibonacci attack counts per bar (1, 2, 3, 5, 8, 13, 21 attack points in coda bars).
+- Nono's *Il Canto Sospeso* (second movement) derives individual note lengths from the Fibonacci numbers 1, 2, 3, 5, 8, 13.
+- Bartók's xylophone solo in *Music for Strings, Percussion and Celesta* (third movement) uses the palindrome 1–2–3–5–8–5–3–2–1 as a rhythmic duration pattern.
+
+**4. Texture (Fibonacci Density)**
+- The number of simultaneous note-ons (texture density) per Fibonacci number is set to the Fibonacci entry itself: F_1 = 1 (monophonic solo), F_3 = 2 (dyads), F_4 = 3 (triads), F_5 = 5 (five-voice cluster), etc.
+- Section density follows the golden-section arc: density D(t) = D_max × g(t) where g(t) is a φ-proportional envelope peaking at the GS climax.
+- Multi-voice independence: each voice's Fibonacci sequence is seeded with a different starting pitch or Lucas variant, so voices diverge and reconverge at Lucas-period synchronization points.
+
+**Mathematical foundation:**
+- Fibonacci: F_0 = 0, F_1 = 1, F_{n+2} = F_{n+1} + F_n (Binet closed form: F_n = (φ^n − ψ^n)/√5, ψ = −1/φ)
+- Lucas: L_0 = 2, L_1 = 1, L_{n+2} = L_{n+1} + L_n (Binet: L_n = φ^n + ψ^n)
+- Golden ratio: φ = (1+√5)/2 ≈ 1.6180339887, φ^n + φ^{n+1} = φ^{n+2}
+- Continued fraction of φ: [1; 1, 1, 1, 1, …] — the "most irrational" number, giving maximal equidistribution
+
+### Musical Elements Framework
+
+**PITCH**: The Fibonacci sequence determines intervals via Schillinger's alternating-direction mapping F_k semitones (mod 12). Interval cycle is provably aperiodic until mod-12 closure. Scale-degree mapping (F_k → diatonic degree) weights tonic (1→I, 3→III, 5→V, 8→I) over chromatic pitches, yielding natural tonal gravity without explicit functional rules. The Lucas sequence provides an alternative interval vocabulary (1, 3, 4, 7, 11, …).
+
+**RHYTHM**: Bar lengths, note durations, and attack points all follow Fibonacci/Lucas numbers. The golden section φ governs the placement of rhythmic climax (maximum event density) at ~61.8% of the bar/section/piece. Bartók's 1-2-3-5-8-5-3-2-1 duration palindrome and Stockhausen's Fibonacci attack-count bars exemplify the rhythmic application. Meter is determined by the base unit (the smallest subdivision); tuplet groups also follow Fibonacci values.
+
+**HARMONY**: Harmony arises indirectly from Fibonacci pitch mapping: vertical simultaneities (chords) aggregate the Fibonacci-generated pitch classes of all active voices at a given time slice. Because Fibonacci intervals cycle through the octave with a non-uniform distribution, chord qualities range from consonant (when several voices land on Fibonacci-indexed scale tones) to dissonant (when the accumulating intervals produce chromatic clusters). The Lucas sequence's different interval profile (includes 3, 4, 7, 11 semitones — major third, major third, perfect fifth, major seventh) gives a contrasting harmonic colour.
+
+**STRUCTURE**: The golden section is the primary structural device. Total duration D is divided at D/φ and D/φ², placing the main climax at 0.618 and a secondary climax at 0.382 of the form. Section lengths are drawn from the Fibonacci/Lucas series. The form trajectory rises to the GS climax (LENDVAI's "tension chromosome"), then falls in mirrored proportion. Multi-movement works can nest GS proportions: each movement has its own GS climax, and the movements' total lengths also follow a Fibonacci progression.
+
+**TEXTURE**: Texture density (active voices per cell) follows the Fibonacci density envelope. Simple sections use low Fibonacci numbers (1–3 voices), climactic sections use high numbers (8–13+ voices). The golden section controls the density gradient: gradual increase toward the GS climax, mirror-image decrease afterward. Voices diverge from unison at the start (F_1 = 1 voice), expand to full texture at the GS point, and converge back to unison at the end. Per-voice independence is seeded by different starting pitches / Lucas variants of the Fibonacci recurrence.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices**: Each voice v is assigned a Fibonacci sequence seed p_v0 (starting pitch class) and a direction vector d_v ∈ {+1, −1} for the Schillinger alternation. Voice v's pitch trajectory at step k is:
+- p_{vk} = p_{v0} + d_v · (−1)^{k} · F_k (mod 12)
+Duration sequence for voice v uses Fibonacci recurrence independently: τ_{vk} = F_{τseed + k} (in base tick units). This gives each voice its own formal trajectory while the embedding GS structure ensures vertical alignment at section boundaries. Voice count M itself follows a Fibonacci number (1, 2, 3, 5, 8, …), with M chosen per composition.
+
+**Sections**: Each section m has length L_m taken from the Fibonacci/Lucas series. The golden-section proportion determines which sections are "climax" (around GS point) vs "exposition" (before GS) vs "resolution" (after GS). Adjacent sections relate by Fibonacci quotient: the ratio L_m/L_{m+1} ≈ φ for large F values, giving natural accelerando/ritardando across the form. Section boundary at the GS point acts as the TURN (recapitulation or transformation), with material before GS returning in transformed form after GS.
+
+**Cell filling**: For each cell (voice v, section m), the pitch trajectory p_{vk} over the cell's k events is Schillinger-generated from the voice's seed p_v0 plus the section's offset parameter (a transposition term t_m = F_m mod 12). Duration τ_{vk} for event k is F_{k mod 12} in ticks. The resulting event sequence—pitch, onset (cumulative τ_sum), duration (τ_{vk}), velocity (Fibonacci ramp: v_0 + k·F_1)—is packed into a MusicUnit. Zero-drift is maintained by adjusting the last event's duration to exactly match the section length in ticks.
+
+### Pitfalls
+
+1. **Over-systematization**: Forcing every parameter to follow Fibonacci numbers can produce mechanical, predictable music. Only a subset of parameters should be Fibonacci-governed per piece; others should remain free or follow different methods.
+2. **Corpus bias**: Historical evidence for conscious GS use in Bartók and Debussy is contested (Griffiths, Livio). The method works as a generative framework regardless of historical authenticity, but claims of "natural beauty" via φ should be tempered.
+3. **Octave closure**: Mod-12 reduction of Fibonacci intervals wraps 13→1, 21→9, etc., which may produce unexpected pitch repetitions. The Schillinger alternation mitigates this but does not eliminate clustering.
+4. **Fibonacci scarcity**: Only ~8–10 Fibonacci numbers fit within typical composition ranges (1–144 bars/beats). Larger forms require the Lucas series or other φ-derived sequences (Pell, Jacobsthal) for sufficient variety.
+5. **GS exactness**: Golden-section placement of climax ±2% is perceptually indistinguishable from exact placement (Howat). Over-precision in GS calculation is wasted effort; rounding to the nearest Fibonacci number is sufficient.
+6. **Rhythmic rigidity**: Fibonacci durations (1, 2, 3, 5, 8, 13) are all distinct integers, which produces strictly non-isochronous rhythms with no two equal-length events. This may conflict with the need for regular pulse in dance/groove contexts. Use Lucas (1, 3, 4, 7, 11) or apply a swing/humanization layer for variety.
+7. **Combination with other methods**: FGSC works best as a structural/metrical frame (macro-form + bar-grid) onto which other pitch/rhythm generators (002 Markov, 050 OTVL, 012 Euclidean) are layered. Composers should resist the temptation to Fibonacci-everything; the method is strongest as a proportional skeleton.
+
+# Sound Production Method SP-152 — Triode Vacuum Tube Preamplifier Modeling (TVTPM)
+
+### Source
+
+- **Koren, N. (1996), "Improved vacuum tube models for SPICE simulations," *Glass Audio* 8(5), 8–15** — the Koren triode model equations, the most widely used closed-form triode model in both analog circuit simulation and digital audio DSP. Five-parameter model ($\mu$, $K_p$, $K_g$, $K_{vb}$, $E_x$) fitted to datasheet curves for 12AX7, 12AU7, 12AT7, ECC88, and EF86 tubes.
+- **Karjalainen, M. et al. (2006), "Wave digital simulation of a vacuum-tube amplifier," *Proc. 9th Int. Conf. Digital Audio Effects (DAFx-06)*, Montreal, Canada, 11–16** — WDF-based triode modeling with reflection-free port scattering for real-time preamp simulation. Demonstrated 12AX7 common-cathode stage at 44.1 kHz with <1% THD residual error vs. SPICE reference.
+- **Pakarinen, J. et al. (2006), "Enhanced wave digital triode model for real-time tube amplifier emulation," *IEEE Trans. Audio, Speech, Lang. Process.* 18(4), 738–746** — improved triode WDF model with grid-current modeling, Miller capacitance, and frequency-dependent cathode bypass. Verified against 12AX7 hardware measurements.
+- **Dempwolf, M. et al. (2011), "A physically-motivated triode model for circuit simulations," *Proc. 14th Int. Conf. Digital Audio Effects (DAFx-11)*, Paris, France** — Dempwolf triode model with separate grid current $I_{gk} = G_g(\frac{1}{C_g}\log(1+e^{C_g V_{gk}}))^\xi + I_{g0}$ and cathode current $I_k = G(\frac{1}{C}\log(1+e^{C(V_{pk}/\mu + V_{gk})}))^\gamma$, providing better convergence in WDF Newton-Raphson solvers.
+- **Leach, W. M. (1995), "SPICE models for vacuum-tube amplifiers," *J. Audio Eng. Soc.* 43(3), 131–139** — practical SPICE triode modeling including grid current, Miller effect ($C_{gp}$), and cathode follower configurations.
+- **Yeh, D. T. (2009), "A review of digital techniques for modeling vacuum-tube guitar amplifiers," *Computer Music Journal* 33(2), 85–100** — comprehensive survey comparing waveshaping, state-space, WDF, and Volterra approaches to tube amp modeling.
+
+### Layer
+
+**absolute** (sound production — LAYER_ARCHITECTURE.md). TVTPM is a **Post-Processing / DSP** sample-rate processor: it consumes a rendered audio buffer (mono or stereo, any sample rate) and applies a tube preamp transfer characteristic plus reactive load (RC coupling, Miller capacitance, cathode bypass) to produce a modified buffer of the same length. It models the nonlinear, history-dependent behavior of a common-cathode triode gain stage — the fundamental building block of vintage guitar amps (Fender, Marshall, Vox), mic preamps (Neve, API, Telefunken), and studio compressors (LA-2A, Fairchild 670).
+
+Stage position: source → per-row EQ (SP-007) → **TVTPM (tube preamp per voice or bus)** → spatialize (SP-021/SP-053/SP-119) → space/tail (SP-009/SP-032/SP-140/SP-148) → bus dynamics (SP-008/SP-107) → loudness (SP-126) → dither (SP-122).
+
+Candidate code path: `sound/effects/tube_preamp.py` (NumPy-only for the nonlinear transfer; optionally SciPy for WDF Newton-Raphson iteration); dispatch from `workflows/musicom_workflow.py::produce(method="SP-152", ...)`.
+
+TVTPM is the **nonlinear overdrive sibling** of SP-029 (subtractive synth filter: linear filter + controlled saturation) and **the dedicated tube-circuit model** compared to SP-051 WDF (general circuit modeling framework). Where SP-051 models arbitrary circuits via wave-domain scattering, TVTPM is an optimized, pre-configured common-cathode triode stage with Miller capacitance, cathode bypass, and grid conduction — no netlist required, one knob per parameter, ready to use. It is **distinct from** SP-049/SP-088 (Jiles-Atherton magnetic tape: ferromagnetic hysteresis, not vacuum tube) and SP-100 (Volterra series: general nonlinear convolution, not physical tube modeling).
+
+### Description
+
+**Triode Vacuum Tube Preamplifier Modeling (TVTPM)** emulates the nonlinear gain, compression, and harmonic distortion of a Class-A common-cathode triode vacuum tube preamp stage — the circuit topology behind the Fender Bassman/Twin Reverb, Marshall JTM45/Plexi, Vox AC30, and Neve 1073 preamps. Rather than using a generic waveshaper (tanh, cubic soft-clip), TVTPM solves the actual electrical equations of a triode loaded by a plate resistor, coupling capacitor, and cathode bias network.
+
+The core nonlinearity is the **Koren triode plate current equation**:
+
+$$E_1 = \frac{V_p}{K_p} \cdot \ln\left(1 + \exp\left(K_p \cdot \left(\frac{1}{\mu} + \frac{V_g}{\sqrt{K_{vb} + V_p^2}}\right)\right)\right)$$
+
+$$I_p = \frac{E_1^{E_x}}{K_{g1}} \cdot \frac{1 + \operatorname{sgn}(E_1)}{2}$$
+
+Where:
+- $V_p$ = plate-to-cathode voltage (V)
+- $V_g$ = grid-to-cathode voltage (V)
+- $\mu$ = amplification factor (≈100 for 12AX7, ≈20 for 12AU7, ≈70 for 12AT7, ≈30 for ECC88)
+- $K_p$ = curve-fit parameter controlling turn-on knee shape (determines 2nd harmonic asymmetry)
+- $K_{g1}$ = transconductance scale factor
+- $K_{vb}$ = low-plate-voltage bend parameter
+- $E_x$ = exponent (≈1.4–1.7; the three-halves power law)
+- $I_p$ = resulting plate current (A)
+
+The $\ln(1 + e^{(\cdot)})$ function provides a smooth approximation of the piecewise "cutoff below zero" behavior of a real triode, producing gradual turn-on (asymmetric 2nd harmonic) rather than abrupt switching.
+
+**Grid current** (when the grid swings positive with respect to the cathode, as happens in overdriven preamps) follows a similar smooth approximation:
+
+$$I_g = G_g \cdot \left(\frac{1}{C_g} \cdot \ln(1 + e^{C_g V_g})\right)^\xi$$
+
+Grid conduction clips the positive half-cycle asymmetrically — this is the primary source of the "warm" even-order distortion that characterizes tube overdrive versus transistor fuzz.
+
+**Common-cathode gain stage circuit equations:**
+
+The tube is embedded in a loaded circuit. The plate voltage is not an independent variable — it is determined by the plate current and the load network:
+
+$$V_p = V_{BB} - I_p \cdot R_L$$
+
+Where $V_{BB}$ is the B+ supply voltage (typically 150–400 V) and $R_L$ is the plate load resistor (typically 47–100 kΩ). Since $I_p$ depends on $V_p$, this is a **nonlinear algebraic loop** that must be solved per sample. The loop is resolved either by:
+- **Newton-Raphson iteration** (3–5 iterations, converges quadratically) on the residual $F(V_p) = V_p - V_{BB} + I_p(V_p, V_g) \cdot R_L$
+- **Explicit polynomial approximation** (pre-computed 2D lookup table from $V_g$ to $V_{out}$, faster but less accurate for edge cases)
+
+The output voltage is the amplified, inverted signal:
+
+$$V_{out} = V_p = V_{BB} - I_p(V_p, V_g) \cdot R_L$$
+
+**Reactive elements** (frequency-dependent behavior):
+- **Cathode bypass capacitor** $C_k$ (22–100 µF) in parallel with cathode resistor $R_k$ (1.5–2.7 kΩ) creates a frequency-dependent gain boost: low frequencies see the full $R_k$ (local negative feedback, lower gain), high frequencies see $R_k$ shunted to near-zero (full open-loop gain). The cutoff $f_c = 1/(2\pi R_k C_k)$ is typically 3–100 Hz.
+- **Miller capacitance** $C_M = C_{gp}(1 + A_v)$ where $C_{gp} \approx 1.5$–$1.7$ pF (12AX7) and $A_v \approx 60$ (open loop), giving $C_M \approx 90$–$100$ pF. This forms a lowpass filter with the source impedance $R_s$: $f_{3dB} = 1/(2\pi R_s C_M)$, rolling off highs above ~10–50 kHz depending on drive impedance.
+- **Output coupling capacitor** $C_o$ (0.022–0.1 µF) with the next stage's input resistance $R_{in}$ forms a highpass filter $f_c = 1/(2\pi R_{in} C_o)$, blocking DC and setting the low-frequency roll-off (typically 5–100 Hz).
+
+**Power supply sag** (optional, for power-amp stages): the B+ supply voltage drops when the tube draws heavy current (loud transients), modeled as:
+
+$$V_{BB}(t) = V_{BB0} - I_{total}(t) \cdot R_{ps}$$
+
+where $R_{ps}$ is the effective power-supply impedance (typically 20–200 Ω for a real transformer-rectifier-capacitor supply). This creates a compression effect on loud notes — a form of dynamic range reduction that tube amp players call "sag."
+
+### Technical Mechanics
+
+**1. Koren Triode Model (per-sample evaluation)**
+
+Given $V_g$ (normalized to $V_{gk}$) and $V_p$ (normalized to $V_{pk}$):
+
+$$a = \frac{1}{\mu} + \frac{V_g}{\sqrt{K_{vb} + V_p^2}}$$
+$$b = K_p \cdot a$$
+$$E_1 = \frac{V_p}{K_p} \cdot \ln(1 + e^{b}) \quad\text{(smooth max(0, a))}$$
+$$I_p = \frac{E_1^{E_x}}{K_{g1}} \quad\text{for } E_1 > 0;\quad I_p = 0 \text{ otherwise}$$
+
+Five tube parameter sets (from Koren's original publication):
+
+| Tube | $\mu$ | $K_p$ | $K_{g1}$ | $K_{vb}$ | $E_x$ | Description |
+|------|-------|-------|----------|----------|-------|-------------|
+| 12AX7 | 100 | 600 | 1060 | 300 | 1.4 | High-gain preamp (Fender, Marshall) |
+| 12AU7 | 20 | 400 | 1100 | 400 | 1.3 | Low-gain driver/phase-inverter |
+| 12AT7 | 70 | 500 | 1300 | 350 | 1.4 | Medium-gain reverb driver |
+| ECC88 | 33 | 300 | 1200 | 300 | 1.5 | Hi-fi, microphone preamp |
+| 6DJ8 | 33 | 200 | 1500 | 200 | 1.5 | Compact hi-fi equivalent |
+
+**2. Circuit Loading (algebraic loop solution)**
+
+The plate voltage $V_p$ and current $I_p$ are coupled:
+
+$$V_p = V_{BB} - I_p(V_p, V_g) \cdot R_L$$
+
+Solve via Newton-Raphson:
+
+$$F(V_p) = V_p - V_{BB} + I_p(V_p, V_g) \cdot R_L$$
+$$V_p^{(k+1)} = V_p^{(k)} - \frac{F(V_p^{(k)})}{F'(V_p^{(k)})}$$
+
+where $F'(V_p) = 1 + R_L \cdot \frac{\partial I_p}{\partial V_p}$ and $\frac{\partial I_p}{\partial V_p}$ is the analytical derivative of the Koren equation.
+
+In practice, 3 iterations of NR converge to machine precision for steady-state signals. During near-cutoff conditions (very low $I_p$), the solver may require 5–8 iterations; a pre-computed 2D lookup table ($V_g \times V_p \rightarrow I_p$) at 256×256 resolution with bilinear interpolation provides a fast fallback.
+
+**3. Frequency-Shaping Filters**
+
+Three one-pole filters per channel:
+
+$$H_{cathode}(z) = \frac{b_0 + b_1 z^{-1}}{1 + a_1 z^{-1}} \quad\text{(cathode bypass, shelving boost)}$$
+
+where the shelf gain at DC = $R_k/(R_k + 1/g_m)$ and at high frequencies = 1 (no feedback), with transition at $f_c = 1/(2\pi R_k C_k)$.
+
+$$H_{miller}(z) = \frac{1}{1 + z^{-1} \cdot (e^{-2\pi f_c/f_s} - 1)} \quad\text{(lowpass from Miller capacitance)}$$
+
+$$H_{coupling}(z) = \frac{b_0(1 - z^{-1})}{1 + a_1 z^{-1}} \quad\text{(DC-blocking highpass)}$$
+
+**4. Oversampling**
+
+To prevent aliasing of harmonics generated by the nonlinear transfer, the buffer is upsampled 2× (or 4× for aggressive overdrive) via a linear-phase FIR halfband filter, processed sample-by-sample through the tube stage, then downsampled with the same filter.
+
+**5. Complete sample loop (per sample, after oversampling):**
+
+```
+Input: x[n] (normalized to grid-swing voltage, e.g. ±2 V)
+State: Vp_prev (previous plate voltage for NR seed)
+
+1. Apply cathode HPF: Vgk = H_cathode(x[n])
+2. Apply Miller LPF: Vgk = H_miller(Vgk)
+3. Apply bias offset: Vgk = Vgk - Vbias
+4. NR loop:
+   Vp = Vp_prev  (initial guess)
+   for i in 1..max_iter:
+       Ip = koren_Ip(Vp, Vgk)
+       F = Vp - V_BB + Ip * RL
+       dF = 1 + RL * dIp_dVp(Vp, Vgk)
+       Vp = Vp - F / dF
+       if |F| < 1e-9: break
+5. Vout = V_BB - Ip * RL  (= Vp)
+6. Vp_prev = Vp
+7. Apply coupling HPF: y[n] = H_coupling(Vout)
+8. Normalize output gain: y[n] *= gain_scale
+
+Output: y[n] (normalized to ±1.0, tube-saturated)
+```
+
+### Musical Elements Framework
+
+- **PITCH**: TVTPM is pitch-agnostic — the tube stage applies the same nonlinear transfer to all frequencies. However, the Miller capacitance creates a frequency-dependent gain roll-off that subtly attenuates higher pitches relative to lower ones (the "warmth" of tube preamps). The cathode bypass cap boosts low-mid frequencies (200–500 Hz), which adds body to bass and lower-midrange notes. Perceived pitch is unaffected — the fundamental and all harmonics are amplified/distorted equally per the circuit's frequency response.
+
+- **RHYTHM**: TVTPM introduces dynamic compression (power supply sag) that responds to note density: a chord or rapid passage draws more current, causing $V_{BB}$ to sag, which reduces gain for the next few milliseconds. This creates an automatic gain reduction effect that follows the rhythmic envelope — loud/punched events get compressed, quiet events bloom. The effect is a natural, program-dependent "pumping" that differs from explicit compression (SP-008) in its time constants (determined by power supply capacitance, typically 40–100 ms recovery).
+
+- **HARMONY**: TVTPM generates both even and odd harmonics from the nonlinear transfer curve. The asymmetric $V_g$–$I_p$ relationship (exponential turn-on vs. gradual saturation) produces primarily **2nd harmonic** (the "warm" tube sound), with 3rd and 4th increasing with drive level. The ratio of even-to-odd harmonics is approximately 4:1 at moderate drive (2nd: 4–8%, 3rd: 1–2%, 4th: 0.5–1%), shifting toward 2:1 at high drive. This is the characteristic "musical" distortion profile of class-A triode stages — distinct from the odd-dominant (symmetrical) distortion of push-pull transistor stages. Intermodulation products follow the same 2nd-order dominance, producing difference tones (bass reinforcement) and sum tones (upper partials) that are musically related to the input intervals.
+
+- **STRUCTURE**: TVTPM is applied as a per-voice or bus-level post-process, so it affects all sections uniformly or with per-section parameter variation. A section can have a "clean" tube sound ($V_{BB}$ high, $V_g$ swing small, minimal saturation), a "crunch" sound (moderate overdrive, 5–10% THD), or a "saturated" sound (full overdrive, 15–30% THD). This per-section parameterization allows the tube character to evolve across the form — clean verse, crunch pre-chorus, saturated chorus — creating a structural arc of harmonic enrichment.
+
+- **TEXTURE**: The primary textural contribution of TVTPM is **harmonic density** — the input signal's spectral sparseness is enriched by the nonlinear transfer. A simple sine wave becomes a harmonic series; a sawtooth acquires additional upper partials. At low drive levels, the effect is subtle "warmth" and "body" (2nd harmonic ~−30 dB). At high drive, the texture becomes a dense, harmonically saturated wall with compression of the dynamic envelope. The grid conduction clips positive peaks asymmetrically, creating a "compressed top" texture that is the signature of saturated tube preamps. The power-supply sag provides a slow (40–100 ms) gain reduction that "breathes" with the performance, adding a macro-dynamic texture layer.
+
+### UnitMatrix Integration
+
+**Voices = rows = independent audio buffers.** Each voice is rendered through its synthesis chain (SP-001 FluidSynth, SP-011 Karplus-Strong, SP-022 Wave Terrain, ..., SP-150/151) to produce a mono buffer. TVTPM processes each voice independently (multi-mono) or in stereo pairs. Alternatively, voices can be summed to a mono/stereo bus before TVTPM for a "mix bus tube stage" that models a tube summing amplifier (like a Neve 33609 or Manley Vari-Mu). Per-voice parameters allow different tube types per instrument: 12AX7 for a lead vocal (high gain, early saturation), 12AU7 for a bass line (low gain, more headroom), ECC88 for a hi-fi acoustic guitar track.
+
+**Sections = columns = per-section tube parameters.** Per-section parameterization:
+- `tube_type`: one of `"12AX7"`, `"12AU7"`, `"12AT7"`, `"ECC88"`, `"6DJ8"` (selects the 5 Koren parameters).
+- `drive`: input gain into the grid (dB, range −12 to +24). Controls how hard the tube is driven. At 0 dB, a −2 dBFS input just reaches the onset of grid conduction. At +12 dB, the signal is fully into saturation.
+- `vbb`: B+ supply voltage (V, range 150–400). Higher VBB gives more headroom and cleaner sound; lower VBB gives earlier saturation and more compression.
+- `rl`: plate load resistor (kΩ, range 47–220). Higher RL gives more gain but reduces bandwidth (increased Miller effect).
+- `rk`: cathode resistor (kΩ, range 0.68–10). Sets the bias point; higher RK = colder bias = earlier crossover distortion.
+- `ck`: cathode bypass capacitor (µF, range 0–470). 0 = no bypass (full local feedback, lower gain, cleaner). 220 µF = full bypass (maximum gain).
+- `sag`: power supply sag impedance (Ω, range 0–200). 0 = no sag (stiff supply). 100–200 = vintage rectifier sag (4–8 dB compression on peaks).
+
+**Cells = MusicUnit events are unaware of TVTPM processing** — the tube nonlinearity is applied to the entire rendered buffer of a section, not per-event. This means TVTPM is a **section-level post-process** in the production pipeline.
+
+**Produce dispatch:** `produce(midi_path, method="SP-152", params={"rows": {"lead": {"tube_type": "12AX7", "drive": 6.0, "vbb": 250, "rl": 100, "rk": 1.5, "ck": 22, "sag": 0}, "bass": {"tube_type": "12AU7", "drive": 0.0, "vbb": 300, "rl": 47, "rk": 2.7, "ck": 100, "sag": 50}, "drums": {"tube_type": "ECC88", "drive": -6.0, "vbb": 250, "rl": 220, "rk": 1.8, "ck": 0, "sag": 0}}, "columns": {"verse": {"drive": 0.0, "vbb": 300}, "chorus": {"drive": 8.0, "vbb": 250, "sag": 100}, "bridge": {"tube_type": "12AT7", "drive": 3.0, "vbb": 280}}})` — stage order **per-row source → per-row EQ (SP-007) → TVTPM (per-row tube preamp) → spatialize (SP-021/SP-053/SP-119) → space/tail (SP-009/SP-032/SP-140/SP-148) → bus dynamics (SP-008/SP-107) → loudness (SP-126) → dither (SP-122)**.
+
+### Pitfalls
+
+1. **DC offset from asymmetric clipping.** The triode's asymmetric transfer function (positive half clipped harder than negative half due to grid conduction) introduces a DC offset at high drive levels. This can cause audible "thumps" when switching sections or during silent passages. Mitigation: apply a DC-blocking highpass filter ($f_c = 10$ Hz) after the tube stage, or use a complementary asymmetry correction.
+
+2. **Oversampling requirement.** The nonlinear transfer generates harmonics that extend well above Nyquist at 44.1 kHz. Without 2× (minimum) or 4× (recommended for heavy saturation) oversampling, aliased harmonics fold back into the audible band, producing harsh, non-musical intermodulation artifacts that defeat the purpose of "warm tube sound." At $f_s = 96$ kHz, 2× oversampling may suffice.
+
+3. **Newton-Raphson convergence.** The algebraic loop $V_p = V_{BB} - I_p(V_p) R_L$ may diverge for extreme grid voltages (very positive $V_g$ where $I_p$ grows rapidly). Use damping: $V_p^{(k+1)} = \alpha V_p^{(k+1)} + (1-\alpha) V_p^{(k)}$ with $\alpha = 0.5$ for the first 3 iterations, then full step. Fall back to a 2D bilinear lookup table when NR fails to converge in 8 iterations.
+
+4. **Latent hiss.** Real tube preamps have thermal noise (Johnson-Nyquist from resistors, shot noise from the tube). A simple additive white noise floor at −100 to −90 dBFS (bandwidth-limited to 20 kHz) significantly improves realism. Optionally model 1/f flicker noise below 100 Hz.
+
+5. **Excessive low-end roll-off.** The coupling capacitor $C_o$ and the cathode bypass $C_k$ both introduce highpass filters. At typical values ($C_o = 0.022$ µF, $R_{in} = 1$ MΩ → $f_c = 7.2$ Hz), the effect on bass is negligible. But cascading multiple stages multiplies the roll-off: 3 stages at 7.2 Hz each gives a combined −3 dB point at ~14 Hz, and significant phase shift at 50 Hz. Use larger coupling caps ($C_o = 0.1$ µF → $f_c = 1.6$ Hz) for bass-heavy material.
+
+6. **Cascading multiple stages.** Real tube preamps (e.g., Marshall JCM800) cascade 3–4 gain stages. Each stage adds gain, saturation, and phase inversion. The total distortion is not simply additive — interstage coupling filters shape the spectrum between stages, and the nonlinearity of later stages processes the already-distorted waveform from earlier stages. Model each stage separately with its own RC network for accurate cascaded behavior.
+
+7. **Parameter sensitivity.** The Koren model is sensitive to the $K_p$ parameter (turn-on knee curvature). Small changes ($\pm 10\%$) significantly alter the 2nd-to-3rd harmonic ratio. When fitting parameters to a specific tube brand (e.g., JJ vs. Sovtek vs. Mullard reissue), measure the actual harmonic distortion profile and adjust $K_p$ accordingly. A 12AX7 from different manufacturers can sound audibly different through the same circuit.
+
+8. **Signal level normalization.** The tube stage expects signal levels in volts (grid-cathode voltage), not normalized −1 to +1. A pre-gain stage must scale the digital signal to the expected grid voltage range (typically ±2 V for clean, ±5 V for overdrive). Without proper scaling, the tube stage either never saturates (too quiet) or clips immediately (too loud). Default: scale input such that 0 dBFS → 2 Vpk at the grid (with drive=0 dB).
+
+9. **Cold-bias crossover distortion.** Setting $R_k$ too high (cold bias) moves the operating point near cutoff, causing the tube to turn off briefly on the negative half-cycle of small signals. This produces crossover distortion (odd-harmonic dominant, harsh). While sometimes desirable for "edge" (Vox AC30 top-boost channel), it is usually unwanted in clean tube preamps. Monitor the quiescent plate current $I_{pq}$: a healthy 12AX7 stage draws 0.5–1.5 mA at idle; below 0.3 mA indicates cold bias.
