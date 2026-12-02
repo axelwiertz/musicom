@@ -1,0 +1,45 @@
+{
+  "artifact": "324-ambient-nst-content-style-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 324 (phase=1 raw content, method 042 NST)",
+  "sources": [],
+  "parameters": {
+    "bpm": 85,
+    "bars": 32,
+    "seed": 2026120223,
+    "phase": 1,
+    "quantized": false,
+    "key": "Ab major (ionian)",
+    "form": "cinematic-build (4+8+8+8+4 = 32 bars)",
+    "style": "ambient",
+    "method": "042 NST (neural style transfer)",
+    "content": {
+      "arc": {
+        "Intro": 1,
+        "Build": 3,
+        "Rise": 5,
+        "Peak": 6,
+        "Resolve": 1
+      },
+      "density": {
+        "Intro": 3,
+        "Build": 4,
+        "Rise": 4,
+        "Peak": 5,
+        "Resolve": 2
+      },
+      "register": {
+        "Intro": 0,
+        "Build": 0,
+        "Rise": 12,
+        "Peak": 12,
+        "Resolve": 0
+      }
+    }
+  },
+  "notes": "Raw content contour (smooth degree arc) -> single voice, float off-grid onsets + chromatic micro-jitter, pre-style-transfer.",
+  "sha256": "dd0c2e654d6e7c09b196da923686f4646f810c7ff86014e5e8ae71872290f098",
+  "bytes": 1298,
+  "created_utc": "2026-12-02T23:05:38.875573+00:00",
+  "provenance_version": "1.0"
+}

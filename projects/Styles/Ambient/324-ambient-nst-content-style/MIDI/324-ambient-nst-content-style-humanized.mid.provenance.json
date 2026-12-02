@@ -1,0 +1,212 @@
+{
+  "artifact": "324-ambient-nst-content-style-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 324 (phase=2 + humanization) (method 042 NST)",
+  "sources": [
+    "/opt/data/projects/Styles/Ambient/324-ambient-nst-content-style/MIDI/324-ambient-nst-content-style-perfect.mid"
+  ],
+  "parameters": {
+    "bpm": 85,
+    "key": "Ab",
+    "mode": "ionian",
+    "style": "ambient",
+    "form": "cinematic-build (4+8+8+8+4 = 32 bars)",
+    "bars": 32,
+    "method": "042 NST",
+    "layer": "concrete",
+    "paradigm": "AI-Driven",
+    "harmonizer": "functional (template; I-V-vi-IV in Ab)",
+    "progression": [
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)"
+    ],
+    "content": {
+      "arc": {
+        "Intro": 1,
+        "Build": 3,
+        "Rise": 5,
+        "Peak": 6,
+        "Resolve": 1
+      },
+      "density": {
+        "Intro": 3,
+        "Build": 4,
+        "Rise": 4,
+        "Peak": 5,
+        "Resolve": 2
+      },
+      "register": {
+        "Intro": 0,
+        "Build": 0,
+        "Rise": 12,
+        "Peak": 12,
+        "Resolve": 0
+      }
+    },
+    "voices": [
+      [
+        "Lead",
+        "Pan Flute",
+        75
+      ],
+      [
+        "Pad",
+        "String Ensemble",
+        48
+      ],
+      [
+        "Arp",
+        "Harp",
+        46
+      ],
+      [
+        "Bass",
+        "Double Bass",
+        43
+      ],
+      [
+        "Bell",
+        "Vibraphone",
+        11
+      ]
+    ],
+    "humanize_seed": 40612,
+    "raw_seed": 2026120223,
+    "humanize_profiles": {
+      "Lead": {
+        "timing_sigma_ms": 6.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Pad": {
+        "timing_sigma_ms": 6.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Arp": {
+        "timing_sigma_ms": 6.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bass": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bell": {
+        "timing_sigma_ms": 6.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      }
+    },
+    "phase": 2,
+    "version": "humanized",
+    "humanize_stats": {
+      "Lead": {
+        "seed": 4101812.0,
+        "n_notes": 94.0,
+        "mean_abs_shift_ticks": 3.043,
+        "max_abs_shift_ticks": 10.0,
+        "mean_abs_vel_delta": 5.127,
+        "timing_sigma_ticks": 4.08
+      },
+      "Pad": {
+        "seed": 4101813.0,
+        "n_notes": 128.0,
+        "mean_abs_shift_ticks": 3.266,
+        "max_abs_shift_ticks": 9.0,
+        "mean_abs_vel_delta": 4.945,
+        "timing_sigma_ticks": 4.08
+      },
+      "Arp": {
+        "seed": 4101814.0,
+        "n_notes": 96.0,
+        "mean_abs_shift_ticks": 3.281,
+        "max_abs_shift_ticks": 10.0,
+        "mean_abs_vel_delta": 4.948,
+        "timing_sigma_ticks": 4.08
+      },
+      "Bass": {
+        "seed": 4101815.0,
+        "n_notes": 64.0,
+        "mean_abs_shift_ticks": 5.5,
+        "max_abs_shift_ticks": 16.0,
+        "mean_abs_vel_delta": 4.891,
+        "timing_sigma_ticks": 6.8
+      },
+      "Bell": {
+        "seed": 4101816.0,
+        "n_notes": 16.0,
+        "mean_abs_shift_ticks": 2.188,
+        "max_abs_shift_ticks": 6.0,
+        "mean_abs_vel_delta": 3.125,
+        "timing_sigma_ticks": 4.08
+      }
+    }
+  },
+  "notes": "Humanized layer (style ambient + per-instrument DNA).",
+  "sha256": "4112051d61f7669f1b9119b5c72e5c4be39771d0f5b730807065bf1a106207f6",
+  "bytes": 3400,
+  "created_utc": "2026-12-02T23:05:38.913790+00:00",
+  "provenance_version": "1.0"
+}

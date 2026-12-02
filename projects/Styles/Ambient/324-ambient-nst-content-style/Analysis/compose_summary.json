@@ -1,0 +1,143 @@
+{
+  "style": "ambient",
+  "genre": "Ambient",
+  "project": "324-ambient-nst-content-style",
+  "method": "042 NST",
+  "layer": "concrete",
+  "form": "cinematic-build",
+  "key": "Ab major (ionian)",
+  "bpm": 85,
+  "bars": 32,
+  "progression": [
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)"
+  ],
+  "raw_events": 124,
+  "phase1_path": "/opt/data/projects/Styles/Ambient/324-ambient-nst-content-style/MIDI/324-ambient-nst-content-style-phase1.mid",
+  "perfect_path": "/opt/data/projects/Styles/Ambient/324-ambient-nst-content-style/MIDI/324-ambient-nst-content-style-perfect.mid",
+  "humanized_path": "/opt/data/projects/Styles/Ambient/324-ambient-nst-content-style/MIDI/324-ambient-nst-content-style-humanized.mid",
+  "off_grid": 0,
+  "off16_grid": 0,
+  "scale_violations": 0,
+  "chord_violations": 0,
+  "tiered_audit": {
+    "Lead": {
+      "audible": 94,
+      "strong_ok": 4,
+      "weak_in_scale": 90,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Pad": {
+      "audible": 128,
+      "strong_ok": 128,
+      "weak_in_scale": 0,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Arp": {
+      "audible": 96,
+      "strong_ok": 32,
+      "weak_in_scale": 64,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bass": {
+      "audible": 64,
+      "strong_ok": 32,
+      "weak_in_scale": 32,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bell": {
+      "audible": 16,
+      "strong_ok": 0,
+      "weak_in_scale": 16,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    }
+  },
+  "hz_seed": 40612,
+  "hz": {
+    "Lead": {
+      "seed": 4101812.0,
+      "n_notes": 94.0,
+      "mean_abs_shift_ticks": 3.043,
+      "max_abs_shift_ticks": 10.0,
+      "mean_abs_vel_delta": 5.127,
+      "timing_sigma_ticks": 4.08
+    },
+    "Pad": {
+      "seed": 4101813.0,
+      "n_notes": 128.0,
+      "mean_abs_shift_ticks": 3.266,
+      "max_abs_shift_ticks": 9.0,
+      "mean_abs_vel_delta": 4.945,
+      "timing_sigma_ticks": 4.08
+    },
+    "Arp": {
+      "seed": 4101814.0,
+      "n_notes": 96.0,
+      "mean_abs_shift_ticks": 3.281,
+      "max_abs_shift_ticks": 10.0,
+      "mean_abs_vel_delta": 4.948,
+      "timing_sigma_ticks": 4.08
+    },
+    "Bass": {
+      "seed": 4101815.0,
+      "n_notes": 64.0,
+      "mean_abs_shift_ticks": 5.5,
+      "max_abs_shift_ticks": 16.0,
+      "mean_abs_vel_delta": 4.891,
+      "timing_sigma_ticks": 6.8
+    },
+    "Bell": {
+      "seed": 4101816.0,
+      "n_notes": 16.0,
+      "mean_abs_shift_ticks": 2.188,
+      "max_abs_shift_ticks": 6.0,
+      "mean_abs_vel_delta": 3.125,
+      "timing_sigma_ticks": 4.08
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "artifact": "324-ambient-nst-content-style-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 324 (phase=2 style transfer) (method 042 NST)",
+  "sources": [
+    "/opt/data/projects/Styles/Ambient/324-ambient-nst-content-style/MIDI/324-ambient-nst-content-style-phase1.mid"
+  ],
+  "parameters": {
+    "bpm": 85,
+    "key": "Ab",
+    "mode": "ionian",
+    "style": "ambient",
+    "form": "cinematic-build (4+8+8+8+4 = 32 bars)",
+    "bars": 32,
+    "method": "042 NST",
+    "layer": "concrete",
+    "paradigm": "AI-Driven",
+    "harmonizer": "functional (template; I-V-vi-IV in Ab)",
+    "progression": [
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)",
+      "I(Ab)",
+      "V(Eb)",
+      "vi(Fm)",
+      "IV(Db)"
+    ],
+    "content": {
+      "arc": {
+        "Intro": 1,
+        "Build": 3,
+        "Rise": 5,
+        "Peak": 6,
+        "Resolve": 1
+      },
+      "density": {
+        "Intro": 3,
+        "Build": 4,
+        "Rise": 4,
+        "Peak": 5,
+        "Resolve": 2
+      },
+      "register": {
+        "Intro": 0,
+        "Build": 0,
+        "Rise": 12,
+        "Peak": 12,
+        "Resolve": 0
+      }
+    },
+    "voices": [
+      [
+        "Lead",
+        "Pan Flute",
+        75
+      ],
+      [
+        "Pad",
+        "String Ensemble",
+        48
+      ],
+      [
+        "Arp",
+        "Harp",
+        46
+      ],
+      [
+        "Bass",
+        "Double Bass",
+        43
+      ],
+      [
+        "Bell",
+        "Vibraphone",
+        11
+      ]
+    ],
+    "humanize_seed": 40612,
+    "raw_seed": 2026120223,
+    "humanize_profiles": {
+      "Lead": {
+        "timing_sigma_ms": 6.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Pad": {
+        "timing_sigma_ms": 6.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Arp": {
+        "timing_sigma_ms": 6.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bass": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bell": {
+        "timing_sigma_ms": 6.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      }
+    },
+    "phase": 2,
+    "version": "perfect",
+    "off_grid": 0,
+    "scale_violations": 0,
+    "chord_violations": 0
+  },
+  "notes": "Grid-locked perfect layer (32-bar ambient, 5 voices).",
+  "sha256": "1f38bfcaa1afd55c62c7fb2f2d74d5f605d3e34b36147da3f754b690436c56ce",
+  "bytes": 3448,
+  "created_utc": "2026-12-02T23:05:38.913269+00:00",
+  "provenance_version": "1.0"
+}

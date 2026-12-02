@@ -1,0 +1,253 @@
+{
+  "bpm": 85,
+  "key": "Ab",
+  "mode": "ionian",
+  "style": "ambient",
+  "form": "cinematic-build (4+8+8+8+4 = 32 bars)",
+  "bars": 32,
+  "method": "042 NST",
+  "layer": "concrete",
+  "paradigm": "AI-Driven",
+  "harmonizer": "functional (template; I-V-vi-IV in Ab)",
+  "progression": [
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)"
+  ],
+  "content": {
+    "arc": {
+      "Intro": 1,
+      "Build": 3,
+      "Rise": 5,
+      "Peak": 6,
+      "Resolve": 1
+    },
+    "density": {
+      "Intro": 3,
+      "Build": 4,
+      "Rise": 4,
+      "Peak": 5,
+      "Resolve": 2
+    },
+    "register": {
+      "Intro": 0,
+      "Build": 0,
+      "Rise": 12,
+      "Peak": 12,
+      "Resolve": 0
+    }
+  },
+  "voices": [
+    [
+      "Lead",
+      "Pan Flute",
+      75
+    ],
+    [
+      "Pad",
+      "String Ensemble",
+      48
+    ],
+    [
+      "Arp",
+      "Harp",
+      46
+    ],
+    [
+      "Bass",
+      "Double Bass",
+      43
+    ],
+    [
+      "Bell",
+      "Vibraphone",
+      11
+    ]
+  ],
+  "humanize_seed": 40612,
+  "raw_seed": 2026120223,
+  "humanize_profiles": {
+    "Lead": {
+      "timing_sigma_ms": 6.0,
+      "velocity_sigma": 6.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.02,
+      "layback_ms": 0.0,
+      "phrase_corr": 0.6,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "Pad": {
+      "timing_sigma_ms": 6.0,
+      "velocity_sigma": 6.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.03,
+      "layback_ms": 0.0,
+      "phrase_corr": 0.6,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "Arp": {
+      "timing_sigma_ms": 6.0,
+      "velocity_sigma": 6.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.03,
+      "layback_ms": 0.0,
+      "phrase_corr": 0.6,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "Bass": {
+      "timing_sigma_ms": 10.0,
+      "velocity_sigma": 6.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.03,
+      "layback_ms": 8.0,
+      "phrase_corr": 0.6,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "Bell": {
+      "timing_sigma_ms": 6.0,
+      "velocity_sigma": 5.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.01,
+      "layback_ms": 0.0,
+      "phrase_corr": 0.6,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    }
+  },
+  "project": "324-ambient-nst-content-style",
+  "genre": "Ambient",
+  "key_name": "Ab major (ionian)",
+  "tonic_pc": 8,
+  "key_pcs": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    8,
+    10
+  ],
+  "progression_names": [
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)",
+    "I(Ab)",
+    "V(Eb)",
+    "vi(Fm)",
+    "IV(Db)"
+  ],
+  "ticks": 61440,
+  "tiered_audit": {
+    "Lead": {
+      "audible": 94,
+      "strong_ok": 4,
+      "weak_in_scale": 90,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Pad": {
+      "audible": 128,
+      "strong_ok": 128,
+      "weak_in_scale": 0,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Arp": {
+      "audible": 96,
+      "strong_ok": 32,
+      "weak_in_scale": 64,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bass": {
+      "audible": 64,
+      "strong_ok": 32,
+      "weak_in_scale": 32,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bell": {
+      "audible": 16,
+      "strong_ok": 0,
+      "weak_in_scale": 16,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    }
+  },
+  "hz_seed": 40612,
+  "generator": "musicom composition agent (nightly) 2026-12-02",
+  "classification": "ai-assisted"
+}
