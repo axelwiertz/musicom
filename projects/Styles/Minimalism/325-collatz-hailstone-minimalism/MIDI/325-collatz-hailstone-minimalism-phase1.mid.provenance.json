@@ -1,0 +1,32 @@
+{
+  "artifact": "325-collatz-hailstone-minimalism-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 325 (phase=1 raw content, method 136 CHC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 100,
+    "bars": 40,
+    "seed": 2026120323,
+    "phase": 1,
+    "quantized": false,
+    "key": "G major (ionian)",
+    "form": "rondo A-B-A-C-A (8+8+8+8+8 = 40 bars)",
+    "style": "minimalism",
+    "method": "136 CHC (collatz hailstone)",
+    "seeds": {
+      "A": 7,
+      "B": 27,
+      "C": 97
+    },
+    "echo_seeds": {
+      "A": 9,
+      "B": 15,
+      "C": 25
+    }
+  },
+  "notes": "Raw hailstone contour (parity -> step, bit-length -> register) -> single marimba voice, float off-grid onsets + chromatic micro-jitter, pre-rules.",
+  "sha256": "1e2db11e3944908e781dae12726bc895eee47921b9e31c48c9153178f62bc86b",
+  "bytes": 3165,
+  "created_utc": "2026-12-03T23:07:28.120800+00:00",
+  "provenance_version": "1.0"
+}

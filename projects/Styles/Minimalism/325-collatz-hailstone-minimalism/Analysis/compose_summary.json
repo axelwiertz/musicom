@@ -1,0 +1,151 @@
+{
+  "style": "minimalism",
+  "genre": "Minimalism",
+  "project": "325-collatz-hailstone-minimalism",
+  "method": "136 CHC",
+  "layer": "concrete",
+  "form": "rondo",
+  "key": "G major (ionian)",
+  "bpm": 100,
+  "bars": 40,
+  "progression": [
+    "I(G)",
+    "V(D)",
+    "vi(Em)",
+    "IV(C)",
+    "I(G)",
+    "V(D)",
+    "vi(Em)",
+    "IV(C)",
+    "I(G)",
+    "V(D)",
+    "vi(Em)",
+    "IV(C)",
+    "I(G)",
+    "V(D)",
+    "vi(Em)",
+    "IV(C)",
+    "I(G)",
+    "V(D)",
+    "vi(Em)",
+    "IV(C)",
+    "I(G)",
+    "V(D)",
+    "vi(Em)",
+    "IV(C)",
+    "I(G)",
+    "V(D)",
+    "vi(Em)",
+    "IV(C)",
+    "I(G)",
+    "V(D)",
+    "vi(Em)",
+    "IV(C)",
+    "I(G)",
+    "V(D)",
+    "vi(Em)",
+    "IV(C)",
+    "I(G)",
+    "V(D)",
+    "vi(Em)",
+    "IV(C)"
+  ],
+  "raw_events": 384,
+  "phase1_path": "/opt/data/projects/Styles/Minimalism/325-collatz-hailstone-minimalism/MIDI/325-collatz-hailstone-minimalism-phase1.mid",
+  "perfect_path": "/opt/data/projects/Styles/Minimalism/325-collatz-hailstone-minimalism/MIDI/325-collatz-hailstone-minimalism-perfect.mid",
+  "humanized_path": "/opt/data/projects/Styles/Minimalism/325-collatz-hailstone-minimalism/MIDI/325-collatz-hailstone-minimalism-humanized.mid",
+  "off_grid": 0,
+  "off16_grid": 0,
+  "scale_violations": 0,
+  "chord_violations": 0,
+  "tiered_audit": {
+    "Lead": {
+      "audible": 179,
+      "strong_ok": 22,
+      "weak_in_scale": 157,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Echo": {
+      "audible": 102,
+      "strong_ok": 0,
+      "weak_in_scale": 102,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Pad": {
+      "audible": 160,
+      "strong_ok": 160,
+      "weak_in_scale": 0,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bass": {
+      "audible": 160,
+      "strong_ok": 40,
+      "weak_in_scale": 120,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bell": {
+      "audible": 72,
+      "strong_ok": 0,
+      "weak_in_scale": 72,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    }
+  },
+  "hz_seed": 90440,
+  "hz": {
+    "Lead": {
+      "seed": 9134440.0,
+      "n_notes": 145.0,
+      "mean_abs_shift_ticks": 2.635,
+      "max_abs_shift_ticks": 10.0,
+      "mean_abs_vel_delta": 4.296,
+      "timing_sigma_ticks": 4.0
+    },
+    "Echo": {
+      "seed": 9134441.0,
+      "n_notes": 62.0,
+      "mean_abs_shift_ticks": 2.742,
+      "max_abs_shift_ticks": 8.0,
+      "mean_abs_vel_delta": 3.339,
+      "timing_sigma_ticks": 4.0
+    },
+    "Pad": {
+      "seed": 9134442.0,
+      "n_notes": 96.0,
+      "mean_abs_shift_ticks": 2.812,
+      "max_abs_shift_ticks": 9.0,
+      "mean_abs_vel_delta": 4.187,
+      "timing_sigma_ticks": 4.0
+    },
+    "Bass": {
+      "seed": 9134443.0,
+      "n_notes": 96.0,
+      "mean_abs_shift_ticks": 7.042,
+      "max_abs_shift_ticks": 21.0,
+      "mean_abs_vel_delta": 4.386,
+      "timing_sigma_ticks": 8.0
+    },
+    "Bell": {
+      "seed": 9134444.0,
+      "n_notes": 24.0,
+      "mean_abs_shift_ticks": 2.667,
+      "max_abs_shift_ticks": 8.0,
+      "mean_abs_vel_delta": 4.542,
+      "timing_sigma_ticks": 4.0
+    }
+  }
+}

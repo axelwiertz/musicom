@@ -1,0 +1,168 @@
+{
+  "artifact": "325-collatz-hailstone-minimalism-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 325 (phase=2 minimalism rules) (method 136 CHC)",
+  "sources": [
+    "/opt/data/projects/Styles/Minimalism/325-collatz-hailstone-minimalism/MIDI/325-collatz-hailstone-minimalism-phase1.mid"
+  ],
+  "parameters": {
+    "bpm": 100,
+    "key": "G",
+    "mode": "ionian",
+    "style": "minimalism",
+    "form": "rondo A-B-A-C-A (8+8+8+8+8 = 40 bars)",
+    "bars": 40,
+    "method": "136 CHC",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "harmonizer": "satb (template; I-V-vi-IV in G)",
+    "progression": [
+      "I(G)",
+      "V(D)",
+      "vi(Em)",
+      "IV(C)",
+      "I(G)",
+      "V(D)",
+      "vi(Em)",
+      "IV(C)",
+      "I(G)",
+      "V(D)",
+      "vi(Em)",
+      "IV(C)",
+      "I(G)",
+      "V(D)",
+      "vi(Em)",
+      "IV(C)",
+      "I(G)",
+      "V(D)",
+      "vi(Em)",
+      "IV(C)",
+      "I(G)",
+      "V(D)",
+      "vi(Em)",
+      "IV(C)",
+      "I(G)",
+      "V(D)",
+      "vi(Em)",
+      "IV(C)",
+      "I(G)",
+      "V(D)",
+      "vi(Em)",
+      "IV(C)",
+      "I(G)",
+      "V(D)",
+      "vi(Em)",
+      "IV(C)",
+      "I(G)",
+      "V(D)",
+      "vi(Em)",
+      "IV(C)"
+    ],
+    "seeds": {
+      "A": 7,
+      "B": 27,
+      "C": 97
+    },
+    "echo_seeds": {
+      "A": 9,
+      "B": 15,
+      "C": 25
+    },
+    "voices": [
+      [
+        "Lead",
+        "Marimba",
+        12
+      ],
+      [
+        "Echo",
+        "Vibraphone",
+        11
+      ],
+      [
+        "Pad",
+        "String Ensemble",
+        48
+      ],
+      [
+        "Bass",
+        "Double Bass",
+        43
+      ],
+      [
+        "Bell",
+        "Celesta",
+        8
+      ]
+    ],
+    "humanize_seed": 90440,
+    "raw_seed": 2026120323,
+    "humanize_profiles": {
+      "Lead": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Echo": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Pad": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bass": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bell": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      }
+    },
+    "phase": 2,
+    "version": "perfect",
+    "off_grid": 0,
+    "scale_violations": 0,
+    "chord_violations": 0
+  },
+  "notes": "Grid-locked perfect layer (40-bar minimalism, 5 voices).",
+  "sha256": "47c5fa23c308f98453fc67ebfb31a6d8954c40356160ed8de0499f043c7c636a",
+  "bytes": 6048,
+  "created_utc": "2026-12-03T23:07:28.188734+00:00",
+  "provenance_version": "1.0"
+}
