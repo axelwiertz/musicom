@@ -50,6 +50,10 @@ Status: `implemented` = in sound/ package · `partial` = some pieces exist · `r
 |||| SP-100 | B.A.C.H. Composition Generator — 11 composition engines: FUGUE/CANON/PROBA/TINTINNABULI/MINIMAL/CELLULAR/TREE/MOTIF/HYBRID/GROOVE/GROOVE_MIX (Kaona B.A.C.H.-style) | implemented | sound/generators/bach_composer.py |
 ||||| SP-101 | BLOT-style Geometric Modal Resonator Network — 8-mode just-intonation resonators, waveguide strings, formant filters, ring modulation, multiband saturation, FDN memory (Laboratory 0 BLOT-style) | implemented | sound/synthesis/modal_blot.py |
 ||||| SP-102 | Raspel-style Saturated Cascade Filter + Wavefolder — 6 filter types (LP2/4/6, HP2/4, BP4), per-stage saturation drive, post-filter Character wavefolder (Kreuzberg Audio Raspel-style) | implemented | sound/effects/raspel_filter.py |
+||| SP-172 | Orchid Chord Engine — 4 chord types × 4 extensions, independent Chord/Bass inversions, 24 key modes, 5 performance articulations (Telepathic Instruments Orchid V-style) | implemented | sound/generators/orchid_chord.py |
+||| SP-173 | Riemann Zeta-Zero-Tuned Supersaw — 40-voice detuned saw using zeta-function zeros as tuning offsets, prime-number harmonic boost (Riemann Synth by Daniel Breyer-style) | implemented | sound/synthesis/riemann_synth.py |
+||| SP-174 | Audio-Driven Bass Synth Processor — pitch-tracking 3-layer monophonic bass synth, A/B morph, SVF filter (Vexon Audio Tensile-style) | implemented | sound/effects/bass_synth_processor.py |
+||| SP-175 | Resonant Delay Hybrid Voice — complex oscillator + per-voice 4-line resonant delay matrix (NUSofting Sinnah 2.0-style) | implemented | sound/synthesis/resonant_delay_voice.py |
 
 ## Interval-Based Composition (NEW)
 
