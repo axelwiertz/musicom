@@ -121,6 +121,7 @@ _INSTRUMENT_MODULES = {
     "Synth.calliope.calliope": "calliope",
     "Synth.warm_pad.warm_pad": "warm_pad",
     "Synth.synth_brass_2.synth_brass_2": "synth_brass_2",
+    "Synth.choir_pad.choir_pad": "choir_pad",
     "Synth.orchestra_hit.orchestra_hit": "orchestra_hit",
     "Synth.lead_1_square.lead_1_square": "lead_1_square",
 }
@@ -387,6 +388,7 @@ SYNTH_BRASS_2 = ALL_INSTRUMENTS["synth_brass_2"]
 SYNTH_VOICE = ALL_INSTRUMENTS["synth_voice"]
 CALIOPE = ALL_INSTRUMENTS["calliope"]
 WARM_PAD = ALL_INSTRUMENTS["warm_pad"]
+CHOIR_PAD = ALL_INSTRUMENTS["choir_pad"]
 ORCHESTRA_HIT = ALL_INSTRUMENTS["orchestra_hit"]
 LEAD_1_SQUARE = ALL_INSTRUMENTS["lead_1_square"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
@@ -580,6 +582,8 @@ def registry_table():
             role = "pad, harmony, texture, drone, accent"
         elif low == "pad 3 (polysynth)":
             role = "pad, harmony, texture, drone, accent"
+        elif low == "pad 4 (choir)":
+            role = "pad, harmony, texture, drone, accent, chordal"
         elif low == "synth strings 1":
             role = "pad, harmony, texture, drone, lead, countermelody, accent"
         elif low == "synth strings 2":

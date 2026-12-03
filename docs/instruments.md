@@ -2968,4 +2968,37 @@ attack vs saw ~8 ms; reverb 1.8 s (tight) vs 2.0 s (medium). Do not unison-doubl
 a second melodic patch on the same pitches (comb-filter rule). Resolves the GM80
 candidate — Lead 1 (square) now registered. Remaining sibling candidates: GM37
 Slap Bass 2, GM112 Tinkle Bell, GM118 Synth Drum, GM81 Lead 2 (sawtooth), GM83–87
-Leads, GM91–103 pads/FX block, GM119 Reverse Cymbal.
+Leads, GM91 GM92 GM93 GM94 GM95 GM96 GM97 GM98 GM99 GM100 GM101 GM102 GM103
+pads/FX block, GM119 Reverse Cymbal.
+
+**Choir Pad added** (2026-12-03): GM91, **Synth-family Pad 4 (choir) entry** —
+the synthetic vocal pad: "identical to Synth Voice (GM54) with longer decay"
+per the GM spec. `instrument.md` + `choir_pad.py`, verified end-to-end
+UnitMatrixComposer → zero-drift ✓ → MIDI (185 B) → FluidSynth WAV (2.2 MB) ✓;
+RenderPipeline stem label `trackXX_Pad_4_choir.wav` ✓ (GM_PROGRAMS[91] = "Pad 4
+(choir)" — sanitised to `Pad_4_choir`, parens stripped, spaces → underscores;
+FluidR3 preset 91 = "Space Voice" — cosmetic SF2 name only, **no routing
+quirk**). PhaseModSynth recommended (formant-filtered saw pad: mod_depth 2.2
+between synth_pad 2.0 and synth_voice 2.6 — smoother/less edgy than the lead
+voice; attack 0.35 s, release 0.50 s — the "longer decay" IS the identity;
+sustain 0.88). Additive alternative with formant-weighted harmonic stacks
+([1.0, 0.82, 0.68, 0.60, 0.48, 0.35, 0.22, 0.12] — rounder low-mid body
+than synth voice). Polysynth fallback with 4 detuned saws (wider detune 8¢
+vs 6¢ — the choral section is broader). Production: REVERB_TAIL 3.2 s (same
+as synth_pad — the choral wash needs space to bloom), EQ cut 350 Hz −2.8 dB,
+boost 2.6 kHz +1.8 dB, 8.5 kHz +1.2 dB highshelf, PAN centre ±0.4 L/R spread
+(matches synth_pad width). Zero-drift ✓, spectral buzz 3.5% (OK, no comb-
+filtering). Registration proof: `by_name('choir pad')` → Pad 4 (choir),
+`by_program(91)` → Pad 4 (choir), `in_sweet_spot(72)` = True,
+`in_sweet_spot(24)` = False; `registry_table()` row "| Synth | Pad 4 (choir) |
+91 | 36–96 | pad, harmony, texture, drone, accent, chordal |"; convenience
+constant `CHOIR_PAD`; registry load count now **105 keys**. Role: **pad** (the
+sustained choral layer under a lead — the default role), harmony (sustained
+chords in G3–G5 sweet spot), texture (atmospheric risers, whole-bar swells),
+drone (static foundation with 36–55 low zone), accent (marcato entrances,
+downbeat blooms), chordal (3–5 note choral pads — the voicing sweet spot) —
+NOT a percussive/rhythm voice, NOT a bass melodic voice. Do not unison-double
+a second melodic patch on the same pitches (comb-filter rule). Resolves the
+GM91 candidate — Choir Pad now registered. Remaining sibling candidates: GM37
+Slap Bass 2, GM112 Tinkle Bell, GM118 Synth Drum, GM81 Lead 2 (sawtooth), GM83–87
+Leads, GM92–103 pads/FX block, GM119 Reverse Cymbal.

@@ -161,6 +161,7 @@ Classification of active Musicom composition methods categorized by their primar
 || **151** | abstract | Matroid Basis-Exchange Composition (MBEC) | **Rules-Based** | Pitch, Harmony, Rhythm, Structure, Texture | Moderate (Weight-and-rank defined: HOME = heavily weighted basis at low tension, TENSE = colour/chromatic-weighted basis; no functional tonic postulated; loops/coloops act as absolute bans/mandates) | Grid-Agnostic (abstract, tick-free; the onset-grid partition instantiation is Grid-Locked) | Meso / Phrase (one basis per cell) + Macro via exchange-distance path | $\mathcal{O}(n \log n)$ greedy per cell; $\mathcal{O}(m \log m)$ graphic; $\mathcal{O}(n^{3})$ intersection; Tutte polynomial #P-hard | Composes by optimising over a matroid (Whitney 1935): ground set = pitch classes, independent sets = an axiomatically closed harmony constraint, bases = chords, circuits = over-full/loop-closure sets, rank $r(E)$ = fixed note count per chord. Greedy max-weight basis (Rado–Edmonds) is provably optimal and one-pass, so per-section tension weights map directly to chord choice; the exchange axiom guarantees any two chords are a sequence of single-note swaps apart (parsimonious modulation with a proof); equicardinality fixes the voice count. Four instantiations: partition (per-region caps — tritone-axis $k=(1,1,1)$ gives 64 trichord bases; circle-of-fifths regions $k=(2,1,1)$ give rank 4 / 96 bases), graphic/cycle (spanning tree = loop-free progression, circuits = cadences, dual bond matroid = section seam), linear/representable (interval or Fourier-balance vectors give harmonic rank), transversal / matroid intersection (voicing = bipartite matching). Submodular rank = principled density saturation; beta invariant = 0 iff the form is disconnected. Verified 10/10 (greedy = brute force 300/300; the plausible non-matroid rule "no semitone, max 4 notes" fails (I3) and loses 13/300; Kruskal 200/200 on $K_4$; dual co-trees + $T(1,1)=16$; 4×8 abstract plan: all 32 cells are bases, 28/28 single-exchange moves, 16 distinct chords). Feeds `rules/subset_network....|
 || **152** | concrete | Wythoff Nim Beatty Sequence Composition (WNBSC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Golden-ratio anchored: HOME = lower-Wythoff $\mathcal{B}_\varphi$ sequence; TENSE = upper-Wythoff $\mathcal{B}_{\varphi^2}$ density; TURN = cold-position dyad $(a_k,b_k)$; LIFT = Beatty-slope dial $r$) | Grid-Locked (onset indices quantize to tick grid; pitch indices to scale degrees) | Macro / Beatty Pair (full pair is the complementary infinite word; section = prefix window) | $\mathcal{O}(N)$ (eval $\lfloor n r\rfloor$ once per event; linear in prefix length) | Composes from complementary Beatty sequences (Rayleigh 1894 theorem): $\mathcal{B}_r = \{\lfloor n r\rfloor\}$ for irrational $r>1$, $\mathcal{B}_s = \{\lfloor n s\rfloor\}$ for $s=r/(r-1)$ so $1/r+1/s=1$ partitions $\mathbb{N}$ exactly. The $\varphi/\varphi^2$ pair yields Wythoff's game cold positions $(a_k=\lfloor k\varphi\rfloor,\ b_k=\lfloor k\varphi^2\rfloor=a_k+k)$. Timing axis: sequence order $n$ → event onset index; pitch axis: $a_k, b_k \bmod 12$ → pitch class; macro-form = per-section Beatty slope schedule; complement invariance = dual voice pairs guaranteed disjoint; Sturmian binary gaps (always $\lfloor r\rfloor/\lceil r\rceil$). Feeds `generators/beatty_sequence.py`. |
 || **153** | concrete | Fibonacci-Golden Section Composition (FGSC) | **Rules-Based** | Structure, Pitch, Rhythm, Texture | Moderate (Proportion-guided: HOME = φ-anchor/tonic seed; TENSE = Fibonacci interval accumulation; TURN = GS section return/climax; LIFT = Lucas sequence dial) | Grid-Locked / Continuous (Fibonacci durations quantize to tick grid; GS proportions work in continuous time) | Macro/Form (Fibonacci section lengths; GS climax placement at D/φ) | $\mathcal{O}(N)$ (Fibonacci recurrence + Schillinger pitch mapping; linear in N events) | Generates macro-form, pitch intervals, durations, and attack densities from the Fibonacci recurrence $F_n = F_{n-1}+F_{n-2}$ and golden ratio φ = (1+√5)/2. Climax at GS point ~61.8% of total duration; section lengths = Fibonacci/Lucas numbers; pitch = Schillinger alternating Fibonacci-semitone mapping; rhythm = Fibonacci-duration notes and attack-count bars; texture density = Fibonacci-numbered active voices. Bartók–Debussy–Stockhausen–Schillinger tradition. Feeds `generators/fibonacci_golden.py`. |
+| **154** | concrete | Schrödinger Equation Wavefunction Composition (SEWC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Energy/Probability-guided: HOME = ground state $n=1$ isotropic spherical 1s orbital; LIFT = excitation to higher $n$ (larger Bohr radius, wider pitch spread); TENSE = high-l orbital superposition with peaked angular probability (dumbbell/clover nodal structure); TURN = quantum jump decay to lower $n$ with photon emission / $\Delta l = \pm 1$ selection-rule transition) | Grid-Locked / Continuous ($r$ quantizes to tick grid; continuous $(\theta,\phi)$ sweep) | Macro / Quantum Schedule ($(n,l,m)$ state sequence; evolution period $T_{ij}=h/\Delta E_{ij}$) | $\mathcal{O}(N \cdot G)$ (N events × G grid points for $|\psi|^2$ evaluation; precomputable basis) | Generates pitch, rhythm, harmony, structure, and texture from solutions of the time-independent Schrödinger equation for a central potential. Radial probability $r^2|R_{nl}(r)|^2$ drives pitch contour/register; angular probability $|Y_{lm}(\theta,\phi)|^2$ determines harmony and spatial texture; energy eigenvalues $E_n=-13.6/n^2$ eV set tempo via $\tau \propto \Delta E^{-1}$; quantum-number schedule $(n,l,m)$ across sections defines macro-form with selection-rule transitions ($\Delta l=\pm 1$, $\Delta m=0,\pm1$) as harmonic grammar. Feeds `generators/schrodinger_wavefunction.py`. |
 
 # Maximum Entropy Composition (MaxEnt-C) (Method 097)
 
@@ -375,8 +376,9 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 | **SP-150** | Helmholtz Cavity-Resonator Synthesis (HCRS) | **Synthesis Engines** | Vessel-Flute / Bottle / Udu / Reflex-Port Cavity Timbre | Air in the neck is a mass and air in the cavity a spring, so pitch is geometry: $f_0=\frac{c}{2\pi}\sqrt{A/(V L_{eq})}$ with $L_{eq}=L+0.613a$ (unflanged) / $0.8216a$ (flanged) / $1.463a$ (reflex port). One mode, no partials (harmonics < 0.006 % at any pressure); fingering sums the open hole area ($f\propto\sqrt{A}$ — one extra 8 mm hole on the C5 body = +4.13 semitones); register is volume with a fixed exchange rate of **one octave per 4x cavity** (120 mL = C5, 480 mL = C4, 71.4 L = 30 Hz). Losses are geometric: $Q^{-1}=Q_{rad}^{-1}+Q_{visc}^{-1}+Q_{th}^{-1}$ ($Q$=22.07, tau=13.4 ms, T60=93 ms for 120 mL at C5; treble is *more* damped — C6 $Q$=4.75). Excitation is the flute jet drive reduced to $u_j=C_v\sqrt{2p_m/\rho}$, $u_c=0.4u_j$, $\tau_j=L_j/u_c$ with saturating acoustic flow $G u_j\tanh(p_c(t-\tau_j)/p_{sat})$; the loop phase condition puts the note 1.1 % below $f_0$ and lets breath bend it up +0.17 semitone over 400→1600 Pa (the ocarina's "third of a semitone") with level compressed to +7.97 dB per 4x pressure. Membrane coupling (udu/djembe/ghatam) is the avoided-crossing eigenproblem $f_\pm^2=\frac{f_c^2+f_m^2}{2}\pm\sqrt{((f_c^2-f_m^2)/2)^2+\kappa^2}$ (150/210 Hz → 102.8/236.7 Hz at kappa=20000, trace conserved); a reflex port is the same oscillator tuned below $f_s$ (40 L + 75 mm x 150 mm = 40.08 Hz). $O(1)$ state, ~10 ops/sample, deterministic per seed, sample-count exact (zero-drift safe). Verified prototype **19/19 checks** (`_web150_hcris/verify_hcris.py`; 8.0 s stereo demo WAV, 1,536,044 B). Candidate: `sound/synthesis/helmholtz_cavity.py`. |
 || **SP-151** | Spectral Subspace Decomposition and Resynthesis via Singular Value Decomposition (SVD-SSR) | **Post-Processing / DSP** | Adaptive-Basis Spectral Resynthesis / Timbre Morph & Component Filter | Decomposes a magnitude STFT spectrogram via SVD $M=U\Sigma V^T$ into spectral eigenmodes ($U$), energy ranking ($\Sigma$), and temporal activations ($V^T$). Rank-$k$ truncation (Eckart-Young theorem) adaptively filters spectral complexity. Cross-source transfer replaces $U$ with another sound's spectral basis; morphing interpolates $\Sigma$, $U$, $V$ between sources; component boost amplifies a single co-variation pattern. Phase reconstruction via original-phase ISTFT or Griffin-Lim iteration. $O(FT\min(F,T))$ full SVD; $O(FTk+k^3)$ randomized SVD. Adaptive-basis sibling of SP-026/SP-031/SP-069/SP-108. Verified prototype (rank truncation, cross-source transfer, component boost, Griffin-Lim 64 iter <1% RMS error). Candidate: `sound/effects/svd_subspace.py`. |
 || **SP-152** | Triode Vacuum Tube Preamplifier Modeling (TVTPM) | **Post-Processing / DSP** | Analog Tube Saturation / Harmonic Enrichment & Dynamic Compression | Models a Class-A common-cathode triode gain stage via the Koren five-parameter equations ($\mu$, $K_p$, $K_{g1}$, $K_{vb}$, $E_x$) solved with Newton-Raphson in the plate-load algebraic loop. Grid conduction, Miller capacitance, cathode bypass, coupling-cap DC block, and power-supply sag give frequency-dependent saturation with dominant 2nd harmonic (4:1 even/odd ratio at moderate drive). Pre-configured tube types (12AX7/12AU7/12AT7/ECC88/6DJ8) per voice; per-section drive, VBB, bias, and sag. $O(N)$ per sample (3-5 NR iterations), requires 2x oversampling. The dedicated tube-circuit sibling of SP-051 (WDF general framework) and the nonlinear overdrive counterpart of SP-029 (subtractive filter saturation). Candidate: `sound/effects/tube_preamp.py`. |
-
-
+|| **SP-153** | Dynamic Sidechain Compression Ducking (DSCD) | **Post-Processing / DSP** | Sidechain Dynamics / Ducking & Pumping Audio Effect | Feed-forward compressor with dedicated sidechain trigger input: the level envelope of one signal (e.g. kick drum) controls gain reduction on another (e.g. bass). Five-stage DSP pipeline (rectification, log-domain envelope follower, soft-knee gain computer, lookahead delay, VCA multiply) produces the classic rhythmic ducking and pumping effect at $O(1)$ per sample. Per-voice parameters, per-section automation, sidechain routing matrix for any trigger->target voice pair. Sits between per-row sources (SP-001/SP-029/SP-141) and loudness/dither chain (SP-126/SP-122). Candidate: `sound/effects/sidechain_compressor.py`. |
+|
+|
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 
 ### **Description**
@@ -33815,4 +33817,220 @@ Output: y[n] (normalized to ±1.0, tube-saturated)
 
 8. **Signal level normalization.** The tube stage expects signal levels in volts (grid-cathode voltage), not normalized −1 to +1. A pre-gain stage must scale the digital signal to the expected grid voltage range (typically ±2 V for clean, ±5 V for overdrive). Without proper scaling, the tube stage either never saturates (too quiet) or clips immediately (too loud). Default: scale input such that 0 dBFS → 2 Vpk at the grid (with drive=0 dB).
 
-9. **Cold-bias crossover distortion.** Setting $R_k$ too high (cold bias) moves the operating point near cutoff, causing the tube to turn off briefly on the negative half-cycle of small signals. This produces crossover distortion (odd-harmonic dominant, harsh). While sometimes desirable for "edge" (Vox AC30 top-boost channel), it is usually unwanted in clean tube preamps. Monitor the quiescent plate current $I_{pq}$: a healthy 12AX7 stage draws 0.5–1.5 mA at idle; below 0.3 mA indicates cold bias.
+9. **Cold-bias crossover distortion.** Setting $R_k$ too high (cold bias) moves the operating point near cutoff, causing the tube to turn off briefly on the negative half-cycle of small signals. This produces crossover distortion (odd-harmonic dominant, harsh). While sometimes desirable for "edge" (Vox AC30 top-boost channel), it is usually unwanted in clean tube preamps. Monitor the quiescent plate current $I_{pq}$: a healthy 12AX7 stage draws 0.5–1.5 mA at idle; below 0.3 mA indicates cold bias.# Schrödinger Equation Wavefunction Composition (SEWC) (Method 154)
+
+### Source
+Fischman, R. (2003). "Clouds, Pyramids, and Diamonds: Applying Schrödinger's Equation to Granular Synthesis and Compositional Structure." *Computer Music Journal* 27(2), 47–69. DOI: 10.1162/014892603322022664. — Dzjaparidze, M. (2018). "Composing Music with Algorithms: Mapping the Schrödinger Equation to Obtain Musical Form and Function." EMMA thesis, Hogeschool voor de Kunsten Utrecht. — Bain, R. (1990). "Algorithmic Composition, Quantum Mechanics, and the Musical Domain." *Proceedings of the 1990 International Computer Music Conference*, 105–108. — Feynman, R. P., Leighton, R. B. & Sands, M. (1971). *The Feynman Lectures on Physics Vol. III: Quantum Mechanics*. Addison-Wesley.
+
+### Layer
+**concrete** — generates distributions over concrete pitch, rhythm, harmony, and texture events from the probability density of the Schrödinger wavefunction. Solutions to the time-independent Schrödinger equation for a central potential produce quantum-numbered eigenfunctions whose radial/angular probability densities and eigenvalue gaps drive event parameterization in UnitMatrix cells. Feeds generators/schrodinger_wavefunction.py.
+
+### Paradigm
+**Nature-Led** — the method is modeled on the fundamental quantum-mechanical description of matter (the hydrogen atom as a central-potential system). The Schrödinger equation is a deterministic law of quantum nature; the wavefunction's physical interpretation as a probability amplitude supplies the generative mechanism (stochastic by interpretation, deterministic by computation). Nature-Led foil to 052 QWC (which uses abstract unitary evolution on graph states rather than the physical wavefunction solutions of a central potential).
+
+### Description
+**Schrödinger Equation Wavefunction Composition (SEWC)** generates musical material from the solutions of the time-independent Schrödinger equation for a particle in a central potential $V(r)$ (the hydrogen atom):
+
+$$-\frac{\hbar^2}{2m} \nabla^2 \psi + V(r) \psi = E \psi$$
+
+The equation admits separable solutions in spherical coordinates $(r,\theta,\phi)$:
+
+$$\psi_{nlm}(r,\theta,\phi) = R_{nl}(r) \cdot Y_{lm}(\theta,\phi)$$
+
+where $R_{nl}(r)$ is the radial wavefunction (Laguerre-associated polynomials times exponential decay) and $Y_{lm}(\theta,\phi)$ are spherical harmonics. The quantum numbers take integer values: $n = 1,2,3,\ldots$ (principal — overall energy), $l = 0,1,\ldots,n-1$ (angular momentum — s/p/d/f shell shape), $m = -l,\ldots,+l$ (magnetic — orbital orientation).
+
+The central quantity for musical mapping is the **probability density** $|\psi_{nlm}(r,\theta,\phi)|^2$, which gives the likelihood of finding the electron at a given spatial location. Radial probability density $P(r) = r^2 |R_{nl}(r)|^2$ peaks at specific Bohr radii — these peaks map to pitch registers. Angular probability $|Y_{lm}(\theta,\phi)|^2$ maps to spatial/spread parameters and harmony. Energy eigenvalues $E_n = -13.6\,\text{eV}/n^2$ quantize to tempo/rhythm density.
+
+**Parameter mapping (following Fischman 2003 and Dzjaparidze 2018)**:
+
+1. **Quantum number schedule**: A sequence of $(n,l,m)$ triplets across the timeline defines the composition's macro-form. Each triplet specifies which wavefunction solution applies during a section, analogous to selecting a different harmonic "shape" and energy level.
+
+2. **Radial probability → pitch**: The radial probability density $P(r) = r^2|R_{nl}(r)|^2$ is sampled at discrete radii; the number of peaks (equal to $n-l$) sets the melodic range. Peak radii map to pitch classes or MIDI note numbers. Larger $n$ (higher energy) → wider register spread; larger $l$ → more peripheral (higher angular momentum) pitch distribution.
+
+3. **Angular probability → harmony/texture**: $|Y_{lm}(\theta,\phi)|^2$ gives the 3D angular distribution. Sampled along $(\theta,\phi)$ sweeps, it yields chord voicings: $\theta$ maps to chord inversion/voice crossing, $\phi$ maps to chord type. For $l=0$ (s orbital) the distribution is isotropic → uniform diatonic clusters. For $l=1$ (p orbitals: dumbbell lobes) → clear interval preferences (thirds/sixths). For $l=2$ (d orbitals: four-lobed clover) → complex chromatic sonorities with symmetry. The $m$ quantum number selects orbital orientation within a shell, giving alternative voicings of the same harmonic type.
+
+4. **Energy eigenvalues → tempo/rhythm density**: The energy spacings $\Delta E_{n \to n'} = 13.6\left(\frac{1}{n'^2} - \frac{1}{n^2}\right)$ (in eV) map to inter-onset intervals. Larger $n$ → faster tempo (weaker binding → quicker events). The Lyman/Balmer/Paschen series gaps (transitions to $n=1,2,3$) give natural tempo-class families: fast (Lyman), moderate (Balmer), slow (Paschen). Hydogen spectral series (Lyman $\Delta n \to 1$, Balmer $\Delta n \to 2$, Paschen $\Delta n \to 3$) → rhythmic grouping.
+
+5. **Superposition → polyphony/texture**: A linear combination of eigenstates $\psi = \sum_k c_k \psi_{n_k l_k m_k}$ produces interference: cross-terms $\psi_i^* \psi_j$ create spatial beating patterns that map to inter-voice dissonance/consonance. Coherent superposition → homophony; incoherent → polyphonic independence. The squared coefficient $|c_k|^2$ is the voice amplitude.
+
+6. **Time evolution → form**: The time-dependent Schrödinger equation $i\hbar \partial_t \psi = \hat{H}\psi$ yields $\psi(t) = \sum_k c_k e^{-iE_k t/\hbar} \psi_k$ — each eigenstate rotates in complex phase at its own frequency. Phase differences cause periodic revivals and collapses (quantum beats). The phase-rotation period $T_k = h/E_k$ sets the length of musical sections. Time-energy uncertainty $\Delta E \Delta t \ge \hbar/2$ gives a fundamental bound on timing precision, naturally introducing micro-timing looseness (a principled humanization dial from the physics itself).
+
+7. **Complementary mappings**: The expectation value $\langle r \rangle$ of the radius (average electron distance from nucleus) maps to overall loudness/register centroid. The orbital magnetic moment $\mu = -m \mu_B$ maps to stereo panning, with positive $m$ → left, negative $m$ → right.
+
+**Computational workflow**: Precompute radial wavefunction $R_{nl}(r)$ via associated Laguerre polynomials and spherical harmonics $Y_{lm}(\theta,\phi)$ via Legendre-associated polynomials on a discrete $(r,\theta,\phi)$ grid. For each UnitMatrix cell, select a quantum triplet $(n,l,m)$, sample the resulting $|\psi|^2$ distribution, and decode samples to pitch/rhythm/harmony parameters. Section transitions correspond to quantum number changes — an $n \to n'$ transition exactly mimics a photon emission/absorption (instantaneous quantum jump), providing a natural section seam with energy-conservation rationale.
+
+### Musical Elements Framework
+
+**PITCH**: Driven by the radial probability density $P(r) = r^2|R_{nl}(r)|^2$. For each $(n,l)$ pair, $P(r)$ has exactly $n-l$ peaks at specific Bohr radii (e.g., n=2,l=0: one peak at $r \approx 3a_0$; n=3,l=0: one peak at $r \approx 13.5a_0$; n=3,l=1: two peaks at $r \approx 3a_0$ and $r \approx 13.5a_0$). These peak positions, normalized to a MIDI note range (0–127), define the pitch vocabulary for a section. For melody, successive $r$-samples along a radial ray produce pitch sequences whose contour reflects the wavefunction's oscillatory structure — the nodes (zeros) of $R_{nl}$ become registral boundaries or phrase rests. The number of radial nodes $= n-l-1$ sets the melodic complexity (more nodes → more changes of direction). A secondary pitch mapping uses the angular probability $|Y_{lm}|^2$: $\theta$ sweeps produce scale-degree sequences, $\phi$ sweeps produce chromatic alternations.
+
+**RHYTHM**: Governed by the energy eigenvalue spacing. The fundamental hypothesis: inter-onset interval $\tau \propto \Delta E^{-1}$ — lower energy states (more tightly bound) produce slower rhythms; higher energy states produce faster ones. The hydrogen spectral series provide a natural tempo ladder: Lyman series ($n \to 1$, UV, large $\Delta E$) → fastest events (32nd-notes); Balmer series ($n \to 2$, visible, medium $\Delta E$) → quarter/eighth-notes; Paschen/Brackett series ($n \to 3,4$, IR, small $\Delta E$) → half/whole-notes. Within a single shell (fixed $n$, varying $l$), the near-degenerate energy levels produce small $\Delta E$, giving gentle rubato. The quantum beats from superposition of close eigenstates produce rhythmic accent patterns at the beat frequency $\omega_{ij} = (E_i-E_j)/\hbar$. The time-energy uncertainty $\Delta E \Delta t \ge \hbar/2$ provides a principled lower bound on onset precision, translating to a standard deviation $\sigma_t \ge \hbar/(2\Delta E \bar{t})$ — a physics-grounded humanization model.
+
+**HARMONY**: Derived from angular wavefunction superposition and selection rules. The $Y_{lm}$ spherical harmonics encode the orbital shape: $l=0$ (s orbital, isotropic sphere) → single pitch/unison; $l=1$ (p orbitals, three dumbbell orientations $\propto x,y,z$) → triadic structures (three lobes = three chord tones); $l=2$ (d orbitals, four-lobed clover patterns) → seventh-chord / extended sonorities; $l=3$ (f orbitals, six-lobe patterns) → complex jazz/atonal chords. The magnetic quantum number $m$ within a shell selects orbital orientation → alternative voicing of the same chord type. The angular probability $|Y_{lm}|^2$ computed at discrete $(\theta,\phi)$ grid points yields interval-class vectors: the spherical-harmonic nodal lines (where $Y_{lm}=0$) define chord tone / non-chord-tone partitions. Transition between $(n,l,m)$ states follows quantum selection rules ($\Delta l = \pm 1$, $\Delta m = 0,\pm 1$), providing a principled voice-leading grammar: the allowed transitions map to permitted harmonic moves, and forbidden transitions ($\Delta l \neq \pm 1$) are impossible — a hard constraint analogous to chordal sevenths resolving down by step.
+
+**STRUCTURE**: Macro-form is a quantum-number schedule: the piece is a sequence of $(n,l,m)$ states across $M$ sections. Higher $n$ = tenser/higher energy/less bound; lower $n$ = relaxed/stabile/ground-state. A section transition $n_i \to n_f$ mimics photon emission ($n_f < n_i$, energy release → cadence/resolution) or absorption ($n_f > n_i$, energy input → tension/development). The selection rules $\Delta l = \pm 1$ enforce which harmonic-type transitions are allowed — only $s \leftrightarrow p$, $p \leftrightarrow d$, $d \leftrightarrow f$ transitions are permitted, giving a natural grammar of harmonic progression. The time-dependent phase evolution $\psi(t) = \sum c_k e^{-iE_k t/\hbar} \psi_k$ causes periodic revivals at the beat period $T_{ij} = h/(E_i-E_j)$: the piece naturally returns to prior states at predictable intervals (a theorem-based rondo form). Section length = integer multiple of $T_{ij}$ for exact recurrence. Time-energy uncertainty provides the minimum section-duration bound.
+
+**TEXTURE**: Controlled by three mechanisms: (1) Superposition depth $K$ — the number of $(n,l,m)$ eigenstates superposed per cell. $K=1$ = monophonic or block-chord texture; $K=2$ = two-voice counterpoint; $K=4$ = SATB. (2) Probability density threshold — events are generated by sampling $|\psi|^2$ above a cutoff $p_{\min}$; high $p_{\min}$ = sparse texture (density $< 0.3$), low $p_{\min}$ = dense texture (density $> 0.8$). (3) Angular lobe structure — $l=0$ spherical isotropy gives uniform/block texture; $l=1$ dumbbell lobes give antiphonal polar texture (alternating voice groups); $l=2$ four-lobed clover gives interlocking/quasi-hocket texture. The orbital probability maps directly to stereo spatialization: $|Y_{lm}|^2$ along $\phi$ sweeps produces pan-position trajectories.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices**: Each voice corresponds to an independent $(n,l,m)$ eigenstate trajectory or a component of a superposition. Single-eigenstate voice: the probability density $|\psi_{nlm}|^2$ sampled along one coordinate sweep supplies the entire voice's note stream (pitch from $r$, onset from $\phi$, duration from energy-width $\Gamma = \hbar/\tau$). Superposition voice: $\psi = \sum_{k=1}^K c_k \psi_{n_k l_k m_k}$ — the $K$ eigenstates form a multi-voice polyphonic texture where each component's weight $|c_k|^2$ sets its amplitude. Percussion voice: a simplified one-dimensional radial equation (l=0, s-wave) with only $n$ quantum number supplying onset density and velocity; no angular component — isotropic sphere = same sound from all directions = percussion. Orthogonality of eigenstates $\langle \psi_i | \psi_j \rangle = \delta_{ij}$ guarantees voice independence by construction (no hidden duplicate material across voices).
+
+**Sections**: Each section $s$ is defined by a quantum state vector $(n_s, l_s, m_s)$ plus a superposition depth $K_s$ and a probability threshold $p_{\min,s}$. The quantum-number schedule $\{(n,l,m,K,p_{\min})_s\}_{s=1}^M$ is the macro-form blueprint. Section transition = quantum jump: $n$ changes by photon-like emission/absorption; $l$ changes by selection-rule-allowed leap (always ±1); $m$ changes arbitrarily. Transition energy $\Delta E = 13.6 |1/n_f^2 - 1/n_i^2|$ maps to the perceived seam strength (large $\Delta E$ = abrupt, small $\Delta E$ = smooth). The $m$ quantum number transition (orientation change without energy cost, $\Delta E=0$) creates a seamless modulation between voicings of the same harmonic type — a perfect pivot.
+
+**Cell filling**: For cell $(v,s)$, the generating quantum state sequence is $\psi^{(v,s)} = \sum_k c_k \psi_{n_k l_k m_k}$ where the coefficients $c_k$ satisfy $\sum |c_k|^2 = 1$ (normalization). The probability density $|\psi|^2$ is evaluated on a 3D grid of $(r,\theta,\phi)$ points. Each grid point whose probability exceeds $p_{\min,s}$ yields a note event: $r \to \text{pitch}$, $\theta \to \text{velocity}$, $\phi \to \text{pan}$, $|\psi|^2 \to \text{duration}$ (inverse relationship: high probability = longer sustain). Events are sorted by $\phi$ (time-ordering parameter) and mapped to onset ticks within the cell's duration. For cells with multiple superimposed eigenstates, each state contributes its own event set, interleaved by $\phi$ ordering.
+
+### Pitfalls
+
+1. **Computational cost of spherical harmonics**: Evaluating associated Legendre polynomials and spherical harmonics at high angular resolution requires factorial computations that overflow for $l > 20$. For music purposes, the hydrogen atom only has s/p/d/f shells ($l \le 3$) observable in nature — using only $l \le 3$ keeps the computation stable and avoids factorial overflow. Higher-l wavefunctions exist mathematically but have no physical hydrogen state; their use would be purely speculative.
+
+2. **Radial function normalization**: The radial wavefunction $R_{nl}(r)$ involves associated Laguerre polynomials $L_{n-l-1}^{2l+1}(\rho)$ whose values span many orders of magnitude. Direct computation for $n > 8$ suffers from catastrophic cancellation in alternating series. Use the scaled normalized associated Laguerre polynomials (stable recursion) or the Whittaker function representation for $n > 6$.
+
+3. **Parameter interpretation arbitrariness**: The mapping from $(r,\theta,\phi)$ to musical parameters is not unique — Fischman and Dzjaparidze propose different mappings, and different compositional outcomes produce radically different music from the same equation. The mapping must be designed and defended aesthetically; the Schrödinger equation provides no inherent musical semantics beyond the structural relationships encoded in its eigenfunctions.
+
+4. **Discrete sampling artifacts**: The continuous wavefunction must be sampled on a discrete grid, then quantized to MIDI pitches, tick grids, and velocity values. Insufficient grid resolution (especially in $\theta$ and $\phi$) aliases the angular lobe structure, producing muddy harmonic distributions. Recommendation: at least 64 samples per spherical coordinate axis per cell.
+
+5. **Energy-to-tempo proportionality constant**: The mapping $\tau \propto 1/\Delta E$ requires a calibration constant $C$ such that $\tau = C/\Delta E$. Fischman uses the source amplitude envelope to set this constant; in a MIDI context it must be set relative to the BPM and tick resolution. The ionization energy 13.6 eV → $n=\infty$ corresponds to zero binding (free electron), which maps to rests/silence — useful as a natural "end of section" marker. The constant $C$ should be section-adjustable to allow tempo rubato while preserving the relative energy structure.
+
+6. **Limited state space**: Only four physically realized hydrogen shells ($l=0,1,2,3$) produce distinct orbital shapes beyond trivial isotropic. To expand the harmonic vocabulary, use multi-electron effective potentials or hydrogen-like ions ($Z>1$) which compress the radial wavefunction and shift energy levels, providing different basis functions without changing the mathematical framework.
+
+7. **Interference term explosiveness**: When superposing many eigenstates, the cross-terms $\psi_i^* \psi_j$ can produce sharp probability spikes near coordinate points where multiple wavefunctions peak simultaneously. These spikes cause concentration of events at a single time slice. Mitigate by smoothing the probability distribution with a Gaussian kernel whose width $\sigma \ge \text{minimum IOI}/2$.
+
+# Sound Production Method SP-153 — Dynamic Sidechain Compression Ducking (DSCD)
+
+### Source
+
+Sidechain compression has roots in 1930s film sound (Douglas Shearer's de-esser for MGM). The modern application — using a dedicated audio input (sidechain) to trigger gain reduction on a separate target — became ubiquitous through 1990s French house music (Daft Punk, Thomas Bangalter) and was canonised as a DAW staple in Ableton Live, Logic Pro, FL Studio, and every major mixing console. Academic DSP treatment: Zölzer (2002) §9, Reiss & McPherson (2014), Eventide H9000 ducker architecture.
+
+### Layer
+
+absolute — sound production (**Post-Processing / DSP**). Per LAYER_ARCHITECTURE.md every SP method is absolute (symbolic MIDI → rendered WAV/OGG). DSCD consumes a rendered per-voice or per-bus buffer plus a trigger buffer (sidechain source) and emits a stereo output of identical length; it holds no timing authority, emits no events, and decides nothing about composition. It is the **dynamics insert** in the render chain, sitting after per-row sources (SP-001/SP-029/SP-141/…) and before loudness (SP-126) and dither (SP-122).
+
+### Description
+
+Sidechain compression is a dynamics processing technique where the gain reduction on a *target* signal is controlled by the level of a *sidechain trigger* signal. When the trigger exceeds a configurable threshold, the target's amplitude is attenuated (ducked); when the trigger subsides, the target recovers. The classic application: a kick drum (trigger) ducks a bass line (target) at every kick hit, clearing low-end frequency masking and creating the signature "pumping" pulse of electronic dance music. Broader uses: vocal ducking of backing tracks, sidechain EQ de-essing, rhythmic auto-gating, and LFO-triggered volume modulation.
+
+The three canonical use modes: **(1) Ducking** — subtle, transparent dip (ratio 2:1–5:1, attack ~4 ms, release ~60 ms; the listener hears cleaner separation, not the effect itself). **(2) Pumping** — dramatic, audible rhythmic breathing (ratio 6:1–limiting, attack 10–30 ms, release tempo-synced: $\tau_{\text{rel}} \approx 60\,000/\text{BPM}$ ms); the defining sound of EDM/house. **(3) Auto-gate / rhythmic chop** — extreme threshold at the noise floor + very short release makes the target vanish between trigger hits.
+
+### Technical Mechanics
+
+The sidechain compressor is a feed-forward dynamic processor with five stages:
+
+**Stage 1 — Sidechain routing and pre-processing.** The trigger signal $x_s[n]$ is optionally filtered (highpass 80 Hz removes subsonic; bandpass 1–5 kHz for de-essing; full-range or external key input). Rectification: $e[n] = |x_s[n]|$ (full-wave).
+
+**Stage 2 — Envelope follower (log-domain).** The rectified sidechain is smoothed by a one-pole lowpass with separate attack and release time constants. In the log domain (dB):
+
+$$L[n] = 20\log_{10}(e[n] + \epsilon)$$
+
+$$G_{\text{env}}[n] = \begin{cases}
+\alpha_a G_{\text{env}}[n-1] + (1-\alpha_a)L[n], & L[n] > G_{\text{env}}[n-1] \\
+\alpha_r G_{\text{env}}[n-1] + (1-\alpha_r)L[n], & L[n] \le G_{\text{env}}[n-1]
+\end{cases}$$
+
+where $\alpha_a = \exp(-1/(\tau_a f_s))$, $\alpha_r = \exp(-1/(\tau_r f_s))$, $\tau_a$ is attack time (ms), $\tau_r$ is release time (ms), and $f_s$ is sample rate.
+
+**Stage 3 — Gain computer (soft-knee transfer curve).** The envelope level in dB is fed through a soft-knee gain reduction curve:
+
+$$R = L - T_{\text{dB}} \quad\text{(over-threshold level)}$$
+
+$$G_{\text{dB}} = \begin{cases}
+0, & R \le 0 \\
+S\,R + (1-S)K \cdot (\text{soft-knee interpolation}), & 0 < R < 2K \text{ (knee zone)} \\
+S\,R, & R \ge 2K
+\end{cases}$$
+
+For a hard-knee implementation: $G_{\text{dB}} = \max(0, S \cdot R)$. For the classic "ducking" curve (where the trigger *literally ducks* but the original signal is the target): the same formula applies — gain reduction is applied directly to the target. The ratio $S$ (slope) relates to the compression ratio $r$ (e.g. $r:1$) as $S = 1 - 1/r$.
+
+The soft-knee approximation (smooth transition over knee width $K$ dB):
+
+$$G_{\text{dB}} = \begin{cases}
+0, & 2R \le -K \\
+S\,R + \frac{S\,K}{2}\left(\frac{2R+K}{2K}\right)^2, & -K < 2R < K \quad\text{(quadratic knee)} \\
+S\,R, & 2R \ge K
+\end{cases}$$
+
+**Stage 4 — Gain smoothing.** A one-pole smoother prevents zipper noise on the gain trace:
+
+$$g[n] = \alpha_s g[n-1] + (1-\alpha_s) 10^{G_{\text{dB}}[n]/20}$$
+
+**Stage 5 — VCA multiplication and lookahead delay.** The target signal is delayed by $\tau_{\text{lookahead}}$ samples (typically 0–10 ms) via a fractional-delay read/write buffer to give the envelope follower time to react before the transient. The delayed target $x_t[n-\tau_{\text{la}}]$ is multiplied by the linear gain:
+
+$$y[n] = g[n] \cdot x_t[n - \tau_{\text{la}}]$$
+
+The lookahead buffer length $L_{\text{la}} = \lceil \tau_{\text{la}} f_s / 1000 \rceil$ with linear interpolation.
+
+**Parameter set summary:**
+
+| Parameter | Symbol | Range | Typical |
+|-----------|--------|-------|---------|
+| Threshold | $T$ | -80…0 dB | -20 dB (kick→bass) |
+| Ratio | $r$ | 1:1…∞:1 | 4:1 (ducking), 8:1 (pumping) |
+| Attack | $\tau_a$ | 0.1…100 ms | 4 ms (kick→bass) |
+| Release | $\tau_r$ | 10…2000 ms | 60…500 ms (tempo-synced) |
+| Knee | $K$ | 0…12 dB | 3 dB (soft), 0 dB (hard) |
+| Lookahead | $\tau_{\text{la}}$ | 0…10 ms | 2 ms |
+| Sidechain HPF | $f_{\text{sc}}$ | 20…500 Hz | 80 Hz (de-essing: 5 kHz) |
+| Dry/wet mix | $\alpha_{\text{mix}}$ | 0…1 | 1 (full wet) |
+| Makeup gain | $G_{\text{mk}}$ | 0…24 dB | auto (RMS compensation) |
+
+**Computational cost:** $O(1)$ per sample. Requires 2–3 multiply-adds + 1 exp per sample for the envelope follower, plus a fractional-delay buffer for lookahead. Deterministic per seed, sample-count preserving (zero-drift safe).
+
+### Musical Elements Framework
+
+**PITCH**: DSCD does not generate or alter pitch. It attenuates the amplitude of all frequencies equally (broadband) or selectively (frequency-conscious sidechain filtering: highpass on the sidechain EQ prevents subsonic trigger flutter). Sidechain-aware EQ splits: mid-side ducking leaves the centre image untouched while ducking the sides.
+
+**RHYTHM**: The release time and the trigger's onset pattern create a rhythmic modulation that is *not* encoded in the target's note events. A kick at every beat with 250 ms release on a 120 BPM bass produces an eighth-note pulse (recover → hit → duck). The pumping rhythm is an emergent texture rhythm, not a symbolic note rhythm. The effect is the audio-domain analogue of the concrete-layer's rhythmic-gate (012 Euclid, 069 Christoffel) — but applied as post-process amplitude modulation.
+
+**HARMONY**: Unaffected by DSCD. Compression is level-independent of frequency content; all notes in a chord are ducked equally. The harmonic profile of the mix is preserved (unlike SP-031 cross-synthesis which alters the spectrum). Paralleled with SP-007 (spectral masking EQ) for frequency-selective sidechain dynamics.
+
+**STRUCTURE**: The per-section sidechain routing and parameter schedule is the macro-form. In electronic music: verse → subtle ducking (ratio 2:1, slow release 300 ms); build-up → increasing ratio + shorter release (4:1, 200 ms); drop → maximum pumping (ratio 10:1, release 180 ms at 128 BPM → quarter-note pulse); breakdown → no ducking. The trigger source per section may be the same or different (kick → bass in verse, snare → pad in chorus). This per-section automation is exactly the UnitMatrix section schedule.
+
+**TEXTURE**: The primary textural dimension is the *gain modulation waveform* — the shape of the recovered gain between triggers. Fast release → "tight," staccato texture with space between hits; slow release → "breathing," legato pumping where the target swells back gradually. The effect can be deepened with a second compressor in series or with SC multi-band (SP-008). Extreme pumping creates a new rhythmic layer overlaid on the original track, transforming a pad into a pulsating rhythmic element.
+
+### UnitMatrix Integration
+
+**Voices**: Each voice row $v$ gets its own DSCD processor instance with per-voice parameter sets $(\tau_a^v, \tau_r^v, S^v, T^v, \tau_{\text{la}}^v)$. The trigger sidechain can be another voice row's rendered buffer (e.g., voice 0 = kick → sidechain trigger for voice 1 = bass). The routing matrix $R_{v,\text{sc}}$ is a $V \times V$ adjacency: $R_{ij} = 1$ means "voice $j$ triggers ducking on voice $i$." Multiple trigger voices are summed rectified into one envelope.
+
+**Sections**: Each column $s$ defines a parameter set $\Pi_s = \{T_s, r_s, \tau_{a,s}, \tau_{r,s}, K_s, \tau_{\text{la},s}, \alpha_{\text{mix},s}, G_{\text{mk},s}\}$. The per-section schedule $\{\Pi_s\}_{s=1}^M$ is the DSCD macro-form. Section transitions are linearly interpolated over 1–2 beats to prevent parameter-jump clicks.
+
+**Cells**: Cell $(v,s)$ is the DSP processing of voice $v$'s rendered audio through the section-$s$ DSCD with sidechain from $R_{v,\text{sc}}$ trigger sources. The cell's content is not a `MusicUnit` but a *processed PCM buffer* of the same length as the raw cell. The processing is stateless across sections (envelope follower may bleed, but the per-section lookahead buffers flush at section boundaries or crossfade across a short seam).
+
+**Produce dispatch:**
+
+```python
+produce(midi_path, method="SP-153", params={
+    "rows": {
+        "bass": {"threshold_db": -24, "ratio": 4.0, "attack_ms": 4,
+                 "release_ms": 250, "knee_db": 3, "lookahead_ms": 2,
+                 "sidechain_source": "drums", "mix": 1.0},
+        "pad":  {"threshold_db": -30, "ratio": 8.0, "attack_ms": 10,
+                 "release_ms": 340, "knee_db": 0, "lookahead_ms": 0,
+                 "sidechain_source": "drums", "mix": 0.8},
+    },
+    "columns": {
+        "verse":  {"threshold_db": -18, "ratio": 3.0, "release_ms": 300},
+        "chorus": {"threshold_db": -24, "ratio": 6.0, "release_ms": 200},
+        "drop":   {"threshold_db": -30, "ratio": 10.0, "release_ms": 180},
+    },
+    "routing_matrix": {"drums": ["bass", "pad"]}  # drums triggers both
+})
+```
+
+### Pitfalls
+
+1. **Phase accumulation from lookahead delay**: The fractional-delay lookahead buffer introduces a constant latency equal to $\tau_{\text{la}}$ ms, which must be reported to the render scheduler for sample-accurate alignment across voices. Using a shared lookahead delay for all voices keeps them in phase; per-voice lookaheads created relative phase offsets. Mitigation: apply the same $\tau_{\text{la}}$ to all voices, or compensate with dedicated delay buffers (SP-013 style) on non-compressed tracks.
+
+2. **Pumping over-modulation**: Extreme release times (too fast) cause the gain to fully recover *between* trigger hits, creating an audible "chatter" envelope. Too-slow release causes the gain to never fully recover before the next trigger hit → the target stays attenuated longer than musically intended → "stuck" ducking. The release should be calibrated to the trigger's IOI: $\tau_r \le 0.75 \times \text{IOI}_{\min}$.
+
+3. **Zipper noise on gain trace**: Stepped parameter changes (e.g., abrupt ratio change at a section boundary) produce audible stair-step artifacts in the gain curve. Crossfade parameter transitions over 1–2 beats: linearly interpolate threshold, ratio, and release across the seam.
+
+4. **Ducking on silent triggers**: If the sidechain trigger goes silent (no kick hit for a bar), the compressor releases fully, making the target unexpectedly loud. This is the *implicit structure*: the bass stays constant during the break. Design section automation to handle trigger-absence explicitly: during break sections, freeze the gain to its last value before the trigger stopped, or switch to a different sidechain source.
+
+5. **IMD from fast gain modulation**: When the release is very fast ($\tau_r < 10$ ms), the envelope follower tracks individual waveform cycles, causing intermodulation distortion as the gain modulates the audio. Keep $\tau_r \ge 3/f_{\min}$ where $f_{\min}$ is the lowest spectral content in the target (e.g., 30 Hz → $\tau_r \ge 100$ ms avoids cycle-by-cycle modulation).
+
+6. **Sidechain source selection**: Using different sidechain sources per column without proper gain staging leads to inconsistent ducking depth. Normalize the sidechain trigger by measuring its RMS over the whole track and applying per-source makeup: $g_{\text{sc},v} = L_{\text{ref}} / L_{\text{RMS},v}$.
+
+7. **Sample-count preservation**: The DSP structure (one-pole filters, delay buffer) is sample-count exact: for $N$ input samples, exactly $N$ output samples are produced. The delay buffer fills initially from zero (producing $L_{\text{la}}$ samples of lookahead gap); the runtime synchroniser handles this by priming the buffer with the first sample or the rendered output.
+
+### Candidate Code Path
+
+`sound/effects/sidechain_compressor.py` — NumPy/SciPy implementation (one-pole EMA envelope follower, log-domain gain computer, fractional-delay lookahead buffer). Dispatched from `workflows/musicom_workflow.py::produce(method="SP-153", ...)`. Architecture: class `SidechainCompressorDSP` with methods `process_frame(x_target, x_sidechain)`, `set_params(params_dict)`, `reset()` (flush state at section boundary).
