@@ -1,0 +1,23 @@
+{
+  "project": "326-sinterklaaslied-awarance",
+  "variant": "sung",
+  "source_midi": "326-sinterklaaslied-awarance-perfect.mid",
+  "voice": "nl2 (MBROLA diphone, Dutch)",
+  "lyrics": "in span broek sta jij da ge lijks voor paard en rui ter klaar als die ren arts os te o paat be kap per en in struc tri ce heel bij zon der echt waar bij a wa ran ce weet jij pre cies hoe ie der paard be weegt en houd je war me voe ten met me ri no sok ken als de kou zich weer eens veegt ook naast de bak ver veel jij je geen en kel o gen blik met een spel le tje so clo ver of een snij plank voor een lek ker stuk de pie ten gin gen voor de ze paar den gu ru graag op pad pak het pak je maar snel uit sint wenst je veel ple zier met wat je had",
+  "note_count": 134,
+  "token_count": 134,
+  "phoneme_count": 366,
+  "mix": {
+    "vocal_sr": 16000,
+    "accomp_sr": 44100,
+    "vocal_gain": 5.285,
+    "vocal_peak": 0.1793,
+    "accomp_peak": 0.7972,
+    "vocal_rms": 0.11165,
+    "accomp_rms": 0.18042,
+    "integrated_lufs": -16.0,
+    "true_peak_db": -2.69,
+    "wav_bytes": 8150828,
+    "ogg_bytes": 698253
+  }
+}

@@ -124,6 +124,7 @@ _INSTRUMENT_MODULES = {
     "Synth.choir_pad.choir_pad": "choir_pad",
     "Synth.orchestra_hit.orchestra_hit": "orchestra_hit",
     "Synth.lead_1_square.lead_1_square": "lead_1_square",
+    "Synth.lead_2_sawtooth.lead_2_sawtooth": "lead_2_sawtooth",
 }
 
 _FIELDS = (
@@ -391,6 +392,7 @@ WARM_PAD = ALL_INSTRUMENTS["warm_pad"]
 CHOIR_PAD = ALL_INSTRUMENTS["choir_pad"]
 ORCHESTRA_HIT = ALL_INSTRUMENTS["orchestra_hit"]
 LEAD_1_SQUARE = ALL_INSTRUMENTS["lead_1_square"]
+LEAD_2_SAWTOOTH = ALL_INSTRUMENTS["lead_2_sawtooth"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
 # key is the umbrella (vox humana); each member is also addressable directly.
 VOICE_LIKE = ALL_INSTRUMENTS["voice_like"]
@@ -592,6 +594,10 @@ def registry_table():
             role = "lead, harmony, accent, stab, pad, countermelody"
         elif low == "synth voice":
             role = "lead, melody, harmony, pad, countermelody, accent"
+        elif low == "lead 1 (square)":
+            role = "lead, melody, accent, ornament, countermelody, texture"
+        elif low == "lead 2 (sawtooth)":
+            role = "lead, melody, accent, ornament, countermelody, texture"
         elif low == "lead 3 (calliope)":
             role = "lead, melody, ornament, accent, countermelody"
         elif low == "orchestra hit":

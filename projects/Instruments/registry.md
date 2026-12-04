@@ -2999,6 +2999,33 @@ drone (static foundation with 36–55 low zone), accent (marcato entrances,
 downbeat blooms), chordal (3–5 note choral pads — the voicing sweet spot) —
 NOT a percussive/rhythm voice, NOT a bass melodic voice. Do not unison-double
 a second melodic patch on the same pitches (comb-filter rule). Resolves the
-GM91 candidate — Choir Pad now registered. Remaining sibling candidates: GM37
-Slap Bass 2, GM112 Tinkle Bell, GM118 Synth Drum, GM81 Lead 2 (sawtooth), GM83–87
-Leads, GM92–103 pads/FX block, GM119 Reverse Cymbal.
+GM91 candidate — Choir Pad now registered.
+
+**Lead 2 (sawtooth) added** (2026-12-04): GM81, **Synth-family Lead 2 entry** —
+the warm, buzzy sawtooth sibling of Lead 1 (square): all harmonics at 1/n
+(1:0.5:0.33:0.25:0.20:...), producing the classic analog polysynth singing lead
+(Prophet-5, Jupiter-8, OB-X). `instrument.md` + `lead_2_sawtooth.py`, verified
+end-to-end UnitMatrixComposer → zero-drift ✓ → MIDI (144 B) → FluidSynth WAV
+(788 KB) ✓; RenderPipeline stem label `trackXX_Lead_2_sawtooth.wav` ✓
+(GM_PROGRAMS[81] = "Lead 2 (sawtooth)" — sanitised to `Lead_2_sawtooth`,
+parens stripped, spaces → underscores; FluidR3 preset 81 = "Saw Wave" —
+cosmetic SF2 name only, **no routing quirk**). Polysynth recommended (two
+slightly detuned saws at 3¢ for analog warmth, cutoff 8 kHz, resonance 0.20,
+attack 0.008 s, sustain 0.80, release 0.25). PhaseModSynth (FM saw) and
+Additive (10-partial all-harmonic stack) fallbacks. Production: REVERB_TAIL
+2.0 s, EQ cut 300 Hz −1.5 dB, boost 3.5 kHz +2.5 dB, 9 kHz +1.5 dB highshelf,
+PAN centre. Zero-drift ✓, spectral buzz 1.2% (OK, no comb-filtering).
+Registration proof: `by_name('lead 2 sawtooth')` → Lead 2 (sawtooth),
+`LEAD_2_SAWTOOTH` constant → Lead 2 (sawtooth), `in_sweet_spot(72)` = True,
+`in_sweet_spot(24)` = False; `registry_table()` row "| Synth | Lead 2 (sawtooth) |
+81 | 36–96 | lead, melody, accent, ornament, countermelody, texture |";
+convenience constant `LEAD_2_SAWTOOTH`; registry load count now **106 keys**.
+Role: **lead** (the sustained sawtooth lead line in E4–G5 sweet spot — the
+default role), melody (synth-pop melody, arpeggiated riffs), accent (short
+saw stabs, sfz hits), ornament (trills, portamento glides, pitch-bend sweeps),
+countermelody (second saw line an octave above), texture (rhythmic pulse gates,
+filter sweeps) — NOT a harmony/pad voice, NOT a bass melodic voice. Do not
+unison-double a second melodic patch on the same pitches (comb-filter rule).
+Resolves the GM81 candidate — Lead 2 (sawtooth) now registered. Remaining
+sibling candidates: GM37 Slap Bass 2, GM112 Tinkle Bell, GM118 Synth Drum,
+GM83–87 Leads, GM92–103 pads/FX block, GM119 Reverse Cymbal.

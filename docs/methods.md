@@ -162,6 +162,7 @@ Classification of active Musicom composition methods categorized by their primar
 || **152** | concrete | Wythoff Nim Beatty Sequence Composition (WNBSC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Golden-ratio anchored: HOME = lower-Wythoff $\mathcal{B}_\varphi$ sequence; TENSE = upper-Wythoff $\mathcal{B}_{\varphi^2}$ density; TURN = cold-position dyad $(a_k,b_k)$; LIFT = Beatty-slope dial $r$) | Grid-Locked (onset indices quantize to tick grid; pitch indices to scale degrees) | Macro / Beatty Pair (full pair is the complementary infinite word; section = prefix window) | $\mathcal{O}(N)$ (eval $\lfloor n r\rfloor$ once per event; linear in prefix length) | Composes from complementary Beatty sequences (Rayleigh 1894 theorem): $\mathcal{B}_r = \{\lfloor n r\rfloor\}$ for irrational $r>1$, $\mathcal{B}_s = \{\lfloor n s\rfloor\}$ for $s=r/(r-1)$ so $1/r+1/s=1$ partitions $\mathbb{N}$ exactly. The $\varphi/\varphi^2$ pair yields Wythoff's game cold positions $(a_k=\lfloor k\varphi\rfloor,\ b_k=\lfloor k\varphi^2\rfloor=a_k+k)$. Timing axis: sequence order $n$ → event onset index; pitch axis: $a_k, b_k \bmod 12$ → pitch class; macro-form = per-section Beatty slope schedule; complement invariance = dual voice pairs guaranteed disjoint; Sturmian binary gaps (always $\lfloor r\rfloor/\lceil r\rceil$). Feeds `generators/beatty_sequence.py`. |
 || **153** | concrete | Fibonacci-Golden Section Composition (FGSC) | **Rules-Based** | Structure, Pitch, Rhythm, Texture | Moderate (Proportion-guided: HOME = φ-anchor/tonic seed; TENSE = Fibonacci interval accumulation; TURN = GS section return/climax; LIFT = Lucas sequence dial) | Grid-Locked / Continuous (Fibonacci durations quantize to tick grid; GS proportions work in continuous time) | Macro/Form (Fibonacci section lengths; GS climax placement at D/φ) | $\mathcal{O}(N)$ (Fibonacci recurrence + Schillinger pitch mapping; linear in N events) | Generates macro-form, pitch intervals, durations, and attack densities from the Fibonacci recurrence $F_n = F_{n-1}+F_{n-2}$ and golden ratio φ = (1+√5)/2. Climax at GS point ~61.8% of total duration; section lengths = Fibonacci/Lucas numbers; pitch = Schillinger alternating Fibonacci-semitone mapping; rhythm = Fibonacci-duration notes and attack-count bars; texture density = Fibonacci-numbered active voices. Bartók–Debussy–Stockhausen–Schillinger tradition. Feeds `generators/fibonacci_golden.py`. |
 | **154** | concrete | Schrödinger Equation Wavefunction Composition (SEWC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Energy/Probability-guided: HOME = ground state $n=1$ isotropic spherical 1s orbital; LIFT = excitation to higher $n$ (larger Bohr radius, wider pitch spread); TENSE = high-l orbital superposition with peaked angular probability (dumbbell/clover nodal structure); TURN = quantum jump decay to lower $n$ with photon emission / $\Delta l = \pm 1$ selection-rule transition) | Grid-Locked / Continuous ($r$ quantizes to tick grid; continuous $(\theta,\phi)$ sweep) | Macro / Quantum Schedule ($(n,l,m)$ state sequence; evolution period $T_{ij}=h/\Delta E_{ij}$) | $\mathcal{O}(N \cdot G)$ (N events × G grid points for $|\psi|^2$ evaluation; precomputable basis) | Generates pitch, rhythm, harmony, structure, and texture from solutions of the time-independent Schrödinger equation for a central potential. Radial probability $r^2|R_{nl}(r)|^2$ drives pitch contour/register; angular probability $|Y_{lm}(\theta,\phi)|^2$ determines harmony and spatial texture; energy eigenvalues $E_n=-13.6/n^2$ eV set tempo via $\tau \propto \Delta E^{-1}$; quantum-number schedule $(n,l,m)$ across sections defines macro-form with selection-rule transitions ($\Delta l=\pm 1$, $\Delta m=0,\pm1$) as harmonic grammar. Feeds `generators/schrodinger_wavefunction.py`. |
+| **155** | concrete | Multi-Armed Bandit Composition (MABC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Posterior-guided: HOME = Beta($\alpha$,$\beta$) with high-mean arm; LIFT = exploration burst/high posterior variance; TENSE = low-mean arm pull (exploration); TURN = arm-switch event) | Grid-Locked / Continuous (tick-quantized events; arm pulls at each event slot) | Meso / Full-History Posterior (Beta posterior aggregates all previous pulls of each arm) | $\mathcal{O}(K \cdot d^2)$ per pull (LinUCB), $\mathcal{O}(K)$ per pull (Thompson), $\mathcal{O}(K)$ per pull (UCB1) | Generates per-voice event sequences by sequentially selecting arms (pitches, durations, chords) via Bayesian Thompson sampling or frequentist UCB. Each arm = a musical choice; reward = tonal/metric/harmonic quality; exploration-exploitation balance = principled creativity. Per-section reward schedules = macro-form; per-voice independent posteriors + cross-voice coupling rewards = voice-leading and texture. Feeds `generators/multi_armed_bandit.py`. |
 
 # Maximum Entropy Composition (MaxEnt-C) (Method 097)
 
@@ -377,6 +378,7 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 || **SP-151** | Spectral Subspace Decomposition and Resynthesis via Singular Value Decomposition (SVD-SSR) | **Post-Processing / DSP** | Adaptive-Basis Spectral Resynthesis / Timbre Morph & Component Filter | Decomposes a magnitude STFT spectrogram via SVD $M=U\Sigma V^T$ into spectral eigenmodes ($U$), energy ranking ($\Sigma$), and temporal activations ($V^T$). Rank-$k$ truncation (Eckart-Young theorem) adaptively filters spectral complexity. Cross-source transfer replaces $U$ with another sound's spectral basis; morphing interpolates $\Sigma$, $U$, $V$ between sources; component boost amplifies a single co-variation pattern. Phase reconstruction via original-phase ISTFT or Griffin-Lim iteration. $O(FT\min(F,T))$ full SVD; $O(FTk+k^3)$ randomized SVD. Adaptive-basis sibling of SP-026/SP-031/SP-069/SP-108. Verified prototype (rank truncation, cross-source transfer, component boost, Griffin-Lim 64 iter <1% RMS error). Candidate: `sound/effects/svd_subspace.py`. |
 || **SP-152** | Triode Vacuum Tube Preamplifier Modeling (TVTPM) | **Post-Processing / DSP** | Analog Tube Saturation / Harmonic Enrichment & Dynamic Compression | Models a Class-A common-cathode triode gain stage via the Koren five-parameter equations ($\mu$, $K_p$, $K_{g1}$, $K_{vb}$, $E_x$) solved with Newton-Raphson in the plate-load algebraic loop. Grid conduction, Miller capacitance, cathode bypass, coupling-cap DC block, and power-supply sag give frequency-dependent saturation with dominant 2nd harmonic (4:1 even/odd ratio at moderate drive). Pre-configured tube types (12AX7/12AU7/12AT7/ECC88/6DJ8) per voice; per-section drive, VBB, bias, and sag. $O(N)$ per sample (3-5 NR iterations), requires 2x oversampling. The dedicated tube-circuit sibling of SP-051 (WDF general framework) and the nonlinear overdrive counterpart of SP-029 (subtractive filter saturation). Candidate: `sound/effects/tube_preamp.py`. |
 || **SP-153** | Dynamic Sidechain Compression Ducking (DSCD) | **Post-Processing / DSP** | Sidechain Dynamics / Ducking & Pumping Audio Effect | Feed-forward compressor with dedicated sidechain trigger input: the level envelope of one signal (e.g. kick drum) controls gain reduction on another (e.g. bass). Five-stage DSP pipeline (rectification, log-domain envelope follower, soft-knee gain computer, lookahead delay, VCA multiply) produces the classic rhythmic ducking and pumping effect at $O(1)$ per sample. Per-voice parameters, per-section automation, sidechain routing matrix for any trigger->target voice pair. Sits between per-row sources (SP-001/SP-029/SP-141) and loudness/dither chain (SP-126/SP-122). Candidate: `sound/effects/sidechain_compressor.py`. |
+|| **SP-154** | Multi-Tap Cross-Feedback Delay Synthesis (MTCD) | **Post-Processing / DSP** | Multi-Tap Rhythmic Echo / Ping-Pong / Spatialized Delay | Reads N independent taps from a shared delay buffer with per-tap gain, pan, filter, feedback, and cross-feedback routing (L→R ping-pong). Six modes: feed-forward multi-tap, feedback multi-tap, ping-pong cross-feedback, filtered multi-tap, tempo-synced pattern delay, and allpass-diffused smear. $O(N)$ per sample for N taps. Sits after per-row sources and before reverb/loudness in the render chain. Candidate: `sound/effects/multitap_delay.py`. |
 |
 |
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
@@ -34034,3 +34036,208 @@ produce(midi_path, method="SP-153", params={
 ### Candidate Code Path
 
 `sound/effects/sidechain_compressor.py` — NumPy/SciPy implementation (one-pole EMA envelope follower, log-domain gain computer, fractional-delay lookahead buffer). Dispatched from `workflows/musicom_workflow.py::produce(method="SP-153", ...)`. Architecture: class `SidechainCompressorDSP` with methods `process_frame(x_target, x_sidechain)`, `set_params(params_dict)`, `reset()` (flush state at section boundary).
+
+# Sound Production Method SP-154 — Multi-Tap Cross-Feedback Delay Synthesis (MTCD)
+
+### Source
+
+- Zölzer, U. (2002/2011). *DAFX — Digital Audio Effects*. Wiley. §2 "Delays", §9 "Audio Effects". Multi-tap delay lines as FIR/IIR comb filters with multiple read heads.
+- Eventide H90/H9000 UltraTap / MultiTap algorithm (2018–2024): N independent delay taps from a shared buffer, feedback routing with cross-feed, per-tap level/pan/filter, tempo sync, and diffusion.
+- Databroth (2022). "Multi-Tap Delays." *databroth.com* — design patterns for N-tap rhythmic delay architectures.
+- Smyth, T. (2019). "Multi-Tap Delay Line." *Music 206: Introduction to Delay and Filters II*, UC San Diego. Difference equation: $y[n] = \sum_{k=0}^{K-1} b_k x[n - M_k]$.
+- DATTORRO, J. (2000). "The Dattorro Dimension-Effect Design." *Stanford CCRMA* — allpass diffusion networks in delay feedback paths.
+- Audient (2024). "Delay Types Explained." — ping-pong delay as cross-coupled stereo delay lines with L→R cross-feedback.
+
+### Layer
+
+**absolute** — sound production (Post-Processing / DSP). Per LAYER_ARCHITECTURE.md every SP method is absolute (symbolic MIDI → rendered WAV/OGG). MTCD consumes rendered per-voice or per-bus audio buffers and emits stereo audio of identical length; it holds no timing authority, emits no events, and decides nothing about composition. It is the **time-based insert** in the render chain, sitting after per-row sources (SP-001/SP-029/SP-141/…) and cross-sends, before reverb (SP-009/SP-032) and loudness (SP-126).
+
+### Description
+
+**Multi-Tap Cross-Feedback Delay Synthesis (MTCD)** generates complex rhythmic echo patterns and spatial effects by reading multiple independently-configurable taps from a shared delay buffer (or stereo buffer pair). Each tap has its own delay time, gain, panning, lowpass/highpass filtering, and optional feedback routing — including cross-feedback between left and right channels for classic ping-pong delay. The method generalises the single-output comb filter (SP-013) and the modulated delay line (SP-059) into a universal time-domain delay architecture.
+
+**Six canonical modes:**
+
+1. **Multi-Tap Delay** — N taps at different delays, each with independent level gain, creating N discrete echoes from one input hit. Tap spacing can be rhythmic (eighth notes, dotted values) or free. No feedback per tap (feed-forward only).
+
+2. **Multi-Tap with Feedback** — Each tap's output is written back to the delay buffer at its tap position, creating repeating echo trails with independent decay rates per tap. Feedback gain per tap $g_{fb,i}$ controls the number of repeats per stream.
+
+3. **Ping-Pong / Cross-Feedback Delay** — Stereo mode: the left output feeds into the right delay line input, and vice versa. A mono input bounces alternatingly L→R→L→R (ping-pong). Feedback gain and per-channel filtering shape the stereo decay.
+
+4. **Filtered Multi-Tap** — Each tap's output is routed through a one-pole lowpass/highpass or peaking filter before output and feedback. High-frequency damping per tap darkens later repeats independent of other taps ("dark" and "bright" echoes simultaneously).
+
+5. **Tempo-Synced Pattern Delay** — Tap times snap to note-value grid: quarter, dotted-eighth, eighth, triplet. A pattern of N taps at specific note values creates a rhythmic motif that repeats and decays over the bar.
+
+6. **Diffused / Smeared Delay** — The delay buffer output passes through a small allpass diffusion network (2-4 cascade allpasses, coefficient $g_a \approx 0.5$–$0.7$) before or after the taps, smearing discrete echoes into a wash/ambience. Thickens the tail without reverb.
+
+### Technical Mechanics
+
+**Core difference equation (feed-forward, K taps):**
+
+$$y[n] = b_0 x[n] + \sum_{i=1}^{K} b_i \, x[n - M_i]$$
+
+where $M_i = \text{round}(\tau_i f_s)$ is the delay in samples for tap $i$, $\tau_i$ is the delay time in seconds, $b_i$ is the tap gain (linear), and $b_0$ is the dry/wet mix dry gain.
+
+**With per-tap feedback (IIR comb per tap):**
+
+Each tap $i$ maintains its own write pointer returning its output to the buffer:
+
+$$x[n + M_i] \mathrel{+}= g_{fb,i} \cdot y_i[n]$$
+
+where $y_i[n] = b_i \cdot x[n - M_i]$ is the tap output, and $g_{fb,i} \in [0, 0.99]$ is the feedback gain for tap $i$. The effective decay time of tap $i$ is:
+
+$$T_{60,i} = \frac{-3 M_i / f_s}{\log_{10} |g_{fb,i}|} \quad \text{s}$$
+
+**Per-tap filtering:**
+
+Each tap $i$ passes through a one-pole lowpass filter before output/feedback:
+
+$$y_{f,i}[n] = \alpha_i \, y_{f,i}[n-1] + (1 - \alpha_i) \, y_i[n]$$
+
+$$\alpha_i = \exp\!\big(-2\pi f_{c,i} / f_s\big), \quad f_{c,i} = \text{cutoff frequency (Hz)}$$
+
+**Ping-pong / cross-feedback (stereo):**
+
+Two delay lines $L$ and $R$. Left tap output feeds right delay input and vice versa:
+
+$$x_L[n + M_{L\to R}] \mathrel{+}= g_{\text{cross}} \cdot y_{R}[n]$$
+$$x_R[n + M_{R\to L}] \mathrel{+}= g_{\text{cross}} \cdot y_{L}[n]$$
+
+For classic ping-pong: mono input panned to left, left output triggers right delay, right output triggers left delay → alternating L-R-L-R trajectory.
+
+**Per-tap panning (stereo output):**
+
+$$y_L[n] = \sum_{i=1}^{K} g_{L,i} \cdot y_{f,i}[n], \quad y_R[n] = \sum_{i=1}^{K} g_{R,i} \cdot y_{f,i}[n]$$
+
+$$g_{L,i} = \sqrt{1 - p_i}, \quad g_{R,i} = \sqrt{p_i}, \quad p_i \in [0, 1]$$
+
+**Tempo sync:** $\tau_i = \frac{60}{\text{BPM}} \cdot r_i$ where $r_i$ is a note value ratio (1 for quarter, 0.5 for eighth, 1.5 for dotted-quarter, $\frac13$ for triplet-eighth).
+
+**Allpass diffusion in feedback path:**
+
+A cascade of $J$ first-order allpass filters inserted in the feedback loop:
+
+$$y_d[n] = -g_a \, y[n] + y[n - \Delta] + g_a \, y_d[n - \Delta]$$
+
+where $g_a \in [0, 0.9]$ is the allpass coefficient and $\Delta \approx 5$–$30$ ms.
+
+**Ducking feedback:**
+
+$$g_{fb,i}[n] = g_{fb,i}^0 \cdot \big(1 - \text{duc}_i \cdot e_{\text{env}}[n]\big)$$
+
+where $e_{\text{env}}[n]$ is the input envelope (0–1) smoothed by a one-pole follower.
+
+### Musical Elements Framework
+
+**PITCH:** MTCD does not generate or alter pitch. Delay times $\tau_i$ produce comb-filter spectral peaks/nulls at $f = k/\tau_i$, giving slight spectral coloration on tonal material. Tempo-synced delays align these with musical frequencies.
+
+**RHYTHM: The primary domain of MTCD.** Multi-tap delays create explicit rhythmic echo patterns from single input notes. A pattern of N taps at eighth-note offsets produces a continuous eighth-note echo sequence. Cross-feedback ping-pong generates alternating L/R accents — a spatial rhythm. Tempo sync locks all echo rhythms to the global tempo.
+
+**HARMONY:** MTCD does not produce harmony directly. Comb-filter interactions between taps at frequency-ratio delays produce subtle resonant reinforcement at common harmonic series.
+
+**STRUCTURE:** Section-differentiation layer: verse = short slapback (single tap, 80 ms), pre-chorus = quarter-note multi-tap (4 taps, lower feedback), chorus = dense pattern (8 taps, high feedback, ping-pong cross-feed, allpass diffusion). The delay preset changes at section seams, marking formal boundaries via spatial texture.
+
+**TEXTURE:** Number of taps $K$ is the primary texture dial: $K=1$ (slapback), $K=2$ (ping-pong/dual), $K=4$ (rhythmic pattern), $K=8$ (dense pattern), $K=16$ (quasi-reverberant). Per-tap filtering adds a secondary gradient: first tap full bandwidth, last tap dark. Allpass diffusion thickens to ambient wash.
+
+### UnitMatrix Integration (Voices & Sections)
+
+Each **voice** (row) can have an independent MTCD instance with its own tap config. Each **section** (column) defines a distinct delay preset (tap count, pattern, feedback, filter, panning, cross-feed, diffusion). A **cell** (voice × section) is the audio buffer processed through the section's delay preset.
+
+Sample-count preserving: $N$ input → $N$ output. Buffer flushed with zeros at section boundaries (reset()); cross-section trail optionally carried forward.
+
+**Example multi-section configuration:**
+
+| Section | Taps | Pattern | Feedback | Filter | Cross-feed | Panning | Allpass |
+|---------|------|---------|----------|--------|------------|---------|--------|
+| Verse | 1 | 1/8 note | 0.3 | LP 8 kHz | Off | Centre | 0 |
+| Pre-chorus | 2 | 1/8d, 1/4 | 0.4, 0.3 | LP 6 kHz | L→R | L50, R50 | 0 |
+| Chorus | 6 | 1/8 ×6 | 0.5 each | LP 10→2 kHz | Full cross | Stair L→R | 0.3 |
+| Bridge | 3 | 1/4 triplet | 0.6 each | BP 1-4 kHz | Off | Centre | 0.6 |
+
+### Pitfalls
+
+1. **Comb-filter coloration:** A single delay tap with high feedback acts as a strong comb filter. Mitigation: use multiple taps with incommensurate delays, add allpass diffusion, or apply per-tap lowpass.
+2. **Mode-locked feedback:** Two taps with harmonically-related delays can lock into self-oscillation. Use coprime/incommensurate delay ratios when $g_{fb} > 0.8$.
+3. **Ping-pong cross-feedback build-up:** Cross-coupled L→R and R→L loops accumulate energy faster. Condition: $|g_{L\to R} \cdot g_{R\to L}| < 1$.
+4. **Phase cancellation on mono sum:** Oppositely-panned taps at same delay cancel on mono fold-down. Keep taps centered or apply width reduction.
+5. **Buffer length:** Shared buffer must exceed max delay (2-4 s typical; up to ~200k samples at 48 kHz).
+6. **Zipper noise:** Tap parameter changes produce clicks. Crossfade over 5–20 ms.
+7. **Unstable allpass diffusion:** $g_a > 0.9$ or $\Delta < 3$ ms → metallic ringing. Keep $g_a \in [0.4, 0.7]$, $\Delta \in [5, 30]$ ms.
+8. **Sample-count preservation:** Initial buffer fill produces silence for $M_{\max}$ samples. Compensate or tolerate. $N$ in → $N$ out guaranteed.
+
+### Candidate Code Path
+
+`sound/effects/multitap_delay.py` — NumPy/SciPy implementation. Class `MultitapDelayDSP` with methods `process()`, `set_taps()`, `reset()`. Dispatched from `workflows/musicom_workflow.py::produce(method="SP-154", ...)`.
+# Multi-Armed Bandit Composition (MABC) (Method 155)
+
+### Source
+|Thompson, W. R. (1933). "On the likelihood that one unknown probability exceeds another in view of the evidence of two samples." *Biometrika* 25(3-4), 285–294. — Lai, T. L. & Robbins, H. (1985). "Asymptotically efficient adaptive allocation rules." *Advances in Applied Mathematics* 6(1), 4–22. — Auer, P., Cesa-Bianchi, N. & Fischer, P. (2002). "Finite-time analysis of the multiarmed bandit problem." *Machine Learning* 47(2), 235–256. — Russo, D., Van Roy, B., Kazerouni, A., Osband, I. & Wen, Z. (2018). "A tutorial on Thompson sampling." *Foundations and Trends in Machine Learning* 11(1), 1–96. — Chapelle, O. & Li, L. (2011). "An empirical evaluation of Thompson sampling." *NeurIPS* 24.
+
+### Layer
+**concrete** — generates per-note/event decisions (pitch, onset, duration, velocity) that fill UnitMatrix cells. Each bandit arm corresponds to a specific musical choice (a pitch class, a rhythmic cell, a chord voicing, or a combined gesture); the sequential pulls produce the concrete event stream. Feeds `generators/` via bandit-policy sampling (Thompson, UCB, ε-greedy).
+
+### Paradigm
+**Stochastic** — the core mechanism is posterior sampling (Thompson) or upper-confidence-bound optimization, both fundamentally stochastic. No deterministic rewrite rules, no nature-inspired dynamics, no learned neural weights — though neural features can provide context. The exploration-exploitation trade-off injects controlled randomness calibrated by Bayesian uncertainty.
+
+### Description
+**Multi-Armed Bandit Composition (MABC)** treats the composition of each voice in the UnitMatrix as a sequential decision problem under uncertainty. At each step $t = 1, \ldots, T$, the composer selects an arm $a_t \in \{1, \ldots, K\}$ from a set of musical choices, observes a reward $r_t \sim \nu_{a_t}$ (where $\nu_a$ is the unknown reward distribution of arm $a$), and updates its belief. The cumulative reward $\sum_{t=1}^T r_t$ is the musical quality of the resulting sequence.
+
+**Core MAB framework.** The canonical formulation is the stochastic bandit:
+- **Arms**: each arm $a$ is a distinct musical action — a specific pitch class (e.g., C4, D4), a rhythmic cell (e.g., eighth-note pair, dotted quarter), a chord type (e.g., major, minor, dim7), or a combined gesture (pitch+rhythm+velocity triplet).
+- **Reward**: $r_t \in [0,1]$ is a scalar musical quality signal — tonal gravity (closeness to tonic), metric coherence (downbeat alignment), voice-leading smoothness (stepwise motion), listener surprise (information-theoretic), or a weighted combination.
+- **Regret**: $\text{Regret}(T) = T \cdot \mu^* - \mathbb{E}[\sum_{t=1}^T \mu_{a_t}]$, where $\mu^* = \max_a \mu_a$ is the best-arm mean reward. Lai & Robbins (1985) proved the lower bound $\liminf_{T\to\infty} \text{Regret}(T)/\log T \ge \sum_{a: \mu_a < \mu^*} (\mu^* - \mu_a) / \text{KL}(\nu_a, \nu^*)$.
+
+**Three bandit policies:**
+
+1. **Thompson Sampling (TS)** — the Bayesian gold standard. Maintain a Beta posterior $\text{Beta}(\alpha_a, \beta_a)$ for each Bernoulli arm. At each step: sample $\theta_a \sim \text{Beta}(\alpha_a, \beta_a)$ for all $a$, pick $a_t = \arg\max_a \theta_a$, play it, observe reward $r_t$, update $(\alpha_{a_t}, \beta_{a_t}) \gets (\alpha_{a_t}+r_t, \beta_{a_t}+1-r_t)$. Thompson sampling achieves asymptotically optimal regret and naturally balances exploration (arms with high posterior variance) and exploitation (arms with high posterior mean). The Bayesian posterior provides uncertainty quantification — the composer knows which choices are genuinely good vs. merely unexplored.
+
+2. **Upper Confidence Bound (UCB)** — the frequentist alternative. $a_t = \arg\max_a \hat{\mu}_a + \sqrt{2\ln t / n_a}$, where $\hat{\mu}_a$ is the empirical mean reward and $n_a$ is the pull count. The UCB term shrinks as $n_a$ grows, so well-explored arms are selected only if their mean is genuinely high. UCB1 achieves $\mathcal{O}(\log T)$ regret uniformly over $T$ without any Bayesian prior.
+
+3. **ε-Greedy** — the simplest baseline. With probability $1-\varepsilon$, select the arm with highest empirical mean (exploit); with probability $\varepsilon$, select uniformly at random (explore). Typically anneal $\varepsilon_t = 1/\sqrt{t}$ for asymptotic consistency.
+
+**Musical interpretation.** The bandit formalism maps naturally to composition:
+- **Pitch selection**: arms = the 12 pitch classes (or scale degrees). Reward = tonal fit (1 if the pitch is in the current chord/scale, 0 otherwise) + smoothness bonus (1 if stepwise from previous pitch). Thompson sampling produces natural-sounding melodies with occasional chromatic passing tones.
+- **Rhythm selection**: arms = duration categories (whole, half, quarter, eighth, sixteenth). Reward = metric coherence (1 if onset aligns with strong beat) + variety bonus. The bandit learns to prefer durations that fit the meter while occasionally syncopating.
+- **Chord progression**: arms = chord types (I, ii, iii, IV, V, vi, vii°). Reward = functional harmonic progression score (V→I = 1, I→IV = 0.7, etc.). Thompson sampling explores rare chords (iii, vii°) while exploiting common ones (I, V).
+- **Multi-voice coordination**: each voice is an independent bandit with coupled rewards (consonance reward when intervals between voices are consonant). Voices can share arm sets but have separate posteriors, yielding voice independence with harmonic coherence.
+
+**Contextual bandit extension.** Adding a context vector $x_t \in \mathbb{R}^d$ (position in form, harmonic function, section type, metric position, previous pitch) turns MABC into a contextual bandit (Langford & Zhang 2008): $a_t = \arg\max_a \theta_a^\top x_t$ for linear Thompson sampling, or $a_t = \arg\max_a f_a(x_t)$ for neural bandits. The context conditions the arm selection on the musical situation, so the same arm (pitch C) is chosen in different contexts (tonic vs. dominant) with different probabilities. LinUCB (Li et al. 2010) gives closed-form $\mathcal{O}(d^2)$ per-step updates.
+
+**Exploration as creativity.** The exploration bonus in MABC is a principled model of musical creativity: the composer tries unusual ideas (exploration) to discover whether they yield high reward (musical quality), while not over-committing to known-good patterns (exploitation). The regret-optimal exploration rate is provably $1/\sqrt{t}$ for ε-greedy and $1/t$ for Thompson sampling.
+
+### Musical Elements Framework
+
+**PITCH**: Arms = pitch classes or scale degrees (12-TET or any subset). Thompson sampling posterior $\text{Beta}(\alpha_a, \beta_a)$ where $\alpha_a$ counts "good" occurrences (in-chord/stepwise) and $\beta_a$ counts "bad" (dissonant/leap). The posterior mean $\alpha_a/(\alpha_a+\beta_a)$ is the estimated tonal gravity of each pitch. Chromatic passing tones emerge naturally from exploration: arms with few pulls have high posterior variance, so they are occasionally sampled even if their mean is low.
+
+**RHYTHM**: Arms = duration categories or onset positions (downbeat, offbeat, syncopated). Reward = metric coherence score: 1.0 for downbeat, 0.7 for strong beat, 0.3 for weak beat, 0.0 for offbeat (optional). UCB/Thompson balances metrical stability with rhythmic interest. ε-greedy with $\varepsilon=0.1$ produces ~10% syncopation — a natural groove ratio.
+
+**HARMONY**: Arms = chord functions (I, ii, iii, IV, V, vi, vii°). Context vector $x_t$ includes the current key, previous chord, position in phrase. Reward = functional progression score from music-theoretic tables (V→I = 1.0, IV→I = 0.8, ii→V = 0.9, iii→IV = 0.5, etc.). The contextual bandit learns to choose appropriate chords for each position while exploring rare substitutions.
+
+**STRUCTURE**: Macro-form is imposed by section-dependent reward functions. In section A (verse), reward weights favor stepwise melody and stable harmony (low exploration). In section B (chorus), reward weights favor leaps, wider intervals, and brighter chords (higher exploration). In section C (bridge), reward weights favor rare chords and unusual intervals (max exploration). The form itself is a schedule of bandit hyperparameters.
+
+**TEXTURE**: Per-voice bandits with cross-coupled rewards. Voice 1's reward = its own tonal gravity + λ × consonance with voice 2 (where λ controls vertical coherence). Voice 2's reward = its own tonal gravity + λ × consonance with voice 1. When λ > 0, the two bandits learn to coordinate: voice 2 avoids notes that clash with voice 1's current choice, producing harmonically coherent textures. Higher λ = tighter voicing (chorale), lower λ = independent lines (counterpoint). The coupling parameter λ itself can be scheduled across sections to control texture density.
+
+### UnitMatrix Integration (Voices & Sections)
+
+Each **voice** (row of the UnitMatrix) is an independent bandit with its own arm set and posterior. Each **section** (column) defines a distinct bandit environment: reward function, context distribution, and exploration rate change per section. A **cell** (voice × section intersection) is the sequence of events generated by the voice's bandit during that section.
+
+The bandit rolls out events within a section by sequentially selecting arms (notes/chords/rests) until the section's tick budget is exhausted. The bandit state (posterior) carries over across sections — what the voice learned in section A influences its choices in section B. This gives **learning across the piece**: the bandit accumulates knowledge of "what works" in this piece, becoming more stylistically consistent as the composition progresses.
+
+For multi-section forms (verse/chorus/bridge):
+- Section-dependent reward weights: verse rewards stepwise, chorus rewards leaps, bridge rewards rare intervals
+- Context vectors include section ID, so the same arm is evaluated differently in different sections
+- Exploration rate can be high in the first section (discovering the piece's style) and decay in later sections (consolidating)
+
+### Pitfalls
+
+1. **Cold start**: All arms start with $\text{Beta}(1,1)$ (uniform prior). The first few notes are nearly random until the bandit accumulates data. Mitigation: seed posteriors with prior knowledge (e.g., $\text{Beta}(5,1)$ for tonic, $\text{Beta}(3,1)$ for dominant, $\text{Beta}(1,3)$ for tritone). This encodes tonal gravity as a Bayesian prior.
+
+2. **Exploration-exploitation balance**: Too much exploration ($\varepsilon$ too high, UCB constant too large) → incoherent, chaotic music. Too little → repetitive, boring music. The optimal balance depends on the number of arms and the reward gap. For 12 pitch arms, $\varepsilon=0.1$ or UCB constant $C=0.5$ works well empirically. Thompson sampling is more robust because it automatically adapts exploration to posterior uncertainty.
+
+3. **Reward specification**: The bandit optimizes whatever reward it receives. A poorly designed reward (e.g., only rewarding stepwise motion) produces trivial, scalar melodies. The reward must balance multiple objectives: tonal fit, melodic interest, rhythmic variety, harmonic function. Weighted linear combination $r_t = w_1 r_{\text{tonal}} + w_2 r_{\text{stepwise}} + w_3 r_{\text{variety}} + w_4 r_{\text{metric}}$ with weights tuned per section.
+
+4. **Context dimensionality**: Contextual bandits scale as $\mathcal{O}(d^2)$ per step (LinUCB) or $\mathcal{O}(K \cdot d)$ (linear Thompson). Too many context features cause slow learning. Stick to 3–5 features: section ID, metric position, previous interval, chord root, phrase position.
+
+5. **Stationarity**: The basic MAB assumes stationary reward distributions. But musical preferences change across a piece (verse vs. chorus). Use non-stationary bandits (discounted Thompson sampling, sliding-window UCB) with a discount factor $\gamma \in (0.9, 0.99)$ or window size $W = 20$–50 events.
+
+6. **Multi-voice coupling instability**: When λ (voice coupling) is too high, both voices' bandits chase each other's posterior, causing harmonic oscillation or lock-up. Keep λ < 0.5 for independent voices, λ ≈ 0.3 for chorale texture. Use separate random seeds per voice for decorrelation.
