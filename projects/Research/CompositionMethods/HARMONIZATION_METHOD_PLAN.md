@@ -27,6 +27,10 @@ melody method's phase-1 result, ordered abstract → concrete → absolute.*
   methods auto-fallback to template. `harmonizer_plan()` accepts `"method:<id>"`.
   Composition cron prompt wired (step 5 + REPORT CONTRACT; `jobs.json`). Cron still
   paused on HTTP 402 credits — resumes via the 2026-12-06 job. Commit `c6b990d`.
+- **Follow-on (2026-12-04).** `voice()` wired live + `compose_order` added — see
+  `COMPOSITION_SEQUENCE_PLAN.md`. Four harmonisers now produce four distinct
+  *textures*, and the lead/harmony composition order is method-driven
+  (SATB = lead-first, rest = harmony-first).
 
 ---
 

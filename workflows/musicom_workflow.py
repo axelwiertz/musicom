@@ -553,6 +553,38 @@ def _fill_method_cell(composer, vname, sname, ctx, role, method_id,
     composer.fill_voice_section(vname, sname, unit)
 
 
+def _role_events(ctx, role, method_id, voice_idx, instrument_name):
+    """Generate (not fill) the concrete events for one role in a section.
+
+    Mirrors the fill path exactly — ``_fill_method_cell`` for method-driven
+    cells, ``style_fillers`` for the legacy filler path — but returns the
+    realized ``MusicEvent`` list (pitch>0) instead of writing it into the
+    matrix. This is what lets the lead-first harmonisation path (SATB) hand the
+    lead to the harmoniser *before* the harmony voice is filled.
+    """
+    if method_id is not None:
+        from workflows.cell_engine import CellContext as _CellContext
+        from workflows.method_adapters import ROLE_REGISTER
+        from workflows.method_contract import registry_method
+        from workflows.realize_spine import realize
+        reg = ROLE_REGISTER.get(role, (48, 72))
+        mctx = _CellContext(
+            key=ctx.key, pattern=ctx.pattern, chord_tones=ctx.chord_tones,
+            register=reg, density=ctx.density, root_midi=ctx.root_midi,
+            section_bars=ctx.section_bars, section_len=ctx.section_len,
+            bar_ticks=ctx.bar_ticks, seed=ctx.seed, style=ctx.style,
+            voice_idx=voice_idx, instrument_name=instrument_name,
+            harmony_plan=getattr(ctx, "harmony_plan", None),
+        )
+        method = registry_method(method_id)
+        resolved = method.resolve_role(mctx)
+        raw = method.generate(mctx, resolved)
+        unit = realize(raw, mctx, resolved, grid=120)
+        return [e for e in unit.events if e.pitch > 0]
+    from workflows.style_rhythm import style_fillers
+    return style_fillers(getattr(ctx, "style", "") or "")[role](ctx)
+
+
 def compose(style="pop", method=None, form=None, key="C", bpm=None,
             voices=None, num_bars=32, seed=None, out_dir=None,
             sections=None, loop=False, humanize=True, section_methods=None,
@@ -683,6 +715,17 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
         full_plan = harmonizer_plan(
             harmonizer, key, section_names, bars_per, style=style,
             seed=seed if seed is not None else 0)
+    # --- harmonization voicing + order (COMPOSITION_SEQUENCE_PLAN P0/P1) ----
+    # When a harmoniser is selected, the harmony (pad) voice is voiced by the
+    # harmoniser's voice() (not the static pad filler), and the lead/harmony
+    # generation order follows the harmoniser's compose_order. lead-first (SATB)
+    # composes the lead before the harmony so voice() has a melody to work from.
+    harmonizer_obj = None
+    harm_order = None
+    if harmonizer and not loop and full_plan is not None:
+        from workflows.harmony_method import compose_order_for, voice_harmonizer
+        harmonizer_obj = voice_harmonizer(harmonizer)
+        harm_order = compose_order_for(harmonizer)
     # build per-voice material — role-first cell engine (VOICE_ROLE_WORKFLOW_PLAN.md P0)
     from workflows.cell_engine import CellComposer, CellContext, default_resolve_role
     cell = CellComposer(composer)
@@ -719,17 +762,51 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             harmony_plan=harmony_plan,
         )
         method_id = (section_methods or {}).get(sname)
-        for vi, (vname, inst_name) in enumerate(voices):
-            role = default_resolve_role(vi, inst_name, ctx)
-            if role is None:
-                continue
+
+        def fill_one(vname, role, vi, inst_name):
             if method_id is not None and role != "rhythm":
-                # method drives this section's pitched voices (P2); drums keep
-                # the style grid (methods don't generate percussion).
                 _fill_method_cell(composer, vname, sname, ctx, role, method_id,
                                   vi, inst_name)
             else:
                 cell.fill_cell(vname, sname, ctx, role)
+
+        # voice-index -> role map (0=lead, 1=pad/harmony, 2=bass, 3=arp, 4=rhythm)
+        role_voice = {}
+        for vi, (vname, inst_name) in enumerate(voices):
+            r = default_resolve_role(vi, inst_name, ctx)
+            if r is not None:
+                role_voice.setdefault(r, (vi, vname, inst_name))
+
+        # --- harmoniser voicing + order-aware fill (P0/P1) ---
+        filled = set()
+        if harmonizer_obj is not None and "pad" in role_voice:
+            lead_dicts = None
+            if harm_order == "lead-first" and "lead" in role_voice:
+                vi, vname, inst_name = role_voice["lead"]
+                lead_events = _role_events(ctx, "lead", method_id, vi, inst_name)
+                composer.fill_voice_section(
+                    vname, sname, _unit_from_events(lead_events, section_len))
+                filled.add("lead")
+                lead_dicts = [{"pitch": e.pitch, "volume": e.volume,
+                               "start_tick": e.start_tick, "end_tick": e.end_tick}
+                              for e in lead_events]
+            pvi, pname, pinst = role_voice["pad"]
+            plan = ctx.harmony_plan
+            if plan is None:  # defensive: no per-bar plan -> single-chord fallback
+                from workflows.harmony_plan import HarmonyPlan
+                plan = HarmonyPlan.single(tuple(ctx.chord_tones), root_midi=ctx.root_midi)
+            harm_events = harmonizer_obj.voice(
+                plan, key=key,
+                seed=seed if seed is not None else 0, lead=lead_dicts)
+            composer.fill_voice_section(
+                pname, sname, _unit_from_events(harm_events, section_len))
+            filled.add("pad")
+
+        for vi, (vname, inst_name) in enumerate(voices):
+            role = default_resolve_role(vi, inst_name, ctx)
+            if role is None or role in filled:
+                continue
+            fill_one(vname, role, vi, inst_name)
         bar_offset += section_bars
 
     # --- humanization (style-derived, seeded, zero-drift safe) -------------

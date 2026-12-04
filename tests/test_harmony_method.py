@@ -304,3 +304,57 @@ def test_compose_with_harmonizer_differs_and_validates():
     # the harmonizer changes the harmony (not byte-identical to the default)
     assert hashlib.sha256(default_bytes).digest() != hashlib.sha256(func_bytes).digest()
     assert hashlib.sha256(func_bytes).digest() != hashlib.sha256(abs_bytes).digest()
+
+
+# ---------------------------------------------------------------------------
+# COMPOSITION_SEQUENCE_PLAN — voice() wired live + method-driven order
+# ---------------------------------------------------------------------------
+
+def test_compose_order_for_reflects_lead_first():
+    from workflows.harmony_method import compose_order_for
+    assert compose_order_for("satb") == "lead-first"
+    for name in ("functional", "abstract", "chordarp", "method:002"):
+        assert compose_order_for(name) == "harmony-first"
+
+
+def test_all_four_harmonizers_produce_distinct_outputs():
+    """The 11-23 gap: selecting a harmoniser must change the TEXTURE, not just
+    (sometimes identically) the progression. Four harmonisers -> four distinct
+    MIDI files."""
+    from workflows.musicom_workflow import compose
+
+    hashes = {}
+    for name in ("functional", "abstract", "satb", "chordarp"):
+        with tempfile.TemporaryDirectory() as d:
+            r = compose(style="pop", method="001", seed=7, out_dir=d,
+                        humanize=False, harmonizer=name)
+            data = open(r.midi_path, "rb").read()
+        assert len(data) > 40, f"{name}: empty/corrupt MIDI"
+        hashes[name] = hashlib.sha256(data).digest()
+    # all pairwise distinct — previously satb/chordarp collapsed to functional
+    names = list(hashes)
+    assert len(set(hashes.values())) == 4, \
+        f"harmonisers not distinct: {names}"
+
+
+def test_satb_lead_first_produces_in_key_harmony():
+    """lead-first ordering: the SATB harmoniser emits a melody-derived four-part
+    harmony (not an empty pad), and it stays in-key."""
+    from workflows.musicom_workflow import compose
+    from workflows.harmony_method import SATBHarmonizer
+
+    with tempfile.TemporaryDirectory() as d:
+        r = compose(style="pop", method="001", seed=7, out_dir=d,
+                    humanize=False, harmonizer="satb")
+        assert len(open(r.midi_path, "rb").read()) > 40
+
+    # direct voice() with a lead must return non-empty in-key SATB parts
+    hw = SATBHarmonizer()
+    lead = [{"pitch": 72, "volume": 100, "start_tick": 0, "end_tick": 480},
+            {"pitch": 71, "volume": 100, "start_tick": 960, "end_tick": 1440},
+            {"pitch": 69, "volume": 100, "start_tick": 1920, "end_tick": 2400}]
+    plan = harmonizer_plan("functional", "C", ["A"], [4])
+    evs = hw.voice(plan, key="C", seed=0, lead=lead)
+    assert evs, "SATB harmony must be non-empty given a lead"
+    assert all(e.pitch % 12 in C_MAJOR for e in evs)
+

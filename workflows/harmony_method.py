@@ -45,7 +45,7 @@ __all__ = [
     "FunctionalHarmonizer", "SATBHarmonizer", "ChordArpHarmonizer",
     "AbstractHarmonizer", "HARMONIZERS", "harmonizer_plan",
     "HARMONY_PROFILES", "profile_for_method", "plan_from_method",
-    "select_harmonizer",
+    "select_harmonizer", "compose_order_for", "voice_harmonizer",
 ]
 
 
@@ -150,6 +150,10 @@ class HarmonizationMethod:
     id = "functional"
     source = "template"
     phase_semantics = "progression"
+    # COMPOSITION_SEQUENCE_PLAN.md P1: which element is composed FIRST.
+    # harmony-first = establish the plan, then derive lead/arp/bass on top;
+    # lead-first    = compose the lead, then harmonise under it (melody-derived).
+    compose_order = "harmony-first"
 
     def plan(self, key: str, section_names: Sequence[str],
              bars_per: Sequence[int], style: str = "", seed: int = 0,
@@ -227,8 +231,30 @@ class AbstractHarmonizer(HarmonizationMethod):
         return HarmonyPlan(chords=tuple(chords))
 
     def voice(self, plan, key="C", seed=0, lead=None, ctx=None):
-        # Same sustained pad as functional, but over the walked subsets.
-        return FunctionalHarmonizer().voice(plan, key=key, seed=seed, lead=lead)
+        # Register-spread subset block: the root stays in the bass octave, the
+        # remaining subset tones are voiced an octave+ above the close stack.
+        # Distinct from FunctionalHarmonizer's close triad pad (the whole point
+        # of the abstract harmoniser is a widening voicing over the walked subsets).
+        evs: List[MusicEvent] = []
+        bar_ticks = 1920
+        for b, chord in enumerate(plan.chords):
+            base = b * bar_ticks
+            tones = list(chord.chord_tones())
+            if not tones:
+                continue
+            root = min(tones)
+            evs.append(MusicEvent(root, 60, base, base + bar_ticks))
+            upper: set = set()
+            for t in tones[1:]:
+                t2 = t
+                while t2 < 60:
+                    t2 += 12
+                while t2 > 84:
+                    t2 -= 12
+                upper.add(t2)
+            for t in sorted(upper):
+                evs.append(MusicEvent(t, 56, base, base + bar_ticks))
+        return evs
 
 
 # ---------------------------------------------------------------------------
@@ -241,6 +267,9 @@ class SATBHarmonizer(HarmonizationMethod):
     id = "satb"
     source = "template"
     phase_semantics = "contour"
+    # melody-derived: the lead must be composed BEFORE the harmony, so voice()
+    # has a melody to harmonise under.
+    compose_order = "lead-first"
 
     def plan(self, key, section_names, bars_per, style="", seed=0, phase1=None):
         # SATB derives chords FROM the lead, so without a lead there is no
@@ -301,6 +330,40 @@ HARMONIZERS = {
     "satb": SATBHarmonizer,
     "chordarp": ChordArpHarmonizer,
 }
+
+
+def compose_order_for(name: str) -> str:
+    """Element-composition order for a harmoniser name (COMPOSITION_SEQUENCE_PLAN P1).
+
+    ``lead-first`` = compose the lead then harmonise under it (SATB, melody-derived);
+    ``harmony-first`` = establish the plan then derive lead/arp/bass on top
+    (functional/abstract/chordarp and method-source ``method:<id>``).
+    """
+    if name.startswith("method:"):
+        return "harmony-first"
+    cls = HARMONIZERS.get(name)
+    if cls is None:
+        return "harmony-first"
+    return getattr(cls, "compose_order", "harmony-first")
+
+
+def voice_harmonizer(name: str) -> "HarmonizationMethod":
+    """Resolve a harmoniser name to a HarmonizationMethod *instance* for voicing.
+
+    ``"method:<id>"`` maps to the profile's template harmoniser (the concrete
+    voice-leader for the method-source plan); the four template names map
+    directly to their own class.
+    """
+    if name.startswith("method:"):
+        mid = name.split(":", 1)[1]
+        prof = profile_for_method(mid)
+        if prof is None:
+            raise KeyError(f"no harmonisation profile for method {mid!r}")
+        return HARMONIZERS[prof.harmonizer]()
+    cls = HARMONIZERS.get(name)
+    if cls is None:
+        raise ValueError(f"unknown harmonizer {name!r}; use {sorted(HARMONIZERS)}")
+    return cls()
 
 
 def harmonizer_plan(name: str, key: str, section_names: Sequence[str],
