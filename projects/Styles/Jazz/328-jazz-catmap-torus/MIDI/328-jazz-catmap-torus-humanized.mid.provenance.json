@@ -1,0 +1,25 @@
+{
+  "artifact": "328-jazz-catmap-torus-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 328 (phase=2 rules, humanized layer, method 141 ACMTPC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 140,
+    "bars": 24,
+    "seed": 2026120523,
+    "phase": 2,
+    "humanize": true,
+    "humanize_seed": 13082,
+    "key": "D major (ionian)",
+    "form": "aba",
+    "style": "jazz",
+    "harmoniser": "chordarp",
+    "compose_order": "harmony-first",
+    "method": "141 ACMTPC"
+  },
+  "notes": "Phase-2 8th-grid-snapped, chordarp-harmonized jazz texture. Cat map permutes the pitch-class bag conservatively.",
+  "sha256": "3c8c0e0cfa950e56de2d8519bcdf720a57135bc8b912dd67706f87b640a3dfb8",
+  "bytes": 5117,
+  "created_utc": "2026-12-05T23:06:56.089124+00:00",
+  "provenance_version": "1.0"
+}

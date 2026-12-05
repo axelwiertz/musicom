@@ -1,0 +1,22 @@
+{
+  "artifact": "328-jazz-catmap-torus-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 328 (phase=1 raw content, method 141 ACMTPC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 140,
+    "bars": 24,
+    "seed": 2026120523,
+    "phase": 1,
+    "quantized": false,
+    "key": "D major (ionian)",
+    "form": "aba [8, 8, 8]",
+    "style": "jazz",
+    "method": "141 ACMTPC (Arnold cat map)"
+  },
+  "notes": "Raw Arnold Cat Map torus permutation (Anosov automorphism) -> single trumpet lead, off-grid chromatic traversal. Cat map Gamma(x,y)=(x+y, x+2y) mod (4,3), Lyapunov ln((3+sqrt5)/2)~0.9624.",
+  "sha256": "9e6ac948dcc1df85769da368bdadb40cba5a0dbcf55e4d55f43acaa83e344faa",
+  "bytes": 537,
+  "created_utc": "2026-12-05T23:06:55.970459+00:00",
+  "provenance_version": "1.0"
+}
