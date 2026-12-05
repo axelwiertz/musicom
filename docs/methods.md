@@ -162,7 +162,8 @@ Classification of active Musicom composition methods categorized by their primar
 || **152** | concrete | Wythoff Nim Beatty Sequence Composition (WNBSC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Golden-ratio anchored: HOME = lower-Wythoff $\mathcal{B}_\varphi$ sequence; TENSE = upper-Wythoff $\mathcal{B}_{\varphi^2}$ density; TURN = cold-position dyad $(a_k,b_k)$; LIFT = Beatty-slope dial $r$) | Grid-Locked (onset indices quantize to tick grid; pitch indices to scale degrees) | Macro / Beatty Pair (full pair is the complementary infinite word; section = prefix window) | $\mathcal{O}(N)$ (eval $\lfloor n r\rfloor$ once per event; linear in prefix length) | Composes from complementary Beatty sequences (Rayleigh 1894 theorem): $\mathcal{B}_r = \{\lfloor n r\rfloor\}$ for irrational $r>1$, $\mathcal{B}_s = \{\lfloor n s\rfloor\}$ for $s=r/(r-1)$ so $1/r+1/s=1$ partitions $\mathbb{N}$ exactly. The $\varphi/\varphi^2$ pair yields Wythoff's game cold positions $(a_k=\lfloor k\varphi\rfloor,\ b_k=\lfloor k\varphi^2\rfloor=a_k+k)$. Timing axis: sequence order $n$ → event onset index; pitch axis: $a_k, b_k \bmod 12$ → pitch class; macro-form = per-section Beatty slope schedule; complement invariance = dual voice pairs guaranteed disjoint; Sturmian binary gaps (always $\lfloor r\rfloor/\lceil r\rceil$). Feeds `generators/beatty_sequence.py`. |
 || **153** | concrete | Fibonacci-Golden Section Composition (FGSC) | **Rules-Based** | Structure, Pitch, Rhythm, Texture | Moderate (Proportion-guided: HOME = φ-anchor/tonic seed; TENSE = Fibonacci interval accumulation; TURN = GS section return/climax; LIFT = Lucas sequence dial) | Grid-Locked / Continuous (Fibonacci durations quantize to tick grid; GS proportions work in continuous time) | Macro/Form (Fibonacci section lengths; GS climax placement at D/φ) | $\mathcal{O}(N)$ (Fibonacci recurrence + Schillinger pitch mapping; linear in N events) | Generates macro-form, pitch intervals, durations, and attack densities from the Fibonacci recurrence $F_n = F_{n-1}+F_{n-2}$ and golden ratio φ = (1+√5)/2. Climax at GS point ~61.8% of total duration; section lengths = Fibonacci/Lucas numbers; pitch = Schillinger alternating Fibonacci-semitone mapping; rhythm = Fibonacci-duration notes and attack-count bars; texture density = Fibonacci-numbered active voices. Bartók–Debussy–Stockhausen–Schillinger tradition. Feeds `generators/fibonacci_golden.py`. |
 | **154** | concrete | Schrödinger Equation Wavefunction Composition (SEWC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Energy/Probability-guided: HOME = ground state $n=1$ isotropic spherical 1s orbital; LIFT = excitation to higher $n$ (larger Bohr radius, wider pitch spread); TENSE = high-l orbital superposition with peaked angular probability (dumbbell/clover nodal structure); TURN = quantum jump decay to lower $n$ with photon emission / $\Delta l = \pm 1$ selection-rule transition) | Grid-Locked / Continuous ($r$ quantizes to tick grid; continuous $(\theta,\phi)$ sweep) | Macro / Quantum Schedule ($(n,l,m)$ state sequence; evolution period $T_{ij}=h/\Delta E_{ij}$) | $\mathcal{O}(N \cdot G)$ (N events × G grid points for $|\psi|^2$ evaluation; precomputable basis) | Generates pitch, rhythm, harmony, structure, and texture from solutions of the time-independent Schrödinger equation for a central potential. Radial probability $r^2|R_{nl}(r)|^2$ drives pitch contour/register; angular probability $|Y_{lm}(\theta,\phi)|^2$ determines harmony and spatial texture; energy eigenvalues $E_n=-13.6/n^2$ eV set tempo via $\tau \propto \Delta E^{-1}$; quantum-number schedule $(n,l,m)$ across sections defines macro-form with selection-rule transitions ($\Delta l=\pm 1$, $\Delta m=0,\pm1$) as harmonic grammar. Feeds `generators/schrodinger_wavefunction.py`. |
-| **155** | concrete | Multi-Armed Bandit Composition (MABC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Posterior-guided: HOME = Beta($\alpha$,$\beta$) with high-mean arm; LIFT = exploration burst/high posterior variance; TENSE = low-mean arm pull (exploration); TURN = arm-switch event) | Grid-Locked / Continuous (tick-quantized events; arm pulls at each event slot) | Meso / Full-History Posterior (Beta posterior aggregates all previous pulls of each arm) | $\mathcal{O}(K \cdot d^2)$ per pull (LinUCB), $\mathcal{O}(K)$ per pull (Thompson), $\mathcal{O}(K)$ per pull (UCB1) | Generates per-voice event sequences by sequentially selecting arms (pitches, durations, chords) via Bayesian Thompson sampling or frequentist UCB. Each arm = a musical choice; reward = tonal/metric/harmonic quality; exploration-exploitation balance = principled creativity. Per-section reward schedules = macro-form; per-voice independent posteriors + cross-voice coupling rewards = voice-leading and texture. Feeds `generators/multi_armed_bandit.py`. |
+|| **155** | concrete | Multi-Armed Bandit Composition (MABC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Posterior-guided: HOME = Beta($\alpha$,$\beta$) with high-mean arm; LIFT = exploration burst/high posterior variance; TENSE = low-mean arm pull (exploration); TURN = arm-switch event) | Grid-Locked / Continuous (tick-quantized events; arm pulls at each event slot) | Meso / Full-History Posterior (Beta posterior aggregates all previous pulls of each arm) | $\mathcal{O}(K \cdot d^2)$ per pull (LinUCB), $\mathcal{O}(K)$ per pull (Thompson), $\mathcal{O}(K)$ per pull (UCB1) | Generates per-voice event sequences by sequentially selecting arms (pitches, durations, chords) via Bayesian Thompson sampling or frequentist UCB. Each arm = a musical choice; reward = tonal/metric/harmonic quality; exploration-exploitation balance = principled creativity. Per-section reward schedules = macro-form; per-voice independent posteriors + cross-voice coupling rewards = voice-leading and texture. Feeds `generators/multi_armed_bandit.py`. |
+|| **156** | concrete | Extreme Value Theory Composition (EVTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (GEV-return-level-guided: HOME = low-return-period baseline; LIFT = Fréchet heavy-tail explosive climax; TENSE = high return-level / GPD threshold exceedance; TURN = block-maxima return to baseline) | Grid-Locked / Continuous (block maxima over tick-quantized slots; continuous POT exceedances) | Meso / Block-Maxima Window | $\mathcal{O}(N)$ per block, $\mathcal{O}(B \cdot N)$ total | Applies Fisher–Tippett–Gnedenko and Pickands–Balkema–de Haan extreme value theorems to generate musical climaxes. GEV shape parameter $\xi$ (Gumbel/Fréchet/Weibull) selects climax character; return-level plot = form diagram; POT Poisson process places accent events; extremal dependence $\chi_{vw}$ couples voice climaxes. Feeds `generators/extreme_value_theory.py`. |
 
 # Maximum Entropy Composition (MaxEnt-C) (Method 097)
 
@@ -379,6 +380,7 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 || **SP-152** | Triode Vacuum Tube Preamplifier Modeling (TVTPM) | **Post-Processing / DSP** | Analog Tube Saturation / Harmonic Enrichment & Dynamic Compression | Models a Class-A common-cathode triode gain stage via the Koren five-parameter equations ($\mu$, $K_p$, $K_{g1}$, $K_{vb}$, $E_x$) solved with Newton-Raphson in the plate-load algebraic loop. Grid conduction, Miller capacitance, cathode bypass, coupling-cap DC block, and power-supply sag give frequency-dependent saturation with dominant 2nd harmonic (4:1 even/odd ratio at moderate drive). Pre-configured tube types (12AX7/12AU7/12AT7/ECC88/6DJ8) per voice; per-section drive, VBB, bias, and sag. $O(N)$ per sample (3-5 NR iterations), requires 2x oversampling. The dedicated tube-circuit sibling of SP-051 (WDF general framework) and the nonlinear overdrive counterpart of SP-029 (subtractive filter saturation). Candidate: `sound/effects/tube_preamp.py`. |
 || **SP-153** | Dynamic Sidechain Compression Ducking (DSCD) | **Post-Processing / DSP** | Sidechain Dynamics / Ducking & Pumping Audio Effect | Feed-forward compressor with dedicated sidechain trigger input: the level envelope of one signal (e.g. kick drum) controls gain reduction on another (e.g. bass). Five-stage DSP pipeline (rectification, log-domain envelope follower, soft-knee gain computer, lookahead delay, VCA multiply) produces the classic rhythmic ducking and pumping effect at $O(1)$ per sample. Per-voice parameters, per-section automation, sidechain routing matrix for any trigger->target voice pair. Sits between per-row sources (SP-001/SP-029/SP-141) and loudness/dither chain (SP-126/SP-122). Candidate: `sound/effects/sidechain_compressor.py`. |
 || **SP-154** | Multi-Tap Cross-Feedback Delay Synthesis (MTCD) | **Post-Processing / DSP** | Multi-Tap Rhythmic Echo / Ping-Pong / Spatialized Delay | Reads N independent taps from a shared delay buffer with per-tap gain, pan, filter, feedback, and cross-feedback routing (L→R ping-pong). Six modes: feed-forward multi-tap, feedback multi-tap, ping-pong cross-feedback, filtered multi-tap, tempo-synced pattern delay, and allpass-diffused smear. $O(N)$ per sample for N taps. Sits after per-row sources and before reverb/loudness in the render chain. Candidate: `sound/effects/multitap_delay.py`. |
+| **SP-155** | De-Esser / Frequency-Selective Sibilance Suppression (DEES) | **Post-Processing / DSP** | Sibilance Reduction / Vocal Clarity | Frequency-selective dynamics processor using wideband sidechain (bandpass + envelope follower + compressor) or split-band (Linkwitz-Riley crossover + high-band compression) architectures to reduce sibilant energy in the 2–12 kHz range. Spectral skew detection distinguishes sibilance from bright timbre. $O(1)$ per sample, sample-count preserving. Candidate: `sound/effects/deesser.py`. |
 |
 |
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
@@ -34241,3 +34243,237 @@ For multi-section forms (verse/chorus/bridge):
 5. **Stationarity**: The basic MAB assumes stationary reward distributions. But musical preferences change across a piece (verse vs. chorus). Use non-stationary bandits (discounted Thompson sampling, sliding-window UCB) with a discount factor $\gamma \in (0.9, 0.99)$ or window size $W = 20$–50 events.
 
 6. **Multi-voice coupling instability**: When λ (voice coupling) is too high, both voices' bandits chase each other's posterior, causing harmonic oscillation or lock-up. Keep λ < 0.5 for independent voices, λ ≈ 0.3 for chorale texture. Use separate random seeds per voice for decorrelation.
+# Extreme Value Theory Composition (EVTC) (Method 156)
+
+### Source
+Fisher, R. A. & Tippett, L. H. C. (1928). "Limiting forms of the frequency distribution of the largest or smallest member of a sample." *Mathematical Proceedings of the Cambridge Philosophical Society* 24(2), 180–190. — Gumbel, E. J. (1958). *Statistics of Extremes*. Columbia University Press. — Pickands, J. (1975). "Statistical inference using extreme order statistics." *Annals of Statistics* 3(1), 119–131. — Balkema, A. A. & de Haan, L. (1974). "Residual life time at great age." *Annals of Probability* 2(5), 792–804. — Kahneman, D. et al. (1993). "When more pain is preferred to less: Adding a better end." *Psychological Science* 4(6), 401–405 (peak-end rule). — Coles, S. (2001). *An Introduction to Statistical Modeling of Extreme Values*. Springer.
+
+### Layer
+**concrete** — generates concrete musical events (pitch extremes, climax velocities, maximal rhythmic densities, harmonic tension peaks) that fill UnitMatrix cells. The block-maxima and peaks-over-threshold frameworks produce specific pitch, duration, and velocity values for each cell, ready for validation and MIDI export. Feeds `generators/` directly.
+
+### Paradigm
+**Stochastic** — EVT is fundamentally a branch of probability theory dealing with the statistical behavior of extremes. The GEV distribution (Gumbel/Fréchet/Weibull families), point-process representations of threshold exceedances, and return-level estimation are all probabilistic. Sampling from these distributions is inherently stochastic, with no deterministic rewrite rules, no nature-inspired dynamics, and no learned neural parameters.
+
+### Description
+**Extreme Value Theory Composition (EVTC)** applies the Fisher–Tippett–Gnedenko theorem and the Pickands–Balkema–de Haan theorem — the twin pillars of extreme value theory — to the systematic generation of musical climaxes, rare events, and dramatic contrasts. The core insight is that musical climaxes (the highest note, the loudest passage, the most dissonant chord, the densest texture) are **extreme events in a time series** and obey rigorous limiting distributions, independent of the underlying generative process.
+
+EVTC operates in two complementary modes:
+
+**Mode 1 — Block Maxima (GEV):** Divide the piece into $m$ blocks (bars, sections, or phrases). In each block $i$, record the maximum of $n_i$ observations (pitch, velocity, dissonance, density). The Fisher–Tippett–Gnedenko theorem states that as $n_i \to \infty$, the distribution of block maxima converges to the Generalized Extreme Value (GEV) distribution:
+
+$$G(z) = \exp\left\{-\left[1 + \xi\left(\frac{z - \mu}{\sigma}\right)\right]^{-1/\xi}\right\}$$
+
+defined on $\{z: 1 + \xi(z-\mu)/\sigma > 0\}$, where:
+- $\mu \in \mathbb{R}$ is the **location parameter** (the "typical" extreme value — e.g., the expected climax pitch)
+- $\sigma > 0$ is the **scale parameter** (the variability of climax intensity — larger $\sigma$ = more dramatic contrast between sections)
+- $\xi \in \mathbb{R}$ is the **shape parameter** — the most musically significant dial:
+
+  | $\xi$ | EV Family | Tail Behavior | Musical Character | Example Genre |
+  |---|---|---|---|---|
+  | $\xi = 0$ | **Gumbel** (Type I) | Exponential tail | Smooth, predictable climaxes, gradual build-and-release | Classical sonata, pop ballad |
+  | $\xi > 0$ | **Fréchet** (Type II) | Heavy polynomial tail | Sudden, explosive climaxes, long periods of calm punctuated by violent outbursts | Heavy metal, EDM drop, avant-garde |
+  | $\xi < 0$ | **Weibull** (Type III) | Finite upper bound | Soft, bounded climaxes, capped intensity, gentle terraced dynamics | Minimalism, ambient, meditation music |
+
+The shape parameter $\xi$ thus becomes the primary creative control for **macro-form tension profile**.
+
+**Return level**: The $T$-block return level $z_T$ (the extreme value exceeded once every $T$ blocks on average) is:
+
+$$z_T = \mu - \frac{\sigma}{\xi}\left[1 - \left(-\log(1 - 1/T)\right)^{-\xi}\right] \quad (\xi \neq 0)$$
+$$z_T = \mu - \sigma\log\left(-\log(1 - 1/T)\right) \quad (\xi = 0)$$
+
+The return-level plot ($z_T$ vs $T$) directly gives the **climax schedule**: a $T=4$ climax every 4 bars (verse climax), $T=16$ every 16 bars (chorus climax), $T=64$ the global climax. The return period is the **recurrence interval** — a provable, mathematically-grounded alternative to ad-hoc climax placement.
+
+**Mode 2 — Peaks Over Threshold (POT/GPD):** Instead of block maxima, fix a high threshold $u$ (e.g., MIDI velocity > 100, pitch > 84, dissonance > 0.7) and model all exceedances $y = x - u > 0$ as a Generalized Pareto Distribution (GPD):
+
+$$H(y) = 1 - \left(1 + \frac{\tilde{\xi} y}{\tilde{\sigma}}\right)^{-1/\tilde{\xi}}$$
+
+The GPD shape $\tilde{\xi}$ equals the GEV shape $\xi$, so the climax character is consistent across both modes. The threshold exceedances form a **Poisson process** in time with rate $\lambda$ (the mean number of climax events per section), so:
+
+- $\lambda$ = expected number of climax events per section
+- $1/\lambda$ = mean inter-climax gap (the "rest" between dramatic peaks)
+- The Poisson property guarantees that climax timings are **memoryless** — each section's climax is independent of the previous one, giving natural variation
+
+**Why EVTC is not just "pick a climax":** The key novelty is that EVT provides rigorous limiting distributions that are **universal** — they hold for any underlying process (Markov, Brownian, deterministic, or learned). The composer does not need to specify how non-extreme events are generated; EVT only governs the extremes. The non-extreme material (the "body" of the distribution) can come from any other method (002 Markov, 048 RBMPD, 053 LFC, etc.), while EVT places and sizes the climaxes.
+
+### Musical Elements Framework
+
+**PITCH**: The GEV distribution governs the highest (or lowest) pitch in each block. Location $\mu$ = the "typical" climax pitch (e.g., C5 = MIDI 72); scale $\sigma$ = how much the climax register varies between sections; shape $\xi$ = whether the climax is a smooth arch (Gumbel), an explosive leap (Fréchet), or a bounded cap (Weibull). For multi-voice composition, each voice gets its own GEV parameters, and the **joint extremal dependence** $\chi = \lim_{p\to1} P(F_v(x) > p \mid F_w(x) > p)$ measures how often voices climax together (chorus tutti, $\chi \approx 1$) vs independently (pointillistic counterpoint, $\chi \approx 0$). The extremal coefficient $\theta = \lim_{p\to1} P(\max(F_v, F_w) \leq p) / (1-p)$ quantifies the effective number of independent voices at extremes.
+
+**RHYTHM**: The block-maximum of inter-onset interval (IOI) or onset density. The GEV governs the **maximum speed** (shortest IOI = fastest passage) and **maximum density** (most notes per beat) in each block. The GPD threshold exceedance model governs **rhythmic outliers** — sudden bursts of extreme density (drum fills, sixteenth-note runs) that occur as Poisson events. The extremal index $\theta_r$ (0 < $\theta_r \leq 1$) quantifies rhythmic clustering: $\theta_r \approx 1$ = isolated climaxes (pop), $\theta_r < 1$ = clustered climaxes (drum solos, cadenzas). The return level $z_T$ for onset density tells the composer "once every $T$ bars, you can expect a density of $z_T$ events per beat."
+
+**HARMONY**: The GEV models the **maximum dissonance** (as measured by interval-class vector sum, spectral roughness, or consonance score) per block. Location $\mu$ = typical climax dissonance; shape $\xi$ = whether the harmonic tension builds gradually (Gumbel), explodes suddenly (Fréchet), or hits a ceiling (Weibull). The extremal dependence between harmonic and pitch extremes captures **harmonic-melodic coupling**: $\chi_{hm} \approx 1$ means the most dissonant chord coincides with the highest note (romantic climax), $\chi_{hm} \approx 0$ means they decouple (neoclassical or minimalist treatment). The GPD threshold for chord complexity (number of distinct pitch classes per chord) governs the maximum harmonic density per section.
+
+**STRUCTURE**: EVT provides a **provable macro-form architecture**:
+- **Block maxima schedule**: The piece is divided into $m$ blocks (bars, phrases, sections). Each block $i$ has GEV parameters $(\mu_i, \sigma_i, \xi_i)$. The macro-form is a trajectory in $(\mu, \sigma, \xi, m)$ space:
+  - **Intro** ($\mu$ low, $\sigma$ small): low climax ceiling, little variation
+  - **Development** ($\mu$ rising, $\sigma$ growing): climaxes climb higher and vary more
+  - **Global climax** ($\mu$ max, $\xi$ Fréchet if explosive, Gumbel if gradual): the $T$-block return level for the whole piece
+  - **Resolution** ($\mu$ falling, $\xi$ Weibull or Gumbel): capped or smooth descent
+- **Return-level form**: The return-period $T$ for each structural event defines the form: $T=2$ (every-other-bar micro-climax = two-bar phrase grouping), $T=4$ (4-bar hypermeter climax), $T=16$ (section climax), $T=\text{total bars}$ (global climax). The **return-level plot** IS the form diagram.
+- **Extremal index $\theta$** as form dial: $\theta \approx 1$ = classical sonata (isolated, well-spaced climaxes), $\theta < 1$ = romantic/expressionist (clustered, overlapping climaxes)
+
+**TEXTURE**: The GEV models the **maximum number of simultaneously active voices** per block (textural density). Location $\mu$ = typical maximum voicing count; shape $\xi$ = texture character. The extremal dependence $\chi$ between voice activity extremes measures **textural coupling**: $\chi \approx 1$ = tutti (all voices peak together), $\chi \approx 0$ = hocket/antiphonal (voices alternate climaxes). The GPD threshold for active-voice count governs extreme textural events (sudden tutti entries, abrupt silences). The Poisson rate $\lambda$ of threshold exceedances gives the **texture event density** — how often extreme textures occur per section.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices**: Each voice $v$ has its own GEV parameter set $(\mu_v, \sigma_v, \xi_v)$ for pitch extremes and a GPD parameter set $(\tilde{\sigma}_v, \xi_v)$ plus threshold $u_v$ for velocity/texture extremes. Voice coupling is modeled via the extremal dependence matrix $\chi_{vw}$ (pairwise probability that voices $v$ and $w$ climax together). This matrix encodes:
+- **$\chi_{vw} \approx 1$**: Voices move in synchronized climaxes (homophony, tutti)
+- **$\chi_{vw} \approx 0$**: Voices alternate climaxes (hocket, antiphonal, fugal entries)
+- **$0 < \chi_{vw} < 1$**: Partial coupling (semi-independent voices)
+
+The extremal coefficient $\theta_{\text{all}}$ for all voices jointly gives the **effective texture size at climax**: $\theta_{\text{all}} = 1$ means all voices climax simultaneously (maximal tutti impact), $\theta_{\text{all}} = V$ means voices never climax together (maximal independence).
+
+**Sections**: Each section $s$ defines its own GEV return-level schedule. The section's climax position (as a fraction of the section length) is itself modeled as a random variable from a Beta distribution: $\text{climaxPos} \sim \text{Beta}(\alpha, \beta)$, where:
+- $\alpha > \beta$: climax early in the section (inverted arch)
+- $\alpha = \beta$: climax at the middle (arch form)
+- $\alpha < \beta$: climax near the end (standard tension-build)
+
+The return period $T_s$ for the section's global climax sets the section's role: $T_s = \text{total bars}$ for the main climax section, $T_s = \text{total bars}/2$ for a secondary climax (pre-chorus), $T_s = \text{total bars}/4$ for a tertiary climax (verse hook).
+
+**Cell filling**: For each cell (voice $v$, section $s$):
+1. **Sample the block maximum**: Draw $z_{\max}$ from $\text{GEV}(\mu_v, \sigma_v, \xi_v)$ for pitch (or velocity, or density). This sets the climax value for that voice in that section.
+2. **Sample the climax position**: Draw $p_{\text{climax}}$ from $\text{Beta}(\alpha_s, \beta_s)$ to determine where in the section the climax occurs.
+3. **Generate non-extreme events**: Use any standard method (002 Markov, 048 RBMPD, 053 LFC, or simple random walk) to generate the "body" events, conditioned on the climax position and value. The body events are constrained to stay below the GEV quantile $q = 0.9$ (or below threshold $u$ in POT mode).
+4. **Apply threshold exceedances (POT mode)**: Independently sample Poisson-distributed threshold-exceedance events with rate $\lambda_s$ and GPD-distributed magnitudes. These add extra climax spikes (secondary accents, ornamental peaks) on top of the block maximum.
+5. **Verify extremal dependence**: For multi-voice cells, ensure the sampled extremes satisfy the $\chi_{vw}$ matrix (rejection-sample if the joint climax pattern violates the target dependence). This guarantees the desired texture at climax points.
+6. **Output**: Map to $MusicEvent$ objects (pitch, onset tick, duration, velocity) filling the cell.
+
+### Pitfalls
+
+1. **Block size selection**: The GEV approximation improves with larger block sizes $n_i$, but music sections vary in length. Short blocks (1–2 bars) may not have enough "observations" for the asymptotic GEV to be accurate. Solution: use the GPD (POT) mode for short blocks, which requires only that exceedances of threshold $u$ follow the GPD — a milder asymptotic requirement.
+
+2. **Threshold selection (POT mode)**: The GPD approximation holds only for sufficiently high thresholds $u$. Too low a threshold introduces bias (non-extreme events pollute the tail model); too high a threshold increases variance (too few exceedances). The mean residual life plot ($\bar{y}$ vs $u$) and threshold stability plots (estimated $\tilde{\sigma}_u$ and $\xi$ vs $u$) guide selection — standard EVT diagnostic tools that must be computed per voice/section.
+
+3. **Non-stationarity**: Music is inherently non-stationary — the GEV parameters change across sections. EVTC handles this via per-section parameter sets, but abrupt parameter changes can create discontinuities at section seams. Solution: smooth the parameter trajectory $(\mu_s, \sigma_s, \xi_s)$ across sections with a moving average or spline, or use the time-varying GEV (dynamical EVT) where parameters are linear/logistic functions of time.
+
+4. **Extremal dependence estimation**: The $\chi_{vw}$ matrix requires multi-voice data. With few sections, the pairwise extremal dependence estimate is noisy. Solution: use the extremal dependence measure $\bar{\chi}$ (Coles 2001) which is more stable for small samples, or impose a structural prior (e.g., voices in the same register have higher $\chi$).
+
+5. **Return-level over-interpretation**: The return level $z_T$ is the expected extreme once every $T$ blocks, not a guaranteed event. A section scheduled for a $T=16$ climax may not actually contain the global climax. Solution: use the **design return level** with confidence intervals (profile likelihood), or run multiple EVT samples and pick the one whose return-level plot best matches the target form.
+
+6. **Computational cost of rejection sampling**: The extremal dependence constraint (step 5) may require many rejections for large voice counts with $\chi_{vw}$ near 0 or 1. Solution: use **conditional extremes model** (Heffernan & Tawn 2004) which directly simulates voice $v$'s extreme conditioned on voice $w$'s extreme, eliminating rejection sampling.
+
+7. **Peak-end rule conflict**: The psychological peak-end rule (Kahneman 1993) states that people judge an experience by its peak and its end, not by the total. EVTC's block-maxima approach focuses on peaks but does not inherently emphasize the ending. Solution: force the final section's GEV location $\mu_{\text{final}}$ to match the global climax or add a deliberate end-event using the end parameter of the peak-end rule explicitly — set the last block's maximum to be the second-highest overall if the global climax is earlier.
+# Sound Production Method SP-155 — De-Esser / Frequency-Selective Sibilance Suppression (DEES)
+
+### Source
+
+- Zölzer, U. (2011). *DAFX: Digital Audio Effects*, 2nd ed. John Wiley & Sons, Ch. 9 "Dynamic Range Control." — Section 9.5: Frequency-selective dynamics and de-essing.
+- Bohn, D. A. (1980). "dbx 902 De-Esser Service Manual." dbx Professional Products. Split-band architecture with fixed 5 kHz Linkwitz-Riley crossover.
+- Orban Associates (1977). "Orban 516EC Dynamic Sibilance Controller." — Original dedicated de-esser using wideband compressor with sidechain bandpass.
+- Giannoulis, P., & Reiss, J. D. (2016). "Digital De-Essing: A Survey of Techniques." *AES Convention 140*, Paris. — Survey of wideband, split-band, and spectral de-essing algorithms.
+- Reiss, J. D., & McPherson, A. (2014). "Digital Audio Effects." *Oxford University Press.* — Chapter on dynamic range control including frequency-selective dynamics.
+- FabFilter (2014). "Pro-DS De-Esser White Paper." — Wideband + split-band dual-mode digital de-esser with spectral skew detection and lookahead.
+
+### Layer
+
+**absolute** — sound production (Post-Processing / DSP). Per LAYER_ARCHITECTURE.md every SP method is absolute (symbolic MIDI → rendered WAV/OGG). DEES consumes rendered per-voice or per-bus audio buffers and emits stereo audio of identical length; it holds no timing authority, emits no events, and decides nothing about composition. Runs after per-row sources and dynamics processing, before dither and loudness normalization.
+
+### Description
+
+**De-Esser / Frequency-Selective Sibilance Suppression (DEES)** reduces or eliminates excessive sibilance (harsh "s", "sh", "ch", "z", "j" sounds) in vocal and instrument recordings by applying frequency-selective dynamic range compression in the 2–12 kHz range. Two canonical architectures:
+
+1. **Wideband (sidechain) mode**: A bandpass filter isolates the sibilant frequency range. An envelope follower tracks this sidechain. When sidechain energy exceeds threshold, a full-band compressor applies gain reduction — ducking the entire signal only when sibilance is present. Preserves broadband tonality but can cause spectral pumping (audible level changes on non-sibilant content).
+
+2. **Split-band (multiband) mode**: A Linkwitz-Riley crossover (2nd-order LR4 at ~5–8 kHz) splits the signal into low and high bands. The high band alone passes through a dedicated compressor (envelope follower + gain computer). The low band passes untouched. Bands are recombined (sum) with latency-compensated alignment. More transparent — only the sibilant-frequency band is compressed, leaving lower frequencies untouched.
+
+Modern de-essers (FabFilter Pro-DS, iZotope RX/Velvet) combine both approaches or add spectral skew detection — measuring the ratio of high-frequency to total energy to distinguish sibilance from intentional brightness (e.g., a "sh" has a higher HF/total ratio than a sustained bright vowel at the same absolute level).
+
+DEES is the frequency-selective counterpart to SP-008 (broadband DRC), the dynamic-filter sibling of SP-115 (Auto-Wah / envelope-triggered filter boost), and the precision processor before SP-126 (loudness normalization) and SP-122 (dither).
+
+### Technical Mechanics
+
+#### Wideband (sidechain) de-esser
+
+**Sidechain filter**: 2nd-order bandpass (biquad) centered at $f_c$ (typically 4–8 kHz) with moderate Q (1.0–2.0):
+
+$$H_{\text{sc}}(z) = 2\\textnd-order biquad BPF: fc, Q$$
+
+$$e[n] = |h_{\text{sc}} * x[n]|$$  (sidechain envelope after rectification)
+
+**Envelope follower** (one-pole smoothing):
+
+$$e_{\text{env}}[n] = \\alpha \\cdot |x_{\text{sc}}[n]| + (1-\\alpha) \\cdot e_{\text{env}}[n-1]$$
+
+$$\\alpha = 1 - \\exp(-1 / (f_s \\cdot \\tau_{\text{attack}}))$$  (for attack), $$\\alpha = 1 - \\exp(-1 / (f_s \\cdot \\tau_{\text{release}}))$$ (for release). Attack time $\\tau_a \\approx 0.1$–1 ms (fast for sibilant onsets), release $\\tau_r \\approx 10$–100 ms.
+
+**Gain computer** (log-domain, soft knee):
+
+$$G_{\text{dB}}[n] = \\begin{cases} 0 & e_{\text{env, dB}} < T - K/2 \\\\ -\\frac{R}{2}\\left(\\frac{e_{\text{env, dB}} - T + K/2}{K}\\right)^2 & |e_{\text{env, dB}} - T| \\leq K/2 \\\\ -R \\cdot (e_{\text{env, dB}} - T) & e_{\text{env, dB}} > T + K/2 \\end{cases}$$
+
+$T$ = threshold (dB), $R$ = ratio (dB gain reduction per dB over), $K$ = knee width (dB).
+
+**VCA multiply**:
+
+$$y[n] = x[n - D] \\cdot 10^{G_{\text{dB}}[n]/20}$$
+
+$D$ = lookahead delay (samples, typically 0.5–2 ms) to catch sibilant onset before the transient.
+
+#### Split-band de-esser
+
+**Crossover**: 2nd-order Linkwitz-Riley at $f_x$ (default 5–8 kHz):
+
+$$H_{\text{LP}}(z), H_{\text{HP}}(z)$$ — cascaded Butterworth 2nd-order so slopes sum to 0 dB at all frequencies ($|H_{\text{LP}} + H_{\text{HP}}| = 1$).
+
+$$x_{\text{low}}[n] = h_{\text{LP}} * x[n], \\quad x_{\text{high}}[n] = h_{\text{HP}} * x[n]$$
+
+**Compress high band only**:
+
+$$e_{\text{high}}[n] = \\alpha \\cdot |x_{\text{high}}[n]| + (1-\\alpha) \\cdot e_{\text{high}}[n-1]$$
+
+$$G_{\text{high,dB}}[n] = \\text{gain_computer}(e_{\text{high}}[n], T, R, K)$$
+
+$$y_{\text{high}}[n] = x_{\text{high}}[n - D] \\cdot 10^{G_{\text{high,dB}}[n]/20}$$
+
+**Recombine**:
+
+$$y[n] = x_{\text{low}}[n - D] + y_{\text{high}}[n]$$
+
+Latency-matched: both crossover filters introduce the same group delay, plus the lookahead delay $D$ on the low-pass band.
+
+#### Spectral skew detection (advanced)
+
+Measure ratio of high-band energy to total energy:
+
+$$\\rho[n] = \\frac{e_{\text{high, rms}}[n]}{e_{\text{total, rms}}[n]}$$
+
+Sibilance detection = $\\rho[n] > \\rho_{\\text{thresh}}$ AND $e_{\text{total}}[n] > T_{\text{total}}$. Prevents over-compression of loud bright vowels (which have high total level but lower skew ratio than true sibilants). The skew threshold $\\rho_{\\text{thresh}} \\approx 0.35$–$0.50$ is voice-dependent.
+
+#### Multi-band de-esser (advanced)
+
+Narrow bandpass filters (3–5 bands from 2–12 kHz) each with independent threshold/ratio, then combine. Allows surgical targeting of specific sibilant bands without affecting adjacent frequencies. FabFilter Pro-DS uses this approach with automatic band selection via "listen" feature.
+
+### Musical Elements Framework
+
+| Element | DEES Contribution |
+|---------|------------------|
+| **PITCH** | No direct effect. Pitch-dependent sibilant band selection via per-voice $f_c$ tuning. |
+| **RHYTHM** | Preserved exactly — zero-drift sample-count preservation. Attack/release times shape the rhythmic envelope of sibilant suppression, creating pulse on vocal consonants. |
+| **HARMONY** | No direct effect. Prevents sibilant intermodulation in the mix that could mask harmonic detail. |
+| **STRUCTURE** | Per-section $f_c$, $T$, $R$, and $K$ automation enables macro-form variation of sibilance character. Verse: gentle (high $T$, mild $R$). Chorus: aggressive (lower $T$, higher $R$) for clarity in dense mix. |
+| **TEXTURE** | Primary impact. Reduces harsh high-frequency content, smoothing vocal texture. Too much de-essing = dull, lifeless vocal; too little = piercing, fatiguing sibilance. The release time controls whether sibilance returns between words (short release → rapid recovery, natural; long release → breathy, lisping). |
+
+### UnitMatrix Integration
+
+- **Voices** = independent channels (1–6 vocal stems: lead, double, harmony, background, plus high-frequency instrument stems like hi-hat, cymbal, electric guitar).
+- **Sections** = per-section parameter automation ($f_c$, $T$, $R$, mode) matching the mix density of each section.
+- **Cells** = per-cell bypass/ducking for mic-bleed or special effects.
+
+Integration in the render chain:
+```
+Per-row source (SP-001/SP-029/SP-141/...)
+  → SP-008 Compressor / SP-153 Sidechain
+    → SP-155 DEES (this method)    ← here, after dynamics but before reverb
+      → SP-032/SP-009 Reverb
+        → SP-126 Loudness / SP-122 Dither
+```
+
+Routing matrix: assign which voices are processed by a shared de-esser bus or have individual de-essers. Sidechain routing allows one voice (e.g. lead vocal) to trigger de-essing on another (e.g. background vocal bus).
+
+### Pitfalls
+
+1. **Spectral pumping (wideband mode)**: Full-band compression triggered by sibilance reduces the level of low frequencies (bass, kick) and other non-sibilant content during sibilant moments. The ear hears the whole mix duck. Solution: use split-band mode or raise threshold.
+2. **Lisping (over-de-essing)**: Excessive gain reduction removes the natural "s" and "sh" energy entirely, making the vocalist sound lispy ("th" instead of "s"). Solution: lower ratio (2:1–4:1 max), use higher crossover frequency, or use split-band mode.
+3. **Phase issues in split-band mode**: The crossover filters introduce phase shift at the crossover frequency. LR4 crossovers sum flat at 0° phase offset but have 360° phase rotation through the band. Solution: linear-phase FIR crossovers (expensive) or accept minimum-phase LR4 group delay (< 2 ms at 5 kHz).
+4. **False triggering on bright content**: Loud cymbal crashes, open hi-hat, or bright vocal vowels (e.g. "eh" with strong 4–6 kHz formant) trigger de-essing when no sibilance is present. Solution: spectral skew detection or narrow the bandwidth of the sidechain filter.
+5. **Lookahead latency**: 0.5–2 ms lookahead introduces latency equal to $D/f_s$ seconds. Acceptable for offline renders (the primary use case) but problematic in live monitoring. Solution: bypass lookahead for real-time monitoring, enable for render.
+6. **Crossover frequency mis-match**: Too low ($f_x < 4 kHz) de-esses the vocal's presence band (2–4 kHz), dulling intelligibility. Too high ($f_x > 10 kHz) misses sibilant energy in the 6–9 kHz band for some voices. Solution: per-voice $f_c$ setting, use "listen" solo to find sibilant band before de-essing.

@@ -1,0 +1,41 @@
+{
+  "soundfont": "/opt/data/micromamba/envs/musicom/share/soundfonts/FluidR3_GM.sf2",
+  "style": "trap",
+  "target_lufs": -8.0,
+  "phase1": {
+    "lufs": -8.21,
+    "true_peak_db": -1.0,
+    "target_lufs": -8.0,
+    "silence_ratio": 0.2613,
+    "rms_mean": 0.2303,
+    "rms_max": 0.3461,
+    "wav_bytes": 8054316,
+    "ogg_bytes": 455713,
+    "wav": "/opt/data/projects/Styles/Trap/327-trap-s4-state-space/Audio/327-trap-s4-state-space-phase1.wav",
+    "ogg": "/opt/data/projects/Styles/Trap/327-trap-s4-state-space/Audio/327-trap-s4-state-space-phase1.ogg"
+  },
+  "perfect": {
+    "lufs": -9.64,
+    "true_peak_db": -1.0,
+    "target_lufs": -8.0,
+    "silence_ratio": 0.0808,
+    "rms_mean": 0.1828,
+    "rms_max": 0.2176,
+    "wav_bytes": 8526124,
+    "ogg_bytes": 337037,
+    "wav": "/opt/data/projects/Styles/Trap/327-trap-s4-state-space/Audio/327-trap-s4-state-space-perfect.wav",
+    "ogg": "/opt/data/projects/Styles/Trap/327-trap-s4-state-space/Audio/327-trap-s4-state-space-perfect.ogg"
+  },
+  "humanized": {
+    "lufs": -9.67,
+    "true_peak_db": -1.0,
+    "target_lufs": -8.0,
+    "silence_ratio": 0.0825,
+    "rms_mean": 0.1867,
+    "rms_max": 0.2345,
+    "wav_bytes": 8526124,
+    "ogg_bytes": 341277,
+    "wav": "/opt/data/projects/Styles/Trap/327-trap-s4-state-space/Audio/327-trap-s4-state-space-humanized.wav",
+    "ogg": "/opt/data/projects/Styles/Trap/327-trap-s4-state-space/Audio/327-trap-s4-state-space-humanized.ogg"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "style": "trap",
+  "genre": "Trap",
+  "project": "327-trap-s4-state-space",
+  "method": "060 S4SC",
+  "layer": "concrete",
+  "form": "intro-verse-chorus-bridge-outro",
+  "harmonizer": "abstract",
+  "compose_order": "harmony-first",
+  "key": "D minor (aeolian)",
+  "bpm": 155,
+  "bars": 28,
+  "chords": [
+    "{C,E,G}",
+    "{D,F,A}",
+    "{C,E,A}",
+    "{C,F,A}",
+    "{D,F,A}",
+    "{C,E,G}",
+    "{D,F,A}",
+    "{C,F,A}",
+    "{C,E,G}",
+    "{C,E,A}",
+    "{D,F,A}",
+    "{C,E,A}",
+    "{D,F,A}",
+    "{C,E,A}",
+    "{C,F,A}",
+    "{C,E,G}",
+    "{D,F,A}",
+    "{C,F,A}",
+    "{C,E,A}",
+    "{D,F,A}",
+    "{C,E,A}",
+    "{C,E,G}",
+    "{C,E,A}",
+    "{C,E,G}",
+    "{C,E,A}",
+    "{C,F,A}",
+    "{C,E,A}",
+    "{C,F,A}"
+  ],
+  "raw_events": 140,
+  "phase1_path": "/opt/data/projects/Styles/Trap/327-trap-s4-state-space/MIDI/327-trap-s4-state-space-phase1.mid",
+  "perfect_path": "/opt/data/projects/Styles/Trap/327-trap-s4-state-space/MIDI/327-trap-s4-state-space-perfect.mid",
+  "humanized_path": "/opt/data/projects/Styles/Trap/327-trap-s4-state-space/MIDI/327-trap-s4-state-space-humanized.mid",
+  "off_grid": 0,
+  "off16_grid": 0,
+  "tiered_audit": {
+    "Lead": {
+      "audible": 124,
+      "strong_ok": 12,
+      "weak_in_scale": 112,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Pad": {
+      "audible": 84,
+      "strong_ok": 84,
+      "weak_in_scale": 0,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bass": {
+      "audible": 112,
+      "strong_ok": 28,
+      "weak_in_scale": 84,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Arp": {
+      "audible": 112,
+      "strong_ok": 28,
+      "weak_in_scale": 84,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    }
+  },
+  "hz_seed": 9279,
+  "hz": {
+    "Lead": {
+      "seed": 937179.0,
+      "n_notes": 124.0,
+      "mean_abs_shift_ticks": 8.274,
+      "max_abs_shift_ticks": 18.0,
+      "mean_abs_vel_delta": 2.927,
+      "timing_sigma_ticks": 4.96
+    },
+    "Pad": {
+      "seed": 937180.0,
+      "n_notes": 84.0,
+      "mean_abs_shift_ticks": 9.512,
+      "max_abs_shift_ticks": 16.0,
+      "mean_abs_vel_delta": 2.917,
+      "timing_sigma_ticks": 4.96
+    },
+    "Bass": {
+      "seed": 937181.0,
+      "n_notes": 112.0,
+      "mean_abs_shift_ticks": 9.455,
+      "max_abs_shift_ticks": 20.0,
+      "mean_abs_vel_delta": 3.0,
+      "timing_sigma_ticks": 6.2
+    },
+    "Arp": {
+      "seed": 937182.0,
+      "n_notes": 112.0,
+      "mean_abs_shift_ticks": 7.411,
+      "max_abs_shift_ticks": 15.0,
+      "mean_abs_vel_delta": 3.429,
+      "timing_sigma_ticks": 4.96
+    },
+    "Drums": {
+      "seed": 937183.0,
+      "n_notes": 336.0,
+      "mean_abs_shift_ticks": 1.607,
+      "max_abs_shift_ticks": 7.0,
+      "mean_abs_vel_delta": 3.321,
+      "timing_sigma_ticks": 2.48
+    }
+  }
+}

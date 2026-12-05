@@ -1,0 +1,145 @@
+{
+  "artifact": "327-trap-s4-state-space-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 327 (phase=2 trap rules) (method 060 S4SC)",
+  "sources": [
+    "/opt/data/projects/Styles/Trap/327-trap-s4-state-space/MIDI/327-trap-s4-state-space-phase1.mid"
+  ],
+  "parameters": {
+    "bpm": 155,
+    "key": "D",
+    "mode": "aeolian",
+    "style": "trap",
+    "form": "intro-verse-chorus-bridge-outro",
+    "bars": 28,
+    "method": "060 S4SC",
+    "layer": "concrete",
+    "paradigm": "AI-Driven",
+    "harmonizer": "abstract (template; ABS-002 subset walk)",
+    "compose_order": "harmony-first",
+    "chords": [
+      "{C,E,G}",
+      "{D,F,A}",
+      "{C,E,A}",
+      "{C,F,A}",
+      "{D,F,A}",
+      "{C,E,G}",
+      "{D,F,A}",
+      "{C,F,A}",
+      "{C,E,G}",
+      "{C,E,A}",
+      "{D,F,A}",
+      "{C,E,A}",
+      "{D,F,A}",
+      "{C,E,A}",
+      "{C,F,A}",
+      "{C,E,G}",
+      "{D,F,A}",
+      "{C,F,A}",
+      "{C,E,A}",
+      "{D,F,A}",
+      "{C,E,A}",
+      "{C,E,G}",
+      "{C,E,A}",
+      "{C,E,G}",
+      "{C,E,A}",
+      "{C,F,A}",
+      "{C,E,A}",
+      "{C,F,A}"
+    ],
+    "voices": [
+      [
+        "Lead",
+        "Lead 1 Square",
+        80
+      ],
+      [
+        "Pad",
+        "Polysynth Pad",
+        90
+      ],
+      [
+        "Bass",
+        "Synth Bass 1",
+        38
+      ],
+      [
+        "Arp",
+        "Lead 2 Sawtooth",
+        81
+      ],
+      [
+        "Drums",
+        "Drum Kit",
+        0
+      ]
+    ],
+    "humanize_seed": 9279,
+    "raw_seed": 2026120423,
+    "humanize_profiles": {
+      "Lead": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Pad": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bass": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Arp": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Drums": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      }
+    },
+    "phase": 2,
+    "version": "perfect",
+    "off_grid": 0
+  },
+  "notes": "Grid-locked perfect layer (28-bar trap, 5 voices, abstract harmony).",
+  "sha256": "8180d7fc953e226eacb051fa5e0838aba96fe7eb59b3d2ffcde7ed33b3693117",
+  "bytes": 6468,
+  "created_utc": "2026-12-04T23:10:31.346253+00:00",
+  "provenance_version": "1.0"
+}

@@ -97,6 +97,7 @@ _INSTRUMENT_MODULES = {
     "World.shakuhachi.shakuhachi": "shakuhachi",
     "World.taiko.taiko": "taiko",
     "World.agogo.agogo": "agogo",
+    "World.tinkle_bell.tinkle_bell": "tinkle_bell",
     "World.pan_flute.pan_flute": "pan_flute",
     "Vocal.human_voice.human_voice": "human_voice",
     "Vocal.choir.choir": "choir",
@@ -362,6 +363,7 @@ TAIKO = ALL_INSTRUMENTS["taiko"]
 WOODBLOCK = ALL_INSTRUMENTS["woodblock"]
 MELODIC_TOM = ALL_INSTRUMENTS["melodic_tom"]
 AGOGO = ALL_INSTRUMENTS["agogo"]
+TINKLE_BELL = ALL_INSTRUMENTS["tinkle_bell"]
 HUMAN_VOICE = ALL_INSTRUMENTS["human_voice"]
 CHOIR = ALL_INSTRUMENTS["choir"]
 PAN_FLUTE = ALL_INSTRUMENTS["pan_flute"]
@@ -1301,3 +1303,12 @@ if __name__ == "__main__":
           "POLYSYNTH_PAD.pan =", POLYSYNTH_PAD.pan)
     print("  POLYSYNTH_PAD.articulations =",
           list(POLYSYNTH_PAD.articulations or {}))
+
+    print()
+    print("=== Tinkle Bell (GM112) ===")
+    print("  TINKLE_BELL.midi_program =", TINKLE_BELL.midi_program, "(should be 112)")
+    print("  by_name('tinkle bell') =", by_name("tinkle bell"))
+    print("  by_program(112) =", by_program(112))
+    print("  TINKLE_BELL.in_sweet_spot(74) =", TINKLE_BELL.in_sweet_spot(74))
+    print("  TINKLE_BELL.in_sweet_spot(30) =", TINKLE_BELL.in_sweet_spot(30))
+    print("  TINKLE_BELL.stem_label =", repr(TINKLE_BELL.stem_label))

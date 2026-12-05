@@ -1,0 +1,22 @@
+{
+  "artifact": "327-trap-s4-state-space-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 327 (phase=1 raw content, method 060 S4SC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 155,
+    "bars": 28,
+    "seed": 2026120423,
+    "phase": 1,
+    "quantized": false,
+    "key": "D minor (aeolian)",
+    "form": "intro-verse-chorus-bridge-outro [4, 8, 8, 4, 4]",
+    "style": "trap",
+    "method": "060 S4SC (state-space)"
+  },
+  "notes": "Raw selective state-space contour (latent recurrence -> readout) -> single square lead, float off-grid onsets + chromatic jitter.",
+  "sha256": "623bc05cff5d7594a2f712d05b7eb0d065875a678501e9d4d38b11425a3e72e5",
+  "bytes": 1393,
+  "created_utc": "2026-12-04T23:10:31.279766+00:00",
+  "provenance_version": "1.0"
+}

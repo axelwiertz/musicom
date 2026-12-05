@@ -3027,5 +3027,27 @@ countermelody (second saw line an octave above), texture (rhythmic pulse gates,
 filter sweeps) — NOT a harmony/pad voice, NOT a bass melodic voice. Do not
 unison-double a second melodic patch on the same pitches (comb-filter rule).
 Resolves the GM81 candidate — Lead 2 (sawtooth) now registered. Remaining
-sibling candidates: GM37 Slap Bass 2, GM112 Tinkle Bell, GM118 Synth Drum,
+sibling candidates: GM37 Slap Bass 2, GM118 Synth Drum,
 GM83–87 Leads, GM92–103 pads/FX block, GM119 Reverse Cymbal.
+
+**Tinkle Bell added** (2026-12-05): GM112, **World-family ninth entry** — the
+GM2 small handbell, a bright single struck bell with ~0.5–1.5 s decay, the
+high sparkle accompaniment to Agogo's paired-bell timeline. `instrument.md` +
+`tinkle_bell.py`, verified end-to-end UnitMatrixComposer → zero-drift ✓ → MIDI
+(120 bytes) → FluidSynth WAV (802 KB) ✓; RenderPipeline stem label
+`trackXX_Tinkle_Bell.wav` ✓ (GM_PROGRAMS[112] = "Tinkle Bell" — labels match
+exactly, **no pipeline quirk**; FluidR3 preset 112 = "Tinker Bell" — ⚠ **SF2
+quirk**: FluidR3 spells it "Tinker" vs GM "Tinkle", cosmetic only, **no routing
+impact**). ModalSynth recommended (struck-metal idiophone: stock 'bell' preset,
+or custom TINKLE_BELL_MODES at ratios 1:2.76:5.40:8.93 with decay rates
+3.5–9.0 — between glockenspiel and agogo). Karplus-Strong fallback (loop_gain
+0.9950 → short bell ring ~0.5–1.5 s, below kalimba 0.9940 and banjo 0.9960).
+Solo-render spectral check: 4–8 kHz buzz checked (no comb-filtering). Range
+55–96 (G3–C7); sweet spot 74–82 (D5–A5). Role: lead, melody, ornament, accent
+— a high single-bell colour/ornament voice, NOT a bass voice, NOT a pad, NOT a
+timeline voice (Agogo is the timeline). Line-instrument quirk: single struck
+bell per note — no chords, no alternating rolls. Registration proof:
+`by_name('tinkle bell')` → Tinkle Bell, `by_program(112)` → Tinkle Bell,
+`TINKLE_BELL` convenience constant; `registry_table()` row "| World | Tinkle
+Bell | 112 | 55–96 | lead, harmony, accent |"; registry load count now
+**107 keys**. Resolves the GM112 candidate.

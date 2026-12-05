@@ -1,0 +1,186 @@
+{
+  "artifact": "327-trap-s4-state-space-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 327 (phase=2 + humanization) (method 060 S4SC)",
+  "sources": [
+    "/opt/data/projects/Styles/Trap/327-trap-s4-state-space/MIDI/327-trap-s4-state-space-perfect.mid"
+  ],
+  "parameters": {
+    "bpm": 155,
+    "key": "D",
+    "mode": "aeolian",
+    "style": "trap",
+    "form": "intro-verse-chorus-bridge-outro",
+    "bars": 28,
+    "method": "060 S4SC",
+    "layer": "concrete",
+    "paradigm": "AI-Driven",
+    "harmonizer": "abstract (template; ABS-002 subset walk)",
+    "compose_order": "harmony-first",
+    "chords": [
+      "{C,E,G}",
+      "{D,F,A}",
+      "{C,E,A}",
+      "{C,F,A}",
+      "{D,F,A}",
+      "{C,E,G}",
+      "{D,F,A}",
+      "{C,F,A}",
+      "{C,E,G}",
+      "{C,E,A}",
+      "{D,F,A}",
+      "{C,E,A}",
+      "{D,F,A}",
+      "{C,E,A}",
+      "{C,F,A}",
+      "{C,E,G}",
+      "{D,F,A}",
+      "{C,F,A}",
+      "{C,E,A}",
+      "{D,F,A}",
+      "{C,E,A}",
+      "{C,E,G}",
+      "{C,E,A}",
+      "{C,E,G}",
+      "{C,E,A}",
+      "{C,F,A}",
+      "{C,E,A}",
+      "{C,F,A}"
+    ],
+    "voices": [
+      [
+        "Lead",
+        "Lead 1 Square",
+        80
+      ],
+      [
+        "Pad",
+        "Polysynth Pad",
+        90
+      ],
+      [
+        "Bass",
+        "Synth Bass 1",
+        38
+      ],
+      [
+        "Arp",
+        "Lead 2 Sawtooth",
+        81
+      ],
+      [
+        "Drums",
+        "Drum Kit",
+        0
+      ]
+    ],
+    "humanize_seed": 9279,
+    "raw_seed": 2026120423,
+    "humanize_profiles": {
+      "Lead": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Pad": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bass": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Arp": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Drums": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      }
+    },
+    "phase": 2,
+    "version": "humanized",
+    "humanize_stats": {
+      "Lead": {
+        "seed": 937179.0,
+        "n_notes": 124.0,
+        "mean_abs_shift_ticks": 8.274,
+        "max_abs_shift_ticks": 18.0,
+        "mean_abs_vel_delta": 2.927,
+        "timing_sigma_ticks": 4.96
+      },
+      "Pad": {
+        "seed": 937180.0,
+        "n_notes": 84.0,
+        "mean_abs_shift_ticks": 9.512,
+        "max_abs_shift_ticks": 16.0,
+        "mean_abs_vel_delta": 2.917,
+        "timing_sigma_ticks": 4.96
+      },
+      "Bass": {
+        "seed": 937181.0,
+        "n_notes": 112.0,
+        "mean_abs_shift_ticks": 9.455,
+        "max_abs_shift_ticks": 20.0,
+        "mean_abs_vel_delta": 3.0,
+        "timing_sigma_ticks": 6.2
+      },
+      "Arp": {
+        "seed": 937182.0,
+        "n_notes": 112.0,
+        "mean_abs_shift_ticks": 7.411,
+        "max_abs_shift_ticks": 15.0,
+        "mean_abs_vel_delta": 3.429,
+        "timing_sigma_ticks": 4.96
+      },
+      "Drums": {
+        "seed": 937183.0,
+        "n_notes": 336.0,
+        "mean_abs_shift_ticks": 1.607,
+        "max_abs_shift_ticks": 7.0,
+        "mean_abs_vel_delta": 3.321,
+        "timing_sigma_ticks": 2.48
+      }
+    }
+  },
+  "notes": "Humanized layer (style trap + per-instrument DNA).",
+  "sha256": "7537b96008b2ebba12f6d9efe09e2b6515ddb6996ddf5f9140098d28c590f0d1",
+  "bytes": 6353,
+  "created_utc": "2026-12-04T23:10:31.346668+00:00",
+  "provenance_version": "1.0"
+}

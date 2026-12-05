@@ -1,0 +1,37 @@
+{
+  "phase1": {
+    "size_bytes": 1393,
+    "n_tracks": 1,
+    "distinct_max_ticks": [
+      53653
+    ],
+    "off_8th": 120,
+    "off_16th": 88,
+    "total_notes": 142
+  },
+  "perfect": {
+    "size_bytes": 6468,
+    "n_tracks": 4,
+    "distinct_max_ticks": [
+      51840,
+      52560,
+      53520
+    ],
+    "off_8th": 0,
+    "off_16th": 0,
+    "total_notes": 432
+  },
+  "humanized": {
+    "size_bytes": 6353,
+    "n_tracks": 4,
+    "distinct_max_ticks": [
+      51852,
+      52567,
+      53527,
+      53535
+    ],
+    "off_8th": 425,
+    "off_16th": 425,
+    "total_notes": 432
+  }
+}

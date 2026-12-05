@@ -1,0 +1,184 @@
+{
+  "bpm": 155,
+  "key": "D",
+  "mode": "aeolian",
+  "style": "trap",
+  "form": "intro-verse-chorus-bridge-outro",
+  "bars": 28,
+  "method": "060 S4SC",
+  "layer": "concrete",
+  "paradigm": "AI-Driven",
+  "harmonizer": "abstract (template; ABS-002 subset walk)",
+  "compose_order": "harmony-first",
+  "chords": [
+    "{C,E,G}",
+    "{D,F,A}",
+    "{C,E,A}",
+    "{C,F,A}",
+    "{D,F,A}",
+    "{C,E,G}",
+    "{D,F,A}",
+    "{C,F,A}",
+    "{C,E,G}",
+    "{C,E,A}",
+    "{D,F,A}",
+    "{C,E,A}",
+    "{D,F,A}",
+    "{C,E,A}",
+    "{C,F,A}",
+    "{C,E,G}",
+    "{D,F,A}",
+    "{C,F,A}",
+    "{C,E,A}",
+    "{D,F,A}",
+    "{C,E,A}",
+    "{C,E,G}",
+    "{C,E,A}",
+    "{C,E,G}",
+    "{C,E,A}",
+    "{C,F,A}",
+    "{C,E,A}",
+    "{C,F,A}"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "Lead 1 Square",
+      80
+    ],
+    [
+      "Pad",
+      "Polysynth Pad",
+      90
+    ],
+    [
+      "Bass",
+      "Synth Bass 1",
+      38
+    ],
+    [
+      "Arp",
+      "Lead 2 Sawtooth",
+      81
+    ],
+    [
+      "Drums",
+      "Drum Kit",
+      0
+    ]
+  ],
+  "humanize_seed": 9279,
+  "raw_seed": 2026120423,
+  "humanize_profiles": {
+    "Lead": {
+      "timing_sigma_ms": 4.0,
+      "velocity_sigma": 4.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.01,
+      "layback_ms": 6.0,
+      "phrase_corr": 0.25,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "Pad": {
+      "timing_sigma_ms": 4.0,
+      "velocity_sigma": 4.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.01,
+      "layback_ms": 6.0,
+      "phrase_corr": 0.25,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "Bass": {
+      "timing_sigma_ms": 5.0,
+      "velocity_sigma": 4.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.01,
+      "layback_ms": 8.0,
+      "phrase_corr": 0.25,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "Arp": {
+      "timing_sigma_ms": 4.0,
+      "velocity_sigma": 4.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.01,
+      "layback_ms": 6.0,
+      "phrase_corr": 0.25,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "Drums": {
+      "timing_sigma_ms": 2.0,
+      "velocity_sigma": 4.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.008,
+      "layback_ms": 0.0,
+      "phrase_corr": 0.25,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    }
+  },
+  "project": "327-trap-s4-state-space",
+  "genre": "Trap",
+  "key_name": "D minor (aeolian)",
+  "tonic_pc": 2,
+  "key_pcs": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10
+  ],
+  "ticks": 53760,
+  "tiered_audit": {
+    "Lead": {
+      "audible": 124,
+      "strong_ok": 12,
+      "weak_in_scale": 112,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Pad": {
+      "audible": 84,
+      "strong_ok": 84,
+      "weak_in_scale": 0,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bass": {
+      "audible": 112,
+      "strong_ok": 28,
+      "weak_in_scale": 84,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Arp": {
+      "audible": 112,
+      "strong_ok": 28,
+      "weak_in_scale": 84,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    }
+  },
+  "hz_seed": 9279,
+  "generator": "musicom composition agent (nightly) 2026-12-04",
+  "classification": "ai-assisted"
+}
