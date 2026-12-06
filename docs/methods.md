@@ -163,9 +163,9 @@ Classification of active Musicom composition methods categorized by their primar
 || **153** | concrete | Fibonacci-Golden Section Composition (FGSC) | **Rules-Based** | Structure, Pitch, Rhythm, Texture | Moderate (Proportion-guided: HOME = φ-anchor/tonic seed; TENSE = Fibonacci interval accumulation; TURN = GS section return/climax; LIFT = Lucas sequence dial) | Grid-Locked / Continuous (Fibonacci durations quantize to tick grid; GS proportions work in continuous time) | Macro/Form (Fibonacci section lengths; GS climax placement at D/φ) | $\mathcal{O}(N)$ (Fibonacci recurrence + Schillinger pitch mapping; linear in N events) | Generates macro-form, pitch intervals, durations, and attack densities from the Fibonacci recurrence $F_n = F_{n-1}+F_{n-2}$ and golden ratio φ = (1+√5)/2. Climax at GS point ~61.8% of total duration; section lengths = Fibonacci/Lucas numbers; pitch = Schillinger alternating Fibonacci-semitone mapping; rhythm = Fibonacci-duration notes and attack-count bars; texture density = Fibonacci-numbered active voices. Bartók–Debussy–Stockhausen–Schillinger tradition. Feeds `generators/fibonacci_golden.py`. |
 | **154** | concrete | Schrödinger Equation Wavefunction Composition (SEWC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Energy/Probability-guided: HOME = ground state $n=1$ isotropic spherical 1s orbital; LIFT = excitation to higher $n$ (larger Bohr radius, wider pitch spread); TENSE = high-l orbital superposition with peaked angular probability (dumbbell/clover nodal structure); TURN = quantum jump decay to lower $n$ with photon emission / $\Delta l = \pm 1$ selection-rule transition) | Grid-Locked / Continuous ($r$ quantizes to tick grid; continuous $(\theta,\phi)$ sweep) | Macro / Quantum Schedule ($(n,l,m)$ state sequence; evolution period $T_{ij}=h/\Delta E_{ij}$) | $\mathcal{O}(N \cdot G)$ (N events × G grid points for $|\psi|^2$ evaluation; precomputable basis) | Generates pitch, rhythm, harmony, structure, and texture from solutions of the time-independent Schrödinger equation for a central potential. Radial probability $r^2|R_{nl}(r)|^2$ drives pitch contour/register; angular probability $|Y_{lm}(\theta,\phi)|^2$ determines harmony and spatial texture; energy eigenvalues $E_n=-13.6/n^2$ eV set tempo via $\tau \propto \Delta E^{-1}$; quantum-number schedule $(n,l,m)$ across sections defines macro-form with selection-rule transitions ($\Delta l=\pm 1$, $\Delta m=0,\pm1$) as harmonic grammar. Feeds `generators/schrodinger_wavefunction.py`. |
 || **155** | concrete | Multi-Armed Bandit Composition (MABC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Posterior-guided: HOME = Beta($\alpha$,$\beta$) with high-mean arm; LIFT = exploration burst/high posterior variance; TENSE = low-mean arm pull (exploration); TURN = arm-switch event) | Grid-Locked / Continuous (tick-quantized events; arm pulls at each event slot) | Meso / Full-History Posterior (Beta posterior aggregates all previous pulls of each arm) | $\mathcal{O}(K \cdot d^2)$ per pull (LinUCB), $\mathcal{O}(K)$ per pull (Thompson), $\mathcal{O}(K)$ per pull (UCB1) | Generates per-voice event sequences by sequentially selecting arms (pitches, durations, chords) via Bayesian Thompson sampling or frequentist UCB. Each arm = a musical choice; reward = tonal/metric/harmonic quality; exploration-exploitation balance = principled creativity. Per-section reward schedules = macro-form; per-voice independent posteriors + cross-voice coupling rewards = voice-leading and texture. Feeds `generators/multi_armed_bandit.py`. |
-|| **156** | concrete | Extreme Value Theory Composition (EVTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (GEV-return-level-guided: HOME = low-return-period baseline; LIFT = Fréchet heavy-tail explosive climax; TENSE = high return-level / GPD threshold exceedance; TURN = block-maxima return to baseline) | Grid-Locked / Continuous (block maxima over tick-quantized slots; continuous POT exceedances) | Meso / Block-Maxima Window | $\mathcal{O}(N)$ per block, $\mathcal{O}(B \cdot N)$ total | Applies Fisher–Tippett–Gnedenko and Pickands–Balkema–de Haan extreme value theorems to generate musical climaxes. GEV shape parameter $\xi$ (Gumbel/Fréchet/Weibull) selects climax character; return-level plot = form diagram; POT Poisson process places accent events; extremal dependence $\chi_{vw}$ couples voice climaxes. Feeds `generators/extreme_value_theory.py`. |
-
-# Maximum Entropy Composition (MaxEnt-C) (Method 097)
+||| **156** | concrete | Extreme Value Theory Composition (EVTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (GEV-return-level-guided: HOME = low-return-period baseline; LIFT = Fréchet heavy-tail explosive climax; TENSE = high return-level / GPD threshold exceedance; TURN = block-maxima return to baseline) | Grid-Locked / Continuous (block maxima over tick-quantized slots; continuous POT exceedances) | Meso / Block-Maxima Window | $\mathcal{O}(N)$ per block, $\mathcal{O}(B \cdot N)$ total | Applies Fisher–Tippett–Gnedenko and Pickands–Balkema–de Haan extreme value theorems to generate musical climaxes. GEV shape parameter $\xi$ (Gumbel/Fréchet/Weibull) selects climax character; return-level plot = form diagram; POT Poisson process places accent events; extremal dependence $\chi_{vw}$ couples voice climaxes. Feeds `generators/extreme_value_theory.py`. |
+||| **157** | concrete | Stochastic Resonance Composition (SRC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (SNR-peak-guided: HOME = subthreshold $D \ll D^*$ frozen state; LIFT = noise-assisted emergence $D \to D^*$; TENSE = optimal-noise $D = D^*$ peak clarity; TURN = suprathreshold $D \gg D^*$ chaotic breakdown) | Grid-Locked / Continuous (Langevin integration steps quantize to tick grid; continuous $x(t)$ state) | Local / Kramers Rate (residence time governed by exponential Kramers law; no long-range memory) | $\mathcal{O}(N \cdot h^{-1})$ (Euler-Maruyama: $N$ events × steps per tick $T/h$) | Applies stochastic resonance (Benzi 1981) — a weak subthreshold periodic signal becomes detectable at optimal noise intensity $D^* = \Delta U/2$ in a bistable double-well potential $U(x) = -ax^2/2 + bx^4/4$. Per-section $D(s)$ = macro-form tension arc; $V$ coupled wells = voice harmony; Kramers escape rate $r_K$ = event density; SNR peak = the compositional sweet spot. Feeds `generators/stochastic_resonance.py`. |
+|
 
 ### Source
 |Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
@@ -381,6 +381,7 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 || **SP-153** | Dynamic Sidechain Compression Ducking (DSCD) | **Post-Processing / DSP** | Sidechain Dynamics / Ducking & Pumping Audio Effect | Feed-forward compressor with dedicated sidechain trigger input: the level envelope of one signal (e.g. kick drum) controls gain reduction on another (e.g. bass). Five-stage DSP pipeline (rectification, log-domain envelope follower, soft-knee gain computer, lookahead delay, VCA multiply) produces the classic rhythmic ducking and pumping effect at $O(1)$ per sample. Per-voice parameters, per-section automation, sidechain routing matrix for any trigger->target voice pair. Sits between per-row sources (SP-001/SP-029/SP-141) and loudness/dither chain (SP-126/SP-122). Candidate: `sound/effects/sidechain_compressor.py`. |
 || **SP-154** | Multi-Tap Cross-Feedback Delay Synthesis (MTCD) | **Post-Processing / DSP** | Multi-Tap Rhythmic Echo / Ping-Pong / Spatialized Delay | Reads N independent taps from a shared delay buffer with per-tap gain, pan, filter, feedback, and cross-feedback routing (L→R ping-pong). Six modes: feed-forward multi-tap, feedback multi-tap, ping-pong cross-feedback, filtered multi-tap, tempo-synced pattern delay, and allpass-diffused smear. $O(N)$ per sample for N taps. Sits after per-row sources and before reverb/loudness in the render chain. Candidate: `sound/effects/multitap_delay.py`. |
 | **SP-155** | De-Esser / Frequency-Selective Sibilance Suppression (DEES) | **Post-Processing / DSP** | Sibilance Reduction / Vocal Clarity | Frequency-selective dynamics processor using wideband sidechain (bandpass + envelope follower + compressor) or split-band (Linkwitz-Riley crossover + high-band compression) architectures to reduce sibilant energy in the 2–12 kHz range. Spectral skew detection distinguishes sibilance from bright timbre. $O(1)$ per sample, sample-count preserving. Candidate: `sound/effects/deesser.py`. |
+| **SP-156** | Shimmer / Pitch-Shifted Feedback Reverb (SHRV) | **Post-Processing / DSP** | Pitch-Shifted Harmonic-Cascade Ambience / Ethereal Reverb | Inserts a pitch shifter inside the reverb's feedback loop to generate infinite harmonic overtone cascades. Two architectures: cascaded allpass diffuser network (Valhalla) or FDN + phase-vocoder/granular pitch shifter (CCRMA). Per-voice independent +12/-12 semitone shifts produce ethereal, orchestral, or celestial "shimmer" wash. $O(M)$ per sample (cascaded allpass) + $O(W\log W)$ per frame (phase vocoder). Sample-count preserving, DC-blocked. Candidate: `sound/effects/shimmer_reverb.py`. |
 |
 |
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
@@ -34477,3 +34478,220 @@ Routing matrix: assign which voices are processed by a shared de-esser bus or ha
 4. **False triggering on bright content**: Loud cymbal crashes, open hi-hat, or bright vocal vowels (e.g. "eh" with strong 4–6 kHz formant) trigger de-essing when no sibilance is present. Solution: spectral skew detection or narrow the bandwidth of the sidechain filter.
 5. **Lookahead latency**: 0.5–2 ms lookahead introduces latency equal to $D/f_s$ seconds. Acceptable for offline renders (the primary use case) but problematic in live monitoring. Solution: bypass lookahead for real-time monitoring, enable for render.
 6. **Crossover frequency mis-match**: Too low ($f_x < 4 kHz) de-esses the vocal's presence band (2–4 kHz), dulling intelligibility. Too high ($f_x > 10 kHz) misses sibilant energy in the 6–9 kHz band for some voices. Solution: per-voice $f_c$ setting, use "listen" solo to find sibilant band before de-essing.
+# Stochastic Resonance Composition (SRC) — Method 157
+
+### Source
+
+Benzi, R., Sutera, A., & Vulpiani, A. (1981). The mechanism of stochastic resonance. *Journal of Physics A: Mathematical and General*, 14(11), L453. — Original discovery in climate dynamics, explaining glacial-interglacial transitions via noise-amplified Milankovitch cycles.
+
+Gammaitoni, L., Hänggi, P., Jung, P., & Marchesoni, F. (1998). Stochastic resonance. *Reviews of Modern Physics*, 70(1), 223. — The comprehensive review establishing SR as a general nonlinear phenomenon.
+
+McNamara, B., & Wiesenfeld, K. (1989). Theory of stochastic resonance. *Physical Review A*, 39(9), 4854. — The canonical theory: SNR peak, residence-time distributions, and adiabatic elimination.
+
+Nicolis, C. (1982). Stochastic aspects of climatic transitions — Response to a periodic forcing. *Tellus*, 34(1), 1–9. — Independent contemporaneous proposal.
+
+Collins, J. J., Chow, C. C., & Imhoff, T. T. (1995). Stochastic resonance without tuning. *Nature*, 376, 236–238. — Aperiodic stochastic resonance in neural systems, relevant to non-sinusoidal musical signals.
+
+### Layer
+
+**concrete** — The Langevin equation $dx/dt = -U'(x) + A\cos(\omega_0 t) + \sqrt{2D}\,\xi(t)$ is integrated numerically to produce a continuous trajectory $x(t)$. The trajectory is sampled at tick-resolution, quantized to pitch and onset events, and placed directly into UnitMatrix cells. This is a concrete-layer generator: it produces resolved MusicEvent instances with specific pitch, onset tick, duration, and velocity. It feeds `generators/stochastic_resonance.py`.
+
+### Description
+
+Stochastic resonance (SR) is a phenomenon in nonlinear systems where the addition of the *right amount* of noise makes a weak periodic signal detectable, while too little or too much noise obscures it. The classic setup is a **bistable double-well potential** $U(x) = -\frac{a}{2}x^2 + \frac{b}{4}x^4$ with minima at $x_\pm = \pm\sqrt{a/b}$ separated by a barrier of height $\Delta U = a^2/(4b)$. A weak periodic forcing $A\cos(\omega_0 t)$ (subthreshold: $A < \Delta U/\sqrt{27a}$) is too small to drive the system between wells on its own. Adding Gaussian white noise $\sqrt{2D}\,\xi(t)$ with intensity $D$ allows the system to cross the barrier at the Kramers rate:
+
+$$r_K = \frac{\omega_0\omega_b}{2\pi\gamma}\,\exp\!\left(-\frac{\Delta U}{D}\right)$$
+
+When the Kramers rate matches *half* the forcing frequency ($r_K \approx \omega_0/2\pi$), the system switches wells in synchrony with the periodic forcing — this is stochastic resonance. The signal-to-noise ratio (SNR) of the output power spectrum at $\omega_0$ follows:
+
+$$\text{SNR} \propto \left(\frac{A\Delta U}{D}\right)^2 e^{-\Delta U/D}$$
+
+SNR has a single maximum at the optimal noise intensity $D^* = \Delta U/2$. Below $D^*$: noise is too weak to lift the system, so the signal is invisible (frozen state). At $D^*$: the signal is maximally clear (resonant detection). Above $D^*$: noise dominates, switching becomes random, and the signal is lost in noise.
+
+For music composition, the mapping is:
+
+| SR Quantity | Musical Interpretation |
+|---|---|
+| $x(t)$ state (lower/upper well) | Pitch register (low/high, or scale-degree subset) |
+| Well-switching events | Note onsets / chord changes |
+| Residence time in a well | Note duration / phrase length |
+| Noise intensity $D$ | Section tension dial |
+| Periodic signal $A\cos(\omega_0 t)$ | Hidden motif / structural pulse |
+| SNR($D$) | Clarity / perceived structure |
+| Coupled wells (shared noise) | Voice harmony / consonance |
+| Barrier height $\Delta U$ | Tonal gravity strength |
+
+### Musical Elements Framework
+
+**PITCH** — The $x(t)$ trajectory is mapped to pitch via linear scaling $p(t) = p_0 + \alpha x(t)$, where $p_0$ is a base MIDI pitch and $\alpha$ controls the pitch spread (semitone per unit $x$). The lower well $x_-$ corresponds to the tonic/home pitch region; the upper well $x_+$ to the dominant/tension pitch region. A subthreshold periodic signal (e.g., a melodic fragment at amplitude too small to be directly audible) becomes detectable at optimal $D^*$, causing the pitch to alternate between well-centers at the signal frequency — a hidden motif revealed by noise. Multiple frequencies in the signal produce multi-pitch spectral peaks.
+
+**RHYTHM** — Well-switching events (zero crossings of $x(t)$ after thresholding) generate note onsets. The inter-onset interval (IOI) distribution follows the Kramers law: at optimal $D^*$, IOIs cluster around the forcing period $T_0 = 2\pi/\omega_0$, producing rhythmic lock-in. Below $D^*$: extremely sparse events (frozen). Above $D^*$: Poisson-distributed random onsets (chaotic). The residence time in each well = note duration. The Kramers rate $r_K$ directly sets the event density: $r_K^{-1}$ is the mean time between onsets.
+
+**HARMONY** — $V$ coupled bistable systems (one per voice) share a common noise source and a coupling matrix $C_{ij}$:
+
+$$\frac{dx_i}{dt} = -\frac{\partial U_i}{\partial x_i} + A\cos(\omega_0 t) + \sum_{j\neq i} C_{ij}(x_j - x_i) + \sqrt{2D}\,\xi_i(t)$$
+
+Strong coupling $C_{ij}$ synchronizes well-switching across voices = consonant chord changes (all voices move together). Weak coupling allows independent switching = polyphonic independence / counterpoint. Anti-phase coupling ($C_{ij} < 0$) creates call-response. The coupling matrix $C$ is the harmonic grammar: diagonal dominance = homophony, off-diagonal = polyphony.
+
+**STRUCTURE** — The per-section noise intensity schedule $D(s)$ is the macro-form:
+
+| $D$ regime | Musical character | HOME/LIFT/TENSE/TURN |
+|---|---|---|
+| $D \ll D^*$ | Frozen, static, minimal events | HOME (stable) |
+| $D \to D^*$ from below | Signal emerging, building tension | LIFT (approach) |
+| $D = D^*$ | Peak clarity, motif fully audible | TENSE (climax) |
+| $D \gg D^*$ | Chaotic breakdown, random bursts | TURN (release/cadence) |
+
+A typical macro-form arc: $D$ low (intro, HOME) → rising $D$ (development, LIFT) → $D^*$ (climax, TENSE) → $D$ very high (chaotic breakdown/cadence, TURN) → $D$ back to low (coda/reprise, HOME). The SNR curve as a function of $D$ is the tension curve of the piece.
+
+Additional structural control: the forcing amplitude $A$, frequency $\omega_0$, and barrier height $\Delta U$ can vary per section, giving a multi-dimensional form space.
+
+**TEXTURE** — Texture is controlled by:
+1. **Voice count**: number $V$ of coupled bistable systems.
+2. **Coupling strength**: $C_{ij}$ matrix determines how voices cluster (high coupling = tutti, low = independent).
+3. **Noise correlation**: shared vs. independent noise per voice (shared = unified texture, independent = layered).
+4. **Forcing phase**: different $\phi_i$ per voice creates phase-shifted canons.
+
+At $D \approx D^*$, all voices synchronize to the signal — homorhythmic, homophonic texture (all notes together). At $D \gg D^*$, voices decorrelate — pointillistic, chaotic texture.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices (rows)** — Each voice $v$ is one bistable system $x_v(t)$ with its own coupling vector $C_{v,\cdot}$. Voices are created with a coupling matrix $C$ that encodes the harmonic/contrapuntal relationship. Default: nearest-neighbor coupling on a ring (each voice coupled to its two neighbors). A voice can also be driven by a unique signal frequency $\omega_{0,v}$ for polyrhythmic texture.
+
+**Sections (columns)** — Each section $s$ specifies a 5-tuple: noise intensity $D_s$, barrier height $\Delta U_s$, forcing amplitude $A_s$, forcing frequency $\omega_{0,s}$, and coupling scale factor $\gamma_s$ that multiplies $C$. The Langevin equation is integrated over the section's duration $T_s$ ticks (via Euler-Maruyama with step $h$). The trajectory $x_v(t)$ is sampled at each tick, and events are emitted when $x_v$ crosses a threshold $\theta$ (the well boundary, typically 0 for a symmetric well). Each crossing produces a `MusicEvent` at the crossing tick with pitch $p_0 + \alpha x_v(t)$, velocity proportional to $|dx_v/dt|$ at crossing, and duration equal to the next crossing time minus the current crossing time.
+
+**Cells (MusicUnit)** — Each UnitMatrix cell $(v,s)$ contains the set of MusicEvents produced by integrating voice $v$ through section $s$'s parameters. The zero-drift invariant is maintained because the integration step $h$ is chosen such that $T_s/h$ is an integer, and the final tick of each section is always $T_s$ (events are clamped to the section boundary if they would exceed it).
+
+### Pitfalls
+
+1. **Numerical integration stability**: The Langevin equation requires small step sizes ($h \ll \min(1/\omega_0, 1/\omega_b)$) for stable Euler-Maruyama integration. Too large $h$ introduces numerical artifacts (spurious switching, energy drift). Use a fourth-order Runge-Kutta with stochastic term (Heun/Stratonovich) for better stability. Recommended $h \le 0.01 \times \min(2\pi/\omega_0, 2\pi/\omega_b)$.
+
+2. **Kramers rate calibration**: The theoretical optimal noise $D^* = \Delta U/2$ assumes the adiabatic limit ($\omega_0 \ll \omega_b$). For high forcing frequencies, the optimal $D$ shifts upward. Always validate via simulation: scan $D$ and measure SNR numerically before composing.
+
+3. **Event density at extremes**: At very low $D$, events may be too sparse (minutes between onsets). At very high $D$, events may be too dense (onsets at every tick). Use the Kramers formula $r_K^{-1}$ to pre-compute the expected mean IOI and clamp $D$ to a usable range $[D_{\min}, D_{\max}]$.
+
+4. **Coupling stability**: Strong coupling $C_{ij} > \omega_b$ can create a single effective well (all voices merge) — losing voice independence. Check that the coupled system's effective potential still has $V$ distinct minima (one per voice) by verifying the Jacobian eigenvalues at equilibrium.
+
+5. **Signal subthreshold condition**: The forcing amplitude $A$ must satisfy $A < A_c = \Delta U/\sqrt{27a}$ for the signal to be genuinely subthreshold. If $A > A_c$, the signal alone (without noise) can drive well-switching, and SR is no longer the governing mechanism — the method degrades to deterministic driven oscillation.
+
+# Sound Production Method SP-156 — Shimmer / Pitch-Shifted Feedback Reverb (SHRV)
+
+### Source
+
+- Zhang, J. (2018). "Shimmer Audio Effect: A Harmonic Reverberator." CCRMA, Stanford University. — FDN reverberator + phase-vocoder pitch shifter in feedback loop architecture.
+- Valhalla DSP (2010). "Valhalla Shimmer — Pitchshifting Reverb Plugin." — Cascaded allpass diffuser network (Schroeder-derived) with in-loop pitch shifter using randomized grain-based algorithm; "Dark" vs "Bright" colour modes.
+- Eventide (2020). "ShimmerVerb." — Dual parallel pitch shifters (±1 octave) in FDN feedback loop, post-shifter HF air voice.
+- DuskVerb (2023). "Shimmer Engine." — 8-channel Hadamard FDN with in-loop granular pitch shifter, decoupled feedback delay, post-loop HF air voice and down-octave lows.
+- Zölzer, U. (2011). *DAFX: Digital Audio Effects*, 2nd ed. John Wiley & Sons. — Phase vocoder TSM (Ch. 7) and FDN reverberation (Ch. 3).
+- Laroche, J. & Dolson, M. (1999). "Improved Phase Vocoder Time-Scale Modification of Audio." *IEEE Trans. Speech Audio Process.* 7(3): 323–332. — Phase-locked peak detection for artifact-free pitch shifting.
+- Smith, J. O. (2010). "FDN Reverberation." In *Physical Audio Signal Processing*. — Hadamard/unitary feedback matrices for high echo-density FDN.
+- Eno, B. & Lanois, D. (1980s). "Shimmer" effect on U2's *The Unforgettable Fire* and *The Joshua Tree*. — Original hardware: AMS DMX 15-80S pitch shifter in the send of a Lexicon 224 reverb.
+
+### Layer
+
+**absolute** — sound production (Post-Processing / DSP). Per LAYER_ARCHITECTURE.md every SP method is absolute (symbolic MIDI → rendered WAV/OGG). SHRV consumes rendered per-voice or per-bus audio buffers and emits reverberated, pitch-shifted stereo audio of identical length. It holds no timing authority, emits no events, and decides nothing about composition. Stage position: per-row source → per-row EQ (SP-007) → SHRV → spatialize (SP-021/SP-053/SP-119) → room tail (SP-009/SP-032/SP-140/SP-148) → bus dynamics (SP-008/SP-107) → loudness (SP-126) → dither (SP-122). Candidate code path: `sound/effects/shimmer_reverb.py` (sibling to `reverb.py`, `dattorro_plate.py`, `fdn_reverb.py`).
+
+### Description
+
+**Shimmer / Pitch-Shifted Feedback Reverb (SHRV)** inserts a pitch shifter inside the reverb's feedback loop so the recirculating signal is gradually pitch-shifted on each pass through the loop. A dry input signal enters the reverb; the reverb's output splits — part goes to the wet mix bus, part is pitch-shifted (typically +1 octave / +12 semitones) and fed back into the reverb input. On each recirculation the pitch shifts further by the same interval, generating an infinite harmonic cascade: the signal rises through octave-doublings, then harmonic fifths, then upper partials. The result is the ethereal, orchestral "celestial wash" characteristic of Brian Eno / Daniel Lanois / U2 productions (AMS DMX 15-80S into Lexicon 224, 1980s).
+
+Two main architectural families:
+1. **Cascaded Allpass Diffuser + Pitch Shift (Valhalla/Eventide)**: M-stage series of allpass filters. The Central Limit Theorem effect of many cascaded diffusors produces a Gaussian fade-in/fade-out (slow attack, smooth decay) rather than exponential decay — the "backwards reverb" texture. Randomized modulation on each diffusor adds mode smearing.
+2. **FDN + Pitch Shift (CCRMA/DuskVerb)**: N-channel Hadamard FDN (N=8–16) with coprime prime delay lines, a unitary feedback matrix for dense echo density, and a pitch shifter (phase vocoder or granular) inside the common feedback path. Frequency-dependent damping via in-loop one-pole filters per delay line.
+
+Pitch shift techniques: phase vocoder TSM (highest quality, ~46 ms buffer latency), granular pitch shift (lower latency, characteristic "orchestral warming" noise), or SOLA (lower latency, acceptable quality for diffused feedback).
+
+### Technical Mechanics
+
+**Core loop topology:**
+```
+x[n] → (+) → REVERB (FDN or cascaded allpass) → y[n] (wet output)
+           ↑                                      ↓
+           ← PITCH SHIFTER ← feedback_gain (g_fb)
+```
+
+**FDN reverberator (N-channel):**
+$$d_i[n] = \sum_{j=1}^{N} a_{ij}\, s_j[n-\tau_i]$$
+$$s_i[n+1] = g_i(n)\, d_i[n]$$
+where $\tau_i$ are coprime prime delay lengths, $a_{ij}$ is the $N\times N$ Hadamard feedback matrix ($a_{ij} = \pm 1/\sqrt{N}$ for orthogonal norm-preserving), and $g_i(n)$ is the per-channel frequency-dependent gain (one-pole lowpass for HF damping, RT60 target).
+
+**Cascaded allpass diffuser (M stages):**
+Each stage:
+$$y_m[n] = -g_m\, x_m[n] + x_m[n-\tau_m] + g_m\, y_m[n-\tau_m]$$
+where $g_m$ is the diffusion coefficient (0.0–0.9) and $\tau_m$ is prime-ratioed. M stages in series yield Gaussian impulse response (Central Limit Theorem in the delay domain).
+
+**Pitch shifter (phase vocoder, r semitones up):**
+Stretch ratio $\alpha = 2^{r/12}$. For each analysis frame $i$ at hop $R_a$:
+$$\Delta\omega(k) = \frac{\angle X_{i+1}[k] - \angle X_i[k] - \omega_k R_a}{R_a} \quad\text{(wrapped to $[-\pi,\pi]$)}$$
+Synthesis phase at hop $R_s = \alpha R_a$:
+$$\phi_s^{i+1}[k] = \phi_s^i[k] + (\omega_k + \Delta\omega)\, R_s$$
+Phase-locked rotation for non-peak bins: $\Delta\phi = \phi_s^i[k_0] - \phi_a^i[k_0]$. IFFT + overlap-add yields time-stretched signal, then resampled by $1/\alpha$.
+
+**Feedback loop equation:**
+$$x_{\text{loop}}[n] = x_{\text{dry}}[n] + g_{\text{fb}}\; S\big( y_{\text{reverb}}[n-\tau_{\text{ps}}] \big)$$
+where $S(\cdot)$ is the pitch-shift operation, $g_{\text{fb}}$ is feedback coefficient (0.0–1.0), and $\tau_{\text{ps}}$ is pitch-shifter latency.
+
+**Wet output (power-complementary crossfade):**
+$$y_{\text{wet}}[n] = \sqrt{1-m}\; x_{\text{dry}}[n] + \sqrt{m}\; y_{\text{reverb}}[n]$$
+where $m$ is the wet mix (0.0–1.0).
+
+**Granular pitch shift (Valhalla approach):**
+Overlapping grains windowed with randomized start positions. No autocorrelation — deliberately noisy sidebands avoid metallic coloration and sound like a warming orchestra. Grain length $L_\text{grain} \approx 50$–$100$ ms, overlap ratio $r_\text{ol} \approx 4$–$8$.
+
+**DC blocker (feedback loop safety):**
+$$y[n] = x[n] - x[n-1] + 0.999\, y[n-1]$$
+
+**Air voice (post-shifter HF emphasis):**
+$$y_{\text{air}}[n] = g_{\text{air}}\,\big( y_{\text{ps}} * h_{\text{hipass}} \big)[n]$$
+where $h_{\text{hipass}}$ is a first-order highpass (cutoff ~5–8 kHz).
+
+Complexity: $O(M)$ per sample (cascaded allpass, M stages) or $O(N)$ per sample (FDN, N channels) plus $O(W\log W)$ per frame (phase vocoder, W = FFT size). The cascaded allpass topology is the simpler and more CPU-efficient choice for real-time.
+
+### Musical Elements Framework
+
+- **PITCH**: The wet signal contains pitch-shifted copies of the input spectrum. A C4 input generates C5 (octave up on first recirculation), then G5 (octave+fifth), C6 (double octave), E6 (double octave+major third) — an arithmetic overtone cascade approximating the harmonic series. The fundamental rises but is constantly regenerated from the dry input, creating a pitch-continuous "upward harmonic escalator." Negative pitch shift (−12 semitones) produces a descending sub-harmonic cascade. Dual mode (parallel +12 and −12) fills both registers simultaneously. Pitch quality: *pitched but continuously evolving, never settling* — the definitive "rising pad" texture.
+- **RHYTHM**: Rhythm is secondary to sustain — shimmer reverb smears transient attacks into a homogeneous, slow-fading wash. The Gaussian fade-in of cascaded allpass diffusors (diffusion 0.5–0.618) erases rhythmic definition for fast passages. Rhythmic input is perceived as indistinct pulse trains whose articulation dissolves into the harmonic cascade. Best used on sustained material (pads, strings, vocals, held synth notes). Low diffusion (0.0–0.3) produces a pitch-shifted echo (rhythmic repeats with rising pitch), which is a distinct effect sometimes called "pitch delay."
+- **HARMONY**: The pitch shift interval selects the harmonic colour. +12 semitones (octave) = consonant organ-like overtone cascade. +7 semitones (perfect fifth) = dominant-driven shimmer tension. +5 semitones (perfect fourth) = bright, open. +3 semitones (minor third) = dark, ambiguous. Because the pitch shifter is *spectral* (frequency-domain), it preserves harmonic relationships: a C major triad shifts to C major + octave, preserving chord quality. The result is a harmonically-doubled wash reinforcing the chord rather than creating atonal clusters. Dual-mode (parallel up + down) generates a shimmer that fills the entire harmonic register simultaneously.
+- **STRUCTURE**: Macro-form control via per-section parameter automation: pitch shift amount (semitones), feedback (cascade intensity), diffusion (Gaussian attack time), size (delay lengths = room size), colour mode (bright/dark = HF shelf), wet/dry mix, and low/high cut filters. Section A (verse) = low feedback (0.2), moderate reverb, +7 semitones — subtle colour. Section B (pre-chorus) = rising feedback (0.3→0.5), larger size. Section C (chorus) = high feedback (0.7), +12 semitones, wet mix 60%, large size — dramatic shimmer swell. Section D (outro) = feedback decays to 0 while mix stays high — the last cascade rings out alone as a "shimmer tail." The effect is *intrinsically cumulative*: harmonics stack with each recirculation, so shimmer builds intensity naturally across a section.
+- **TEXTURE**: The defining parameter. Low feedback (0.0–0.2) = subtle pitch-doubled reverb tail (wider than standard reverb). Moderate feedback (0.3–0.6) = classic shimmer — gradual ascent through overtones, orchestral-swell texture resembling a large string section crescendo (Valhalla's "glistening pad"). High feedback (0.7–0.95) = infinite harmonic buildup — the tail never fully decays, accumulating into a self-sustaining harmonic drone. Dual-reverse pitch shift mode = smoothest, most organ-like shimmer. Single-direct mode = noisiest, most "orchestral" shimmer with grainy texture from pitch-shifter artefacts. Dark colour mode = warm vintage digital reverb with HF rolloff (emulates early Lexicon with low sample rate anti-aliasing). Bright colour mode = modern clean shimmer with full HF extension.
+
+### UnitMatrix Integration
+
+Shimmer Reverb sits as a **per-voice or shared-bus post-processing node** in the render pipeline. In the UnitMatrix, rows = voices, columns = sections, cells = MusicUnit.
+
+- **Rows (Voices)**: Each voice $v$ can have independent shimmer parameters. Voice 1 (lead vocal) = wet mix 40%, pitch +12, feedback 0.4, small size, bright colour — ethereal lead wash. Voice 2 (pad synth) = wet mix 80%, pitch +7, feedback 0.7, large size, dark colour — massive orchestral shimmer. Voice 3 (bass) = wet mix 20%, pitch −12, feedback 0.3 — subtle sub-harmonic shimmer. Voice 4 (drums) = shimmer bypassed (percussion is incompatible with the smear). Per-voice independent parameters enable "spatial stratification" in the shimmer domain. The shimmer is applied per-row after per-row rendering but before spatialization (SP-021/SP-053).
+
+- **Columns (Sections)**: Each section $s$ defines the shimmer automation curve. Section A (intro) = shimmer off (bypass). Section B (build) = shimmer parameters fade in over 4 bars (feedback 0→0.5, mix 0→0.5, pitch +12). Section C (climax) = full shimmer (feedback 0.8, +12, wet mix 0.7). Section D (outro) = mix stays high, feedback decays 0.8→0 — the last cascade rings out alone. Section automation also controls colour mode switch (verse=bright, chorus=dark) for maximum timbral contrast.
+
+- **Cells (MusicUnit)**: Per-cell override flags allow a single unit to bypass shimmer (for staccato/percussive events within a shimmer section) or pre-load a shimmer "burst" (a one-shot pitch-shifted impulse that rings into the next section's shimmer tail). Cell-level control is via `shimmer_bypass` (boolean) and `shimmer_reseed` (boolean, reinitializes diffuser memory for a clean reverb on a new gesture).
+
+**Post-process chain configuration:**
+```python
+composer.post_process_chain = [
+    ("shimmer", {
+        "pitch_shift_semitones": 12,     # +1 octave
+        "feedback": 0.5,
+        "diffusion": 0.8,
+        "size_ms": 2000,                  # large room
+        "mode": "cascaded_allpass",       # or "fdn"
+        "color": "bright",                # or "dark"
+        "mod_rate_hz": 0.5,
+        "mod_depth": 0.25,
+        "wet_mix": 0.5,
+        "low_cut_hz": 70,
+        "high_cut_hz": 10530
+    }),
+]
+```
+
+**Produce dispatch:** `produce(midi_path, method="SP-156", params={"rows": {"lead": {"pitch_shift": 12, "feedback": 0.4, "diffusion": 0.8, "size_ms": 800, "wet_mix": 0.5, "color": "bright"}, "pad": {"pitch_shift": 7, "feedback": 0.7, "diffusion": 0.9, "size_ms": 3000, "wet_mix": 0.75, "color": "dark"}, "bass": {"pitch_shift": -12, "feedback": 0.3, "diffusion": 0.5, "size_ms": 1500, "wet_mix": 0.3}, "drums": {"bypass": true}}, "columns": {"verse": {"pitch_shift": 7, "feedback": 0.25, "wet_mix": 0.35}, "chorus": {"pitch_shift": 12, "feedback": 0.65, "wet_mix": 0.65, "color": "dark"}, "bridge": {"pitch_shift": -5, "feedback": 0.4, "wet_mix": 0.5}, "outro": {"pitch_shift": 12, "feedback": 0.8, "wet_mix": 0.7, "color": "dark"}}})` — stage order: **per-row source → per-row EQ (SP-007) → SHRV (per-row shimmer) → spatialize (SP-021/SP-053/SP-119) → room tail (SP-009/SP-032/SP-140/SP-148) → bus dynamics (SP-008/SP-107) → loudness (SP-126) → dither (SP-122)**.
+
+### Pitfalls
+
+1. **Metallic artefacts**: High feedback + clean phase-vocoder pitch shift can produce metallic ringing as specific feedback frequencies accumulate. Mitigated by: (a) randomized grain boundaries in the pitch shifter (Valhalla approach), (b) in-loop HF damping (lowpass at 8–10 kHz), (c) diffusion > 0.8 to smear tank modes, (d) modulation on delay lines to de-correlate feedback, (e) colour=dark mode which rolls off HF.
+2. **Latency**: Phase-vocoder pitch shift requires a buffer (~2048–4096 samples, ~46–93 ms at 44.1 kHz). This latency is in the feedback loop, adding to pre-delay. For real-time, use granular or SOLA with a smaller buffer (512–1024 samples, ~12–23 ms).
+3. **Percussive source incompatibility**: Short transients trigger the shimmer cascade but produce a "blip" followed by unnatural ringing. Best to bypass shimmer on percussive voices or gate the shimmer input with an envelope follower (only open on sustained material > 100 ms).
+4. **DC accumulation**: Feedback > 0.95 can cause DC offset accumulation. Insert a first-order DC blocker in the feedback loop: $y[n] = x[n] - x[n-1] + 0.999\, y[n-1]$.
+5. **Stereo image collapse**: A shared-stereo pitch shifter (mono-in-stereo-out) can narrow the image. Mitigated by: independent per-channel delay modulation, FDN with per-channel decorrelation (Hadamard matrix preserves separation), or true-stereo cascaded allpass networks (Valhalla big/medium/smallStereo modes).
+6. **CPU cost**: Phase-vocoder + FDN reverb at N=16 is heavy. Use partitioned convolution-style FDN (Smith 2010, $O(N\log N)$ per frame) and optimised Laroche-Dolson TSM to manage CPU. Cascaded allpass topology with granular pitch shift is significantly cheaper ($O(M)$ per sample).
+7. **Novelty check (2026-12-06)**: `grep -ci` on `methods_db.md` before entry — `shimmer` appears only as a descriptive adjective in SP-024 (Additive Mass LFO), SP-025 (FOF), SP-028 (Chaotic Grains), SP-048 (RBMPD), SP-055 (FSHT), SP-058 (DWSR), SP-064 (SRG), SP-080 (MMLT), SP-107 (LBL), SP-125 (JBSS), SP-130 (CNS), SP-132 (RSDA), SP-134 (CSRB), SP-136 (SLTM), SP-138 (STEPS), SP-145 (CBPS), SP-146 (STS), SP-147 (HPSM), SP-149 (MBRS), SP-155 (DEES). Zero dedicated shimmer reverb methods. SHRV is novel.

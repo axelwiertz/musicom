@@ -126,6 +126,7 @@ _INSTRUMENT_MODULES = {
     "Synth.orchestra_hit.orchestra_hit": "orchestra_hit",
     "Synth.lead_1_square.lead_1_square": "lead_1_square",
     "Synth.lead_2_sawtooth.lead_2_sawtooth": "lead_2_sawtooth",
+    "Synth.bowed_pad.bowed_pad": "bowed_pad",
 }
 
 _FIELDS = (
@@ -395,6 +396,7 @@ CHOIR_PAD = ALL_INSTRUMENTS["choir_pad"]
 ORCHESTRA_HIT = ALL_INSTRUMENTS["orchestra_hit"]
 LEAD_1_SQUARE = ALL_INSTRUMENTS["lead_1_square"]
 LEAD_2_SAWTOOTH = ALL_INSTRUMENTS["lead_2_sawtooth"]
+BOWED_PAD = ALL_INSTRUMENTS["bowed_pad"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
 # key is the umbrella (vox humana); each member is also addressable directly.
 VOICE_LIKE = ALL_INSTRUMENTS["voice_like"]
@@ -604,6 +606,8 @@ def registry_table():
             role = "lead, melody, ornament, accent, countermelody"
         elif low == "orchestra hit":
             role = "accent, stab, rhythm, punctuation, texture, lead"
+        elif low == "pad 5 (bowed)":
+            role = "pad, harmony, texture, drone, accent, shimmer"
         else:
             role = "lead, harmony, accent"
         rng = f"{inst.range_min}–{inst.range_max}" if inst.range_min else "-"
@@ -1312,3 +1316,16 @@ if __name__ == "__main__":
     print("  TINKLE_BELL.in_sweet_spot(74) =", TINKLE_BELL.in_sweet_spot(74))
     print("  TINKLE_BELL.in_sweet_spot(30) =", TINKLE_BELL.in_sweet_spot(30))
     print("  TINKLE_BELL.stem_label =", repr(TINKLE_BELL.stem_label))
+
+    print()
+    print("=== Pad 5 (bowed, GM92) ===")
+    print("  BOWED_PAD.midi_program =", BOWED_PAD.midi_program, "(should be 92)")
+    print("  by_name('bowed pad') =", by_name("bowed pad"))
+    print("  by_name('Pad 5 (bowed)') =", by_name("Pad 5 (bowed)"))
+    print("  by_program(92) =", by_program(92))
+    print("  BOWED_PAD.in_sweet_spot(74) =", BOWED_PAD.in_sweet_spot(74))
+    print("  BOWED_PAD.in_sweet_spot(30) =", BOWED_PAD.in_sweet_spot(30))
+    print("  BOWED_PAD.stem_label =", repr(BOWED_PAD.stem_label))
+    print("  BOWED_PAD.synthesis =", repr(BOWED_PAD.synthesis))
+    print("  BOWED_PAD.zones =", BOWED_PAD.zones)
+    print("  BOWED_PAD.articulations =", list(BOWED_PAD.articulations or {}))

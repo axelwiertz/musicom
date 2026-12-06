@@ -3051,3 +3051,30 @@ bell per note — no chords, no alternating rolls. Registration proof:
 `TINKLE_BELL` convenience constant; `registry_table()` row "| World | Tinkle
 Bell | 112 | 55–96 | lead, harmony, accent |"; registry load count now
 **107 keys**. Resolves the GM112 candidate.
+
+**Pad 5 (bowed) added** (2026-12-06): GM92, **Synth-family 14th entry** — the
+classic synthetic bowed-glass/glass-harmonium pad, a detuned oscillator stack
+with a metallic/glassy attack and long ringing sustain. Cold/icy/ethereal
+sibling to the pad family (new-age bright, warm dark, choir vocal, bowed
+glass). `instrument.md` + `bowed_pad.py`, verified end-to-end
+UnitMatrixComposer → zero-drift ✓ → MIDI (141 bytes) → FluidSynth WAV
+(2.8 MB) ✓; RenderPipeline stem label `trackXX_Pad_5_bowed.wav` ✓
+(GM_PROGRAMS[92] = "Pad 5 (bowed)" — parens/space sanitised, **no pipeline
+quirk**; FluidR3 preset 92 = "Glass" — ⚠ **SF2 cosmetic quirk**: FluidR3
+renames GM "Pad 5 (bowed)" to "Glass", cosmetic only, **no routing impact**).
+Additive recommended (SoundWave, asymmetric harmonic stack with partial 4–6
+bump for the glassy singing overtones); polysynth secondary (triangle-bell
+core, filter ~3600 Hz); FM tertiary (shallow mod depth 1.2 — NOT brassy).
+Production: hall reverb 3.0 s, EQ cut 300 Hz (−2.5), boost 3 kHz (+2.5),
+air shelf 9 kHz (+1.5). Range 36–96 (C2–C7); sweet spot 65–84 (D4–C6).
+Solo-render spectral check: 4–8 kHz buzz 1.4% (no comb-filtering — solo
+track, no unison doubling). Role: pad, harmony, texture, drone, accent,
+shimmer. Registration proof:
+`by_name('bowed pad')` → Pad 5 (bowed), `by_name('Pad 5 (bowed)')` → Pad 5
+(bowed), `by_program(92)` → Pad 5 (bowed), `BOWED_PAD` convenience constant;
+`registry_table()` row "| Synth | Pad 5 (bowed) | 92 | 36–96 | pad, harmony,
+texture, drone, accent, shimmer |"; registry load count now **108 keys**.
+Resolves the GM92 candidate — first of the missing pad block (GM92–95) and
+the 10th missing-GM entry filled from the 2026-12-05 census (GM92, next:
+GM37 Slap Bass 2, GM83–87 Leads, GM93–103 pads/FX, GM118 Synth Drum,
+GM119 Reverse Cymbal).
