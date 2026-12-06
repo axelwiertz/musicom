@@ -1,0 +1,30 @@
+{
+  "artifact": "329-lounge-pso-swarm-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 329 (phase=1 raw content, method 117 PSOC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 90,
+    "bars": 12,
+    "seed": 2026120623,
+    "phase": 1,
+    "quantized": false,
+    "key": "F major (ionian)",
+    "form": "blues-12 [12]",
+    "style": "lounge",
+    "method": "117 PSOC (Particle Swarm Optimization)",
+    "pso": {
+      "particles": 40,
+      "iterations": 80,
+      "w": 0.72,
+      "c1": 1.5,
+      "c2": 1.5,
+      "gbest_fit": -7.992
+    }
+  },
+  "notes": "Raw Particle Swarm Optimization global-best contour -> single tenor sax lead, off-grid float pitch traversal. PSO: inertia w=0.72, cognitive/social c1=c2=1.5, 40 particles x 80 iters, 24-dim lead space (2 notes/bar x 12 bars).",
+  "sha256": "c3988545761e755633998c418bffd66f10159b4c83e8e12574d93b073f43c96f",
+  "bytes": 296,
+  "created_utc": "2026-12-06T23:04:56.316299+00:00",
+  "provenance_version": "1.0"
+}

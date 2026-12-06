@@ -1,0 +1,25 @@
+{
+  "artifact": "329-lounge-pso-swarm-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 329 (phase=2 rules, perfect layer, method 117 PSOC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 90,
+    "bars": 12,
+    "seed": 2026120623,
+    "phase": 2,
+    "humanize": false,
+    "humanize_seed": 25127,
+    "key": "F major (ionian)",
+    "form": "blues-12",
+    "style": "lounge",
+    "harmoniser": "chordarp",
+    "compose_order": "harmony-first",
+    "method": "117 PSOC"
+  },
+  "notes": "Phase-2 8th-grid-snapped, chordarp-harmonized lounge texture. PSO global-best contour snapped to chord tones.",
+  "sha256": "635966aa02aa5c97191d3eff662edee2149872f7b299ee335a5a8ee63b7d50b6",
+  "bytes": 2409,
+  "created_utc": "2026-12-06T23:04:56.391918+00:00",
+  "provenance_version": "1.0"
+}
