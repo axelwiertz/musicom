@@ -134,6 +134,27 @@ GENERATOR_REGISTRY = {
     "HC-090": (None, None, "Kalevala-Meter Rune Song Composition — Oral-Formulaic Parallelistic Craft (spec in human_methods_db.md)"),
     "HC-091": (None, None, "Mongolian Urtiin Duu (Long Song) Composition — Shilber Skeleton & Khooslol Ornament (spec in human_methods_db.md)"),
     "HC-092": (None, None, "Gospel Music Vamp & Modulation-Ladder Arrangement (spec in human_methods_db.md)"),
+    # --- Abstract layer weekly promotion 2026-12-06 (reports 143, 145, 146, 151) ---
+    "ABS-143": ("rules.subset_network", None, "Fokker Periodicity Block Composition (FPBC) — abstract pitch-pool/lattice-quotient design (rules.subset_network)"),
+    "ABS-145": ("rules.subset_network", None, "Dyck Path Ballot Composition (DPBC) — abstract tension-curve/contour design (rules.subset_network)"),
+    "ABS-146": ("rules.subset_network", None, "Hindemith Harmonic Fluctuation Composition (HHFC) — abstract harmonic-tension plan (rules.subset_network)"),
+    "ABS-151": ("rules.subset_network", None, "Matroid Basis-Exchange Composition (MBEC) — abstract subset/chord-basis design (rules.subset_network)"),
+    # --- Human methods weekly promotion 2026-12-06 (reports HC-093..HC-107) ---
+    "HC-093": (None, None, "Gregorian Plainchant Composition — Psalmody & Centonization (spec in human_methods_db.md)"),
+    "HC-094": (None, None, "Plains Powwow Songcraft — Push-Up Form & Seconding (spec in human_methods_db.md)"),
+    "HC-095": (None, None, "Sami Joik (Luohti) — Motif-as-Identity Craft (spec in human_methods_db.md)"),
+    "HC-096": (None, None, "Noh Theatre Composition (Yokyoku) — Shodan Modular Craft & Jo-ha-kyu Architecture (spec in human_methods_db.md)"),
+    "HC-097": (None, None, "Nashville Number System (NNS) Charting & Arrangement Craft (spec in human_methods_db.md)"),
+    "HC-098": (None, None, "Renaissance Imitative Motet — Point-of-Imitation Craft (spec in human_methods_db.md)"),
+    "HC-099": (None, None, "Cumbia (Colombian) Composition & Arrangement Craft (spec in human_methods_db.md)"),
+    "HC-100": (None, None, "Transcription-Based Learning — Aural Transcription as Composition Pedagogy (spec in human_methods_db.md)"),
+    "HC-101": (None, None, "Kazakh Dombra Kuy Composition — Programmatic Narrative Instrumental Craft (spec in human_methods_db.md)"),
+    "HC-102": (None, None, "Vietnamese Nha nhac Court Music Composition — Stratification & Suite Linkage (spec in human_methods_db.md)"),
+    "HC-103": (None, None, "Cuban Son Composition & Montuno Craft — Clave-Interlock Ensemble Architecture (spec in human_methods_db.md)"),
+    "HC-104": (None, None, "Puerto Rican Bomba Composition & Arrangement Craft — Rhythmic Layering (spec in human_methods_db.md)"),
+    "HC-105": (None, None, "Baroque Dance Suite Composition — Allemande-Courante-Sarabande-Gigue (spec in human_methods_db.md)"),
+    "HC-106": (None, None, "Ottoman/Turkish Makam Composition — Fasil Suite Form & Seyir-Guided Craft (spec in human_methods_db.md)"),
+    "HC-107": (None, None, "Sardinian Cantu a Tenore — Overtone Polyphonic Pastoral Song Craft (spec in human_methods_db.md)"),
 }
 
 

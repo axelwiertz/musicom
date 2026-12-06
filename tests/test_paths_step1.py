@@ -80,10 +80,15 @@ def test_level_counts_match_plan():
     # 140 at L3, ABS-131 at L3, and HC-083/084/087/088/089/090/091 at L3
     # (+9 → 93); 136 at L1 (+1 → 14). ABS-131/133/134/139 are abstract-layer,
     # routed to rules.subset_network like ABS-001..005/095/099/104/113/127.
-    assert len(methods_by_level("L4")) == 91
-    assert len(methods_by_level("L3")) == 93
+    # Weekly registration (2026-12-06) added 147/152/153/154 at L4, ABS-145
+    # at L4, and HC-096/097/101/102/105/106 at L4 (+11 → 102); 148/150/155/156
+    # at L3, ABS-143/146/151 at L3, and HC-093/094/095/098/099/100/103/104/107
+    # at L3 (+16 → 109); 144/149 at L1 (+2 → 16). ABS-143/145/146/151 are
+    # abstract-layer, routed to rules.subset_network.
+    assert len(methods_by_level("L4")) == 102
+    assert len(methods_by_level("L3")) == 109
     assert len(methods_by_level("L2")) == 22
-    assert len(methods_by_level("L1")) == 14
+    assert len(methods_by_level("L1")) == 16
 
 
 def test_level_of_known_and_unknown():
