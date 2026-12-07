@@ -365,6 +365,10 @@ SP_METHODS = {
     "SP-173": ("sound.synthesis.riemann_synth", "Riemann Zeta-Zero-Tuned Supersaw — detuned saw stack using Riemann zeta-function nontrivial zeros as tuning offsets, prime-number harmonic shaping, prime-rate LFO (Riemann Synth by Daniel Breyer-style)"),
     "SP-174": ("sound.effects.bass_synth_processor", "Audio-Driven Bass Synth Processor — pitch-tracking 3-layer monophonic bass synth (SUB/ROOT/UPPER), A/B morph engine, SVF filter with LP/BP/HP modes, drive saturation (Vexon Audio Tensile-style)"),
     "SP-175": ("sound.synthesis.resonant_delay_voice", "Resonant Delay Hybrid Voice — single complex oscillator (5 waveshapes + harmonics + noise) feeding a per-voice 4-line resonant delay matrix with chorus/tuned/random/slapback modes (NUSofting Sinnah 2.0-style)"),
+    # 2026-12-07 surveillance scan
+    "SP-176": ("sound.effects.spectral_reverb", "FFT Spectral Reverb w/ Spectral Processing Blocks — configurable block/hop/smooth, spectral maps, freeze, 4 block slots (Spectral Gate/Ducker/Harmony Follow/Enhancer/Pitch Shift/Freq Shift) (BLEASS Spectral Reverb-style)"),
+    "SP-177": ("sound.modular.drawable_shapes", "Drawable Modulation Shapes / Motion LFO — user-drawn breakpoint shapes with linear/cubic interpolation, Hz or tempo-synced rate, depth/offset/smoothing (Zero9 Earthwave-style)"),
+    "SP-178": ("sound.effects.percolate_granular", "Percolate Granular Engine — random impulse selector/combiner from transient-detected segments, controlled density/overlap/amplitude jitter/probability (ebbandflow Lanes Percolate-style)"),
 }
 
 

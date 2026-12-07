@@ -164,10 +164,11 @@ Classification of active Musicom composition methods categorized by their primar
 | **154** | concrete | Schrödinger Equation Wavefunction Composition (SEWC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Energy/Probability-guided: HOME = ground state $n=1$ isotropic spherical 1s orbital; LIFT = excitation to higher $n$ (larger Bohr radius, wider pitch spread); TENSE = high-l orbital superposition with peaked angular probability (dumbbell/clover nodal structure); TURN = quantum jump decay to lower $n$ with photon emission / $\Delta l = \pm 1$ selection-rule transition) | Grid-Locked / Continuous ($r$ quantizes to tick grid; continuous $(\theta,\phi)$ sweep) | Macro / Quantum Schedule ($(n,l,m)$ state sequence; evolution period $T_{ij}=h/\Delta E_{ij}$) | $\mathcal{O}(N \cdot G)$ (N events × G grid points for $|\psi|^2$ evaluation; precomputable basis) | Generates pitch, rhythm, harmony, structure, and texture from solutions of the time-independent Schrödinger equation for a central potential. Radial probability $r^2|R_{nl}(r)|^2$ drives pitch contour/register; angular probability $|Y_{lm}(\theta,\phi)|^2$ determines harmony and spatial texture; energy eigenvalues $E_n=-13.6/n^2$ eV set tempo via $\tau \propto \Delta E^{-1}$; quantum-number schedule $(n,l,m)$ across sections defines macro-form with selection-rule transitions ($\Delta l=\pm 1$, $\Delta m=0,\pm1$) as harmonic grammar. Feeds `generators/schrodinger_wavefunction.py`. |
 || **155** | concrete | Multi-Armed Bandit Composition (MABC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Posterior-guided: HOME = Beta($\alpha$,$\beta$) with high-mean arm; LIFT = exploration burst/high posterior variance; TENSE = low-mean arm pull (exploration); TURN = arm-switch event) | Grid-Locked / Continuous (tick-quantized events; arm pulls at each event slot) | Meso / Full-History Posterior (Beta posterior aggregates all previous pulls of each arm) | $\mathcal{O}(K \cdot d^2)$ per pull (LinUCB), $\mathcal{O}(K)$ per pull (Thompson), $\mathcal{O}(K)$ per pull (UCB1) | Generates per-voice event sequences by sequentially selecting arms (pitches, durations, chords) via Bayesian Thompson sampling or frequentist UCB. Each arm = a musical choice; reward = tonal/metric/harmonic quality; exploration-exploitation balance = principled creativity. Per-section reward schedules = macro-form; per-voice independent posteriors + cross-voice coupling rewards = voice-leading and texture. Feeds `generators/multi_armed_bandit.py`. |
 ||| **156** | concrete | Extreme Value Theory Composition (EVTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (GEV-return-level-guided: HOME = low-return-period baseline; LIFT = Fréchet heavy-tail explosive climax; TENSE = high return-level / GPD threshold exceedance; TURN = block-maxima return to baseline) | Grid-Locked / Continuous (block maxima over tick-quantized slots; continuous POT exceedances) | Meso / Block-Maxima Window | $\mathcal{O}(N)$ per block, $\mathcal{O}(B \cdot N)$ total | Applies Fisher–Tippett–Gnedenko and Pickands–Balkema–de Haan extreme value theorems to generate musical climaxes. GEV shape parameter $\xi$ (Gumbel/Fréchet/Weibull) selects climax character; return-level plot = form diagram; POT Poisson process places accent events; extremal dependence $\chi_{vw}$ couples voice climaxes. Feeds `generators/extreme_value_theory.py`. |
-||| **157** | concrete | Stochastic Resonance Composition (SRC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (SNR-peak-guided: HOME = subthreshold $D \ll D^*$ frozen state; LIFT = noise-assisted emergence $D \to D^*$; TENSE = optimal-noise $D = D^*$ peak clarity; TURN = suprathreshold $D \gg D^*$ chaotic breakdown) | Grid-Locked / Continuous (Langevin integration steps quantize to tick grid; continuous $x(t)$ state) | Local / Kramers Rate (residence time governed by exponential Kramers law; no long-range memory) | $\mathcal{O}(N \cdot h^{-1})$ (Euler-Maruyama: $N$ events × steps per tick $T/h$) | Applies stochastic resonance (Benzi 1981) — a weak subthreshold periodic signal becomes detectable at optimal noise intensity $D^* = \Delta U/2$ in a bistable double-well potential $U(x) = -ax^2/2 + bx^4/4$. Per-section $D(s)$ = macro-form tension arc; $V$ coupled wells = voice harmony; Kramers escape rate $r_K$ = event density; SNR peak = the compositional sweet spot. Feeds `generators/stochastic_resonance.py`. |
+|||| **157** | concrete | Stochastic Resonance Composition (SRC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (SNR-peak-guided: HOME = subthreshold $D \ll D^*$ frozen state; LIFT = noise-assisted emergence $D \to D^*$; TENSE = optimal-noise $D = D^*$ peak clarity; TURN = suprathreshold $D \gg D^*$ chaotic breakdown) | Grid-Locked / Continuous (Langevin integration steps quantize to tick grid; continuous $x(t)$ state) | Local / Kramers Rate (residence time governed by exponential Kramers law; no long-range memory) | $\mathcal{O}(N \cdot h^{-1})$ (Euler-Maruyama: $N$ events × steps per tick $T/h$) | Applies stochastic resonance (Benzi 1981) — a weak subthreshold periodic signal becomes detectable at optimal noise intensity $D^* = \Delta U/2$ in a bistable double-well potential $U(x) = -ax^2/2 + bx^4/4$. Per-section $D(s)$ = macro-form tension arc; $V$ coupled wells = voice harmony; Kramers escape rate $r_K$ = event density; SNR peak = the compositional sweet spot. Feeds `generators/stochastic_resonance.py`. |
+|||| **158** | concrete | Lotka-Volterra Predator-Prey Composition (LVPPC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Fixed-point-guided: HOME = stable equilibrium $x^*=\gamma/\delta$, $y^*=\alpha/\beta$; LIFT = increasing $\alpha$ prey growth, activity boom; TENSE = predator $y$ spike at $\beta x y$ peak, maximal dissonance; TURN = population collapse via high $\gamma$, return to HOME) | Grid-Locked / Continuous (RK4 integration steps quantize to tick grid; continuous $(x(t),y(t))$ state) | Meso / Cycle Period ($T\approx 2\pi/\sqrt{\alpha\gamma}$ sets phrase length; conserved quantity $V$ = closed tension-release arc) | $\mathcal{O}(N \cdot h^{-1})$ (RK4: $N$ events × steps per tick) | Applies Lotka-Volterra predator-prey ODEs from theoretical ecology: coupled prey (event density) and predator (harmonic tension) populations oscillate in neutral cycles. Per-section parameter schedules define macro-form; N-species competition matrix governs multi-voice interaction. Feeds `generators/lotka_volterra.py`. |
+||
 |
-
-### Source
+|### Source
 |Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
 ### Layer
@@ -34694,4 +34695,112 @@ composer.post_process_chain = [
 4. **DC accumulation**: Feedback > 0.95 can cause DC offset accumulation. Insert a first-order DC blocker in the feedback loop: $y[n] = x[n] - x[n-1] + 0.999\, y[n-1]$.
 5. **Stereo image collapse**: A shared-stereo pitch shifter (mono-in-stereo-out) can narrow the image. Mitigated by: independent per-channel delay modulation, FDN with per-channel decorrelation (Hadamard matrix preserves separation), or true-stereo cascaded allpass networks (Valhalla big/medium/smallStereo modes).
 6. **CPU cost**: Phase-vocoder + FDN reverb at N=16 is heavy. Use partitioned convolution-style FDN (Smith 2010, $O(N\log N)$ per frame) and optimised Laroche-Dolson TSM to manage CPU. Cascaded allpass topology with granular pitch shift is significantly cheaper ($O(M)$ per sample).
-7. **Novelty check (2026-12-06)**: `grep -ci` on `methods_db.md` before entry — `shimmer` appears only as a descriptive adjective in SP-024 (Additive Mass LFO), SP-025 (FOF), SP-028 (Chaotic Grains), SP-048 (RBMPD), SP-055 (FSHT), SP-058 (DWSR), SP-064 (SRG), SP-080 (MMLT), SP-107 (LBL), SP-125 (JBSS), SP-130 (CNS), SP-132 (RSDA), SP-134 (CSRB), SP-136 (SLTM), SP-138 (STEPS), SP-145 (CBPS), SP-146 (STS), SP-147 (HPSM), SP-149 (MBRS), SP-155 (DEES). Zero dedicated shimmer reverb methods. SHRV is novel.
+7. **Novelty check (2026-12-06)**: `grep -ci` on `methods_db.md` before entry — `shimmer` appears only as a descriptive adjective in SP-024 (Additive Mass LFO), SP-025 (FOF), SP-028 (Chaotic Grains), SP-048 (RBMPD), SP-055 (FSHT), SP-058 (DWSR), SP-064 (SRG), SP-080 (MMLT), SP-107 (LBL), SP-125 (JBSS), SP-130 (CNS), SP-132 (RSDA), SP-134 (CSRB), SP-136 (SLTM), SP-138 (STEPS), SP-145 (CBPS), SP-146 (STS), SP-147 (HPSM), SP-149 (MBRS), SP-155 (DEES). Zero dedicated shimmer reverb methods. SHRV is novel.### Method 158: Lotka-Volterra Predator-Prey Composition (LVPPC)
+
+**Layer:** concrete · **Paradigm:** Nature-Led · **Primary Elements:** Pitch, Rhythm, Harmony, Structure, Texture
+
+---
+
+### Source
+
+Lotka, A. J. (1925). *Elements of Physical Biology*. Williams & Wilkins. — Volterra, V. (1926). "Fluctuations in the abundance of a species considered mathematically." *Nature* 118, 558–560. — Fontana, F. (2012). "Interactive sound synthesis by the Lotka-Volterra population model." *XIX Colloquium on Musical Informatics*, Rome. — May, R. M. (1973). *Stability and Complexity in Model Ecosystems*. Princeton University Press. — Murray, J. D. (2002). *Mathematical Biology I: An Introduction* (3rd ed.). Springer.
+
+### Layer
+
+**concrete** — integrates the coupled ODE system forward in time to generate per-voice event densities, pitch contours, and harmonic tension values that directly fill UnitMatrix cells. The continuous population trajectories are sampled at section/beat boundaries and quantized to the tick grid, producing concrete MusicEvent sequences.
+
+### Description
+
+Lotka-Volterra Predator-Prey Composition (LVPPC) uses the classical coupled nonlinear ODE system from theoretical ecology to drive musical parameters. Two interacting species — **prey** $x$ (activity/note density) and **predator** $y$ (harmonic tension/dissonance) — oscillate in coupled neutral cycles. When prey is abundant (dense musical activity), predators thrive and tension builds; as predators peak, prey collapses (sparse texture), then predators starve and decline, allowing prey to recover. This natural boom-bust cycle maps directly to musical tension-release arcs.
+
+The core system (two-species):
+
+$$\\frac{dx}{dt} = \\alpha x - \\beta x y$$
+
+$$\\frac{dy}{dt} = \\delta x y - \\gamma y$$
+
+where:
+- $x$ = prey population (note density / event activity rate)
+- $y$ = predator population (harmonic tension / dissonance level)
+- $\\alpha$ = prey growth rate (baseline event generation rate)
+- $\\beta$ = predation rate (tension build-up per active event)
+- $\\delta$ = predator growth efficiency (tension amplification factor)
+- $\\gamma$ = predator death rate (tension decay / relaxation rate)
+
+**Fixed point and cycles**: The non-trivial equilibrium is $(x^*, y^*) = (\\gamma/\\delta,\\; \\alpha/\\beta)$. Linearization around this point yields purely imaginary eigenvalues $\\lambda = \\pm i\\sqrt{\\alpha\\gamma}$, confirming **neutrally stable cycles** — the system never settles but oscillates forever, with amplitude determined solely by initial conditions. The period of small oscillations is $T \\approx 2\\pi/\\sqrt{\\alpha\\gamma}$.
+
+**Conserved quantity**: The function $V = \\delta x - \\gamma\\ln x + \\beta y - \\alpha\\ln y$ is a first integral ($dV/dt = 0$), meaning every trajectory is a closed contour in the $(x,y)$ phase plane. This gives the method its deterministic form: once initial conditions $(x_0, y_0)$ and parameters $(\\alpha,\\beta,\\gamma,\\delta)$ are set, the entire tension-release trajectory is determined, guaranteeing a coherent macro-arc.
+
+**N-species generalization** (for multi-voice interaction):
+
+$$\\frac{dN_i}{dt} = r_i N_i\\left(1 - \\sum_j \\alpha_{ij} \\frac{N_j}{K_i}\\right)$$
+
+where $N_i$ = density of voice $i$, $r_i$ = intrinsic growth rate of voice $i$, $K_i$ = carrying capacity (max density) of voice $i$, $\\alpha_{ij}$ = competition coefficient (how much voice $j$ inhibits voice $i$). The competition matrix $A = [\\alpha_{ij}]$ encodes the ensemble interaction topology: diagonal $\\alpha_{ii} = 1$ (self-limitation), off-diagonal $\\alpha_{ij} > 0$ = competitive inhibition (voices compete for "acoustic space"), $\\alpha_{ij} < 0$ = mutualism (voices reinforce each other). This N-species model can produce fixed points, limit cycles, and chaos depending on $A$.
+
+**Musical mapping**:
+
+| Population | Musical Parameter |
+|---|---|
+| $x(t)$ (prey) | Event density (notes/beat), onset frequency |
+| $y(t)$ (predator) | Harmonic tension (dissonance interval count), velocity |
+| $dx/dt > 0$ | Increasing rhythmic activity, acceleration |
+| $dy/dt > 0$ | Building tension, chromatic accumulation |
+| $x(t)$ peak | Maximal density — tutti / climactic texture |
+| $y(t)$ peak | Maximal dissonance — harmonic crisis point |
+| $x(t) \\to 0$ | Sparse texture, rests, solo voice |
+| $y(t) \\to 0$ | Resolution to consonance, cadence |
+
+Per-section parameter schedules $(\\alpha_s, \\beta_s, \\gamma_s, \\delta_s)$ and initial conditions $(x_0^{(s)}, y_0^{(s)})$ define the macro-form: exposition sets low initial densities, development increases growth/predation rates, climax pushes both to extreme values, coda collapses growth rates toward zero.
+
+### Musical Elements Framework
+
+**PITCH**: Prey population $x(t)$ controls pitch range and registral density. When $x$ is high, more pitch classes are active (wider range, fuller voicings). When $x$ is low, pitch collapses to a narrow band (tessitura focus). In the N-species model, each voice $N_i$ has its own pitch register, and competition $\\alpha_{ij}$ governs registral overlap — high $\\alpha_{ij}$ forces voices apart (registral separation), low $\\alpha_{ij}$ allows interleaving.
+
+**RHYTHM**: Prey $x(t)$ directly controls onset density (events per beat). Predator $y(t)$ controls micro-timing irregularity (higher $y$ = more syncopation, off-beat accents). The boom-bust cycle of $x$ creates natural accelerando-rallentando arcs. The oscillation period $T = 2\\pi/\\sqrt{\\alpha\\gamma}$ sets the phrase length.
+
+**HARMONY**: Predator $y(t)$ is the primary harmonic driver. $y$ low → consonant intervals (thirds, sixths), diatonic chords. $y$ rising → accumulating chromaticism, added tensions (7ths, 9ths, altered extensions). $y$ peak → cluster chords, tone clusters, atonal density. $y$ falling → stepwise resolution, cadential progression. The conserved quantity $V$ guarantees the tension-release arc is closed: the piece returns to its initial harmonic state.
+
+**STRUCTURE**: Each section of the UnitMatrix gets its own LV parameter set $(\\alpha_s, \\beta_s, \\gamma_s, \\delta_s)$ and initial conditions. The macro-form is a schedule of these parameter vectors, designed so that:
+- **HOME** = low $x$, low $y$ (stable equilibrium near fixed point, consonant)
+- **LIFT** = increasing $\\alpha$ (growth rate), decreasing $\\gamma$ (death rate) → prey boom, building activity
+- **TENSE** = high $\\beta$ (predation rate) → predator spike, maximal dissonance
+- **TURN** = collapse of both populations back to HOME via high $\\gamma$ and low $\\alpha$
+
+**TEXTURE**: N-species LV competition matrix $A$ controls voice interaction. High $\\alpha_{ij}$ = competitive exclusion (voices take turns, call-response, hocket). Low $\\alpha_{ij}$ = peaceful coexistence (homophony, tutti). Negative $\\alpha_{ij}$ = mutualism (voices reinforce each other, doubling, canon). The sum $\\sum_i N_i(t)$ gives the overall textural density.
+
+### UnitMatrix Integration
+
+**Voices (rows)**: Each voice gets its own LV species $N_i$ in the N-species competitive model. The competition matrix $A = [\\alpha_{ij}]$ defines the interaction topology:
+- Voice 1 (Lead): high $r_1$, moderate $K_1$, low $\\alpha_{1j}$ (lead is independent)
+- Voice 2 (Harmony): moderate $r_2$, moderate $K_2$, moderate $\\alpha_{2j}$ (harmony responds to lead)
+- Voice 3 (Bass): low $r_3$, high $K_3$, high $\\alpha_{3j}$ (bass is stable, competitive)
+- Voice 4 (Percussion): specialized, uses $x(t)$ from a separate two-species LV pair for rhythm density
+
+Alternatively, each voice can be a **prey-predator pair** $(x_i, y_i)$ — the prey controls the voice's event density, the predator controls its harmonic tension — and voices are coupled by extending the equations:
+
+$$\\frac{dx_i}{dt} = \\alpha_i x_i - \\beta_i x_i y_i + \\sum_j c_{ij}(x_j - x_i)$$
+
+$$\\frac{dy_i}{dt} = \\delta_i x_i y_i - \\gamma_i y_i + \\sum_j d_{ij}(y_j - y_i)$$
+
+where $c_{ij}$ and $d_{ij}$ are coupling coefficients (diffusive coupling between voices). This creates coordinated tension-release across the ensemble.
+
+**Sections (columns)**: Each section $s$ gets a parameter vector $(\\alpha_s, \\beta_s, \\gamma_s, \\delta_s)$ and initial conditions $(x_0^{(s)}, y_0^{(s)})$. The LV system is integrated for the section's duration (in ticks) using 4th-order Runge-Kutta. At each beat boundary, the current $(x(t), y(t))$ values are decoded into concrete events:
+
+1. **Event count**: $\\lfloor x(t) \\cdot \\text{max\_events}\\rfloor$ events placed in the beat
+2. **Pitch class**: drawn from a scale-weighted pool; predator $y(t)$ adds chromatic deviation (higher $y$ → more non-diatonic pitches)
+3. **Velocity**: proportional to $y(t)$ (predator = intensity)
+4. **Duration**: inversely proportional to $x(t)$ (more activity → shorter notes)
+
+### Pitfalls
+
+1. **Parameter sensitivity**: The Lotka-Volterra system is structurally unstable — small parameter changes can dramatically alter the cycle amplitude and period. Parameters must be tuned carefully for the desired musical timescale. Use the linearized period $T \\approx 2\\pi/\\sqrt{\\alpha\\gamma}$ as a guide: set $\\alpha\\gamma \\approx (2\\pi/T)^2$ to match the phrase/section length.
+
+2. **Neutral cycles are fragile**: The classical LV model has no damping — cycles persist forever with the same amplitude. Real ecosystems (and real music) have damping. Add a logistic term $-\\epsilon x^2$ to the prey equation to introduce amplitude stabilization: $dx/dt = \\alpha x - \\beta xy - \\epsilon x^2$. This converts neutral cycles to stable limit cycles with a unique amplitude.
+
+3. **Population collapse**: If $x$ or $y$ approaches zero, the logarithmic terms in the conserved quantity $V$ diverge. In numerical integration, clamp populations to a small positive floor ($10^{-6}$) to avoid NaN. The floor value acts as a "refuge" — a minimum activity/tension level that prevents complete silence.
+
+4. **Stiffness for large parameters**: When $\\alpha, \\beta, \\gamma, \\delta$ are large (fast dynamics), the LV system becomes stiff and requires adaptive step-size integration. Use RK4 with step-size control or an implicit method (backward Euler / Rosenbrock) for reliable integration over long sections.
+
+5. **Competition matrix symmetry**: The N-species LV model requires $A$ to be such that the system is feasible (all $N_i^* > 0$) and locally stable. A sufficient condition: $A$ is an M-matrix (positive diagonal, non-positive off-diagonal, all principal minors positive). Random $A$ matrices often produce extinctions — design the competition topology deliberately.
+
+6. **Discretization artifacts**: Continuous LV trajectories sampled at beat boundaries may miss sub-beat dynamics. Integrate at a finer sub-step ($h = \\text{ticks}/\\text{beat} / 16$) and aggregate within each beat for smoother musical evolution.

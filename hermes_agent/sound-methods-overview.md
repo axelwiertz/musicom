@@ -165,8 +165,11 @@ comparable to, and how do I use it in a workflow?*
 |||||||||| `sound/synthesis/virus_va.py` | VirusVA, VirusVoice, VirusOsc, VirusFilter | synthesis (virtual analog) | Access Virus B/C, InfeKt-FM1 firmware | midi notes + patch → polyphonic morphing-osc VA audio (unison/mono) |
 |||||||||| `sound/synthesis/paraphonic_voice.py` | ParaphonicVoice, ParaphonicOsc, SaturatingMixer, LadderFilter | synthesis (paraphonic) | Dubspot SM-1, Moog Grandmother-style paraphonic | notes + mode/mk → shared-filter paraphonic voice audio |
 |||||||||| `sound/generators/wavetable_drums.py` | WavetableDrumMachine, DrumTrack, WavetableOsc, TickSource | generators (drum synthesis + sequencing) | Sonicware CyDrums', wavetable drum machines | pattern dict → stereo drum audio + hit events |
-|||||||||| `sound/effects/drum_replacer.py` | DrumReplacer, detect_hits, hit_feature | effects (drum replacement) | Drumagog 6, Slate Trigger | drum track + samples → replaced/reinforced track |
-| `sound/sync/clock.py` | DAWClockBridge | sync | MTC/MIDI clock | bpm → clock pulses |
+||||||||||| `sound/effects/drum_replacer.py` | DrumReplacer, detect_hits, hit_feature | effects (drum replacement) | Drumagog 6, Slate Trigger | drum track + samples → replaced/reinforced track |
+|||||||||| `sound/effects/spectral_reverb.py` | SpectralReverb, SpectralGate, SpectralDucker, HarmonyFollow, SpectralEnhancer, PitchShifter, FrequencyShifter | effects (spectral reverb) | BLEASS Spectral Reverb | audio → FFT spectral reverb w/ configurable block/hop/smooth, spectral maps, 4 block slots |
+||||||||| `sound/modular/drawable_shapes.py` | DrawableShape, MotionLFO | modulation (drawable shapes) | Zero9 Earthwave | breakpoints → shape values (Hz or tempo-synced, bipolar/unipolar, depth/offset/smoothing) |
+||||||||| `sound/effects/percolate_granular.py` | PercolateEngine | effects (granular) | ebbandflow Lanes Percolate | audio → transient-detected impulse pool → random-selected recombined impulses |
+|| `sound/sync/clock.py` | DAWClockBridge | sync | MTC/MIDI clock | bpm → clock pulses |
 | `sound/render/fluidsynth.py` | FluidSynthRenderer | render | SF2 synth | MIDI → WAV |
 | `sound/render/vst.py` | VSTRenderer | render | DAW VST3 | MIDI → VST audio |
 | `sound/render/pipeline.py` | RenderPipeline | render | export chain | MIDI → WAV/OGG/stems |
@@ -176,8 +179,8 @@ comparable to, and how do I use it in a workflow?*
 | Category | Purpose | Key files |
 |---|---|---|
 || **synthesis/** | create audio from scratch | phase_mod, modal, granular, vocal, additive, bowed, mass_spring, polysynth, west_coast, mono_synth, dx7_voice, equation_synth, drum_synth_606, spectral_wavetable, memorymoog_synth, supersaw_swarm, formant_voice, modal_blot |
-|| **effects/** | transform existing audio | filter, reverb, fdn_reverb, vowel_filter, tape_delay, multiband, quantize_mod, mastering, production_chain, spectral_gate, tilt_eq, liminal_reverb, scale_locked_granular, overlap_comp, room_reverb, bbd_chorus, shimmer_reverb, subharmonic, raspel_filter, spectral_panner, parallel_filter_bank |
-| **modular/** | node-graph DSP | graph, math_mod, patch_loader |
+||| **effects/** | transform existing audio | filter, reverb, fdn_reverb, vowel_filter, tape_delay, multiband, quantize_mod, mastering, production_chain, spectral_gate, tilt_eq, liminal_reverb, scale_locked_granular, overlap_comp, room_reverb, bbd_chorus, shimmer_reverb, subharmonic, raspel_filter, spectral_panner, parallel_filter_bank, spectral_reverb, percolate_granular |
+| **modular/** | node-graph DSP | graph, math_mod, patch_loader, drawable_shapes |
 || **generators/** | generative event/pattern engines | event_core, dice, ratchet_seq, complex_noise, micro_timing_seq, trig_cond_seq, param_lock_seq, sample_slicer, param_animator |
 | **analysis/** | extract info from audio | pitch, rhythm, chroma |
 | **render/** | symbolic → audio | fluidsynth, vst, pipeline |
