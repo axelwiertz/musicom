@@ -1,0 +1,25 @@
+{
+  "artifact": "330-blues-lorenz-attractor-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 330 (phase=2 rules, perfect layer, method 043 SATM)",
+  "sources": [],
+  "parameters": {
+    "bpm": 100,
+    "bars": 12,
+    "seed": 2026120723,
+    "phase": 2,
+    "humanize": false,
+    "humanize_seed": 75821,
+    "key": "E major (ionian)",
+    "form": "blues-12",
+    "style": "blues",
+    "harmoniser": "satb",
+    "compose_order": "lead-first",
+    "method": "043 SATM"
+  },
+  "notes": "Phase-2 8th-grid-snapped, satb-harmonized blues texture. Lorenz global trajectory snapped to chord tones.",
+  "sha256": "9438ee43ad99456186359790ad1a8b451fa138d55da55fe2da20ee3a2dd19e8e",
+  "bytes": 2237,
+  "created_utc": "2026-12-07T23:07:57.008070+00:00",
+  "provenance_version": "1.0"
+}

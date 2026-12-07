@@ -1,0 +1,28 @@
+{
+  "artifact": "330-blues-lorenz-attractor-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 330 (phase=1 raw content, method 043 SATM)",
+  "sources": [],
+  "parameters": {
+    "bpm": 100,
+    "bars": 12,
+    "seed": 2026120723,
+    "phase": 1,
+    "quantized": false,
+    "key": "E major (ionian)",
+    "form": "blues-12 [12]",
+    "style": "blues",
+    "method": "043 SATM (Strange Attractor Trajectory Mapping)",
+    "lorenz": {
+      "sigma": 10.0,
+      "rho": 28.0,
+      "beta": 2.6666666666666665,
+      "samples": 24
+    }
+  },
+  "notes": "Raw Lorenz attractor trajectory (sigma=10, rho=28, beta=8/3) -> single harmonica lead, off-grid float pitch traversal. x->pitch, y->onset jitter, z->velocity.",
+  "sha256": "1b82b4ed0f4fba69d4cde2a58b02da34043512466ea3ac1ea295c8c7b4e6e181",
+  "bytes": 296,
+  "created_utc": "2026-12-07T23:07:56.980383+00:00",
+  "provenance_version": "1.0"
+}
