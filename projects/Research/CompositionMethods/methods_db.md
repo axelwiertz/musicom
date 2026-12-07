@@ -382,7 +382,8 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 || **SP-153** | Dynamic Sidechain Compression Ducking (DSCD) | **Post-Processing / DSP** | Sidechain Dynamics / Ducking & Pumping Audio Effect | Feed-forward compressor with dedicated sidechain trigger input: the level envelope of one signal (e.g. kick drum) controls gain reduction on another (e.g. bass). Five-stage DSP pipeline (rectification, log-domain envelope follower, soft-knee gain computer, lookahead delay, VCA multiply) produces the classic rhythmic ducking and pumping effect at $O(1)$ per sample. Per-voice parameters, per-section automation, sidechain routing matrix for any trigger->target voice pair. Sits between per-row sources (SP-001/SP-029/SP-141) and loudness/dither chain (SP-126/SP-122). Candidate: `sound/effects/sidechain_compressor.py`. |
 || **SP-154** | Multi-Tap Cross-Feedback Delay Synthesis (MTCD) | **Post-Processing / DSP** | Multi-Tap Rhythmic Echo / Ping-Pong / Spatialized Delay | Reads N independent taps from a shared delay buffer with per-tap gain, pan, filter, feedback, and cross-feedback routing (L→R ping-pong). Six modes: feed-forward multi-tap, feedback multi-tap, ping-pong cross-feedback, filtered multi-tap, tempo-synced pattern delay, and allpass-diffused smear. $O(N)$ per sample for N taps. Sits after per-row sources and before reverb/loudness in the render chain. Candidate: `sound/effects/multitap_delay.py`. |
 | **SP-155** | De-Esser / Frequency-Selective Sibilance Suppression (DEES) | **Post-Processing / DSP** | Sibilance Reduction / Vocal Clarity | Frequency-selective dynamics processor using wideband sidechain (bandpass + envelope follower + compressor) or split-band (Linkwitz-Riley crossover + high-band compression) architectures to reduce sibilant energy in the 2–12 kHz range. Spectral skew detection distinguishes sibilance from bright timbre. $O(1)$ per sample, sample-count preserving. Candidate: `sound/effects/deesser.py`. |
-| **SP-156** | Shimmer / Pitch-Shifted Feedback Reverb (SHRV) | **Post-Processing / DSP** | Pitch-Shifted Harmonic-Cascade Ambience / Ethereal Reverb | Inserts a pitch shifter inside the reverb's feedback loop to generate infinite harmonic overtone cascades. Two architectures: cascaded allpass diffuser network (Valhalla) or FDN + phase-vocoder/granular pitch shifter (CCRMA). Per-voice independent +12/-12 semitone shifts produce ethereal, orchestral, or celestial "shimmer" wash. $O(M)$ per sample (cascaded allpass) + $O(W\log W)$ per frame (phase vocoder). Sample-count preserving, DC-blocked. Candidate: `sound/effects/shimmer_reverb.py`. |
+|| **SP-156** | Shimmer / Pitch-Shifted Feedback Reverb (SHRV) | **Post-Processing / DSP** | Pitch-Shifted Harmonic-Cascade Ambience / Ethereal Reverb | Inserts a pitch shifter inside the reverb's feedback loop to generate infinite harmonic overtone cascades. Two architectures: cascaded allpass diffuser network (Valhalla) or FDN + phase-vocoder/granular pitch shifter (CCRMA). Per-voice independent +12/-12 semitone shifts produce ethereal, orchestral, or celestial "shimmer" wash. $O(M)$ per sample (cascaded allpass) + $O(W\log W)$ per frame (phase vocoder). Sample-count preserving, DC-blocked. Candidate: `sound/effects/shimmer_reverb.py`. |
+|| **SP-157** | Through-Zero Flanging / Barberpole Flanging (TZFL) | **Post-Processing / DSP** | Infinite Spectral Notch Sweep / Barberpole Illusion | Synchronized dual flanger with crossfade switching between two delay lines to produce an endless ascending/descending comb filter sweep — the flanging analogue of the Shepard-Risset glissando. Three architectures: (1) synchronized dual flanger with 90°-offset LFOs and crossfade (primary), (2) cascaded parametric notch filters one octave apart (barberpole phaser), (3) SSB modulation with delay (Bode barberpole). Fractional delay eliminates zipper noise. $O(1)$ per sample per delay line; sample-count preserving, zero-drift safe. Candidate: `sound/effects/through_zero_flanger.py`. |
 |
 |
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
@@ -34803,4 +34804,222 @@ where $c_{ij}$ and $d_{ij}$ are coupling coefficients (diffusive coupling betwee
 
 5. **Competition matrix symmetry**: The N-species LV model requires $A$ to be such that the system is feasible (all $N_i^* > 0$) and locally stable. A sufficient condition: $A$ is an M-matrix (positive diagonal, non-positive off-diagonal, all principal minors positive). Random $A$ matrices often produce extinctions — design the competition topology deliberately.
 
-6. **Discretization artifacts**: Continuous LV trajectories sampled at beat boundaries may miss sub-beat dynamics. Integrate at a finer sub-step ($h = \\text{ticks}/\\text{beat} / 16$) and aggregate within each beat for smoother musical evolution.
+6. **Discretization artifacts**: Continuous LV trajectories sampled at beat boundaries may miss sub-beat dynamics. Integrate at a finer sub-step ($h = \\text{ticks}/\\text{beat} / 16$) and aggregate within each beat for smoother musical evolution.---
+
+# Sound Production Method SP-157 — Through-Zero Flanging / Barberpole Flanging (TZFL)
+
+### Source
+Esqueda, F., Välimäki, V., & Parker, J. (2015). "Barberpole Phasing and Flanging Illusions." *Proc. Int. Conf. Digital Audio Effects (DAFx-15)*, Madrid, Spain, pp. 1–12.  
+Zölzer, U. (2011). *DAFX: Digital Audio Effects*, 2nd ed., Ch. 3: "Modulation and Delay Line Based Audio Effects." Wiley.  
+Eventide (1976). *Instant Flanger User Guide*. Eventide Inc., NY.
+
+### Layer
+**absolute** — Sound Production (Post-Processing / DSP). Operates on a rendered sample buffer as a zero-drift-safe, sample-count preserving insert effect.
+
+### Description
+Through-Zero Flanging (TZFL), also known as Barberpole Flanging, is a modulation effect that creates an *infinite* ascending or descending spectral notch sweep — the comb-filter analogue of the Shepard-Risset endless glissando. Unlike a conventional flanger where the notches oscillate back and forth (LFO sweep), TZFL uses two synchronized delay lines with crossfade switching so the delay length *never* reverses direction. The delay **wraps around** at its boundaries, and the crossfade hides the discontinuity, producing a seamless endless sweep in one direction. The effect is most dramatic on dense-spectrum sources (distorted guitar, noise, drum loops, pads) and creates a surreal "jet-engine" or "barberpole" spatial illusion that feels like the frequency notches are climbing forever.
+
+Three implementation architectures exist:
+1. **Synchronized Dual Flanger** (Esqueda–Välimäki 2015) — two parallel comb filters (delay lines) with 90°-offset LFOs and crossfaded gains. The primary TZFL technique.
+2. **Cascaded Parametric Notch Filters** — M notch filters (parametric EQ cut) spaced one octave apart, with raised-cosine envelope gain tapering, resetting cyclically (Shepard-Risset phaser).
+3. **SSB Modulation + Delay** (Bode 1960s) — frequency-shifted signal mixed with original through a delay line; spectral delay filters (allpass chains) warp notch spacing to log-octave.
+
+### Technical Mechanics
+
+#### Architecture 1: Synchronized Dual Flanger (primary TZFL)
+
+**Basic flanger comb filter** (feedforward):
+$$y[n] = x[n] + g\\,x[n - d(n)]$$
+
+where $d(n)$ is the time-varying delay length in samples and $g$ is the depth gain ($0 < g \\leq 1$). The magnitude response is:
+$$|H(\\omega, n)| = \\sqrt{1 + g^2 + 2g\\cos(\\omega d(n))}$$
+
+Creating notches at $f_k = \\frac{(2k+1)f_s}{2d(n)}$ for $k = 0, 1, \\dots$
+
+**Barberpole through-zero technique:** The delay length $d(n)$ sweeps monotonically in one direction (e.g., ascending sawtooth $D_\\min \\to D_\\max$) using two parallel delay lines with crossfade:
+- **Delay 1**: LFO-controlled delay $d_1(n)$ sweeps $D_\\min \\to D_\\max$ with sawtooth
+- **Delay 2**: LFO-controlled delay $d_2(n)$ sweeps $D_\\min \\to D_\\max$ with sawtooth, 90° phase-shifted from delay 1
+- **Crossfade**: Output gain $g_1(n)$ fades from 1→0 while $g_2(n)$ fades 0→1 as delay 1 resets
+
+**LFO waveform** (ascending flanging, sawtooth modulo counter):
+$$s(n) = (D_\\max - D_\\min)\\,[(n\\Delta) \\bmod 1] + D_\\min$$
+where $\\Delta = \\rho/f_s$ is the phase increment per sample, $\\rho$ is the repetition rate (Hz).
+
+**Descending flanging** uses the horizontal flip:
+$$s'(n) = (D_\\max + D_\\min) - s(n)$$
+
+**Crossfade switching**: Triangular LFOs with rate $\\rho$ Hz control the gains $g_1(n), g_2(n)$. The crossfade meets at the midpoint of each delay line's sweep, hiding the reset. LFO 3 and LFO 4 are 90° phase-shifted versions of LFO 1 and LFO 2 respectively.
+
+**Fractional delay** is required for smooth notch movement (avoids zipper noise). Third-order Lagrange interpolation or first-order Thiran allpass fractional delay:
+$$d(n) = \\lfloor d_f \\rfloor + \\delta, \\quad 0 \\leq \\delta < 1$$
+$$y[n] = (1-\\delta)\\,x[n-\\lfloor d_f \\rfloor] + \\delta\\,x[n-\\lfloor d_f \\rfloor - 1]$$
+
+Higher-order Lagrangian interpolation (3rd order recommended) minimizes high-frequency amplitude modulation.
+
+**Recommended parameters**: $\\rho = 0.05{-}0.3$ Hz (slow), $D_\\min = 44$ samples, $D_\\max = 66$ samples (at $f_s = 44.1$ kHz, delay ≈ 1.0–1.5 ms). $D_\\min$ should be $> D_\\max/2$.
+
+#### Architecture 2: Cascaded Notch Filter Phaser (barberpole phaser)
+
+Cascaded network of $M$ time-varying parametric EQ notch filters, center frequencies spaced one octave apart:
+$$f_c(m,k) = f_0\\,2^{[K(m-1)+k-1]/K}$$
+where $K = \\lfloor f_s/\\rho \\rfloor$, $m = 1,\\dots,M$, $k = 1,\\dots,K$
+
+Gain at center frequency uses a raised-cosine envelope:
+$$L_c(m,k) = L_\\min + \\frac{(L_\\max - L_\\min)(1 - \\cos[\\theta(m,k)])}{2}$$
+$$\\theta(m,k) = 2\\pi\\frac{(m-1)K + k - 1}{MK}$$
+
+Parametric EQ filter (cut mode) transfer function:
+$$H(z) = \\frac{\\frac{1+G\\beta}{1+\\beta} - 2\\frac{\\cos(2\\pi f_c/f_s)}{1+\\beta}z^{-1} + \\frac{1-G\\beta}{1+\\beta}z^{-2}}{1 - 2\\frac{\\cos(2\\pi f_c/f_s)}{1+\\beta}z^{-1} + \\frac{1-\\beta}{1+\\beta}z^{-2}}$$
+
+where $G = 10^{L_c/20}$, $\\beta = \\sqrt{\\frac{G_B^2-1}{G^2-G_B^2}}\\tan(\\Delta\\omega/2)$, constant Q $= 2\\pi f_c/(\\Delta\\omega f_s)$.
+
+State-variable forwarding between filter resets prevents transient clicks (Välimäki–Laakso transient cancellation).
+
+#### Architecture 3: SSB Modulation + Spectral Delay (Bode barberpole)
+
+Frequency-shifted signal mixed with original through a delay line:
+$$y(t) = x(t) + x_{\\text{shift}}(t - \\tau)$$
+
+Combined amplitude:
+$$A(t) = \\sqrt{2 + 2\\cos(\\omega_o t - \\omega_o\\tau - \\omega\\tau)}$$
+
+Notch spacing is linear in frequency with a plain delay. Spectral delay (allpass chain $A^D(z) = ((a+z^{-1})/(1+az^{-1}))^D$) warps spacing to logarithmic (octave) distribution.
+
+### Musical Elements Framework
+
+| Element | TZFL Role |
+|---|---|
+| **PITCH** | Not directly affected; the effect is pitch-preserving. Perceived pitch of the source remains unchanged. |
+| **RHYTHM** | The sweep rate $\\rho$ creates a rhythmic macro-pulse independent of the source. Tempo-sync parameter allows $\\rho$ to lock to section BPM ($\\rho$ = 1/4 note, 1/2 note, etc.). |
+| **HARMONY** | No harmonic transformation. Comb filter notches may suppress certain frequencies momentarily, creating a shifting spectral balance that can make chords feel like they are evolving. |
+| **STRUCTURE** | Per-section $\\rho$, $D_{\\min/max}$, $g$ (depth), feedback gain, and direction (ascend/descend) automate across the UnitMatrix columns. Sections can toggle between static flanger, through-zero barberpole, and bypass. |
+| **TEXTURE** | The primary target. Comb filtering adds a shimmering, metallic, "jet-aircraft" texture. Crossfade between delay lines thickens the sound. Feedback (output fed back to input) intensifies the comb resonances into ringing peaks, adding a reverb-like tail. |
+
+### UnitMatrix Integration
+
+- **Voices = rows**: Each voice gets its own TZFL instance with independent $\\rho$, depth, delay range, feedback, and direction. This allows layered barberpole sweeps at different rates — a lead voice may have a fast sweep while pads have a slow one.
+- **Sections = columns**: Per-section parameter automation. The verse may have a descending sweep at 0.1 Hz with light feedback; the chorus switches to ascending at 0.2 Hz with heavy feedback. The bridge may bypass the effect entirely.
+- **Cells = MusicUnit**: TZFL processes the rendered audio of each voice-section cell. Since it is sample-count preserving, the zero-drift invariant holds.
+
+**Produce dispatch:**
+```
+produce(midi_path, method="SP-157", params={
+    "rows": {
+        "lead":  {"rate": 0.15, "depth": 0.8, "d_min": 44, "d_max": 66, "feedback": 0.0, "direction": "ascend", "bypass": false},
+        "pad":   {"rate": 0.05, "depth": 0.6, "d_min": 88, "d_max": 132, "feedback": 0.3, "direction": "descend", "bypass": false},
+        "bass":  {"bypass": true},
+        "drums": {"rate": 0.2, "depth": 0.4, "d_min": 22, "d_max": 44, "feedback": 0.0, "direction": "ascend", "bypass": false}
+    },
+    "columns": {
+        "verse":  {"rate": 0.1, "depth": 0.5, "direction": "descend"},
+        "chorus": {"rate": 0.2, "depth": 0.8, "direction": "ascend"},
+        "bridge": {"bypass": true}
+    },
+    "fractional_order": 3,       # Lagrange interpolation order (1-5)
+    "mode": "dual_flanger"       # "dual_flanger", "notch_phaser", "ssb_modulation"
+})
+```
+
+### Implementation Sketch (Python/NumPy)
+
+```python
+import numpy as np
+
+class ThroughZeroFlanger:
+    """Through-Zero Barberpole Flanger — Synchronized Dual Flanger architecture."""
+    
+    def __init__(self, rate_hz=0.1, d_min=44, d_max=66, depth=0.7,
+                 feedback=0.0, fs=44100, frac_order=3, direction='ascend'):
+        self.rate = rate_hz
+        self.d_min = d_min
+        self.d_max = d_max
+        self.depth = depth
+        self.feedback = feedback
+        self.fs = fs
+        self.frac_order = frac_order
+        self.direction = direction  # 'ascend' or 'descend'
+        
+        # Circular buffers for two delay lines
+        max_delay = int(d_max) + frac_order + 2
+        self.buf1 = np.zeros(max_delay)
+        self.buf2 = np.zeros(max_delay)
+        self.wp = 0  # write pointer
+        
+        # Phase accumulator for LFO
+        self.phase = 0.0
+        self.delta = rate_hz / fs
+    
+    def _fractional_read(self, buf, delay):
+        """Third-order Lagrange fractional delay read."""
+        i = int(delay)
+        frac = delay - i
+        rp = (self.wp - i - 1) % len(buf)  # read pointer
+        
+        # 3rd-order Lagrange interpolation
+        v0 = buf[(rp + 0) % len(buf)]
+        v1 = buf[(rp + 1) % len(buf)]
+        v2 = buf[(rp + 2) % len(buf)]
+        v3 = buf[(rp + 3) % len(buf)]
+        
+        c0 = -frac*(frac-1)*(frac-2)/6.0
+        c1 = (frac+1)*(frac-1)*(frac-2)/2.0
+        c2 = -(frac+1)*frac*(frac-2)/2.0
+        c3 = (frac+1)*frac*(frac-1)/6.0
+        return c0*v0 + c1*v1 + c2*v2 + c3*v3
+    
+    def process(self, x):
+        """Process mono audio buffer. Returns processed buffer of same length."""
+        y = np.zeros_like(x)
+        fb_state = 0.0
+        
+        for n in range(len(x)):
+            # LFO: sawtooth from d_min to d_max
+            if self.direction == 'ascend':
+                d_val = self.d_min + (self.d_max - self.d_min) * (self.phase % 1.0)
+            else:
+                d_val = self.d_max - (self.d_max - self.d_min) * (self.phase % 1.0)
+            
+            # Second delay line: 90° phase offset (0.25 cycle)
+            d_val2 = self.d_min + (self.d_max - self.d_min) * ((self.phase + 0.25) % 1.0)
+            if self.direction == 'descend':
+                d_val2 = self.d_max - (self.d_max - self.d_min) * ((self.phase + 0.25) % 1.0)
+            
+            # Crossfade gains
+            t = self.phase % 1.0
+            g1 = np.cos(np.pi * t / 2.0)**2  # fade out
+            g2 = np.sin(np.pi * t / 2.0)**2  # fade in
+            
+            # Write input + feedback to buffers
+            self.buf1[self.wp] = x[n] + self.feedback * fb_state
+            self.buf2[self.wp] = x[n] + self.feedback * fb_state
+            
+            # Read delayed samples with fractional interpolation
+            delayed1 = self._fractional_read(self.buf1, d_val)
+            delayed2 = self._fractional_read(self.buf2, d_val2)
+            
+            # Output: dry + crossfaded comb mix
+            y[n] = x[n] + self.depth * (g1 * delayed1 + g2 * delayed2)
+            
+            # Feedback state
+            fb_state = g1 * delayed1 + g2 * delayed2
+            
+            # Advance phase for next sample
+            self.phase += self.delta
+            self.wp = (self.wp + 1) % len(self.buf1)
+        
+        return y
+```
+
+### Pitfalls
+
+1. **Reset transient clicks**: When a delay line wraps from max→min (or min→max), the abrupt discontinuity produces an audible click if the crossfade is not aligned. The 90° phase-offset crossfade must meet at the zero-gain point of each delay line. Use smooth raised-cosine or sine-squared crossfade windows ($\\cos^2$, $\\sin^2$).
+2. **Zipper noise**: Without fractional delay interpolation, the notch frequencies step in quantized jumps. Always use at least first-order (linear) interpolation; third-order Lagrange is recommended for clean high-frequency response.
+3. **Lowpass interpolation rolloff**: Fractional delay interpolators act as lowpass filters. Third-order Lagrange has a slight HF droop; for pristine highs, use Thiran allpass or higher-order Lagrange (5th order).
+4. **Feedback instability**: Feedback adds energy. For $g_{\\text{fb}} > 0.5$, the comb resonances can become self-oscillating. Use a soft limiter or feedback clamp at $|g_{\\text{feedback}}| < 0.95$.
+5. **D_min constraint**: $D_\\min$ must be > $D_\\max/2$ to give the crossfade enough room to hide the reset. If $D_\\min$ is too small, the wrap-around transient becomes audible.
+6. **Notch density**: Too few delay samples ($D_\\max < 20$) produces too few notches for the barberpole illusion. Too many ($D_\\max > 200$) produces dense combing that blurs into a reverb-like tail. Sweet spot: $D = 40{-}120$ samples at 44.1 kHz.
+7. **Stereo image collapse**: A mono TZFL applied to a stereo signal sums to mono internally. Use stereo-linked processing (correlated L/R) or dual-mono with independent delays for stereo width.
+8. **High-rate illusion failure**: At $\\rho > 0.5$ Hz, the cyclic nature becomes perceptible and the barberpole illusion breaks. Keep $\\rho \\leq 0.3$ Hz for convincing endless-sweep perception.
+
+### Candidate Code Path
+`sound/effects/through_zero_flanger.py` — Post-Processing / DSP submodule.

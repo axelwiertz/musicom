@@ -646,6 +646,7 @@ Zero-drift pitfall: drum units MUST end with a terminal landmark
 | Bass | Acoustic Bass | 32 | 24–72 | bass, rhythm, countermelody, accent, melody |
 | Bass | Fretless Bass | 35 | 24–72 | bass, melody, countermelody, groove, slide, color |
 | Bass | Slap Bass 1 | 36 | 24–84 | bass, rhythm, groove, accent, ornament, lead |
+| Bass | Slap Bass 2 | 37 | 24–84 | bass, rhythm, groove, accent, ornament, lead |
 | Bass | Synth Bass 1 | 38 | 24–84 | bass, rhythm, groove, accent |
 | Bass | Synth Bass 2 | 39 | 21–96 | bass, rhythm, groove, accent, lead |
 | Percussion | Drum Kit | ch9 | 35–81 | rhythm, groove, accent |
@@ -3077,4 +3078,25 @@ texture, drone, accent, shimmer |"; registry load count now **108 keys**.
 Resolves the GM92 candidate — first of the missing pad block (GM92–95) and
 the 10th missing-GM entry filled from the 2026-12-05 census (GM92, next:
 GM37 Slap Bass 2, GM83–87 Leads, GM93–103 pads/FX, GM118 Synth Drum,
-GM119 Reverse Cymbal).
+GM119 Reverse Cymbal.
+
+**Slap Bass 2 added** (2026-12-07): GM37, **Bass-family ninth entry** — the
+rounder/warmer funk/pop sibling of Slap Bass 1 (GM36), the same slapped
+electric bass with a "Pop Bass" voicing (less fretboard clack, warmer
+fundamental, more prominent pop octave). `instrument.md` + `slap_bass_2.py`,
+verified end-to-end UnitMatrixComposer → zero-drift ✓ → MIDI → FluidSynth
+WAV ✓; RenderPipeline stem label `trackXX_Slap_Bass_2.wav` ✓
+(GM_PROGRAMS[37] = "Slap Bass 2", FluidR3 preset 37 = **"Pop Bass"** —
+the SF2 uses the performance nickname "Pop Bass" rather than the GM "Slap
+Bass 2" label, cosmetic only, **no routing impact**). Karplus-Strong
+recommended (plucked waveguide, loop_gain 0.9965 — between Slap Bass 1's
+tight 0.9955 and electric bass 0.9970, rounder sustains than the aggressive
+sibling). Solo-render spectral check: 4–8 kHz buzz checked (clean single
+voice, no comb-filtering). Range 24–84 (C1–C6, hard ceiling at 84 — same
+patch ceiling as Slap Bass 1). Registration proof: `by_name('slap bass 2')`
+→ Slap Bass 2, `by_program(37)` → Slap Bass 2, `SLAP_BASS_2` convenience
+constant; `registry_table()` row "| Bass | Slap Bass 2 | 37 | 24–84 | bass,
+rhythm, groove, accent, ornament, lead |"; registry load count now
+**109 keys**. Resolves the GM37 candidate — the rounder slap voice completes
+the slap bass pair. Remaining siblings: GM83–87 Leads, GM93–103 pads/FX,
+GM118 Synth Drum, GM119 Reverse Cymbal.

@@ -164,10 +164,11 @@ Classification of active Musicom composition methods categorized by their primar
 | **154** | concrete | Schrödinger Equation Wavefunction Composition (SEWC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Energy/Probability-guided: HOME = ground state $n=1$ isotropic spherical 1s orbital; LIFT = excitation to higher $n$ (larger Bohr radius, wider pitch spread); TENSE = high-l orbital superposition with peaked angular probability (dumbbell/clover nodal structure); TURN = quantum jump decay to lower $n$ with photon emission / $\Delta l = \pm 1$ selection-rule transition) | Grid-Locked / Continuous ($r$ quantizes to tick grid; continuous $(\theta,\phi)$ sweep) | Macro / Quantum Schedule ($(n,l,m)$ state sequence; evolution period $T_{ij}=h/\Delta E_{ij}$) | $\mathcal{O}(N \cdot G)$ (N events × G grid points for $|\psi|^2$ evaluation; precomputable basis) | Generates pitch, rhythm, harmony, structure, and texture from solutions of the time-independent Schrödinger equation for a central potential. Radial probability $r^2|R_{nl}(r)|^2$ drives pitch contour/register; angular probability $|Y_{lm}(\theta,\phi)|^2$ determines harmony and spatial texture; energy eigenvalues $E_n=-13.6/n^2$ eV set tempo via $\tau \propto \Delta E^{-1}$; quantum-number schedule $(n,l,m)$ across sections defines macro-form with selection-rule transitions ($\Delta l=\pm 1$, $\Delta m=0,\pm1$) as harmonic grammar. Feeds `generators/schrodinger_wavefunction.py`. |
 || **155** | concrete | Multi-Armed Bandit Composition (MABC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Posterior-guided: HOME = Beta($\alpha$,$\beta$) with high-mean arm; LIFT = exploration burst/high posterior variance; TENSE = low-mean arm pull (exploration); TURN = arm-switch event) | Grid-Locked / Continuous (tick-quantized events; arm pulls at each event slot) | Meso / Full-History Posterior (Beta posterior aggregates all previous pulls of each arm) | $\mathcal{O}(K \cdot d^2)$ per pull (LinUCB), $\mathcal{O}(K)$ per pull (Thompson), $\mathcal{O}(K)$ per pull (UCB1) | Generates per-voice event sequences by sequentially selecting arms (pitches, durations, chords) via Bayesian Thompson sampling or frequentist UCB. Each arm = a musical choice; reward = tonal/metric/harmonic quality; exploration-exploitation balance = principled creativity. Per-section reward schedules = macro-form; per-voice independent posteriors + cross-voice coupling rewards = voice-leading and texture. Feeds `generators/multi_armed_bandit.py`. |
 ||| **156** | concrete | Extreme Value Theory Composition (EVTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (GEV-return-level-guided: HOME = low-return-period baseline; LIFT = Fréchet heavy-tail explosive climax; TENSE = high return-level / GPD threshold exceedance; TURN = block-maxima return to baseline) | Grid-Locked / Continuous (block maxima over tick-quantized slots; continuous POT exceedances) | Meso / Block-Maxima Window | $\mathcal{O}(N)$ per block, $\mathcal{O}(B \cdot N)$ total | Applies Fisher–Tippett–Gnedenko and Pickands–Balkema–de Haan extreme value theorems to generate musical climaxes. GEV shape parameter $\xi$ (Gumbel/Fréchet/Weibull) selects climax character; return-level plot = form diagram; POT Poisson process places accent events; extremal dependence $\chi_{vw}$ couples voice climaxes. Feeds `generators/extreme_value_theory.py`. |
-||| **157** | concrete | Stochastic Resonance Composition (SRC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (SNR-peak-guided: HOME = subthreshold $D \ll D^*$ frozen state; LIFT = noise-assisted emergence $D \to D^*$; TENSE = optimal-noise $D = D^*$ peak clarity; TURN = suprathreshold $D \gg D^*$ chaotic breakdown) | Grid-Locked / Continuous (Langevin integration steps quantize to tick grid; continuous $x(t)$ state) | Local / Kramers Rate (residence time governed by exponential Kramers law; no long-range memory) | $\mathcal{O}(N \cdot h^{-1})$ (Euler-Maruyama: $N$ events × steps per tick $T/h$) | Applies stochastic resonance (Benzi 1981) — a weak subthreshold periodic signal becomes detectable at optimal noise intensity $D^* = \Delta U/2$ in a bistable double-well potential $U(x) = -ax^2/2 + bx^4/4$. Per-section $D(s)$ = macro-form tension arc; $V$ coupled wells = voice harmony; Kramers escape rate $r_K$ = event density; SNR peak = the compositional sweet spot. Feeds `generators/stochastic_resonance.py`. |
+|||| **157** | concrete | Stochastic Resonance Composition (SRC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (SNR-peak-guided: HOME = subthreshold $D \ll D^*$ frozen state; LIFT = noise-assisted emergence $D \to D^*$; TENSE = optimal-noise $D = D^*$ peak clarity; TURN = suprathreshold $D \gg D^*$ chaotic breakdown) | Grid-Locked / Continuous (Langevin integration steps quantize to tick grid; continuous $x(t)$ state) | Local / Kramers Rate (residence time governed by exponential Kramers law; no long-range memory) | $\mathcal{O}(N \cdot h^{-1})$ (Euler-Maruyama: $N$ events × steps per tick $T/h$) | Applies stochastic resonance (Benzi 1981) — a weak subthreshold periodic signal becomes detectable at optimal noise intensity $D^* = \Delta U/2$ in a bistable double-well potential $U(x) = -ax^2/2 + bx^4/4$. Per-section $D(s)$ = macro-form tension arc; $V$ coupled wells = voice harmony; Kramers escape rate $r_K$ = event density; SNR peak = the compositional sweet spot. Feeds `generators/stochastic_resonance.py`. |
+|||| **158** | concrete | Lotka-Volterra Predator-Prey Composition (LVPPC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Fixed-point-guided: HOME = stable equilibrium $x^*=\gamma/\delta$, $y^*=\alpha/\beta$; LIFT = increasing $\alpha$ prey growth, activity boom; TENSE = predator $y$ spike at $\beta x y$ peak, maximal dissonance; TURN = population collapse via high $\gamma$, return to HOME) | Grid-Locked / Continuous (RK4 integration steps quantize to tick grid; continuous $(x(t),y(t))$ state) | Meso / Cycle Period ($T\approx 2\pi/\sqrt{\alpha\gamma}$ sets phrase length; conserved quantity $V$ = closed tension-release arc) | $\mathcal{O}(N \cdot h^{-1})$ (RK4: $N$ events × steps per tick) | Applies Lotka-Volterra predator-prey ODEs from theoretical ecology: coupled prey (event density) and predator (harmonic tension) populations oscillate in neutral cycles. Per-section parameter schedules define macro-form; N-species competition matrix governs multi-voice interaction. Feeds `generators/lotka_volterra.py`. |
+||
 |
-
-### Source
+|### Source
 |Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
 ### Layer
@@ -381,7 +382,8 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 || **SP-153** | Dynamic Sidechain Compression Ducking (DSCD) | **Post-Processing / DSP** | Sidechain Dynamics / Ducking & Pumping Audio Effect | Feed-forward compressor with dedicated sidechain trigger input: the level envelope of one signal (e.g. kick drum) controls gain reduction on another (e.g. bass). Five-stage DSP pipeline (rectification, log-domain envelope follower, soft-knee gain computer, lookahead delay, VCA multiply) produces the classic rhythmic ducking and pumping effect at $O(1)$ per sample. Per-voice parameters, per-section automation, sidechain routing matrix for any trigger->target voice pair. Sits between per-row sources (SP-001/SP-029/SP-141) and loudness/dither chain (SP-126/SP-122). Candidate: `sound/effects/sidechain_compressor.py`. |
 || **SP-154** | Multi-Tap Cross-Feedback Delay Synthesis (MTCD) | **Post-Processing / DSP** | Multi-Tap Rhythmic Echo / Ping-Pong / Spatialized Delay | Reads N independent taps from a shared delay buffer with per-tap gain, pan, filter, feedback, and cross-feedback routing (L→R ping-pong). Six modes: feed-forward multi-tap, feedback multi-tap, ping-pong cross-feedback, filtered multi-tap, tempo-synced pattern delay, and allpass-diffused smear. $O(N)$ per sample for N taps. Sits after per-row sources and before reverb/loudness in the render chain. Candidate: `sound/effects/multitap_delay.py`. |
 | **SP-155** | De-Esser / Frequency-Selective Sibilance Suppression (DEES) | **Post-Processing / DSP** | Sibilance Reduction / Vocal Clarity | Frequency-selective dynamics processor using wideband sidechain (bandpass + envelope follower + compressor) or split-band (Linkwitz-Riley crossover + high-band compression) architectures to reduce sibilant energy in the 2–12 kHz range. Spectral skew detection distinguishes sibilance from bright timbre. $O(1)$ per sample, sample-count preserving. Candidate: `sound/effects/deesser.py`. |
-| **SP-156** | Shimmer / Pitch-Shifted Feedback Reverb (SHRV) | **Post-Processing / DSP** | Pitch-Shifted Harmonic-Cascade Ambience / Ethereal Reverb | Inserts a pitch shifter inside the reverb's feedback loop to generate infinite harmonic overtone cascades. Two architectures: cascaded allpass diffuser network (Valhalla) or FDN + phase-vocoder/granular pitch shifter (CCRMA). Per-voice independent +12/-12 semitone shifts produce ethereal, orchestral, or celestial "shimmer" wash. $O(M)$ per sample (cascaded allpass) + $O(W\log W)$ per frame (phase vocoder). Sample-count preserving, DC-blocked. Candidate: `sound/effects/shimmer_reverb.py`. |
+|| **SP-156** | Shimmer / Pitch-Shifted Feedback Reverb (SHRV) | **Post-Processing / DSP** | Pitch-Shifted Harmonic-Cascade Ambience / Ethereal Reverb | Inserts a pitch shifter inside the reverb's feedback loop to generate infinite harmonic overtone cascades. Two architectures: cascaded allpass diffuser network (Valhalla) or FDN + phase-vocoder/granular pitch shifter (CCRMA). Per-voice independent +12/-12 semitone shifts produce ethereal, orchestral, or celestial "shimmer" wash. $O(M)$ per sample (cascaded allpass) + $O(W\log W)$ per frame (phase vocoder). Sample-count preserving, DC-blocked. Candidate: `sound/effects/shimmer_reverb.py`. |
+|| **SP-157** | Through-Zero Flanging / Barberpole Flanging (TZFL) | **Post-Processing / DSP** | Infinite Spectral Notch Sweep / Barberpole Illusion | Synchronized dual flanger with crossfade switching between two delay lines to produce an endless ascending/descending comb filter sweep — the flanging analogue of the Shepard-Risset glissando. Three architectures: (1) synchronized dual flanger with 90°-offset LFOs and crossfade (primary), (2) cascaded parametric notch filters one octave apart (barberpole phaser), (3) SSB modulation with delay (Bode barberpole). Fractional delay eliminates zipper noise. $O(1)$ per sample per delay line; sample-count preserving, zero-drift safe. Candidate: `sound/effects/through_zero_flanger.py`. |
 |
 |
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
@@ -34694,4 +34696,330 @@ composer.post_process_chain = [
 4. **DC accumulation**: Feedback > 0.95 can cause DC offset accumulation. Insert a first-order DC blocker in the feedback loop: $y[n] = x[n] - x[n-1] + 0.999\, y[n-1]$.
 5. **Stereo image collapse**: A shared-stereo pitch shifter (mono-in-stereo-out) can narrow the image. Mitigated by: independent per-channel delay modulation, FDN with per-channel decorrelation (Hadamard matrix preserves separation), or true-stereo cascaded allpass networks (Valhalla big/medium/smallStereo modes).
 6. **CPU cost**: Phase-vocoder + FDN reverb at N=16 is heavy. Use partitioned convolution-style FDN (Smith 2010, $O(N\log N)$ per frame) and optimised Laroche-Dolson TSM to manage CPU. Cascaded allpass topology with granular pitch shift is significantly cheaper ($O(M)$ per sample).
-7. **Novelty check (2026-12-06)**: `grep -ci` on `methods_db.md` before entry — `shimmer` appears only as a descriptive adjective in SP-024 (Additive Mass LFO), SP-025 (FOF), SP-028 (Chaotic Grains), SP-048 (RBMPD), SP-055 (FSHT), SP-058 (DWSR), SP-064 (SRG), SP-080 (MMLT), SP-107 (LBL), SP-125 (JBSS), SP-130 (CNS), SP-132 (RSDA), SP-134 (CSRB), SP-136 (SLTM), SP-138 (STEPS), SP-145 (CBPS), SP-146 (STS), SP-147 (HPSM), SP-149 (MBRS), SP-155 (DEES). Zero dedicated shimmer reverb methods. SHRV is novel.
+7. **Novelty check (2026-12-06)**: `grep -ci` on `methods_db.md` before entry — `shimmer` appears only as a descriptive adjective in SP-024 (Additive Mass LFO), SP-025 (FOF), SP-028 (Chaotic Grains), SP-048 (RBMPD), SP-055 (FSHT), SP-058 (DWSR), SP-064 (SRG), SP-080 (MMLT), SP-107 (LBL), SP-125 (JBSS), SP-130 (CNS), SP-132 (RSDA), SP-134 (CSRB), SP-136 (SLTM), SP-138 (STEPS), SP-145 (CBPS), SP-146 (STS), SP-147 (HPSM), SP-149 (MBRS), SP-155 (DEES). Zero dedicated shimmer reverb methods. SHRV is novel.### Method 158: Lotka-Volterra Predator-Prey Composition (LVPPC)
+
+**Layer:** concrete · **Paradigm:** Nature-Led · **Primary Elements:** Pitch, Rhythm, Harmony, Structure, Texture
+
+---
+
+### Source
+
+Lotka, A. J. (1925). *Elements of Physical Biology*. Williams & Wilkins. — Volterra, V. (1926). "Fluctuations in the abundance of a species considered mathematically." *Nature* 118, 558–560. — Fontana, F. (2012). "Interactive sound synthesis by the Lotka-Volterra population model." *XIX Colloquium on Musical Informatics*, Rome. — May, R. M. (1973). *Stability and Complexity in Model Ecosystems*. Princeton University Press. — Murray, J. D. (2002). *Mathematical Biology I: An Introduction* (3rd ed.). Springer.
+
+### Layer
+
+**concrete** — integrates the coupled ODE system forward in time to generate per-voice event densities, pitch contours, and harmonic tension values that directly fill UnitMatrix cells. The continuous population trajectories are sampled at section/beat boundaries and quantized to the tick grid, producing concrete MusicEvent sequences.
+
+### Description
+
+Lotka-Volterra Predator-Prey Composition (LVPPC) uses the classical coupled nonlinear ODE system from theoretical ecology to drive musical parameters. Two interacting species — **prey** $x$ (activity/note density) and **predator** $y$ (harmonic tension/dissonance) — oscillate in coupled neutral cycles. When prey is abundant (dense musical activity), predators thrive and tension builds; as predators peak, prey collapses (sparse texture), then predators starve and decline, allowing prey to recover. This natural boom-bust cycle maps directly to musical tension-release arcs.
+
+The core system (two-species):
+
+$$\\frac{dx}{dt} = \\alpha x - \\beta x y$$
+
+$$\\frac{dy}{dt} = \\delta x y - \\gamma y$$
+
+where:
+- $x$ = prey population (note density / event activity rate)
+- $y$ = predator population (harmonic tension / dissonance level)
+- $\\alpha$ = prey growth rate (baseline event generation rate)
+- $\\beta$ = predation rate (tension build-up per active event)
+- $\\delta$ = predator growth efficiency (tension amplification factor)
+- $\\gamma$ = predator death rate (tension decay / relaxation rate)
+
+**Fixed point and cycles**: The non-trivial equilibrium is $(x^*, y^*) = (\\gamma/\\delta,\\; \\alpha/\\beta)$. Linearization around this point yields purely imaginary eigenvalues $\\lambda = \\pm i\\sqrt{\\alpha\\gamma}$, confirming **neutrally stable cycles** — the system never settles but oscillates forever, with amplitude determined solely by initial conditions. The period of small oscillations is $T \\approx 2\\pi/\\sqrt{\\alpha\\gamma}$.
+
+**Conserved quantity**: The function $V = \\delta x - \\gamma\\ln x + \\beta y - \\alpha\\ln y$ is a first integral ($dV/dt = 0$), meaning every trajectory is a closed contour in the $(x,y)$ phase plane. This gives the method its deterministic form: once initial conditions $(x_0, y_0)$ and parameters $(\\alpha,\\beta,\\gamma,\\delta)$ are set, the entire tension-release trajectory is determined, guaranteeing a coherent macro-arc.
+
+**N-species generalization** (for multi-voice interaction):
+
+$$\\frac{dN_i}{dt} = r_i N_i\\left(1 - \\sum_j \\alpha_{ij} \\frac{N_j}{K_i}\\right)$$
+
+where $N_i$ = density of voice $i$, $r_i$ = intrinsic growth rate of voice $i$, $K_i$ = carrying capacity (max density) of voice $i$, $\\alpha_{ij}$ = competition coefficient (how much voice $j$ inhibits voice $i$). The competition matrix $A = [\\alpha_{ij}]$ encodes the ensemble interaction topology: diagonal $\\alpha_{ii} = 1$ (self-limitation), off-diagonal $\\alpha_{ij} > 0$ = competitive inhibition (voices compete for "acoustic space"), $\\alpha_{ij} < 0$ = mutualism (voices reinforce each other). This N-species model can produce fixed points, limit cycles, and chaos depending on $A$.
+
+**Musical mapping**:
+
+| Population | Musical Parameter |
+|---|---|
+| $x(t)$ (prey) | Event density (notes/beat), onset frequency |
+| $y(t)$ (predator) | Harmonic tension (dissonance interval count), velocity |
+| $dx/dt > 0$ | Increasing rhythmic activity, acceleration |
+| $dy/dt > 0$ | Building tension, chromatic accumulation |
+| $x(t)$ peak | Maximal density — tutti / climactic texture |
+| $y(t)$ peak | Maximal dissonance — harmonic crisis point |
+| $x(t) \\to 0$ | Sparse texture, rests, solo voice |
+| $y(t) \\to 0$ | Resolution to consonance, cadence |
+
+Per-section parameter schedules $(\\alpha_s, \\beta_s, \\gamma_s, \\delta_s)$ and initial conditions $(x_0^{(s)}, y_0^{(s)})$ define the macro-form: exposition sets low initial densities, development increases growth/predation rates, climax pushes both to extreme values, coda collapses growth rates toward zero.
+
+### Musical Elements Framework
+
+**PITCH**: Prey population $x(t)$ controls pitch range and registral density. When $x$ is high, more pitch classes are active (wider range, fuller voicings). When $x$ is low, pitch collapses to a narrow band (tessitura focus). In the N-species model, each voice $N_i$ has its own pitch register, and competition $\\alpha_{ij}$ governs registral overlap — high $\\alpha_{ij}$ forces voices apart (registral separation), low $\\alpha_{ij}$ allows interleaving.
+
+**RHYTHM**: Prey $x(t)$ directly controls onset density (events per beat). Predator $y(t)$ controls micro-timing irregularity (higher $y$ = more syncopation, off-beat accents). The boom-bust cycle of $x$ creates natural accelerando-rallentando arcs. The oscillation period $T = 2\\pi/\\sqrt{\\alpha\\gamma}$ sets the phrase length.
+
+**HARMONY**: Predator $y(t)$ is the primary harmonic driver. $y$ low → consonant intervals (thirds, sixths), diatonic chords. $y$ rising → accumulating chromaticism, added tensions (7ths, 9ths, altered extensions). $y$ peak → cluster chords, tone clusters, atonal density. $y$ falling → stepwise resolution, cadential progression. The conserved quantity $V$ guarantees the tension-release arc is closed: the piece returns to its initial harmonic state.
+
+**STRUCTURE**: Each section of the UnitMatrix gets its own LV parameter set $(\\alpha_s, \\beta_s, \\gamma_s, \\delta_s)$ and initial conditions. The macro-form is a schedule of these parameter vectors, designed so that:
+- **HOME** = low $x$, low $y$ (stable equilibrium near fixed point, consonant)
+- **LIFT** = increasing $\\alpha$ (growth rate), decreasing $\\gamma$ (death rate) → prey boom, building activity
+- **TENSE** = high $\\beta$ (predation rate) → predator spike, maximal dissonance
+- **TURN** = collapse of both populations back to HOME via high $\\gamma$ and low $\\alpha$
+
+**TEXTURE**: N-species LV competition matrix $A$ controls voice interaction. High $\\alpha_{ij}$ = competitive exclusion (voices take turns, call-response, hocket). Low $\\alpha_{ij}$ = peaceful coexistence (homophony, tutti). Negative $\\alpha_{ij}$ = mutualism (voices reinforce each other, doubling, canon). The sum $\\sum_i N_i(t)$ gives the overall textural density.
+
+### UnitMatrix Integration
+
+**Voices (rows)**: Each voice gets its own LV species $N_i$ in the N-species competitive model. The competition matrix $A = [\\alpha_{ij}]$ defines the interaction topology:
+- Voice 1 (Lead): high $r_1$, moderate $K_1$, low $\\alpha_{1j}$ (lead is independent)
+- Voice 2 (Harmony): moderate $r_2$, moderate $K_2$, moderate $\\alpha_{2j}$ (harmony responds to lead)
+- Voice 3 (Bass): low $r_3$, high $K_3$, high $\\alpha_{3j}$ (bass is stable, competitive)
+- Voice 4 (Percussion): specialized, uses $x(t)$ from a separate two-species LV pair for rhythm density
+
+Alternatively, each voice can be a **prey-predator pair** $(x_i, y_i)$ — the prey controls the voice's event density, the predator controls its harmonic tension — and voices are coupled by extending the equations:
+
+$$\\frac{dx_i}{dt} = \\alpha_i x_i - \\beta_i x_i y_i + \\sum_j c_{ij}(x_j - x_i)$$
+
+$$\\frac{dy_i}{dt} = \\delta_i x_i y_i - \\gamma_i y_i + \\sum_j d_{ij}(y_j - y_i)$$
+
+where $c_{ij}$ and $d_{ij}$ are coupling coefficients (diffusive coupling between voices). This creates coordinated tension-release across the ensemble.
+
+**Sections (columns)**: Each section $s$ gets a parameter vector $(\\alpha_s, \\beta_s, \\gamma_s, \\delta_s)$ and initial conditions $(x_0^{(s)}, y_0^{(s)})$. The LV system is integrated for the section's duration (in ticks) using 4th-order Runge-Kutta. At each beat boundary, the current $(x(t), y(t))$ values are decoded into concrete events:
+
+1. **Event count**: $\\lfloor x(t) \\cdot \\text{max\_events}\\rfloor$ events placed in the beat
+2. **Pitch class**: drawn from a scale-weighted pool; predator $y(t)$ adds chromatic deviation (higher $y$ → more non-diatonic pitches)
+3. **Velocity**: proportional to $y(t)$ (predator = intensity)
+4. **Duration**: inversely proportional to $x(t)$ (more activity → shorter notes)
+
+### Pitfalls
+
+1. **Parameter sensitivity**: The Lotka-Volterra system is structurally unstable — small parameter changes can dramatically alter the cycle amplitude and period. Parameters must be tuned carefully for the desired musical timescale. Use the linearized period $T \\approx 2\\pi/\\sqrt{\\alpha\\gamma}$ as a guide: set $\\alpha\\gamma \\approx (2\\pi/T)^2$ to match the phrase/section length.
+
+2. **Neutral cycles are fragile**: The classical LV model has no damping — cycles persist forever with the same amplitude. Real ecosystems (and real music) have damping. Add a logistic term $-\\epsilon x^2$ to the prey equation to introduce amplitude stabilization: $dx/dt = \\alpha x - \\beta xy - \\epsilon x^2$. This converts neutral cycles to stable limit cycles with a unique amplitude.
+
+3. **Population collapse**: If $x$ or $y$ approaches zero, the logarithmic terms in the conserved quantity $V$ diverge. In numerical integration, clamp populations to a small positive floor ($10^{-6}$) to avoid NaN. The floor value acts as a "refuge" — a minimum activity/tension level that prevents complete silence.
+
+4. **Stiffness for large parameters**: When $\\alpha, \\beta, \\gamma, \\delta$ are large (fast dynamics), the LV system becomes stiff and requires adaptive step-size integration. Use RK4 with step-size control or an implicit method (backward Euler / Rosenbrock) for reliable integration over long sections.
+
+5. **Competition matrix symmetry**: The N-species LV model requires $A$ to be such that the system is feasible (all $N_i^* > 0$) and locally stable. A sufficient condition: $A$ is an M-matrix (positive diagonal, non-positive off-diagonal, all principal minors positive). Random $A$ matrices often produce extinctions — design the competition topology deliberately.
+
+6. **Discretization artifacts**: Continuous LV trajectories sampled at beat boundaries may miss sub-beat dynamics. Integrate at a finer sub-step ($h = \\text{ticks}/\\text{beat} / 16$) and aggregate within each beat for smoother musical evolution.---
+
+# Sound Production Method SP-157 — Through-Zero Flanging / Barberpole Flanging (TZFL)
+
+### Source
+Esqueda, F., Välimäki, V., & Parker, J. (2015). "Barberpole Phasing and Flanging Illusions." *Proc. Int. Conf. Digital Audio Effects (DAFx-15)*, Madrid, Spain, pp. 1–12.  
+Zölzer, U. (2011). *DAFX: Digital Audio Effects*, 2nd ed., Ch. 3: "Modulation and Delay Line Based Audio Effects." Wiley.  
+Eventide (1976). *Instant Flanger User Guide*. Eventide Inc., NY.
+
+### Layer
+**absolute** — Sound Production (Post-Processing / DSP). Operates on a rendered sample buffer as a zero-drift-safe, sample-count preserving insert effect.
+
+### Description
+Through-Zero Flanging (TZFL), also known as Barberpole Flanging, is a modulation effect that creates an *infinite* ascending or descending spectral notch sweep — the comb-filter analogue of the Shepard-Risset endless glissando. Unlike a conventional flanger where the notches oscillate back and forth (LFO sweep), TZFL uses two synchronized delay lines with crossfade switching so the delay length *never* reverses direction. The delay **wraps around** at its boundaries, and the crossfade hides the discontinuity, producing a seamless endless sweep in one direction. The effect is most dramatic on dense-spectrum sources (distorted guitar, noise, drum loops, pads) and creates a surreal "jet-engine" or "barberpole" spatial illusion that feels like the frequency notches are climbing forever.
+
+Three implementation architectures exist:
+1. **Synchronized Dual Flanger** (Esqueda–Välimäki 2015) — two parallel comb filters (delay lines) with 90°-offset LFOs and crossfaded gains. The primary TZFL technique.
+2. **Cascaded Parametric Notch Filters** — M notch filters (parametric EQ cut) spaced one octave apart, with raised-cosine envelope gain tapering, resetting cyclically (Shepard-Risset phaser).
+3. **SSB Modulation + Delay** (Bode 1960s) — frequency-shifted signal mixed with original through a delay line; spectral delay filters (allpass chains) warp notch spacing to log-octave.
+
+### Technical Mechanics
+
+#### Architecture 1: Synchronized Dual Flanger (primary TZFL)
+
+**Basic flanger comb filter** (feedforward):
+$$y[n] = x[n] + g\\,x[n - d(n)]$$
+
+where $d(n)$ is the time-varying delay length in samples and $g$ is the depth gain ($0 < g \\leq 1$). The magnitude response is:
+$$|H(\\omega, n)| = \\sqrt{1 + g^2 + 2g\\cos(\\omega d(n))}$$
+
+Creating notches at $f_k = \\frac{(2k+1)f_s}{2d(n)}$ for $k = 0, 1, \\dots$
+
+**Barberpole through-zero technique:** The delay length $d(n)$ sweeps monotonically in one direction (e.g., ascending sawtooth $D_\\min \\to D_\\max$) using two parallel delay lines with crossfade:
+- **Delay 1**: LFO-controlled delay $d_1(n)$ sweeps $D_\\min \\to D_\\max$ with sawtooth
+- **Delay 2**: LFO-controlled delay $d_2(n)$ sweeps $D_\\min \\to D_\\max$ with sawtooth, 90° phase-shifted from delay 1
+- **Crossfade**: Output gain $g_1(n)$ fades from 1→0 while $g_2(n)$ fades 0→1 as delay 1 resets
+
+**LFO waveform** (ascending flanging, sawtooth modulo counter):
+$$s(n) = (D_\\max - D_\\min)\\,[(n\\Delta) \\bmod 1] + D_\\min$$
+where $\\Delta = \\rho/f_s$ is the phase increment per sample, $\\rho$ is the repetition rate (Hz).
+
+**Descending flanging** uses the horizontal flip:
+$$s'(n) = (D_\\max + D_\\min) - s(n)$$
+
+**Crossfade switching**: Triangular LFOs with rate $\\rho$ Hz control the gains $g_1(n), g_2(n)$. The crossfade meets at the midpoint of each delay line's sweep, hiding the reset. LFO 3 and LFO 4 are 90° phase-shifted versions of LFO 1 and LFO 2 respectively.
+
+**Fractional delay** is required for smooth notch movement (avoids zipper noise). Third-order Lagrange interpolation or first-order Thiran allpass fractional delay:
+$$d(n) = \\lfloor d_f \\rfloor + \\delta, \\quad 0 \\leq \\delta < 1$$
+$$y[n] = (1-\\delta)\\,x[n-\\lfloor d_f \\rfloor] + \\delta\\,x[n-\\lfloor d_f \\rfloor - 1]$$
+
+Higher-order Lagrangian interpolation (3rd order recommended) minimizes high-frequency amplitude modulation.
+
+**Recommended parameters**: $\\rho = 0.05{-}0.3$ Hz (slow), $D_\\min = 44$ samples, $D_\\max = 66$ samples (at $f_s = 44.1$ kHz, delay ≈ 1.0–1.5 ms). $D_\\min$ should be $> D_\\max/2$.
+
+#### Architecture 2: Cascaded Notch Filter Phaser (barberpole phaser)
+
+Cascaded network of $M$ time-varying parametric EQ notch filters, center frequencies spaced one octave apart:
+$$f_c(m,k) = f_0\\,2^{[K(m-1)+k-1]/K}$$
+where $K = \\lfloor f_s/\\rho \\rfloor$, $m = 1,\\dots,M$, $k = 1,\\dots,K$
+
+Gain at center frequency uses a raised-cosine envelope:
+$$L_c(m,k) = L_\\min + \\frac{(L_\\max - L_\\min)(1 - \\cos[\\theta(m,k)])}{2}$$
+$$\\theta(m,k) = 2\\pi\\frac{(m-1)K + k - 1}{MK}$$
+
+Parametric EQ filter (cut mode) transfer function:
+$$H(z) = \\frac{\\frac{1+G\\beta}{1+\\beta} - 2\\frac{\\cos(2\\pi f_c/f_s)}{1+\\beta}z^{-1} + \\frac{1-G\\beta}{1+\\beta}z^{-2}}{1 - 2\\frac{\\cos(2\\pi f_c/f_s)}{1+\\beta}z^{-1} + \\frac{1-\\beta}{1+\\beta}z^{-2}}$$
+
+where $G = 10^{L_c/20}$, $\\beta = \\sqrt{\\frac{G_B^2-1}{G^2-G_B^2}}\\tan(\\Delta\\omega/2)$, constant Q $= 2\\pi f_c/(\\Delta\\omega f_s)$.
+
+State-variable forwarding between filter resets prevents transient clicks (Välimäki–Laakso transient cancellation).
+
+#### Architecture 3: SSB Modulation + Spectral Delay (Bode barberpole)
+
+Frequency-shifted signal mixed with original through a delay line:
+$$y(t) = x(t) + x_{\\text{shift}}(t - \\tau)$$
+
+Combined amplitude:
+$$A(t) = \\sqrt{2 + 2\\cos(\\omega_o t - \\omega_o\\tau - \\omega\\tau)}$$
+
+Notch spacing is linear in frequency with a plain delay. Spectral delay (allpass chain $A^D(z) = ((a+z^{-1})/(1+az^{-1}))^D$) warps spacing to logarithmic (octave) distribution.
+
+### Musical Elements Framework
+
+| Element | TZFL Role |
+|---|---|
+| **PITCH** | Not directly affected; the effect is pitch-preserving. Perceived pitch of the source remains unchanged. |
+| **RHYTHM** | The sweep rate $\\rho$ creates a rhythmic macro-pulse independent of the source. Tempo-sync parameter allows $\\rho$ to lock to section BPM ($\\rho$ = 1/4 note, 1/2 note, etc.). |
+| **HARMONY** | No harmonic transformation. Comb filter notches may suppress certain frequencies momentarily, creating a shifting spectral balance that can make chords feel like they are evolving. |
+| **STRUCTURE** | Per-section $\\rho$, $D_{\\min/max}$, $g$ (depth), feedback gain, and direction (ascend/descend) automate across the UnitMatrix columns. Sections can toggle between static flanger, through-zero barberpole, and bypass. |
+| **TEXTURE** | The primary target. Comb filtering adds a shimmering, metallic, "jet-aircraft" texture. Crossfade between delay lines thickens the sound. Feedback (output fed back to input) intensifies the comb resonances into ringing peaks, adding a reverb-like tail. |
+
+### UnitMatrix Integration
+
+- **Voices = rows**: Each voice gets its own TZFL instance with independent $\\rho$, depth, delay range, feedback, and direction. This allows layered barberpole sweeps at different rates — a lead voice may have a fast sweep while pads have a slow one.
+- **Sections = columns**: Per-section parameter automation. The verse may have a descending sweep at 0.1 Hz with light feedback; the chorus switches to ascending at 0.2 Hz with heavy feedback. The bridge may bypass the effect entirely.
+- **Cells = MusicUnit**: TZFL processes the rendered audio of each voice-section cell. Since it is sample-count preserving, the zero-drift invariant holds.
+
+**Produce dispatch:**
+```
+produce(midi_path, method="SP-157", params={
+    "rows": {
+        "lead":  {"rate": 0.15, "depth": 0.8, "d_min": 44, "d_max": 66, "feedback": 0.0, "direction": "ascend", "bypass": false},
+        "pad":   {"rate": 0.05, "depth": 0.6, "d_min": 88, "d_max": 132, "feedback": 0.3, "direction": "descend", "bypass": false},
+        "bass":  {"bypass": true},
+        "drums": {"rate": 0.2, "depth": 0.4, "d_min": 22, "d_max": 44, "feedback": 0.0, "direction": "ascend", "bypass": false}
+    },
+    "columns": {
+        "verse":  {"rate": 0.1, "depth": 0.5, "direction": "descend"},
+        "chorus": {"rate": 0.2, "depth": 0.8, "direction": "ascend"},
+        "bridge": {"bypass": true}
+    },
+    "fractional_order": 3,       # Lagrange interpolation order (1-5)
+    "mode": "dual_flanger"       # "dual_flanger", "notch_phaser", "ssb_modulation"
+})
+```
+
+### Implementation Sketch (Python/NumPy)
+
+```python
+import numpy as np
+
+class ThroughZeroFlanger:
+    """Through-Zero Barberpole Flanger — Synchronized Dual Flanger architecture."""
+    
+    def __init__(self, rate_hz=0.1, d_min=44, d_max=66, depth=0.7,
+                 feedback=0.0, fs=44100, frac_order=3, direction='ascend'):
+        self.rate = rate_hz
+        self.d_min = d_min
+        self.d_max = d_max
+        self.depth = depth
+        self.feedback = feedback
+        self.fs = fs
+        self.frac_order = frac_order
+        self.direction = direction  # 'ascend' or 'descend'
+        
+        # Circular buffers for two delay lines
+        max_delay = int(d_max) + frac_order + 2
+        self.buf1 = np.zeros(max_delay)
+        self.buf2 = np.zeros(max_delay)
+        self.wp = 0  # write pointer
+        
+        # Phase accumulator for LFO
+        self.phase = 0.0
+        self.delta = rate_hz / fs
+    
+    def _fractional_read(self, buf, delay):
+        """Third-order Lagrange fractional delay read."""
+        i = int(delay)
+        frac = delay - i
+        rp = (self.wp - i - 1) % len(buf)  # read pointer
+        
+        # 3rd-order Lagrange interpolation
+        v0 = buf[(rp + 0) % len(buf)]
+        v1 = buf[(rp + 1) % len(buf)]
+        v2 = buf[(rp + 2) % len(buf)]
+        v3 = buf[(rp + 3) % len(buf)]
+        
+        c0 = -frac*(frac-1)*(frac-2)/6.0
+        c1 = (frac+1)*(frac-1)*(frac-2)/2.0
+        c2 = -(frac+1)*frac*(frac-2)/2.0
+        c3 = (frac+1)*frac*(frac-1)/6.0
+        return c0*v0 + c1*v1 + c2*v2 + c3*v3
+    
+    def process(self, x):
+        """Process mono audio buffer. Returns processed buffer of same length."""
+        y = np.zeros_like(x)
+        fb_state = 0.0
+        
+        for n in range(len(x)):
+            # LFO: sawtooth from d_min to d_max
+            if self.direction == 'ascend':
+                d_val = self.d_min + (self.d_max - self.d_min) * (self.phase % 1.0)
+            else:
+                d_val = self.d_max - (self.d_max - self.d_min) * (self.phase % 1.0)
+            
+            # Second delay line: 90° phase offset (0.25 cycle)
+            d_val2 = self.d_min + (self.d_max - self.d_min) * ((self.phase + 0.25) % 1.0)
+            if self.direction == 'descend':
+                d_val2 = self.d_max - (self.d_max - self.d_min) * ((self.phase + 0.25) % 1.0)
+            
+            # Crossfade gains
+            t = self.phase % 1.0
+            g1 = np.cos(np.pi * t / 2.0)**2  # fade out
+            g2 = np.sin(np.pi * t / 2.0)**2  # fade in
+            
+            # Write input + feedback to buffers
+            self.buf1[self.wp] = x[n] + self.feedback * fb_state
+            self.buf2[self.wp] = x[n] + self.feedback * fb_state
+            
+            # Read delayed samples with fractional interpolation
+            delayed1 = self._fractional_read(self.buf1, d_val)
+            delayed2 = self._fractional_read(self.buf2, d_val2)
+            
+            # Output: dry + crossfaded comb mix
+            y[n] = x[n] + self.depth * (g1 * delayed1 + g2 * delayed2)
+            
+            # Feedback state
+            fb_state = g1 * delayed1 + g2 * delayed2
+            
+            # Advance phase for next sample
+            self.phase += self.delta
+            self.wp = (self.wp + 1) % len(self.buf1)
+        
+        return y
+```
+
+### Pitfalls
+
+1. **Reset transient clicks**: When a delay line wraps from max→min (or min→max), the abrupt discontinuity produces an audible click if the crossfade is not aligned. The 90° phase-offset crossfade must meet at the zero-gain point of each delay line. Use smooth raised-cosine or sine-squared crossfade windows ($\\cos^2$, $\\sin^2$).
+2. **Zipper noise**: Without fractional delay interpolation, the notch frequencies step in quantized jumps. Always use at least first-order (linear) interpolation; third-order Lagrange is recommended for clean high-frequency response.
+3. **Lowpass interpolation rolloff**: Fractional delay interpolators act as lowpass filters. Third-order Lagrange has a slight HF droop; for pristine highs, use Thiran allpass or higher-order Lagrange (5th order).
+4. **Feedback instability**: Feedback adds energy. For $g_{\\text{fb}} > 0.5$, the comb resonances can become self-oscillating. Use a soft limiter or feedback clamp at $|g_{\\text{feedback}}| < 0.95$.
+5. **D_min constraint**: $D_\\min$ must be > $D_\\max/2$ to give the crossfade enough room to hide the reset. If $D_\\min$ is too small, the wrap-around transient becomes audible.
+6. **Notch density**: Too few delay samples ($D_\\max < 20$) produces too few notches for the barberpole illusion. Too many ($D_\\max > 200$) produces dense combing that blurs into a reverb-like tail. Sweet spot: $D = 40{-}120$ samples at 44.1 kHz.
+7. **Stereo image collapse**: A mono TZFL applied to a stereo signal sums to mono internally. Use stereo-linked processing (correlated L/R) or dual-mono with independent delays for stereo width.
+8. **High-rate illusion failure**: At $\\rho > 0.5$ Hz, the cyclic nature becomes perceptible and the barberpole illusion breaks. Keep $\\rho \\leq 0.3$ Hz for convincing endless-sweep perception.
+
+### Candidate Code Path
+`sound/effects/through_zero_flanger.py` — Post-Processing / DSP submodule.

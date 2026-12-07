@@ -111,6 +111,7 @@ _INSTRUMENT_MODULES = {
     "Bass.synth_bass_1.synth_bass_1": "synth_bass_1",
     "Bass.synth_bass_2.synth_bass_2": "synth_bass_2",
     "Bass.slap_bass.slap_bass": "slap_bass",
+    "Bass.slap_bass_2.slap_bass_2": "slap_bass_2",
     "Bass.fretless_bass.fretless_bass": "fretless_bass",
     "Woodwind.recorder.recorder": "recorder",
     "Synth.synth_pad.synth_pad": "synth_pad",
@@ -377,6 +378,7 @@ ACOUSTIC_BASS = ALL_INSTRUMENTS["acoustic_bass"]
 SYNTH_BASS_1 = ALL_INSTRUMENTS["synth_bass_1"]
 SYNTH_BASS_2 = ALL_INSTRUMENTS["synth_bass_2"]
 SLAP_BASS = ALL_INSTRUMENTS["slap_bass"]
+SLAP_BASS_2 = ALL_INSTRUMENTS["slap_bass_2"]
 FRETLESS_BASS = ALL_INSTRUMENTS["fretless_bass"]
 RECORDER = ALL_INSTRUMENTS["recorder"]
 PIZZICATO_STRINGS = ALL_INSTRUMENTS["pizzicato_strings"]
@@ -563,6 +565,8 @@ def registry_table():
         elif low == "synth bass 2":
             role = "bass, rhythm, groove, accent, lead"
         elif low == "slap bass 1":
+            role = "bass, rhythm, groove, accent, ornament, lead"
+        elif low == "slap bass 2":
             role = "bass, rhythm, groove, accent, ornament, lead"
         elif low == "fretless bass":
             role = "bass, melody, countermelody, groove, slide, color"
