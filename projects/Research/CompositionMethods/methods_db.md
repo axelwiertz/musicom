@@ -164,12 +164,13 @@ Classification of active Musicom composition methods categorized by their primar
 | **154** | concrete | Schrödinger Equation Wavefunction Composition (SEWC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Energy/Probability-guided: HOME = ground state $n=1$ isotropic spherical 1s orbital; LIFT = excitation to higher $n$ (larger Bohr radius, wider pitch spread); TENSE = high-l orbital superposition with peaked angular probability (dumbbell/clover nodal structure); TURN = quantum jump decay to lower $n$ with photon emission / $\Delta l = \pm 1$ selection-rule transition) | Grid-Locked / Continuous ($r$ quantizes to tick grid; continuous $(\theta,\phi)$ sweep) | Macro / Quantum Schedule ($(n,l,m)$ state sequence; evolution period $T_{ij}=h/\Delta E_{ij}$) | $\mathcal{O}(N \cdot G)$ (N events × G grid points for $|\psi|^2$ evaluation; precomputable basis) | Generates pitch, rhythm, harmony, structure, and texture from solutions of the time-independent Schrödinger equation for a central potential. Radial probability $r^2|R_{nl}(r)|^2$ drives pitch contour/register; angular probability $|Y_{lm}(\theta,\phi)|^2$ determines harmony and spatial texture; energy eigenvalues $E_n=-13.6/n^2$ eV set tempo via $\tau \propto \Delta E^{-1}$; quantum-number schedule $(n,l,m)$ across sections defines macro-form with selection-rule transitions ($\Delta l=\pm 1$, $\Delta m=0,\pm1$) as harmonic grammar. Feeds `generators/schrodinger_wavefunction.py`. |
 || **155** | concrete | Multi-Armed Bandit Composition (MABC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Posterior-guided: HOME = Beta($\alpha$,$\beta$) with high-mean arm; LIFT = exploration burst/high posterior variance; TENSE = low-mean arm pull (exploration); TURN = arm-switch event) | Grid-Locked / Continuous (tick-quantized events; arm pulls at each event slot) | Meso / Full-History Posterior (Beta posterior aggregates all previous pulls of each arm) | $\mathcal{O}(K \cdot d^2)$ per pull (LinUCB), $\mathcal{O}(K)$ per pull (Thompson), $\mathcal{O}(K)$ per pull (UCB1) | Generates per-voice event sequences by sequentially selecting arms (pitches, durations, chords) via Bayesian Thompson sampling or frequentist UCB. Each arm = a musical choice; reward = tonal/metric/harmonic quality; exploration-exploitation balance = principled creativity. Per-section reward schedules = macro-form; per-voice independent posteriors + cross-voice coupling rewards = voice-leading and texture. Feeds `generators/multi_armed_bandit.py`. |
 ||| **156** | concrete | Extreme Value Theory Composition (EVTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (GEV-return-level-guided: HOME = low-return-period baseline; LIFT = Fréchet heavy-tail explosive climax; TENSE = high return-level / GPD threshold exceedance; TURN = block-maxima return to baseline) | Grid-Locked / Continuous (block maxima over tick-quantized slots; continuous POT exceedances) | Meso / Block-Maxima Window | $\mathcal{O}(N)$ per block, $\mathcal{O}(B \cdot N)$ total | Applies Fisher–Tippett–Gnedenko and Pickands–Balkema–de Haan extreme value theorems to generate musical climaxes. GEV shape parameter $\xi$ (Gumbel/Fréchet/Weibull) selects climax character; return-level plot = form diagram; POT Poisson process places accent events; extremal dependence $\chi_{vw}$ couples voice climaxes. Feeds `generators/extreme_value_theory.py`. |
-|||| **157** | concrete | Stochastic Resonance Composition (SRC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (SNR-peak-guided: HOME = subthreshold $D \ll D^*$ frozen state; LIFT = noise-assisted emergence $D \to D^*$; TENSE = optimal-noise $D = D^*$ peak clarity; TURN = suprathreshold $D \gg D^*$ chaotic breakdown) | Grid-Locked / Continuous (Langevin integration steps quantize to tick grid; continuous $x(t)$ state) | Local / Kramers Rate (residence time governed by exponential Kramers law; no long-range memory) | $\mathcal{O}(N \cdot h^{-1})$ (Euler-Maruyama: $N$ events × steps per tick $T/h$) | Applies stochastic resonance (Benzi 1981) — a weak subthreshold periodic signal becomes detectable at optimal noise intensity $D^* = \Delta U/2$ in a bistable double-well potential $U(x) = -ax^2/2 + bx^4/4$. Per-section $D(s)$ = macro-form tension arc; $V$ coupled wells = voice harmony; Kramers escape rate $r_K$ = event density; SNR peak = the compositional sweet spot. Feeds `generators/stochastic_resonance.py`. |
-|||| **158** | concrete | Lotka-Volterra Predator-Prey Composition (LVPPC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Fixed-point-guided: HOME = stable equilibrium $x^*=\gamma/\delta$, $y^*=\alpha/\beta$; LIFT = increasing $\alpha$ prey growth, activity boom; TENSE = predator $y$ spike at $\beta x y$ peak, maximal dissonance; TURN = population collapse via high $\gamma$, return to HOME) | Grid-Locked / Continuous (RK4 integration steps quantize to tick grid; continuous $(x(t),y(t))$ state) | Meso / Cycle Period ($T\approx 2\pi/\sqrt{\alpha\gamma}$ sets phrase length; conserved quantity $V$ = closed tension-release arc) | $\mathcal{O}(N \cdot h^{-1})$ (RK4: $N$ events × steps per tick) | Applies Lotka-Volterra predator-prey ODEs from theoretical ecology: coupled prey (event density) and predator (harmonic tension) populations oscillate in neutral cycles. Per-section parameter schedules define macro-form; N-species competition matrix governs multi-voice interaction. Feeds `generators/lotka_volterra.py`. |
-||
-|
-|### Source
-|Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
+||||| **157** | concrete | Stochastic Resonance Composition (SRC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (SNR-peak-guided: HOME = subthreshold $D \ll D^*$ frozen state; LIFT = noise-assisted emergence $D \to D^*$; TENSE = optimal-noise $D = D^*$ peak clarity; TURN = suprathreshold $D \gg D^*$ chaotic breakdown) | Grid-Locked / Continuous (Langevin integration steps quantize to tick grid; continuous $x(t)$ state) | Local / Kramers Rate (residence time governed by exponential Kramers law; no long-range memory) | $\mathcal{O}(N \cdot h^{-1})$ (Euler-Maruyama: $N$ events × steps per tick $T/h$) | Applies stochastic resonance (Benzi 1981) — a weak subthreshold periodic signal becomes detectable at optimal noise intensity $D^* = \Delta U/2$ in a bistable double-well potential $U(x) = -ax^2/2 + bx^4/4$. Per-section $D(s)$ = macro-form tension arc; $V$ coupled wells = voice harmony; Kramers escape rate $r_K$ = event density; SNR peak = the compositional sweet spot. Feeds `generators/stochastic_resonance.py`. |
+||||| **158** | concrete | Lotka-Volterra Predator-Prey Composition (LVPPC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Fixed-point-guided: HOME = stable equilibrium $x^*=\gamma/\delta$, $y^*=\alpha/\beta$; LIFT = increasing $\alpha$ prey growth, activity boom; TENSE = predator $y$ spike at $\beta x y$ peak, maximal dissonance; TURN = population collapse via high $\gamma$, return to HOME) | Grid-Locked / Continuous (RK4 integration steps quantize to tick grid; continuous $(x(t),y(t))$ state) | Meso / Cycle Period ($T\approx 2\pi/\sqrt{\alpha\gamma}$ sets phrase length; conserved quantity $V$ = closed tension-release arc) | $\mathcal{O}(N \cdot h^{-1})$ (RK4: $N$ events × steps per tick) | Applies Lotka-Volterra predator-prey ODEs from theoretical ecology: coupled prey (event density) and predator (harmonic tension) populations oscillate in neutral cycles. Per-section parameter schedules define macro-form; N-species competition matrix governs multi-voice interaction. Feeds `generators/lotka_volterra.py`. |
+|| **159** | concrete | Bézier Curve Trajectory Composition (BCTC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Control-point anchored: HOME = P0/P3 endpoints on tonic/dominant; LIFT = P1 pull toward leading tone; TENSE = P2 overshoot beyond cadence; TURN = endpoint return to tonic) | Continuous / Fluid (parametric $t \in [0,1]$ maps to continuous time; grid quantization optional) | Meso / Curve Segment (one Bézier segment = one phrase; full spline = macro-form) | $\mathcal{O}(S \cdot V \cdot M)$ (de Casteljau: $\mathcal{O}(n^2)$ per sample for degree $n$, fixed small $n \le 3$; $S$ = samples per curve, $V$ = voices, $M$ = segments) | Generates pitch, rhythm, harmony, structure, and texture from parametric Bézier curves whose control points encode anchor pitches, ornamentation directions, rhythmic density targets, and harmonic waypoints. The de Casteljau algorithm evaluates curves deterministically; curve subdivision provides hierarchical self-similar macro-form; parametric speed controls event density; multi-axis curves drive independent musical parameters simultaneously. Feeds `generators/bezier_trajectory.py`. |
+|||
+
+### Source
+Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
 ### Layer
 **concrete** — generates distributions over concrete pitch/rhythm/harmony events that fill UnitMatrix cells. The Boltzmann-Gibbs distribution assigns a probability to every possible sequence of musical tokens, and sampling produces the actual cell contents. Feeds generators/ directly via MCMC sampling.
@@ -382,9 +383,10 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 || **SP-153** | Dynamic Sidechain Compression Ducking (DSCD) | **Post-Processing / DSP** | Sidechain Dynamics / Ducking & Pumping Audio Effect | Feed-forward compressor with dedicated sidechain trigger input: the level envelope of one signal (e.g. kick drum) controls gain reduction on another (e.g. bass). Five-stage DSP pipeline (rectification, log-domain envelope follower, soft-knee gain computer, lookahead delay, VCA multiply) produces the classic rhythmic ducking and pumping effect at $O(1)$ per sample. Per-voice parameters, per-section automation, sidechain routing matrix for any trigger->target voice pair. Sits between per-row sources (SP-001/SP-029/SP-141) and loudness/dither chain (SP-126/SP-122). Candidate: `sound/effects/sidechain_compressor.py`. |
 || **SP-154** | Multi-Tap Cross-Feedback Delay Synthesis (MTCD) | **Post-Processing / DSP** | Multi-Tap Rhythmic Echo / Ping-Pong / Spatialized Delay | Reads N independent taps from a shared delay buffer with per-tap gain, pan, filter, feedback, and cross-feedback routing (L→R ping-pong). Six modes: feed-forward multi-tap, feedback multi-tap, ping-pong cross-feedback, filtered multi-tap, tempo-synced pattern delay, and allpass-diffused smear. $O(N)$ per sample for N taps. Sits after per-row sources and before reverb/loudness in the render chain. Candidate: `sound/effects/multitap_delay.py`. |
 | **SP-155** | De-Esser / Frequency-Selective Sibilance Suppression (DEES) | **Post-Processing / DSP** | Sibilance Reduction / Vocal Clarity | Frequency-selective dynamics processor using wideband sidechain (bandpass + envelope follower + compressor) or split-band (Linkwitz-Riley crossover + high-band compression) architectures to reduce sibilant energy in the 2–12 kHz range. Spectral skew detection distinguishes sibilance from bright timbre. $O(1)$ per sample, sample-count preserving. Candidate: `sound/effects/deesser.py`. |
-|| **SP-156** | Shimmer / Pitch-Shifted Feedback Reverb (SHRV) | **Post-Processing / DSP** | Pitch-Shifted Harmonic-Cascade Ambience / Ethereal Reverb | Inserts a pitch shifter inside the reverb's feedback loop to generate infinite harmonic overtone cascades. Two architectures: cascaded allpass diffuser network (Valhalla) or FDN + phase-vocoder/granular pitch shifter (CCRMA). Per-voice independent +12/-12 semitone shifts produce ethereal, orchestral, or celestial "shimmer" wash. $O(M)$ per sample (cascaded allpass) + $O(W\log W)$ per frame (phase vocoder). Sample-count preserving, DC-blocked. Candidate: `sound/effects/shimmer_reverb.py`. |
-|| **SP-157** | Through-Zero Flanging / Barberpole Flanging (TZFL) | **Post-Processing / DSP** | Infinite Spectral Notch Sweep / Barberpole Illusion | Synchronized dual flanger with crossfade switching between two delay lines to produce an endless ascending/descending comb filter sweep — the flanging analogue of the Shepard-Risset glissando. Three architectures: (1) synchronized dual flanger with 90°-offset LFOs and crossfade (primary), (2) cascaded parametric notch filters one octave apart (barberpole phaser), (3) SSB modulation with delay (Bode barberpole). Fractional delay eliminates zipper noise. $O(1)$ per sample per delay line; sample-count preserving, zero-drift safe. Candidate: `sound/effects/through_zero_flanger.py`. |
-|
+||| **SP-156** | Shimmer / Pitch-Shifted Feedback Reverb (SHRV) | **Post-Processing / DSP** | Pitch-Shifted Harmonic-Cascade Ambience / Ethereal Reverb | Inserts a pitch shifter inside the reverb's feedback loop to generate infinite harmonic overtone cascades. Two architectures: cascaded allpass diffuser network (Valhalla) or FDN + phase-vocoder/granular pitch shifter (CCRMA). Per-voice independent +12/-12 semitone shifts produce ethereal, orchestral, or celestial "shimmer" wash. $O(M)$ per sample (cascaded allpass) + $O(W\log W)$ per frame (phase vocoder). Sample-count preserving, DC-blocked. Candidate: `sound/effects/shimmer_reverb.py`. |
+||| **SP-157** | Through-Zero Flanging / Barberpole Flanging (TZFL) | **Post-Processing / DSP** | Infinite Spectral Notch Sweep / Barberpole Illusion | Synchronized dual flanger with crossfade switching between two delay lines to produce an endless ascending/descending comb filter sweep — the flanging analogue of the Shepard-Risset glissando. Three architectures: (1) synchronized dual flanger with 90°-offset LFOs and crossfade (primary), (2) cascaded parametric notch filters one octave apart (barberpole phaser), (3) SSB modulation with delay (Bode barberpole). Fractional delay eliminates zipper noise. $O(1)$ per sample per delay line; sample-count preserving, zero-drift safe. Candidate: `sound/effects/through_zero_flanger.py`. |
+| **SP-158** | Multiband Crossover Dynamics Processor (MBCD) | **Post-Processing / DSP** | Crossover-Based Multiband Dynamics / Per-Band Compression, Expansion, Gating | Splits audio into N frequency bands via Linkwitz-Riley 4th-order crossover filters (flat summed response), applies independent dynamics processing per band (compressor/expander/limiter/gate with per-band threshold, ratio, attack, release, knee, makeup gain), then recombines. Zero-latency transient-preserving counterpart to STFT-domain spectral dynamics (SP-114). $O(N)$ per sample per band. Candidate: `sound/effects/multiband_dynamics.py`. |
+||
 |
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 
@@ -35023,3 +35025,276 @@ class ThroughZeroFlanger:
 
 ### Candidate Code Path
 `sound/effects/through_zero_flanger.py` — Post-Processing / DSP submodule.
+### Method 159 — Bézier Curve Trajectory Composition (BCTC)
+
+| Method ID | Layer | Method Name | Paradigm | Primary Elements | Tonal Gravity | Metric Binding | Memory Depth | Time Complexity | Description / UnitMatrix Integration |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **159** | concrete | Bézier Curve Trajectory Composition (BCTC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Control-point anchored: HOME = P0/P3 endpoints on tonic/dominant; LIFT = P1 pull toward leading tone; TENSE = P2 overshoot beyond cadence; TURN = endpoint return to tonic) | Continuous / Fluid (parametric $t \in [0,1]$ maps to continuous time; grid quantization optional) | Meso / Curve Segment (one Bézier segment = one phrase; full spline = macro-form) | $\mathcal{O}(S \cdot V \cdot M)$ (de Casteljau: $\mathcal{O}(n^2)$ per sample for degree $n$, fixed small $n \le 3$; $S$ = samples per curve, $V$ = voices, $M$ = segments) | Generates pitch, rhythm, harmony, structure, and texture from parametric Bézier curves whose control points encode anchor pitches, ornamentation directions, rhythmic density targets, and harmonic waypoints. The de Casteljau algorithm evaluates curves deterministically; curve subdivision provides hierarchical self-similar macro-form; parametric speed controls event density; multi-axis curves drive independent musical parameters simultaneously. Feeds `generators/bezier_trajectory.py`. |
+
+### Source
+
+Battey, B. (2004). "Bézier Spline Modeling of Pitch-Continuous Melodic Expression and Ornamentation." *Computer Music Journal* 28(4): 25–39. doi:10.1162/0148926042728377.
+
+Farin, G. (2002). *Curves and Surfaces for CAGD: A Practical Guide.* 5th ed., Morgan Kaufmann. ISBN 978-1-55860-737-8.
+
+de Casteljau, P. (1963). *Courbes à pôles.* Internal technical report, Citroën.
+
+Piegl, L. & Tiller, W. (1997). *The NURBS Book.* 2nd ed., Springer. ISBN 978-3-540-61545-3.
+
+Nierhaus, G. (2009). *Algorithmic Composition: Paradigms of Automated Music Generation.* Springer. — Section on geometric/graphic methods, pp. 177–192.
+
+### Layer
+
+**concrete** — generates actual pitch, onset, and velocity events that fill UnitMatrix cells. The curve evaluation produces concrete numerical values (MIDI pitch numbers, tick durations, velocity levels) that map directly to `MusicEvent` objects. The method sits in the generators/ tree alongside other deterministic generators.
+
+### Paradigm
+
+**Rules-Based** — the Bézier curve and de Casteljau algorithm are purely deterministic geometric constructions. Control point placement follows musical rules (anchor on chord tones, P1 offset for ornamentation direction, P2 overshoot for tension). Given the same control points and sample rate, the curve always produces the same event sequence. No randomness, no stochastic sampling, no neural parameters, no nature-inspired dynamics.
+
+### Description
+
+**Bézier Curve Trajectory Composition (BCTC)** treats each musical parameter (pitch, onset time, velocity, harmonic centroid) as a coordinate axis in a multi-dimensional parametric space. A piece is a sequence of Bézier curve segments (a spline), where each segment corresponds to a phrase or structural unit, and the control points of each segment encode the musical intentions for that phrase.
+
+**Bézier curve definition.** A degree-$n$ Bézier curve is defined by $n+1$ control points $\mathbf{P}_0, \mathbf{P}_1, \ldots, \mathbf{P}_n \in \mathbb{R}^d$:
+
+$$
+\mathbf{B}(t) = \sum_{i=0}^{n} \binom{n}{i} t^i (1-t)^{n-i} \mathbf{P}_i, \quad t \in [0,1]
+$$
+
+where $\binom{n}{i}$ are the binomial coefficients and the Bernstein polynomials $B_{i,n}(t) = \binom{n}{i} t^i (1-t)^{n-i}$ form a partition of unity ($\sum_i B_{i,n}(t) = 1$ for all $t$). The curve interpolates $\mathbf{P}_0$ at $t=0$ and $\mathbf{P}_n$ at $t=1$; intermediate control points generally do not lie on the curve but act as "handles" pulling the curve toward them.
+
+**Cubic Bézier (degree 3)** is the standard choice, with four control points per segment:
+
+$$
+\mathbf{B}(t) = (1-t)^3\mathbf{P}_0 + 3(1-t)^2 t \mathbf{P}_1 + 3(1-t) t^2 \mathbf{P}_2 + t^3 \mathbf{P}_3
+$$
+
+**De Casteljau's algorithm** evaluates the curve recursively by repeated linear interpolation. Given control points $\mathbf{P}_0, \ldots, \mathbf{P}_n$ and parameter $t$:
+
+$$
+\mathbf{P}_i^{(r)} = (1-t) \mathbf{P}_i^{(r-1)} + t \mathbf{P}_{i+1}^{(r-1)}, \quad r = 1,\ldots,n,\; i = 0,\ldots,n-r
+$$
+
+with $\mathbf{P}_i^{(0)} = \mathbf{P}_i$. Then $\mathbf{B}(t) = \mathbf{P}_0^{(n)}$. This algorithm is numerically stable (convex combination at every step) and also produces the subdivision points: the left and right halves of the curve are Bézier curves with control points $\{\mathbf{P}_0^{(0)}, \mathbf{P}_0^{(1)}, \ldots, \mathbf{P}_0^{(n)}\}$ and $\{\mathbf{P}_0^{(n)}, \mathbf{P}_1^{(n-1)}, \ldots, \mathbf{P}_n^{(0)}\}$ respectively. This subdivision property is key for hierarchical (self-similar) macro-form: subdividing at $t=0.5$ produces two curves whose control points define the same curve over $[0,0.5]$ and $[0.5,1]$, enabling recursive form generation.
+
+**Musical parameter mapping.** Each Bézier segment operates in a $d$-dimensional space where axes are musical parameters:
+
+- **Axis 0 — Pitch (MIDI):** $\mathbf{B}_{\text{pitch}}(t)$ maps to a continuous pitch contour. Control points $\mathbf{P}_{0,\text{pitch}}$ and $\mathbf{P}_{3,\text{pitch}}$ are the phrase's start and end pitch anchors (typically chord tones). $\mathbf{P}_{1,\text{pitch}}$ and $\mathbf{P}_{2,\text{pitch}}$ encode the ornamentation direction: a high P1 followed by a lower P2 creates an arch shape (tension → release); P1 below P0 with P2 above P3 creates a neighbour-tone figure. The curve is quantized to the nearest MIDI note (or left continuous for microtonal/pitch-bend applications).
+
+- **Axis 1 — Onset time (normalized):** $\mathbf{B}_{\text{time}}(t)$ maps the uniform parameter $t$ to non-uniform event times. When $\mathbf{B}_{\text{time}}(t)$ is linear (control points equally spaced in $t$), events are metronomically regular. When control points bunch up (P0, P1 close → P2, P3 spread), the parametric speed $|\mathbf{B}'(t)|$ is high in the middle and low at the edges, producing accelerando within the phrase. The inverse — spread control points at the edges — produces ritardando.
+
+- **Axis 2 — Velocity:** $\mathbf{B}_{\text{vel}}(t)$ controls dynamics over the phrase. A high P1 with low P2 creates a forte-piano (loud-soft) dynamic envelope.
+
+- **Axis 3 — Harmonic centroid (pitch-class):** $\mathbf{B}_{\text{harm}}(t)$ in $[0,12)$ (continuous pitch-class space) defines the harmonic trajectory. Control points anchored on scale degrees (e.g., $\mathbf{P}_0 = 0$ for tonic, $\mathbf{P}_3 = 7$ for dominant) create a directed harmonic motion. Multiple curves (one per voice) with coupled control points encode harmonic relationships.
+
+- **Axis 4 — Texture density:** $\mathbf{B}_{\text{dens}}(t)$ controls the number of simultaneously active voices or events per window, creating textural crescendi and diminuendi.
+
+**Spline macro-form.** A piece is a $C^0$ or $C^1$ (or higher) Bézier spline: a sequence of segments where the endpoint $\mathbf{P}_3^{(k)}$ of segment $k$ is the start point $\mathbf{P}_0^{(k+1)}$ of segment $k+1$ ($C^0$ continuity). For $C^1$ continuity, the tangent vectors must also match: $\mathbf{P}_3^{(k)} - \mathbf{P}_2^{(k)} = \mathbf{P}_1^{(k+1)} - \mathbf{P}_0^{(k+1)}$. The spline defines the macro-form: each segment is a section, and the section boundary seam is the shared endpoint. Cadence resolution at seam points maps to HOME/LIFT/TENSE/TURN.
+
+**Subdivision recursion (self-similar form).** Because de Casteljau's algorithm splits a Bézier curve at any $t$, a segment can be recursively subdivided into smaller segments whose control points are derived from the parent's control points. This creates a hierarchical, self-similar form akin to L-systems (019) or fractal geometry (049 IFSMG), but with a direct geometric interpretation: subdividing at $t=\varphi^{-1}$ (the golden section conjugate $\approx 0.382$) yields a Fibonacci-form macro-structure comparable to 153 FGSC.
+
+**Relation to existing methods.** BCTC differs from:
+- 040 Perlin Noise (stochastic organic curves, no control point semantics)
+- 043 Strange Attractor (chaotic ODE trajectories, non-parametric)
+- 048 RBMPD (stochastic diffusion, Brownian)
+- 053 Lévy Flight (heavy-tailed random walk)
+- 061 Gaussian Process (Bayesian nonparametric interpolation)
+- 122 Hilbert Curve (space-filling, deterministic walk on a fixed grid)
+- 125 Low-Discrepancy Sequence (equidistributed number theory sequences)
+- 145 Dyck Path (ballot-constrained lattice paths)
+- 137 Tropical Algebra (max-plus event scheduling)
+
+BCTC is the only method where the composer directly places control points as musical intentions, and the curve is a deterministic geometric interpolation between them. The control points have transparent musical meaning (anchor, handle direction, tension overshoot), making BCTC the most intuitive geometric composition method in the DB.
+
+### Musical Elements Framework
+
+**PITCH:** Pitch contour is the primary output of $\mathbf{B}_{\text{pitch}}(t)$. A cubic Bézier with P0=60 (C4), P3=67 (G4), P1=64 (E4), P2=71 (B4) produces a smooth arch from C4 up through E4 to B4 then settling on G4 — a classic antecedent phrase shape. For stepwise motion, P1 and P2 are placed close to the chord-tone lattice (scale degree neighbors). For leaps, P1 or P2 overshoot beyond the target by a wide interval. The curve's first derivative $\mathbf{B}'(t)$ at the endpoints gives the approach direction: $\mathbf{B}'(0) = 3(\mathbf{P}_1 - \mathbf{P}_0)$ so the first note moves toward P1; $\mathbf{B}'(1) = 3(\mathbf{P}_3 - \mathbf{P}_2)$ so the last note arrives from P2. This gives exact control over melodic approach (stepwise, leap, neighbor-tone, passing-tone).
+
+**RHYTHM:** Rhythm emerges from two coupled sources: (1) the sampling schedule $t_i$ (uniform, or adapted to the arc length for equal parametric-speed sampling), and (2) the onset-time axis $\mathbf{B}_{\text{time}}(t)$ which warps the $t$-to-time mapping. When $\mathbf{B}_{\text{time}}$ is linear (P0=0, P1=1/3, P2=2/3, P3=1), events are evenly spaced. When control points are clustered (P0=0, P1=0.1, P2=0.9, P3=1), the parametric speed $|\mathbf{B}'_{\text{time}}(t)|$ is low near the boundaries (events bunch up = faster rhythm) and high in the middle (events spread out = slower rhythm). The second derivative $\mathbf{B}''(t)$ gives the rhythmic acceleration — the onset of an accelerando. Rest placement is controlled by thresholding $|\mathbf{B}'(t)|$: below a velocity floor, no event is emitted (a rest).
+
+**HARMONY:** Harmonic trajectory is the $\mathbf{B}_{\text{harm}}(t)$ axis in pitch-class space $[0,12)$. A curve from $\mathbf{P}_0=0$ (C) to $\mathbf{P}_3=7$ (G) with $\mathbf{P}_1=2$ (D), $\mathbf{P}_2=5$ (F) spells C→D→F→G — the plagal motion C-F-G. For multi-voice harmony, each voice has its own pitch curve, and the vertical harmony at any $t$ is the set of pitches $\{\mathbf{B}_{\text{pitch}}^{(v)}(t)\}_{v=1}^V$. Coupled control points (shared P1/P2 across voices, offset by chord intervals) enforce harmonic coherence: for a C major triad, set voice 0 P3=60, voice 1 P3=64, voice 2 P3=67 with proportional control points. Chord changes happen at segment boundaries (seams) where all voices' $\mathbf{P}_3$ simultaneously land on the new chord tones. Passing chords emerge from mid-segment voice crossing.
+
+**STRUCTURE:** Macro-form is the Bézier spline: each segment = one section. Section count = segment count. Section length in ticks is the $t$-span multiplied by the total duration. Seam points (segment boundaries) are cadence points: $\mathbf{P}_3$ of all voices are the cadence chord tones. Tonal gravity functions: HOME = seam where all voices land on the tonic triad; LIFT = seam where voices land on a dominant or subdominant; TENSE = seam with non-chord-tone or altered chord; TURN = return to a previous seam configuration. Recursive subdivision creates self-similar micro-form within each section: subdivide a section's Bézier at $t=0.5$ to get a binary form (A→B), subdivide again for A→A'→B→B', and so on.
+
+**TEXTURE:** Texture density is the $\mathbf{B}_{\text{dens}}(t)$ axis, controlling the active-voice count at each $t$. When $\mathbf{B}_{\text{dens}}(t)$ is low (near 1), only the lead voice plays (melody alone). When high (near $V$), all voices play (full texture). The curve's control points define the textural arc: a crescendo of texture from P0=1 to P3=$V$ creates a gradual build (adding voices one by one). The derivative $\mathbf{B}'_{\text{dens}}(t)$ gives the rate of textural change — sudden at steep slopes, gradual at shallow slopes. Ornamentation density (grace notes, trills) is proportional to $|\mathbf{B}'(t)|$ on the pitch axis: fast pitch movement triggers ornamentation events.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices:** Each voice $v$ has its own $d$-dimensional Bézier spline $\mathbf{B}^{(v)}(t)$ operating in the same $t$-parameter domain. The voice's pitch, onset-time warp, velocity, and density curves are the axes of $\mathbf{B}^{(v)}$. Voice count $V$ = number of independent splines. Voices are coupled through shared control points at seam boundaries: at a section seam, all voices' $\mathbf{P}_3$ control points are constrained to form a specific chord (e.g., C major: voice 0→60, voice 1→64, voice 2→67). This guarantees vertical harmonic coherence while allowing independent melodic trajectories within the section. Percussion voice uses a reduced 2-axis spline (time-warp + velocity only, pitch fixed to a single MIDI key or drum map).
+
+**Sections:** Each section $s$ corresponds to one Bézier segment: the $s$-th segment of the spline. The section's control points $\mathbf{P}_0^{(s,v)}, \mathbf{P}_1^{(s,v)}, \mathbf{P}_2^{(s,v)}, \mathbf{P}_3^{(s,v)}$ define all musical events within that section for voice $v$. Section length in ticks = $T_s = \Delta t_s \cdot T_{\text{total}}$ where $\Delta t_s$ is the segment's $t$-span (for equal-length segments, $1/M$ where $M$ = number of segments). The section boundary seam $\mathbf{P}_3^{(s,v)} = \mathbf{P}_0^{(s+1,v)}$ ensures $C^0$ continuity (no pitch jump between sections). For $C^1$ continuity (smooth melodic approach to the seam), the outgoing tangent $\mathbf{P}_3^{(s,v)} - \mathbf{P}_2^{(s,v)}$ must equal the incoming tangent $\mathbf{P}_1^{(s+1,v)} - \mathbf{P}_0^{(s+1,v)}$ — this gives a seamless legato across sections.
+
+**Cell filling:** For cell $(v, s)$, the algorithm samples $N_s$ points at parameters $t_0, t_1, \ldots, t_{N_s-1}$ in the segment's $t$-range (typically uniform or arc-length-adapted sampling). For each sample point:
+1. Evaluate $\mathbf{B}_{\text{pitch}}^{(v)}(t_k)$ → pitch (quantized to MIDI or left continuous)
+2. Evaluate $\mathbf{B}_{\text{time}}^{(v)}(t_k)$ → onset time within the section
+3. Evaluate $\mathbf{B}_{\text{vel}}^{(v)}(t_k)$ → velocity
+4. Evaluate $\mathbf{B}_{\text{dens}}^{(v)}(t_k)$ → active-voice mask
+
+The resulting event stream is assembled into a `MusicUnit` per cell. Events are guaranteed to lie within the section's tick boundaries because $t_k \in [0,1]$ maps to the section's time span. The zero-drift invariant is preserved because every voice samples the same number of $t_k$ points per section, producing equal-length units.
+
+### Pitfalls
+
+1. **Control point placement is non-trivial.** The curve does not pass through intermediate control points (P1, P2), so the composer must develop intuition for how handle positions affect the melodic contour. A control point far from the chord-tone lattice can produce unintentional chromaticism or wide leaps. Mitigation: constrain P1 and P2 to lie within a scale-degree neighborhood of P0 and P3 (e.g., max interval of a 5th from the anchor).
+
+2. **$C^1$ continuity constraint limits harmonic freedom.** Forcing smooth tangent continuity across seams restricts the harmonic motion: if voice 0's outgoing tangent from section A points upward, its incoming tangent to section B must also point upward, limiting the possible chord voicing at the seam. Mitigation: use $C^0$ (position-continuous only) for sections with abrupt harmonic shifts, reserve $C^1$ for lyrical/legato sections.
+
+3. **Parametric speed vs. musical rhythm.** Uniform $t$ sampling does not produce uniform musical rhythm unless $\mathbf{B}_{\text{time}}(t)$ is linear. The relationship between $t$ and actual onset time can be counterintuitive — the curve's arc-length parameterization is not $t$. Mitigation: pre-compute the arc length $L(t) = \int_0^t |\mathbf{B}'(\tau)| d\tau$ and sample at equal arc-length intervals $L^{-1}(k \Delta L)$ for genuinely uniform rhythmic spacing.
+
+4. **Dimensionality explosion.** A 5-axis Bézier (pitch, time, velocity, harmony, density) with 4 control points per axis means 20 control point coordinates per voice per section. For $V=8$ voices and $M=16$ sections, this is 2,560 control point values — a significant design burden. Mitigation: use lower-degree curves (quadratic = 3 CPs per axis) for secondary voices; share the time-warp and density curves across all voices; use $C^1$ continuity to propagate control points automatically across seams.
+
+5. **No built-in scale/chord enforcement.** The Bézier curve operates in continuous pitch space and will produce microtones and non-scale tones unless explicitly quantized. Mitigation: post-quantize $\mathbf{B}_{\text{pitch}}(t_k)$ to the nearest scale degree using a scale-lookup table (similar to method 025 Sieve Theory or method 022 Tendency Masking bounds).
+
+6. **Event count variation.** If the sampling density $N_s$ varies between sections, the UnitMatrix zero-drift invariant is violated (all voices must have the same number of events per cell). Mitigation: fix $N_s$ per section globally (same for all voices) and control rhythmic density through the time-warp axis $\mathbf{B}_{\text{time}}$ rather than through sample count.
+
+7. **Computational cost for dense sampling.** De Casteljau's algorithm is $\mathcal{O}(n^2)$ per evaluation. For degree 3, this is 9 linear interpolations per sample — negligible. But for high-degree curves ($n > 10$) or many samples ($N_s > 10^4$), the cost accumulates. Mitigation: use cubic Bézier exclusively (degree 3 is sufficient for any musical contour) and pre-compute the Bernstein polynomial coefficients for evaluation in $\mathcal{O}(n)$.
+# Sound Production Method SP-158 — Multiband Crossover Dynamics Processor (MBCD)
+
+### Source
+Giannoulis, D., Massberg, M., & Reiss, J. D. (2012). "Digital Dynamic Range Compressor Design — A Tutorial and Analysis." *J. Audio Eng. Soc.* 60(6), 399–408.  
+Linkwitz, S. H. (1976). "Active Crossover Networks for Noncoincident Drivers." *J. Audio Eng. Soc.* 24(1), 2–8.  
+Zölzer, U. (2011). *DAFX: Digital Audio Effects*, 2nd ed., Ch. 5: "Dynamic Range Control." Wiley.  
+D'Appolito, J. A. (1984). "Active Realization of Multiway All-Pass Crossover Systems." *AES Convention 76*, Preprint 2120.  
+Bohn, D. (2005). "Linkwitz-Riley Crossovers: A Primer." RaneNote 160. Rane Corporation.
+
+### Layer
+**absolute** — Sound Production (Post-Processing / DSP). Operates on a rendered sample buffer as a zero-drift-safe, sample-count preserving insert effect. Can be applied per-voice, per-bus, or on the master mix.
+
+### Description
+The **Multiband Crossover Dynamics Processor (MBCD)** is a frequency-split dynamics processing architecture that applies independent dynamic range control to each of $N$ frequency bands obtained via Linkwitz-Riley (L-R) 4th-order crossover filters. Unlike full-band compressors (SP-008 DRC) which apply one gain reduction curve to the entire spectrum, MBCD lets each frequency region have its own threshold, ratio, attack, release, knee, and makeup gain. This enables frequency-selective dynamics: de-essing by compressing only the high band, tightening bass by gating sub-bass below threshold, preventing midrange muddiness with band-specific compression, and transparent mastering where gentle compression on each band sums to a cohesive mix with less pumping and breathing than full-band compression.
+
+The key architectural difference from STFT-domain spectral dynamics (SP-114 SDCX) is the use of causal analog-style crossover filters instead of FFT frames. This gives zero added latency (filter settling only), perfect transient preservation (no pre-echo or smearing), and smooth frequency division with guaranteed flat summed response. The trade-off is broader bands with fixed crossover slopes (24 dB/octave per L-R4) versus the arbitrarily fine frequency resolution of the STFT approach.
+
+### Technical Mechanics
+
+#### 1. Linkwitz-Riley 4th-Order Crossover
+
+A 4th-order L-R filter is formed by cascading two 2nd-order Butterworth filters. For a crossover at frequency $f_c$:
+
+**Lowpass L-R4**: $H_{LP}(s) = H_{B2}(s) \cdot H_{B2}(s)$ where each 2nd-order Butterworth stage is:
+
+$$H_{B2}(s) = \frac{\omega_c^2}{s^2 + \sqrt{2}\,\omega_c s + \omega_c^2}, \quad \omega_c = 2\pi f_c$$
+
+In the discrete-time domain (bilinear transform with pre-warping), each biquad section:
+
+$$H_{LP,biquad}(z) = \frac{b_0 + b_1 z^{-1} + b_2 z^{-1}}{1 + a_1 z^{-1} + a_2 z^{-2}}$$
+
+where coefficients for cutoff $\omega_c$ at sample rate $f_s$ are computed via:
+
+$$\Omega_c = \tan\left(\frac{\pi f_c}{f_s}\right)$$
+$$c = 1 + \sqrt{2}\,\Omega_c + \Omega_c^2$$
+$$b_0 = b_2 = \frac{\Omega_c^2}{c}, \quad b_1 = \frac{2\Omega_c^2}{c}$$
+$$a_1 = \frac{2(\Omega_c^2 - 1)}{c}, \quad a_2 = \frac{1 - \sqrt{2}\,\Omega_c + \Omega_c^2}{c}$$
+
+The L-R4 output is two such biquads in series. The highpass is the same but with $H_{HP}(s) = H_{B2,HP}(s) \cdot H_{B2,HP}(s)$ where each Butterworth highpass section uses:
+
+$$b_0 = b_2 = \frac{1}{c}, \quad b_1 = -\frac{2}{c}$$
+
+For $N$ bands ($N+1$ crossover filters), the bands are:
+- Band 0: $LP(f_{c0})$ 
+- Band $i$: $HP(f_{c,i-1}) \cdot LP(f_{c,i})$ for $1 \le i \le N-1$
+- Band $N$: $HP(f_{c,N-1})$
+
+The sum of all bands yields unity gain at all frequencies (allpass behavior, $|H_{sum}(j\omega)| = 1$), a defining property of L-R crossovers.
+
+#### 2. Per-Band Dynamics Processor
+
+Each band gets an independent dynamics processor supporting four modes: **compressor** (downward), **limiter** (infinite-ratio compressor), **expander** (downward expansion), and **noise gate** (high-ratio expander). The signal chain per band:
+
+**a) Level Detection**: The band signal $x_b[n]$ is converted to a control voltage via:
+
+- **RMS detection** (default, musical): $L_b[n] = \sqrt{\frac{1}{T}\sum_{k=0}^{T-1} x_b^2[n-k]}$ where $T = \lfloor \tau_{rms} f_s \rfloor$ (typically 5–50 ms window). Implemented efficiently as a one-pole smoothed square: $v[n] = \alpha v[n-1] + (1-\alpha)\, x_b^2[n]$, $L_b[n] = \sqrt{v[n]}$, $\alpha = e^{-1/(\tau_{rms} f_s)}$.
+
+- **Peak detection** (transient-preserving): $L_b[n] = \max(|x_b[n]|, \beta L_b[n-1])$ where $\beta = e^{-1/(\tau_{release} f_s)}$.
+
+The level is converted to dB: $L_{dB}[n] = 20\log_{10}(L_b[n])$.
+
+**b) Gain Computer**: The static gain reduction is computed from the level and per-band parameters:
+
+$$G_{static}[n] = 
+\begin{cases} 
+L_{dB}[n] - T + \frac{(L_{dB}[n] - T + W/2)^2}{2W} & \text{if } L_{dB}[n] > T + W/2 \\
+0 & \text{if } L_{dB}[n] \le T - W/2 \\
+\frac{(L_{dB}[n] - T + W/2)^2}{2W} & \text{otherwise (soft knee)}
+\end{cases}$$
+
+$$G_{scaled}[n] = G_{static}[n] \left(\frac{1}{R} - 1\right)$$
+
+Where:
+- $T$ = threshold (dB), the level above which processing activates
+- $R$ = ratio (e.g., 4:1 means 4 dB input rise → 1 dB output rise)
+- $W$ = knee width (dB), 0 = hard knee
+
+For **expansion** (downward), the same equations apply but $R < 1$ (e.g., 1:2 ratio). For **gating**, $R \to 0$ (infinite expansion below threshold).
+
+**c) Envelope Smoothing**: The static gain is smoothed to avoid artifacts using separate attack and release time constants:
+
+$$G_{sm}[n] = 
+\begin{cases}
+\alpha_A G_{sm}[n-1] + (1-\alpha_A) G_{scaled}[n] & \text{if } G_{scaled}[n] < G_{sm}[n-1] \\
+\alpha_R G_{sm}[n-1] + (1-\alpha_R) G_{scaled}[n] & \text{otherwise}
+\end{cases}$$
+
+$$\alpha_A = e^{-1/(\tau_{attack} f_s)}, \quad \alpha_R = e^{-1/(\tau_{release} f_s)}$$
+
+$\tau_{attack}$ is typically 1–50 ms; $\tau_{release}$ is 50–500 ms. For limiting, $\tau_{attack} \approx 0.1$ ms (sample-level response).
+
+**d) Gain Application**: The smoothed gain (in dB) is converted to a linear multiplier and applied:
+
+$$g_b[n] = 10^{G_{sm}[n]/20}$$
+$$y_b[n] = g_b[n] \cdot x_b[n]$$
+
+**e) Makeup Gain**: A fixed post-gain $M_b$ (dB) compensates for compression-induced level loss:
+
+$$z_b[n] = 10^{M_b/20} \cdot y_b[n]$$
+
+#### 3. Reconstruction
+
+All processed bands are summed to produce the output:
+
+$$y[n] = \sum_{b=0}^{N} z_b[n]$$
+
+Because the L-R crossover filter bank sums to unity gain, the reconstruction is flat in frequency when all bands are bypassed.
+
+#### 4. Multi-Channel (Stereo) Operation
+
+For stereo inputs, two modes:
+- **Linked stereo**: level detection on mid (L+R)/2, same gain per band applied to both channels — preserves stereo image.
+- **Independent stereo**: separate level detection per channel — wider image but risks image shift.
+
+#### 5. Computational Cost
+
+Each biquad costs 5 multiplies + 4 adds. An L-R4 crossover uses 2 biquads per band boundary. For $B$ bands, total cost = $2B$ biquads (crossover) + $B$ compressors ($\mathcal{O}(1)$ each) = $\mathcal{O}(B)$ per sample. Typical $B = 3$ (low/mid/high).
+
+### Musical Elements Framework
+
+| Element | MBCD Mapping |
+|---------|-------------|
+| **PITCH** | Indirect — MBCD does not generate pitch but can selectively compress/expand by pitch register (bass band vs treble band). A voice's spectral distribution determines which bands are affected. |
+| **RHYTHM** | Attack/release times interact with rhythmic density: fast attack/release (< 10 ms) follows individual notes; slow attack/release (> 100 ms) follows phrase-level dynamics. The band split can separate kick drum (sub-bass band) from hi-hat (high band) for independent rhythm shaping. |
+| **HARMONY** | Indirect — dense chord clusters in the mid band can be compressed to prevent masking while allowing bass and treble to ring naturally. The per-band makeup gain rebalances harmonic content after compression. |
+| **STRUCTURE** | Macro-form via per-section MBCD presets: verse may use gentle 2:1 compression on all bands; chorus may switch to aggressive 4:1 on mids with +3 dB makeup for presence. Section-level parameter schedules create dynamic arcs. |
+| **TEXTURE** | Texture density and spectral balance are directly shaped: heavy compression on the high band tames sizzle; expansion on the low band tightens sub-bass; gating on the mid band creates a "breathing" texture that opens and closes with dynamics. |
+
+### UnitMatrix Integration
+
+- **Voices (Rows)**: Each voice (Lead, Bass, Pad, Drums) can have its own MBCD instance with per-band parameters tuned to its spectral range. Example: Lead gets a 3-band MBCD with mid-band compression for sustain; Bass gets a 2-band MBCD (low/high) with low-band limiting to prevent sub-bass overshoot; Drums get a fast attack (3 ms) compressor on all bands for punch.
+
+- **Sections (Columns)**: Each section (Intro, Verse, Chorus, Bridge, Outro) stores a complete per-voice MBCD parameter set as part of the section metadata. Section transitions trigger parameter crossfades (50 ms ramp to avoid clicks).
+
+- **Cells (MusicUnit)**: Individual cells can override the global MBCD parameters for accent effects (e.g., a riser cell with extreme high-band compression + makeup gain for an airy swell). Implemented as per-cell parameter deltas applied as offsets to the section base.
+
+- **Candidate code path**: `sound/effects/multiband_dynamics.py`
+
+### Pitfalls
+
+1. **Phase shift at crossover frequencies**: Although L-R4 filters have flat summed magnitude, each band has phase shift. Transient signals spanning a crossover frequency can experience group delay dispersion (up to 2.5 ms at 100 Hz for L-R4). Mitigation: use linear-phase crossover (FIR) for mastering applications; accept minimum-phase for low-latency tracking.
+
+2. **Band interaction**: Independent compression per band can cause spectral "pumping" where one band's gain reduction changes the perceived balance of another band. Mitigation: use gentle ratios (≤4:1) and release times > 100 ms to reduce inter-band modulation artifacts.
+
+3. **Crossover count vs. complexity**: More bands (e.g., 6+ bands) increase phase accumulation and group delay. Beyond 4 bands, consider the STFT-domain approach (SP-114) for finer resolution with controlled pre-echo.
+
+4. **Latency from filter ringing**: L-R4 biquads have a group delay peak at the crossover frequency (~1.5 ms at 100 Hz). For live monitoring, use L-R2 (12 dB/octave) with shorter group delay but less steep slopes.
+
+5. **DC accumulation**: Biquad filters can accumulate DC offset from asymmetric signals. Mitigation: insert a DC-blocking filter (one-pole highpass at 20 Hz) after each band's crossover output, or use a lattice filter topology.
+
+6. **Clipping from band summation**: Individual bands may clip after makeup gain even when the sum would not. Mitigation: apply a final soft-clip limiter (SP-107 LBL) on the summed output, or normalize the per-band makeup gains to respect a ceiling.

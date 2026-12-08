@@ -1,0 +1,22 @@
+{
+  "artifact": "331-marilou-vacation-rework-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "UnitMatrixComposer + rules (redesign of 039-marilou-vacation)",
+  "sources": [
+    "/opt/data/projects/Styles/Country/039-marilou-vacation"
+  ],
+  "parameters": {
+    "bpm": 96,
+    "key": "G major",
+    "style": "country",
+    "phase": "2-humanized",
+    "humanize_seed": 3632813549,
+    "form": "Intro-VerseA-VerseB-Chorus-Bridge-Chorus2-Outro",
+    "bars": 24
+  },
+  "notes": "redesign: hand-rolled mido -> engine; extension 8->24 bars, 6 variation techniques",
+  "sha256": "1757478d30e26adee20ccf581bd2509bc7c0ad994fcb1760a2cebf5e4c78fa88",
+  "bytes": 6603,
+  "created_utc": "2026-12-08T01:05:31.465915+00:00",
+  "provenance_version": "1.0"
+}

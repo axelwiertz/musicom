@@ -1,0 +1,17 @@
+{
+  "target_lufs": -14.0,
+  "perfect": {
+    "lufs": -14.0,
+    "true_peak_db": -2.66,
+    "silence_ratio": 0.0839,
+    "wav_bytes": 11819308,
+    "ogg_bytes": 459214
+  },
+  "humanized": {
+    "lufs": -14.0,
+    "true_peak_db": -2.4,
+    "silence_ratio": 0.0838,
+    "wav_bytes": 11829548,
+    "ogg_bytes": 455864
+  }
+}

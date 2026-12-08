@@ -128,6 +128,7 @@ _INSTRUMENT_MODULES = {
     "Synth.lead_1_square.lead_1_square": "lead_1_square",
     "Synth.lead_2_sawtooth.lead_2_sawtooth": "lead_2_sawtooth",
     "Synth.bowed_pad.bowed_pad": "bowed_pad",
+    "Synth.lead_4_chiff.lead_4_chiff": "lead_4_chiff",
 }
 
 _FIELDS = (
@@ -399,6 +400,7 @@ ORCHESTRA_HIT = ALL_INSTRUMENTS["orchestra_hit"]
 LEAD_1_SQUARE = ALL_INSTRUMENTS["lead_1_square"]
 LEAD_2_SAWTOOTH = ALL_INSTRUMENTS["lead_2_sawtooth"]
 BOWED_PAD = ALL_INSTRUMENTS["bowed_pad"]
+LEAD_4_CHIFF = ALL_INSTRUMENTS["lead_4_chiff"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
 # key is the umbrella (vox humana); each member is also addressable directly.
 VOICE_LIKE = ALL_INSTRUMENTS["voice_like"]

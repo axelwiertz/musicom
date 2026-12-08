@@ -1,0 +1,17 @@
+{
+  "artifact": "331-marilou-vacation-rework-perfect.ogg",
+  "classification": "ai-assisted",
+  "generator": "FluidSynth + master(-14 LUFS) + Opus",
+  "sources": [
+    "/opt/data/projects/Styles/Country/331-marilou-vacation-rework/MIDI/331-marilou-vacation-rework-perfect.mid"
+  ],
+  "parameters": {
+    "target_lufs": -14.0,
+    "style": "country"
+  },
+  "notes": "mastered render",
+  "sha256": "52bb87e102373a760b92b74c60535c79a9e7fc84938d26d26269fdd97a04d8f4",
+  "bytes": 459214,
+  "created_utc": "2026-12-08T01:12:34.980106+00:00",
+  "provenance_version": "1.0"
+}

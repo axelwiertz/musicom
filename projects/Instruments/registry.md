@@ -3100,3 +3100,29 @@ rhythm, groove, accent, ornament, lead |"; registry load count now
 **109 keys**. Resolves the GM37 candidate — the rounder slap voice completes
 the slap bass pair. Remaining siblings: GM83–87 Leads, GM93–103 pads/FX,
 GM118 Synth Drum, GM119 Reverse Cymbal.
+
+**Lead 4 (chiff) added** (2026-12-08): GM83, **Synth-family 15th entry** — the
+breathy chiff-attack synth lead, fourth in the Lead series (GM80–83). A brief
+transient burst of wind/chiff noise that settles into a mellow near-sine pipe
+tone — the sound of an organ pipe's first breath. Sits between the mellow
+calliope (GM82) and the missing leads (GM84–87) in the GM lead family.
+`instrument.md` + `lead_4_chiff.py`, verified end-to-end UnitMatrixComposer →
+zero-drift ✓ → MIDI (102 bytes) → FluidSynth WAV (760 KB) ✓; RenderPipeline
+stem label `trackXX_Lead_4_chiff.wav` ✓ (GM_PROGRAMS[83] = "Lead 4 (chiff)" —
+parens/space sanitised, **no pipeline quirk**; FluidR3 preset 83 = "Chiff Lead"
+— cosmetic label difference only, **no routing impact**). PhaseModSynth
+primary (sine carrier + gentle PM, mod_depth 1.5, attack 0.01 s — the fast
+attack lets the chiff transient speak immediately before the pipe body settles).
+Polysynth secondary (sine + noise blend, noise 35% for the chiff transient);
+Additive and AirPipe fallbacks. Production: hall reverb 2.2 s, EQ cut 350 Hz
+(−1.5), boost 3.5 kHz (+2.5), air shelf 9.5 kHz (+2.0). Range 48–96 (C3–C7);
+sweet spot 67–84 (G4–C6). Solo-render spectral check: 4-8kHz buzz 0.3% (no
+comb-filtering — solo track, no unison doubling). PhaseModSynth engine smoke
+test: chiff note renders (peak 0.797, onset RMS 0.367, body RMS 0.332). Role:
+lead, harmony, accent, texture, pad. Registration proof:
+`by_name('lead_4_chiff')` → Lead 4 (chiff), `by_program(83)` → Lead 4 (chiff),
+`LEAD_4_CHIFF` convenience constant; `registry_table()` row
+"| Synth | Lead 4 (chiff) | 83 | 48–96 | lead, harmony, accent |";
+registry load count now **110 keys**. Resolves the GM83 candidate — first of the
+missing Lead block (GM83–87 leads, GM93–103 pads/FX, GM118 Synth Drum,
+GM119 Reverse Cymbal).

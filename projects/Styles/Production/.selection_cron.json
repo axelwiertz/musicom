@@ -1,14 +1,16 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-07",
-  "seed": 20261207,
-  "method": "SP-135",
-  "method_module": "sound.modular.modbox_cv",
-  "method_desc": "Multi-Mode CV Generator \u2014 3-phase LFO (phase-offset/phase-mod/freq-spread 1:8 modes, saw->sine->tri->ramp morph), Skew LFO (slope + exp->lin->log shape, 1V/oct), digital S&H/T&H/Turing Machine (1-32 step probability loop), noise, clock ratios 1:512..4:1 (WMD Modbox MKII-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/Funk/290-funk-hawkes-suite/MIDI/290-funk-hawkes-suite-humanized.mid",
-  "source_project": "Funk/290-funk-hawkes-suite/MIDI/290-funk-hawkes-suite-humanized.mid",
+  "date": "2026-12-08",
+  "seed": 20261208,
+  "method": "SP-167",
+  "method_module": "sound.generators.formula_drumkit",
+  "method_desc": "Formula-Driven Procedural Drum Kit \u2014 AST-whitelisted pitch/amp/cutoff formulas over t, layer waveforms (sine/tri/saw/square/noise/metal/FM), per-layer envelope-following cutoff, Live per-hit variation, HP/LP/saturator order, declarative kit specs (Drumlabooh 14-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Minimalism/079-minimalism-isorhythm/MIDI/079-minimalism-isorhythm.mid",
+  "source_project": "Minimalism/079-minimalism-isorhythm/MIDI/079-minimalism-isorhythm.mid",
   "registry_size": 115,
-  "recent_excluded": [],
+  "recent_excluded": [
+    "SP-135"
+  ],
   "already_on_source": [],
   "baseline_excluded": [
     "SP-001"
@@ -85,7 +87,6 @@
     "SP-132",
     "SP-133",
     "SP-134",
-    "SP-135",
     "SP-136",
     "SP-137",
     "SP-138",
@@ -129,8 +130,8 @@
     "SP-177",
     "SP-178"
   ],
-  "n_candidates": 504,
-  "n_well_formed": 399,
-  "n_meaningful": 398,
+  "n_candidates": 508,
+  "n_well_formed": 403,
+  "n_meaningful": 402,
   "rejected_degenerate": []
 }

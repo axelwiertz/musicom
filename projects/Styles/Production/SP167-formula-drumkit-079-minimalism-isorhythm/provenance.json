@@ -1,0 +1,102 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-08",
+  "seed": 20261208,
+  "method": "SP-167",
+  "method_module": "sound.generators.formula_drumkit",
+  "method_desc": "Formula-Driven Procedural Drum Kit (Drumlabooh 14-style)",
+  "layer": "ABSOLUTE (formula voices re-synthesize all voices; note material preserved)",
+  "params": {
+    "sample_rate": 44100,
+    "bpm": 92.0,
+    "ppqn": 480,
+    "tail_sec": 2.0,
+    "target_lufs": -18.0,
+    "ceiling_db": -1.0,
+    "voice_map": {
+      "mv": "tri string + sine octave partial, exp decay",
+      "tv": "tri cello + sine 1.5x partial, exp decay",
+      "violin": "sine+tri sustained pad (slow decay)",
+      "bass": "sub sine + square octave, sustained",
+      "bells": "sine bell + 2.4x inharmonic partial (fast decay)",
+      "drums": "RITM kick/snare/hat formulas + metal ride"
+    }
+  },
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Minimalism/079-minimalism-isorhythm/MIDI/079-minimalism-isorhythm.mid",
+  "render_source_midi": "/opt/data/repos/musicom/projects/Styles/Minimalism/079-minimalism-isorhythm/MIDI/079-minimalism-isorhythm.mid",
+  "key": "E natural minor",
+  "scale_pcs": [
+    0,
+    2,
+    4,
+    6,
+    7,
+    9,
+    11
+  ],
+  "bpm": 92.0,
+  "ppqn": 480,
+  "bars": 24,
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP167-formula-drumkit-079-minimalism-isorhythm/SP167-formula-drumkit-079-minimalism-isorhythm.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP167-formula-drumkit-079-minimalism-isorhythm/SP167-formula-drumkit-079-minimalism-isorhythm.ogg",
+  "raw_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP167-formula-drumkit-079-minimalism-isorhythm/SP167_formula_raw.wav",
+  "lufs": -17.999999999999993,
+  "peak": 0.6438759615050423,
+  "silence_pct": 3.4426337100766764,
+  "rms": 0.08904120094729434,
+  "stereo_width_ratio": 0.3157040768576049,
+  "pitch_verdict": "PASS",
+  "hit_rate": 0.9920634920634921,
+  "he_mean": 0.487857256682388,
+  "preflight": {
+    "pitched": 396,
+    "off_grid": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "zero_drift": true,
+    "track_ends": [
+      46080
+    ],
+    "n_tracks": 6
+  },
+  "stems": {
+    "mv": "/opt/data/repos/musicom/projects/Styles/Production/SP167-formula-drumkit-079-minimalism-isorhythm/Audio/stems/track00_mv.wav",
+    "tv": "/opt/data/repos/musicom/projects/Styles/Production/SP167-formula-drumkit-079-minimalism-isorhythm/Audio/stems/track01_tv.wav",
+    "violin": "/opt/data/repos/musicom/projects/Styles/Production/SP167-formula-drumkit-079-minimalism-isorhythm/Audio/stems/track02_violin.wav",
+    "bass": "/opt/data/repos/musicom/projects/Styles/Production/SP167-formula-drumkit-079-minimalism-isorhythm/Audio/stems/track03_bass.wav",
+    "bells": "/opt/data/repos/musicom/projects/Styles/Production/SP167-formula-drumkit-079-minimalism-isorhythm/Audio/stems/track04_bells.wav",
+    "drums": "/opt/data/repos/musicom/projects/Styles/Production/SP167-formula-drumkit-079-minimalism-isorhythm/Audio/stems/track05_drums.wav"
+  },
+  "role_stats": {
+    "mv": {
+      "notes": 114,
+      "render_s": 6.9,
+      "pre_rms": 0.05638
+    },
+    "tv": {
+      "notes": 114,
+      "render_s": 7.4,
+      "pre_rms": 0.06047
+    },
+    "violin": {
+      "notes": 48,
+      "render_s": 7.9,
+      "pre_rms": 0.12242
+    },
+    "bass": {
+      "notes": 24,
+      "render_s": 5.3,
+      "pre_rms": 0.13306
+    },
+    "bells": {
+      "notes": 96,
+      "render_s": 4.9,
+      "pre_rms": 0.03854
+    },
+    "drums": {
+      "notes": 256,
+      "render_s": 3.4,
+      "pre_rms": 0.0776
+    }
+  }
+}

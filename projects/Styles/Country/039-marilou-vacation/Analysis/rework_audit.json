@@ -1,0 +1,25 @@
+{
+  "chosen": "/opt/data/projects/Styles/Country/039-marilou-vacation",
+  "genre": "Country",
+  "primary_midi": "MIDI/039-marilou-vacation-v3.mid",
+  "audit_date_utc": "2026-12-08",
+  "standard_failures": [
+    "standard_1_engine_hand_rolled: source authors MIDI via raw mido.MidiTrack/note_on/save() and sys.path.insert('/usr/lib/python3/dist-packages'), not UnitMatrixComposer/musicom_workflow",
+    "standard_5_two_phase: no <id>-phase1.mid present",
+    "standard_6_provenance_index: no provenance.json and no index.html in project"
+  ],
+  "standards_passed": [
+    "standard_2_zero_drift: 6 voice tracks all length 7680 ticks",
+    "standard_3_grid_sync: 80 pitched onsets all grid-aligned (offgrid=0)",
+    "standard_4_track_setup: 6 voice tracks (>=4)"
+  ],
+  "redesign_required": true,
+  "source_identity": {
+    "genre": "country-pop",
+    "key": "G major",
+    "tempo_bpm": 96,
+    "form": "Verse(4 bars) + Chorus(4 bars) = 8 bars",
+    "core_motif": "question-answer scale-step contour rising E-F#-G-A then falling A-G-F#-E (scale degrees 6-7-1-2)",
+    "instrumentation": ["Lead flute(73)", "Acoustic guitar(25)", "Electric bass(33)", "Fiddle/violin(40/110)", "Pedal steel pad(91)", "Drums(ch9)"]
+  }
+}
