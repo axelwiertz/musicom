@@ -1,0 +1,25 @@
+{
+  "artifact": "332-ambient-costas-array-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 332 (phase=2 rules, perfect layer, method 112 CADDC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 72,
+    "bars": 24,
+    "seed": 2026120823,
+    "phase": 2,
+    "humanize": false,
+    "humanize_seed": 55433,
+    "key": "F major (ionian)",
+    "form": "through-composed",
+    "style": "ambient",
+    "harmoniser": "functional",
+    "compose_order": "harmony-first",
+    "method": "112 CADDC"
+  },
+  "notes": "Phase-2 8th-grid-snapped, functional-harmonized ambient texture. Costas contour snapped to chord tones.",
+  "sha256": "09a8dd33b277162712e6e3d548e0ab20365502f3ca82eda416ccac31207837ab",
+  "bytes": 2133,
+  "created_utc": "2026-12-08T23:06:13.046888+00:00",
+  "provenance_version": "1.0"
+}

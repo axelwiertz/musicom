@@ -1,0 +1,49 @@
+{
+  "artifact": "332-ambient-costas-array-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 332 (phase=1 raw content, method 112 CADDC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 72,
+    "bars": 24,
+    "seed": 2026120823,
+    "phase": 1,
+    "quantized": false,
+    "key": "F major (ionian)",
+    "form": "through-composed",
+    "style": "ambient",
+    "method": "112 CADDC (Costas Array Distinct-Displacement)",
+    "costas": {
+      "p": 13,
+      "g": 2,
+      "n": 12,
+      "seq": [
+        0,
+        1,
+        3,
+        7,
+        2,
+        5,
+        11,
+        10,
+        8,
+        4,
+        9,
+        6
+      ],
+      "morphs": [
+        "identity",
+        "retrograde",
+        "inversion",
+        "retro_inversion",
+        "transpose",
+        "reprise"
+      ]
+    }
+  },
+  "notes": "Raw Welch Costas array (p=13, g=2) traversal -> single celesta lead, off-grid chromatic float pitch, one morph per section.",
+  "sha256": "61f3553d95351208bb29cbf9adbe72fd89ffc8d548b7493b8cd765486b6e13e4",
+  "bytes": 773,
+  "created_utc": "2026-12-08T23:06:13.018013+00:00",
+  "provenance_version": "1.0"
+}
