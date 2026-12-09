@@ -1,0 +1,26 @@
+{
+  "artifact": "334-rock-braid-group-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 334 (phase=2 rules, perfect, method 129 ABGC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 120,
+    "bars": 40,
+    "seed": 2026120923,
+    "phase": 2,
+    "humanize": false,
+    "humanize_seed": 94436,
+    "key": "A major (ionian)",
+    "form": "verse-chorus",
+    "style": "rock",
+    "harmoniser": "chordarp",
+    "compose_order": "harmony-first",
+    "method": "129 ABGC",
+    "writhe": 7
+  },
+  "notes": "Phase-2 8th-grid-snapped braid texture (3 strands Stimmtausch) + chordarp harmony + rock bass/drums.",
+  "sha256": "f520948d15480a0c311cb00f4444ff52f934b479538df1b46671d4ce3ec1fa8b",
+  "bytes": 13762,
+  "created_utc": "2026-12-09T23:19:35.155237+00:00",
+  "provenance_version": "1.0"
+}

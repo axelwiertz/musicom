@@ -1,0 +1,26 @@
+{
+  "artifact": "334-rock-braid-group-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 334 (phase=2 rules, humanized, method 129 ABGC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 120,
+    "bars": 40,
+    "seed": 2026120923,
+    "phase": 2,
+    "humanize": true,
+    "humanize_seed": 94436,
+    "key": "A major (ionian)",
+    "form": "verse-chorus",
+    "style": "rock",
+    "harmoniser": "chordarp",
+    "compose_order": "harmony-first",
+    "method": "129 ABGC",
+    "writhe": 7
+  },
+  "notes": "Phase-2 8th-grid-snapped braid texture (3 strands Stimmtausch) + chordarp harmony + rock bass/drums.",
+  "sha256": "705daf45beebd6409e325981f4bde0d6f14f5d8a5754aa4920d6a2b45b13d13c",
+  "bytes": 13606,
+  "created_utc": "2026-12-09T23:19:35.155512+00:00",
+  "provenance_version": "1.0"
+}

@@ -1,0 +1,26 @@
+{
+  "artifact": "334-rock-braid-group-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 334 (phase=1 raw, method 129 ABGC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 120,
+    "bars": 40,
+    "seed": 2026120923,
+    "phase": 1,
+    "quantized": false,
+    "key": "A major (ionian)",
+    "form": "verse-chorus",
+    "style": "rock",
+    "method": "129 ABGC (Artin Braid Group)",
+    "braid": {
+      "n_strands": 3,
+      "writhe": 7
+    }
+  },
+  "notes": "Raw braid walk (B_3) top-strand pitch line, off-grid jitter + writhe-scaled float pitch, single voice.",
+  "sha256": "275dc9553c2779f030bebcd9bb206da474142584b317c88b80076dc3a7dac598",
+  "bytes": 1654,
+  "created_utc": "2026-12-09T23:19:34.982017+00:00",
+  "provenance_version": "1.0"
+}
