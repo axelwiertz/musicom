@@ -1,17 +1,20 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-08",
-  "seed": 20261208,
-  "method": "SP-167",
-  "method_module": "sound.generators.formula_drumkit",
-  "method_desc": "Formula-Driven Procedural Drum Kit \u2014 AST-whitelisted pitch/amp/cutoff formulas over t, layer waveforms (sine/tri/saw/square/noise/metal/FM), per-layer envelope-following cutoff, Live per-hit variation, HP/LP/saturator order, declarative kit specs (Drumlabooh 14-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/Minimalism/079-minimalism-isorhythm/MIDI/079-minimalism-isorhythm.mid",
-  "source_project": "Minimalism/079-minimalism-isorhythm/MIDI/079-minimalism-isorhythm.mid",
+  "date": "2026-12-09",
+  "seed": 20261209,
+  "method": "SP-094",
+  "method_module": "sound.generators.random_note_gen",
+  "method_desc": "Random Note Generator + Note Chance Sequencer (Maschine 3.7 Random Note Gen / Note Event Chance-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Experimental/032-lsystem-study/MIDI/lsystem_study.mid",
+  "source_project": "Experimental/032-lsystem-study/MIDI/lsystem_study.mid",
   "registry_size": 115,
   "recent_excluded": [
-    "SP-135"
+    "SP-135",
+    "SP-167"
   ],
-  "already_on_source": [],
+  "already_on_source": [
+    "SP-036"
+  ],
   "baseline_excluded": [
     "SP-001"
   ],
@@ -25,7 +28,6 @@
     "SP-033",
     "SP-034",
     "SP-035",
-    "SP-036",
     "SP-037",
     "SP-069",
     "SP-070",
@@ -117,7 +119,6 @@
     "SP-164",
     "SP-165",
     "SP-166",
-    "SP-167",
     "SP-168",
     "SP-169",
     "SP-170",
@@ -130,8 +131,8 @@
     "SP-177",
     "SP-178"
   ],
-  "n_candidates": 508,
-  "n_well_formed": 403,
-  "n_meaningful": 402,
+  "n_candidates": 512,
+  "n_well_formed": 407,
+  "n_meaningful": 406,
   "rejected_degenerate": []
 }

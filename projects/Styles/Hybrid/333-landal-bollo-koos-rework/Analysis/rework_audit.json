@@ -1,0 +1,33 @@
+{
+  "chosen": {
+    "project": "Hybrid/018-landal-bollo-koos-hybrid",
+    "path": "/opt/data/projects/Styles/Hybrid/018-landal-bollo-koos-hybrid",
+    "genre": "Dutch Children / Minidisco-Folk Hybrid",
+    "primary_midi": "midi/interwoven_v7_separate.mid",
+    "source_bars": 16,
+    "source_ticks": 30720,
+    "selected_at_utc": "2026-12-09T01:00:00Z"
+  },
+  "standard_failures": [
+    "1_engine_not_unitmatrixcomposer: no compose.py importing UnitMatrixComposer; src/regen.py uses sys.path.insert('/root/musicom') + generators + music21 direct MIDI write (hand-rolled, stale path)",
+    "3_rhythm_grid_sync: 16 off-grid pitched onsets (guitar track, program 25)",
+    "5_two_phase_artifacts: <id>-phase1.mid missing",
+    "6_provenance_json: provenance.json missing (index.html present)"
+  ],
+  "standard_passes": [
+    "2_zero_drift: all 5 voice tracks identical length 30720 ticks",
+    "4_valid_track_setup: 5 voice tracks (>=4)"
+  ],
+  "redesign_required": true,
+  "source_identity": {
+    "key": "Bb major",
+    "bpm": 110,
+    "time_sig": "4/4",
+    "motif": "Polo Beer 1-3-5-4-2 (scale degrees)",
+    "bass": "root-fifth walking (Bb-F)",
+    "rhythm": "Euclidean(4,16) kick + clap on 2 & 4",
+    "synth": "anthemic minidisco hook",
+    "instrumentation": ["violin", "square lead", "acoustic guitar", "bass", "drums"]
+  },
+  "decision": "redesign (4 of 6 standards failed); identity preserved, engine rebuilt from scratch"
+}

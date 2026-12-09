@@ -1,0 +1,29 @@
+{
+  "artifact": "333-landal-bollo-koos-rework-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "random-walk + musicom rules (phase 2, perfect)",
+  "sources": [],
+  "parameters": {
+    "key": "Bb",
+    "bpm": 110,
+    "bars": 32.0,
+    "sections": [
+      "Intro",
+      "FolkA",
+      "FolkA2",
+      "DiscoB",
+      "DiscoB2",
+      "Bridge",
+      "HybridD",
+      "Outro"
+    ],
+    "style": "hybrid",
+    "phase": "2-perfect",
+    "humanize_seed": 2702264955
+  },
+  "notes": "grid-locked: chord-tone quantized, 16th-grid snapped, 0 off-grid",
+  "sha256": "3e58d98f29b5258c24c0e6d96b30cc46efb4cc1bd9fdd2c0c5b707b83f2dd7d0",
+  "bytes": 9619,
+  "created_utc": "2026-12-09T01:12:43.315393+00:00",
+  "provenance_version": "1.0"
+}

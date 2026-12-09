@@ -1,0 +1,141 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-09",
+  "seed": 20261209,
+  "method": "SP-094",
+  "method_module": "sound.generators.random_note_gen",
+  "method_desc": "Random Note Generator + Note Chance Sequencer (Maschine 3.7 Random Note Gen / Note Event Chance-style)",
+  "layer": "ABSOLUTE - generator re-composes the whole piece in the source's key/tempo; RandomNoteGenerator (Lead) + NoteChanceSequencer (Chance) + chord-root Bass drive 3 voices",
+  "engine_params": {
+    "lead": {
+      "density": 0.5,
+      "pitch_range": [
+        60,
+        84
+      ],
+      "scale": "major",
+      "root": 60,
+      "velocity_range": [
+        70,
+        110
+      ],
+      "max_octave_jump": 2,
+      "num_steps": 64,
+      "time_per_step": 240,
+      "sequential": true
+    },
+    "chance": {
+      "density": 0.6,
+      "pitch_range": [
+        48,
+        72
+      ],
+      "scale": "major",
+      "root": 60,
+      "velocity_range": [
+        50,
+        90
+      ],
+      "num_steps": 128,
+      "time_per_step": 120,
+      "default_chance": 0.5,
+      "active": 43,
+      "base": 79
+    },
+    "bass": {
+      "program": 38,
+      "chord_roots": [
+        48,
+        45,
+        41,
+        43,
+        48,
+        45,
+        41,
+        43
+      ]
+    }
+  },
+  "target_lufs": -14.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Experimental/032-lsystem-study/MIDI/lsystem_study.mid",
+  "source_bpm": 110.0,
+  "source_key": "C major (inherited from drone C3 + start C4)",
+  "source_pitch_classes": "chromatic (L-system +2/-3 walk spans all 12 pcs)",
+  "source_form": "8 bars, L-system (Lindenmayer grammar, method 032)",
+  "output_midi": "/opt/data/repos/musicom/projects/Styles/Production/SP094-random-note-gen-032-lsystem-study/MIDI/032-lsystem-study.mid",
+  "phase1_midi": "/opt/data/repos/musicom/projects/Styles/Production/SP094-random-note-gen-032-lsystem-study/MIDI/032-lsystem-study-phase1.mid",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP094-random-note-gen-032-lsystem-study/Audio/SP094-random-note-gen-032-lsystem-study.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP094-random-note-gen-032-lsystem-study/Audio/SP094-random-note-gen-032-lsystem-study.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP094-random-note-gen-032-lsystem-study/Audio/dry_full_mix_sp001_reference.wav",
+  "lufs": -14.081006206118316,
+  "peak": 0.8912509381337456,
+  "silence_pct": 15.427330327985233,
+  "rms": 0.13273929939167214,
+  "stereo_width_ratio": 0.4876763057204947,
+  "pitch_verdict": "PASS",
+  "final_hit_rate": 1.0,
+  "final_he": 0.6884589285644591,
+  "dry_hit_rate": 1.0,
+  "dry_he": 0.6885437204557734,
+  "he_retention": 0.9998768532937049,
+  "source_preflight": {
+    "grid_off": 30,
+    "out_scale": 21,
+    "out_chord": 0,
+    "total_notes": 72,
+    "zero_drift": true,
+    "track_ends": [
+      15360
+    ]
+  },
+  "phase1_audit": {
+    "grid_off": 0,
+    "out_scale": 0,
+    "out_chord": 48,
+    "total_notes": 86,
+    "zero_drift": true,
+    "track_ends": [
+      15360
+    ]
+  },
+  "final_audit": {
+    "grid_off": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "total_notes": 86,
+    "zero_drift": true,
+    "track_ends": [
+      15360
+    ]
+  },
+  "stems_ok": true,
+  "n_stems": 3,
+  "instruments": [
+    [
+      "Lead",
+      80,
+      0
+    ],
+    [
+      "Chance",
+      8,
+      1
+    ],
+    [
+      "Bass",
+      38,
+      2
+    ]
+  ],
+  "chord_progression": [
+    "C",
+    "Am",
+    "F",
+    "G",
+    "C",
+    "Am",
+    "F",
+    "G"
+  ]
+}

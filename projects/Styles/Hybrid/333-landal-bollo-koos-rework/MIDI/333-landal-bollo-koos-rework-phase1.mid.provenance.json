@@ -1,0 +1,29 @@
+{
+  "artifact": "333-landal-bollo-koos-rework-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "seeded random-walk raw draft (phase 1, pre-rules)",
+  "sources": [],
+  "parameters": {
+    "key": "Bb",
+    "bpm": 110,
+    "bars": 32.0,
+    "sections": [
+      "Intro",
+      "FolkA",
+      "FolkA2",
+      "DiscoB",
+      "DiscoB2",
+      "Bridge",
+      "HybridD",
+      "Outro"
+    ],
+    "style": "hybrid",
+    "phase": 1,
+    "seed": 333
+  },
+  "notes": "raw generative draft: unquantized onset + scale-degree floats",
+  "sha256": "179c5cb6ee10ca4ef54512b83710aaf3cb5513b0a67fe70f71a60f5223e1325a",
+  "bytes": 1255,
+  "created_utc": "2026-12-09T01:12:43.315006+00:00",
+  "provenance_version": "1.0"
+}

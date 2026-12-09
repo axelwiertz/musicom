@@ -3122,7 +3122,49 @@ test: chiff note renders (peak 0.797, onset RMS 0.367, body RMS 0.332). Role:
 lead, harmony, accent, texture, pad. Registration proof:
 `by_name('lead_4_chiff')` → Lead 4 (chiff), `by_program(83)` → Lead 4 (chiff),
 `LEAD_4_CHIFF` convenience constant; `registry_table()` row
-"| Synth | Lead 4 (chiff) | 83 | 48–96 | lead, harmony, accent |";
+"| Synth | Lead 4 (chiff) | 83 | 48–96 | lead, harmony, accent |
+| Synth | Lead 5 (charang) | 84 | 48–96 | lead, harmony, accent |";
 registry load count now **110 keys**. Resolves the GM83 candidate — first of the
 missing Lead block (GM83–87 leads, GM93–103 pads/FX, GM118 Synth Drum,
 GM119 Reverse Cymbal).
+
+**Lead 5 (charang) added** (2026-12-09): GM84, **Synth-family 16th entry** —
+the bright, buzzy, fuzz-like synth lead (sawtooth core run through a waveshaping
+clipper that folds the waveform into a bright, buzzy, almost metallic buzz —
+the "angry bee" lead). The most aggressive and cutting lead in the GM Lead
+series, named after the *charango* (small Andean string instrument). Files:
+`Synth/charang/instrument.md` + `charang.py`. Verified end-to-end
+UnitMatrixComposer (1 bar, 1 section, Charang **SOLO** on ch0 — G4–C6 fuzz
+lead line — no second melodic patch on the same pitches) → **zero-drift ✓** →
+MIDI **120 bytes** → FluidSynth WAV **750,636 bytes** SOLO (FluidR3 via
+`discover_soundfont()`) ✓; RenderPipeline stems on disk
+`track00_Lead_5_charang.wav` (750,636 B) ✓; solo-render spectral 4–8 kHz buzz
+**3.4%** (clean single voice, no comb-filtering). Stem label
+`GM_PROGRAMS[84]` = **"Lead 5 (charang)"** → sanitized `Lead_5_charang` —
+**no quirk**; FluidR3 preset 84 = **"Charang"** (cosmetic name difference, no
+routing impact). Synthesis: **PhaseModSynth primary** (saw carrier, mod ratio
+3.0, mod depth **4.5** — highest in the Lead series — the PM foldover IS the
+fuzz), **Polysynth secondary** (saw + waveshaping saturation 0.70),
+**Additive tertiary** (dense all-harmonic stack with strong upper partials).
+Range 48–96 (C3–C7), sweet spot 67–84 (G4–C6 — the "angry bee" zone), solo
+60–84. Registration proof: `by_name('charang')` → Lead 5 (charang),
+`by_program(84)` → Lead 5 (charang) (distinct from `by_program(83)` Lead 4
+chiff), `in_sweet_spot(72)` = True, `in_sweet_spot(36)` = False,
+`stem_label = 'Lead_5_charang'`, `synthesis = 'phase_mod'`; `registry_table()`
+row "| Synth | Lead 5 (charang) | 84 | 48–96 | lead, harmony, accent |";
+convenience constant `CHARANG`; registry load count now **111 keys**.
+Role: **lead** (sustained fuzz lead in G4–C6 sweet spot — cuts through a dense
+mix better than any other lead), melody (aggressive riffs, fuzz hooks, power
+metal/industrial/synthwave lead), accent (fuzz stabs, sfz hits, buzzy
+downbeats), ornament (fuzz trills, squeals), countermelody (second fuzz line
+an octave above), texture (fuzz drone, riser elements) — NOT a harmony/chord
+voice (fuzz waveshaping intermodulates heavily — 2–3 note intervals OK, dense
+chords turn to mush), NOT a bass voice. REVERB_TAIL 1.6 s (the SHORTEST in the
+Lead series — the fuzz IS the ambience; long reverb smears the cutting attack).
+EQ: cut 350 Hz (−2.0 dB), boost 3.5 kHz (+3.5 dB — THE charang EQ move: the
+fuzz/buzz band at 3–4 kHz), air shelf 9 kHz (+1.5 dB). **Fuzz intermodulation
+quirk**: write single-note leads or octave-doubled lines, NOT 3+ note chords
+(the waveshaping foldover creates intermodulation distortion on dense harmony).
+Resolves the GM84 candidate — second of the missing Lead block after GM83
+(Lead 4 chiff). Remaining siblings: GM85–87 Leads, GM93–103 pads/FX,
+GM118 Synth Drum, GM119 Reverse Cymbal.

@@ -1,0 +1,171 @@
+{
+  "phase1": {
+    "n_tracks": 1,
+    "lens": [
+      61440
+    ],
+    "zero_drift": true,
+    "offgrid": 125,
+    "scale_viol": 0,
+    "chord_viol": 74,
+    "n_pitched": 128
+  },
+  "perfect": {
+    "n_tracks": 6,
+    "lens": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "zero_drift": true,
+    "offgrid": 0,
+    "scale_viol": 0,
+    "chord_viol": 0,
+    "n_pitched": 784
+  },
+  "humanized": {
+    "n_tracks": 6,
+    "lens": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "zero_drift": true,
+    "offgrid": 708,
+    "scale_viol": 0,
+    "chord_viol": 27,
+    "n_pitched": 784
+  },
+  "total_ticks": "61440",
+  "total_bars": 32.0,
+  "vl_violations": 0,
+  "hz_seed": 2702264955,
+  "hz": {
+    "Folk Melody": {
+      "seed": 272928760455,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 128,
+      "mean_abs_shift_ticks": 3.883,
+      "max_abs_shift_ticks": 12,
+      "mean_abs_vel_delta": 6.0,
+      "timing_sigma_ticks": 6.16
+    },
+    "Synth Lead": {
+      "seed": 272928760456,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 48,
+      "mean_abs_shift_ticks": 4.708,
+      "max_abs_shift_ticks": 16,
+      "mean_abs_vel_delta": 3.146,
+      "timing_sigma_ticks": 6.16
+    },
+    "Pad": {
+      "seed": 272928760457,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 3.438,
+      "max_abs_shift_ticks": 11,
+      "mean_abs_vel_delta": 2.896,
+      "timing_sigma_ticks": 6.16
+    },
+    "Guitar": {
+      "seed": 272928760458,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 384,
+      "mean_abs_shift_ticks": 4.354,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 4.625,
+      "timing_sigma_ticks": 6.16
+    },
+    "Bass": {
+      "seed": 272928760459,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 128,
+      "mean_abs_shift_ticks": 7.235,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 3.328,
+      "timing_sigma_ticks": 4.4
+    },
+    "Drums": {
+      "seed": 272928760460,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 404,
+      "mean_abs_shift_ticks": 1.109,
+      "max_abs_shift_ticks": 5,
+      "mean_abs_vel_delta": 3.161,
+      "timing_sigma_ticks": 1.76
+    }
+  },
+  "paths": {
+    "phase1": "/opt/data/repos/musicom/projects/Styles/Hybrid/333-landal-bollo-koos-rework/MIDI/333-landal-bollo-koos-rework-phase1.mid",
+    "perfect": "/opt/data/repos/musicom/projects/Styles/Hybrid/333-landal-bollo-koos-rework/MIDI/333-landal-bollo-koos-rework-perfect.mid",
+    "humanized": "/opt/data/repos/musicom/projects/Styles/Hybrid/333-landal-bollo-koos-rework/MIDI/333-landal-bollo-koos-rework-humanized.mid",
+    "grid": "/opt/data/repos/musicom/projects/Styles/Hybrid/333-landal-bollo-koos-rework/Analysis/grid_visualization.txt"
+  }
+}

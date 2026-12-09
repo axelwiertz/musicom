@@ -165,9 +165,10 @@ Classification of active Musicom composition methods categorized by their primar
 || **155** | concrete | Multi-Armed Bandit Composition (MABC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Posterior-guided: HOME = Beta($\alpha$,$\beta$) with high-mean arm; LIFT = exploration burst/high posterior variance; TENSE = low-mean arm pull (exploration); TURN = arm-switch event) | Grid-Locked / Continuous (tick-quantized events; arm pulls at each event slot) | Meso / Full-History Posterior (Beta posterior aggregates all previous pulls of each arm) | $\mathcal{O}(K \cdot d^2)$ per pull (LinUCB), $\mathcal{O}(K)$ per pull (Thompson), $\mathcal{O}(K)$ per pull (UCB1) | Generates per-voice event sequences by sequentially selecting arms (pitches, durations, chords) via Bayesian Thompson sampling or frequentist UCB. Each arm = a musical choice; reward = tonal/metric/harmonic quality; exploration-exploitation balance = principled creativity. Per-section reward schedules = macro-form; per-voice independent posteriors + cross-voice coupling rewards = voice-leading and texture. Feeds `generators/multi_armed_bandit.py`. |
 ||| **156** | concrete | Extreme Value Theory Composition (EVTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (GEV-return-level-guided: HOME = low-return-period baseline; LIFT = Fréchet heavy-tail explosive climax; TENSE = high return-level / GPD threshold exceedance; TURN = block-maxima return to baseline) | Grid-Locked / Continuous (block maxima over tick-quantized slots; continuous POT exceedances) | Meso / Block-Maxima Window | $\mathcal{O}(N)$ per block, $\mathcal{O}(B \cdot N)$ total | Applies Fisher–Tippett–Gnedenko and Pickands–Balkema–de Haan extreme value theorems to generate musical climaxes. GEV shape parameter $\xi$ (Gumbel/Fréchet/Weibull) selects climax character; return-level plot = form diagram; POT Poisson process places accent events; extremal dependence $\chi_{vw}$ couples voice climaxes. Feeds `generators/extreme_value_theory.py`. |
 ||||| **157** | concrete | Stochastic Resonance Composition (SRC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (SNR-peak-guided: HOME = subthreshold $D \ll D^*$ frozen state; LIFT = noise-assisted emergence $D \to D^*$; TENSE = optimal-noise $D = D^*$ peak clarity; TURN = suprathreshold $D \gg D^*$ chaotic breakdown) | Grid-Locked / Continuous (Langevin integration steps quantize to tick grid; continuous $x(t)$ state) | Local / Kramers Rate (residence time governed by exponential Kramers law; no long-range memory) | $\mathcal{O}(N \cdot h^{-1})$ (Euler-Maruyama: $N$ events × steps per tick $T/h$) | Applies stochastic resonance (Benzi 1981) — a weak subthreshold periodic signal becomes detectable at optimal noise intensity $D^* = \Delta U/2$ in a bistable double-well potential $U(x) = -ax^2/2 + bx^4/4$. Per-section $D(s)$ = macro-form tension arc; $V$ coupled wells = voice harmony; Kramers escape rate $r_K$ = event density; SNR peak = the compositional sweet spot. Feeds `generators/stochastic_resonance.py`. |
-||||| **158** | concrete | Lotka-Volterra Predator-Prey Composition (LVPPC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Fixed-point-guided: HOME = stable equilibrium $x^*=\gamma/\delta$, $y^*=\alpha/\beta$; LIFT = increasing $\alpha$ prey growth, activity boom; TENSE = predator $y$ spike at $\beta x y$ peak, maximal dissonance; TURN = population collapse via high $\gamma$, return to HOME) | Grid-Locked / Continuous (RK4 integration steps quantize to tick grid; continuous $(x(t),y(t))$ state) | Meso / Cycle Period ($T\approx 2\pi/\sqrt{\alpha\gamma}$ sets phrase length; conserved quantity $V$ = closed tension-release arc) | $\mathcal{O}(N \cdot h^{-1})$ (RK4: $N$ events × steps per tick) | Applies Lotka-Volterra predator-prey ODEs from theoretical ecology: coupled prey (event density) and predator (harmonic tension) populations oscillate in neutral cycles. Per-section parameter schedules define macro-form; N-species competition matrix governs multi-voice interaction. Feeds `generators/lotka_volterra.py`. |
-|| **159** | concrete | Bézier Curve Trajectory Composition (BCTC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Control-point anchored: HOME = P0/P3 endpoints on tonic/dominant; LIFT = P1 pull toward leading tone; TENSE = P2 overshoot beyond cadence; TURN = endpoint return to tonic) | Continuous / Fluid (parametric $t \in [0,1]$ maps to continuous time; grid quantization optional) | Meso / Curve Segment (one Bézier segment = one phrase; full spline = macro-form) | $\mathcal{O}(S \cdot V \cdot M)$ (de Casteljau: $\mathcal{O}(n^2)$ per sample for degree $n$, fixed small $n \le 3$; $S$ = samples per curve, $V$ = voices, $M$ = segments) | Generates pitch, rhythm, harmony, structure, and texture from parametric Bézier curves whose control points encode anchor pitches, ornamentation directions, rhythmic density targets, and harmonic waypoints. The de Casteljau algorithm evaluates curves deterministically; curve subdivision provides hierarchical self-similar macro-form; parametric speed controls event density; multi-axis curves drive independent musical parameters simultaneously. Feeds `generators/bezier_trajectory.py`. |
-|||
+|||||| **158** | concrete | Lotka-Volterra Predator-Prey Composition (LVPPC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Fixed-point-guided: HOME = stable equilibrium $x^*=\gamma/\delta$, $y^*=\alpha/\beta$; LIFT = increasing $\alpha$ prey growth, activity boom; TENSE = predator $y$ spike at $\beta x y$ peak, maximal dissonance; TURN = population collapse via high $\gamma$, return to HOME) | Grid-Locked / Continuous (RK4 integration steps quantize to tick grid; continuous $(x(t),y(t))$ state) | Meso / Cycle Period ($T\approx 2\pi/\sqrt{\alpha\gamma}$ sets phrase length; conserved quantity $V$ = closed tension-release arc) | $\mathcal{O}(N \cdot h^{-1})$ (RK4: $N$ events × steps per tick) | Applies Lotka-Volterra predator-prey ODEs from theoretical ecology: coupled prey (event density) and predator (harmonic tension) populations oscillate in neutral cycles. Per-section parameter schedules define macro-form; N-species competition matrix governs multi-voice interaction. Feeds `generators/lotka_volterra.py`. |
+||| **159** | concrete | Bézier Curve Trajectory Composition (BCTC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Control-point anchored: HOME = P0/P3 endpoints on tonic/dominant; LIFT = P1 pull toward leading tone; TENSE = P2 overshoot beyond cadence; TURN = endpoint return to tonic) | Continuous / Fluid (parametric $t \in [0,1]$ maps to continuous time; grid quantization optional) | Meso / Curve Segment (one Bézier segment = one phrase; full spline = macro-form) | $\mathcal{O}(S \cdot V \cdot M)$ (de Casteljau: $\mathcal{O}(n^2)$ per sample for degree $n$, fixed small $n \le 3$; $S$ = samples per curve, $V$ = voices, $M$ = segments) | Generates pitch, rhythm, harmony, structure, and texture from parametric Bézier curves whose control points encode anchor pitches, ornamentation directions, rhythmic density targets, and harmonic waypoints. The de Casteljau algorithm evaluates curves deterministically; curve subdivision provides hierarchical self-similar macro-form; parametric speed controls event density; multi-axis curves drive independent musical parameters simultaneously. Feeds `generators/bezier_trajectory.py`. |
+|| **160** | concrete | Self-Avoiding Walk Composition (SAWC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Lattice-boundary-guided: HOME = endpoint-anchored termination/absorption; LIFT = new lattice topology or step-set expansion; TENSE = dead-end approach/trapped subwalk/entropic bottleneck; TURN = return to origin or boundary reflection) | Grid-Locked / Continuous (lattice sites quantize to tick grid; step timing = inter-onset intervals; walk is intrinsically discrete but gap between sites can be continuous) | Local / Walk Length (full-history non-repeating: each step depends on set of all previously visited sites; walk has NO Markov property — self-avoidance couples every step to entire past) | $\mathcal{O}(N \cdot D)$ generation ($D$ = max degree of lattice site; $D=4$ square, $D=6$ triangular, $D=3$ hexagonal); pivot algorithm $\mathcal{O}(N)$ amortized per accepted move; enumeration $\mathcal{O}(\mu^N)$ | Generates pitch sequences and rhythmic patterns from self-avoiding walks on a 2D lattice (pitch x time). Each step visits a distinct lattice site, guaranteeing no repeated pitch-time coordinates. Walk's connective constant $\mu\approx2.638$ bounds branching ratio; Flory exponent $\nu=3/4$ controls end-to-end span vs length. Multiple walks = voices, independent or mutually avoiding. Lattice topology (square/hexagonal/triangular) and boundary conditions (absorbing/reflecting/periodic) define macro-form. Feeds `generators/self_avoiding_walk.py`. |
+||||
 
 ### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
@@ -386,6 +387,7 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 ||| **SP-156** | Shimmer / Pitch-Shifted Feedback Reverb (SHRV) | **Post-Processing / DSP** | Pitch-Shifted Harmonic-Cascade Ambience / Ethereal Reverb | Inserts a pitch shifter inside the reverb's feedback loop to generate infinite harmonic overtone cascades. Two architectures: cascaded allpass diffuser network (Valhalla) or FDN + phase-vocoder/granular pitch shifter (CCRMA). Per-voice independent +12/-12 semitone shifts produce ethereal, orchestral, or celestial "shimmer" wash. $O(M)$ per sample (cascaded allpass) + $O(W\log W)$ per frame (phase vocoder). Sample-count preserving, DC-blocked. Candidate: `sound/effects/shimmer_reverb.py`. |
 ||| **SP-157** | Through-Zero Flanging / Barberpole Flanging (TZFL) | **Post-Processing / DSP** | Infinite Spectral Notch Sweep / Barberpole Illusion | Synchronized dual flanger with crossfade switching between two delay lines to produce an endless ascending/descending comb filter sweep — the flanging analogue of the Shepard-Risset glissando. Three architectures: (1) synchronized dual flanger with 90°-offset LFOs and crossfade (primary), (2) cascaded parametric notch filters one octave apart (barberpole phaser), (3) SSB modulation with delay (Bode barberpole). Fractional delay eliminates zipper noise. $O(1)$ per sample per delay line; sample-count preserving, zero-drift safe. Candidate: `sound/effects/through_zero_flanger.py`. |
 | **SP-158** | Multiband Crossover Dynamics Processor (MBCD) | **Post-Processing / DSP** | Crossover-Based Multiband Dynamics / Per-Band Compression, Expansion, Gating | Splits audio into N frequency bands via Linkwitz-Riley 4th-order crossover filters (flat summed response), applies independent dynamics processing per band (compressor/expander/limiter/gate with per-band threshold, ratio, attack, release, knee, makeup gain), then recombines. Zero-latency transient-preserving counterpart to STFT-domain spectral dynamics (SP-114). $O(N)$ per sample per band. Candidate: `sound/effects/multiband_dynamics.py`. |
+| **SP-159** | Automatic Pitch Correction Synthesis (APCS) | **Post-Processing / DSP** | Real-Time Pitch Quantization / Vocal Tuning & Autotune Effect | Detects the fundamental frequency of a monophonic audio buffer via autocorrelation/YIN, quantizes pitch to the nearest allowed scale degree (key/scale mask), and resynthesizes via TD-PSOLA or phase vocoder with controllable retune speed (0 ms = instant snap / Cher effect, 20–50 ms = transparent). Optional LPC formant correction preserves original vocal character. $O(N)$ per sample TD-PSOLA, $O(N\log N)$ phase vocoder. Per-voice monophonic, zero-drift safe. Candidate: `sound/effects/pitch_correction.py`. |
 ||
 |
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
@@ -35298,3 +35300,339 @@ Each biquad costs 5 multiplies + 4 adds. An L-R4 crossover uses 2 biquads per ba
 5. **DC accumulation**: Biquad filters can accumulate DC offset from asymmetric signals. Mitigation: insert a DC-blocking filter (one-pole highpass at 20 Hz) after each band's crossover output, or use a lattice filter topology.
 
 6. **Clipping from band summation**: Individual bands may clip after makeup gain even when the sum would not. Mitigation: apply a final soft-clip limiter (SP-107 LBL) on the summed output, or normalize the per-band makeup gains to respect a ceiling.
+### Method 160 — Self-Avoiding Walk Composition (SAWC)
+
+| Method ID | Layer | Method Name | Paradigm | Primary Elements | Tonal Gravity | Metric Binding | Memory Depth | Time Complexity | Description / UnitMatrix Integration |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **160** | concrete | Self-Avoiding Walk Composition (SAWC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Lattice-boundary-guided: HOME = endpoint-anchored termination / absorption; LIFT = new lattice topology or step-set expansion; TENSE = dead-end approach / trapped subwalk / entropic bottleneck; TURN = return to origin or boundary reflection) | Grid-Locked / Continuous (lattice sites quantize to the tick grid; step timing = inter-onset intervals; the walk is intrinsically discrete on the lattice but the gap between sites can be continuous) | Local / Walk Length (full-history non-repeating: each step depends on the set of all previously visited sites; the walk has NO Markov property — the self-avoidance constraint couples every step to the entire past) | $\mathcal{O}(N \cdot D)$ generation ($D$ = maximum degree of a lattice site; $D = 4$ on square lattice, $D = 6$ on triangular, $D = 3$ on hexagonal); pivot algorithm $\mathcal{O}(N)$ amortized per accepted move; enumeration $\mathcal{O}(\mu^N)$ | Generates pitch sequences and rhythmic patterns from self-avoiding walks (SAWs) on a 2D lattice whose axes are pitch (vertical) and time (horizontal). Each step moves to a distinct, never-before-visited lattice site, guaranteeing that no two notes share the same pitch–time coordinate. The walk's connective constant $\mu \approx 2.638$ (square lattice, Nienhuis 1982) bounds the branching ratio; the Flory exponent $\nu = 3/4$ (2D) controls how the end-to-end span scales with walk length $R_N \sim N^\nu$. Lattice topology (square, hexagonal, triangular, Kagome) and boundary conditions (absorbing, reflecting, periodic, mixed) define the macro-form. Multiple simultaneous SAWs = polyphonic voices, with optional mutual avoidance (no two walks may occupy the same site) or independent lattices. Loop-erased random walk (LERW, Lawler 1980) and the pivot algorithm (Madras & Sokal 1988) provide efficient generation for long walks. Feeds `generators/self_avoiding_walk.py`. |
+
+### Source
+
+Madras, N. & Slade, G. (1996). *The Self-Avoiding Walk.* Birkhäuser. ISBN 978-0-8176-3891-7. — The definitive monograph on SAW mathematics, including connective constant, Flory exponent, and pivot algorithm.
+
+Nienhuis, B. (1982). "Exact Critical Point and Critical Exponents of $O(n)$ Models in Two Dimensions." *Physical Review Letters* 49(15): 1062–1065. doi:10.1103/PhysRevLett.49.1062. — Exact connective constant $\mu = \sqrt{2+\sqrt{2}} \approx 2.638$ for the square lattice via Coulomb gas / $n=0$ vector model (de Gennes 1972).
+
+Madras, N. & Sokal, A. D. (1988). "The pivot algorithm: A highly efficient Monte Carlo method for the self-avoiding walk." *Journal of Statistical Physics* 50(1–2): 109–186. doi:10.1007/BF01022990. — $\mathcal{O}(N)$ amortized algorithm for generating long SAWs by rotating/reflecting sub-walks.
+
+Lawler, G. F. (1980). "A self-avoiding random walk." *Duke Mathematical Journal* 47(3): 655–693. doi:10.1215/S0012-7094-80-04741-9. — Loop-erased random walk (LERW): erase cycles from a simple random walk to obtain a uniformly random SAW; connects to uniform spanning trees.
+
+Hammersley, J. M. & Morton, K. W. (1954). "Poor Man's Monte Carlo." *Journal of the Royal Statistical Society B* 16(1): 23–38. — First systematic enumeration of SAWs; Hammersley's subadditive argument proves existence of $\lim_{N\to\infty} N^{-1} \log c_N = \log \mu$.
+
+de Gennes, P.-G. (1972). "Exponents for the excluded volume problem as derived by the Wilson method." *Physics Letters A* 38(5): 339–340. doi:10.1016/0375-9601(72)90149-6. — $n \to 0$ vector model mapping connecting SAW to field theory; Flory exponent $\nu = 3/4$ in 2D.
+
+Slade, G. (2011). "The self-avoiding walk: A brief survey." In *Surveys in Stochastic Processes*, EMS. arXiv:1104.1116. — Recent survey of rigorous results including SLE convergence for $d=2$ (Lawler–Schramm–Werner 2004).
+
+Nierhaus, G. (2009). *Algorithmic Composition: Paradigms of Automated Music Generation.* Springer. — Section on stochastic walks and lattice-based methods, pp. 145–168.
+
+### Layer
+
+**concrete** — generates actual pitch, onset, and velocity events that fill UnitMatrix cells. The walk produces concrete (pitch, onset) coordinates that map directly to `MusicEvent` objects (pitch = lattice row, onset = lattice column × tick resolution, velocity = step energy or site-visit count). The method sits in the generators/ tree alongside other stochastic generators.
+
+### Paradigm
+
+**Stochastic** — the step direction at each lattice site is chosen uniformly (or via a biased probability distribution) from the set of available unvisited neighbors. The self-avoidance constraint is a hard filter (steps that revisit a site are forbidden), making the process a constrained random walk. No deterministic rewrite rules, no neural parameters, no nature-inspired dynamics beyond the fundamental excluded-volume interaction. The pivot algorithm and LERW use Monte Carlo sampling to generate SAWs, further cementing the stochastic paradigm.
+
+### Description
+
+**Self-Avoiding Walk Composition (SAWC)** treats each musical note as a step on a 2D lattice whose horizontal axis is time (column = onset slot, row = pitch). A self-avoiding walk (SAW) of length $N$ is a sequence of $N+1$ distinct lattice sites $\omega_0, \omega_1, \ldots, \omega_N \in \mathbb{Z}^2$ such that $|\omega_{i+1} - \omega_i|_1 = 1$ (nearest-neighbor steps on the square lattice) or $|\omega_{i+1} - \omega_i|_2 = 1$ (hexagonal/triangular). The walk is *self-avoiding*: $\omega_i \neq \omega_j$ for all $i \neq j$, so no lattice site is ever visited twice.
+
+**Why self-avoidance?** In music, a walk that revisits the same (pitch, onset) coordinate would play the same pitch at the same time — a literal unison that sounds like a stuck note or a simultaneous octave. SAWs guarantee that every note is unique in its pitch–time slot, forcing continuous melodic and rhythmic variety. The self-avoidance constraint also prevents trivial repetition (the walk cannot simply oscillate between two sites forever), creating organic, ever-exploring melodic lines.
+
+**Connective constant and branching.** On the square lattice, the number of $N$-step SAWs grows as:
+$$c_N \sim \mu^N N^{\gamma-1}, \quad \mu = \sqrt{2+\sqrt{2}} \approx 2.638, \quad \gamma = 43/32 \approx 1.34375$$
+
+The connective constant $\mu$ is the effective branching ratio: at each step, the walk has on average $\mu$ available directions (not the naive 3, because self-intersecting continuations are forbidden). For composition, this means the melodic vocabulary is approximately $2.638^N$ possible $N$-note phrases — a combinatorial explosion that makes SAWs vastly richer than simple random walks ($4^N$ but with trivial repetitions) or Markov chains ($q^{N}$ for a $q$-state alphabet but with no long-range constraint).
+
+**Flory exponent and melodic span.** The root-mean-square end-to-end distance scales as:
+$$R_N \sim N^\nu, \quad \nu = \frac{3}{4} \text{ (in 2D)}$$
+
+The Flory exponent $\nu = 3/4$ means the walk's spatial span grows faster than a simple random walk ($\nu = 1/2$) but slower than a straight line ($\nu = 1$). In musical terms, a SAW melody with $N$ notes spans roughly $N^{3/4}$ distinct pitch–time cells — wide enough to avoid claustrophobic congestion, narrow enough to maintain registral coherence. This is the "Goldilocks span" of melodic contour: the SAW naturally achieves the optimal balance between exploration and coherence that composers seek.
+
+**Generation algorithms.**
+
+1. **Direct enumeration / backtracking.** For short walks ($N \lesssim 30$), depth-first search with pruning enumerates all SAWs. A step is valid only if the target site is within the lattice bounds and has not been visited. The branching factor drops as the walk ages (fewer free neighbors), creating a natural entropy decay that maps to tension increase.
+
+2. **Simple sequential generation (naive).** At each step, enumerate all nearest-neighbor sites, reject visited ones, and choose uniformly among survivors. For long walks, this runs into attrition: the probability of surviving $N$ steps decays as $c_N / (z D^N)$ where $z$ is the coordination number. For the square lattice, the survival probability after $N=100$ steps is $c_{100} / (4 \cdot 4^{100}) \sim 10^{-22}$ — impractical beyond $N \approx 60$.
+
+3. **Pivot algorithm (Madras & Sokal 1988).** For efficient generation of long SAWs ($N$ up to $10^6$):
+   - Start with any SAW of length $N$ (e.g., a directed walk or a previous pivot SAW).
+   - Choose a random pivot site $\omega_k$ and a random symmetry operation (rotation by $90^\circ$, reflection, or inversion).
+   - Apply the operation to the sub-walk $\omega_{k+1}, \ldots, \omega_N$.
+   - If the rotated sub-walk does not intersect the fixed sub-walk $\omega_0, \ldots, \omega_k$ (checked via hash set), accept the pivot; otherwise reject and retry.
+   - The acceptance probability is $O(1/N)$ but each pivot is $O(1)$ amortized, giving $O(N)$ total cost to generate an independent SAW. This is the workhorse for all large-scale SAW sampling.
+
+4. **Loop-erased random walk (LERW, Lawler 1980).** To generate a uniformly random SAW between two points:
+   - Run a simple random walk from start to target.
+   - Erase every loop in chronological order: whenever the walk revisits a site, delete the entire cycle between the first and second visit.
+   - The resulting path is a SAW, uniformly distributed among all SAWs connecting the two endpoints. LERW connects SAWs to the Uniform Spanning Tree (UST) and to Schramm–Loewner Evolution (SLE$_2$). In composition, LERW provides a natural way to generate a "directed" SAW melody from a starting pitch to a target cadence pitch.
+
+**Lattice topologies and musical character.**
+
+| Lattice | Coordination $z$ | $\mu$ | Musical character |
+|---------|:-:|:-:|---|
+| Square $\mathbb{Z}^2$ | 4 | 2.638 | Balanced: stepwise and leaping mix; the default lattice for tonal melodies |
+| Hexagonal (honeycomb) | 3 | $\sqrt{2+\sqrt{2}} \approx 1.847$ | Sparse, contemplative; few branchings → long stepwise runs, chant-like |
+| Triangular | 6 | $4.150$ (estimated) | Dense, chromatic; many branchings → jagged, expressionist lines |
+| Kagome | 4 | $\approx 2.560$ | Intermediate; corner-sharing triangles → hocket-like alternations |
+| Square with diagonals (king moves) | 8 | $\approx 5.2$ | Hyper-dense; wide leaps and skips, suitable for atonal/spectral music |
+
+**Boundary conditions and macro-form.**
+
+| Boundary | Rule | Musical effect |
+|----------|------|---------------|
+| Absorbing | Walk terminates when it hits a boundary | Phrase with a definite cadence point; the walk dies on the cadence |
+| Reflecting | Step that would exit is reflected back (or the step is rejected) | Confined, circling melody; Baroque-style Fortspinnung |
+| Periodic (toroidal) | Wrap around: top→bottom, right→left | Ostinato / cyclic form; the walk never escapes but keeps revisiting register bands |
+| Mixed | Pitch axis absorbing, time axis periodic | Melody cadences on a fixed pitch but the rhythm loops — a cantus firmus |
+| Soft / Harmonic | Pitch axis boundaries are scale steps, not hard walls | The walk is guided but not confined; it can "cross the bar line" chromatically |
+
+**Relation to existing methods.** SAWC is distinct from all existing walk/motion methods in the DB:
+- **048 RBMPD** (Reflected Brownian Motion): standard random walk that CAN self-intersect; reflective barriers at scale boundaries; Gaussian step distribution. SAWC prohibits self-intersection entirely — a fundamentally different constraint producing different statistics ($R_N \sim N^{3/4}$ vs $R_N \sim N^{1/2}$).
+- **053 LFC** (Lévy Flight): heavy-tailed $\alpha$-stable steps; walks can self-intersect; the power-law distribution produces rare long jumps. SAWC uses only nearest-neighbor steps and strictly forbids revisits.
+- **122 HCSC** (Hilbert Curve): deterministic space-filling curve that visits EVERY site exactly once (bijection). SAWC is stochastic, space-exploring but NOT space-filling — the walk typically visits only a small fraction of the available lattice.
+- **126 KTC** (Knight's Tour): deterministic Hamiltonian path on a chessboard; the knight graph step is $(2,1)$ or $(1,2)$. SAWC uses nearest-neighbor steps and is stochastic.
+- **145 DPBC** (Dyck Path): ballot-constrained lattice path that never goes below 0; deterministic path count = Catalan numbers. SAWC is unconstrained in direction (all 4 quadrants), stochastic, and self-avoiding.
+- **040 Perlin Noise**: continuous noise-based organic curves, no lattice or step structure.
+- **021 CA / 110 NCA**: cellular automata on a grid — all cells update simultaneously by local rules. SAWC is a single-walker trajectory.
+- **002 Markov**: order-$k$ transition matrix; memory is the last $k$ states. SAWC has FULL memory — every past site constrains the future; this is the anti-Markov property (order = $N$).
+
+SAWC is the only method in the DB whose fundamental constraint is the excluded-volume principle (no two events share a lattice coordinate), making it the lattice-based counterpart to 088 VTEP (Voronoi cells, continuous space) and 092 DLACG (diffusion-limited aggregation, fractal growth).
+
+### Musical Elements Framework
+
+**PITCH:** The vertical lattice axis. Each row is a distinct pitch class or MIDI note number (quantized to the chromatic scale or to a mode's scale degrees). Step direction up/down = ascending/descending interval (always a nearest-neighbor step = 1 semitone on the chromatic lattice, or 1 scale degree on a modal lattice where missing scale steps are simply not part of the lattice). The self-avoidance constraint forces interval variety: a pure stepwise SAW on the chromatic lattice quickly dead-ends because the walk paints itself into a corner (all four neighbors visited). Thus larger leaps (achieved via lattice connectivity beyond nearest-neighbor, or via non-square lattice topology) are *required* for survival, creating a natural mixture of steps and leaps. The Flory exponent $\nu = 3/4$ guarantees that after $N$ notes, the pitch range is approximately $N^{3/4}$ semitones — wide enough for interest, narrow enough for coherence. The pitch contour is the walk's projection onto the vertical axis: $p(i) = \omega_i^{(y)}$.
+
+**RHYTHM:** The horizontal lattice axis. Each column is a time slot (a tick or a rhythmic subdivision). Step right = move forward in time by one unit; step left = would be backwards in time (typically forbidden by the rule that time must be monotonic — the walk moves only forward in time, so the horizontal axis is directed). This makes SAWC a *directed* self-avoiding walk (DSAW) on the time axis: the walk cannot revisit a past time column, and the time coordinate strictly increases. The inter-onset interval is always 1 time unit when stepping right, or larger when stepping diagonally (if diagonal steps are allowed). Rhythmic density is controlled by the pitch/time step ratio: stepping right without changing pitch = repeated note; stepping diagonally = new pitch at the next time slot; stepping vertically only = no time advance (forbidden in the directed model, so every note advances time). The number of time slots per bar is the lattice width; a walk that reaches the bar boundary without having enough notes to fill the bar triggers a rest-fill mechanism or a boundary reflection.
+
+**HARMONY:** Vertical alignment of multiple SAWs (one per voice) creates chord structures. When $V$ independent walks run on the same lattice with mutual avoidance (no two walks may occupy the same site), the vertical alignment at any time column $t$ forms a chord — the set of pitch coordinates of all walks at that column. Mutual avoidance guarantees that no two voices play the same pitch at the same time (no unisons), which forces rich voicings. When walks run on independent lattices (one per voice), there is no mutual avoidance and unisons are possible. The harmonic tension is the size of the set of mutually avoided sites divided by the total sites — a measure of how "crowded" the harmonic space is. Section-level harmony is defined by the lattice's boundary conditions: absorbing boundaries on the pitch axis = the chord is forced to resolve to a boundary pitch class (a cadence). Multi-walker SAW on a toroidal lattice = endless cyclical harmony (Shepherd–Risset style).
+
+**STRUCTURE:** Macro-form emerges from three dials:
+1. **Lattice topology per section** — switch between square, hexagonal, triangular, Kagome, or custom lattices at section boundaries. A square→hexagonal transition sounds like a change from balanced stepwise melody to sparse chant-like lines.
+2. **Boundary conditions per section** — absorbing → phrase ends in cadence; reflecting → circling/developmental; periodic → cyclic/ostinato; mixed → hybrid.
+3. **Walk reset / reseeding** — start a new walk for each section (independent seeds), or continue the same walk across section boundaries (the walk crosses the section seam and keeps its memory). Continue = developing variation (thematic continuity); reset = contrast (binary form).
+The walk length $N$ per section is the section's note count. The walk's survival probability $P(N) \sim \mu^N / (z D^N)$ is the "entropic tension": as the walk ages, it becomes harder to find free neighbors, creating a natural arc of increasing tension toward the section end. This is a built-in, parameter-free tension curve — no explicit tension model needed.
+
+**TEXTURE:** Texture is controlled by:
+- **Number of simultaneous walks** ($V$): solo ($V=1$), duet ($V=2$), trio, quartet, etc. More walks = denser texture.
+- **Mutual avoidance**: on the same lattice (dense, forced variety) vs. independent lattices (sparse, independent lines).
+- **Walk density**: steps per unit area on the lattice. A sparse walk (few steps, widely spaced in time) = thin texture; a dense walk (many steps, packed tight) = thick, florid texture.
+- **LERW vs. pivot**: LERW produces "directed" walks from start to target, giving a goal-oriented texture (teleological). Pivot walks are equilibrium samples, giving a wandering, improvisatory texture.
+- **Self-intersection avoidance entropy**: the number of available continuations $N_{\text{free}}$ at step $i$ is a natural measure of textural freedom/constraint. When $N_{\text{free}}$ drops to 1, the walk is forced into a single continuation (maximally constrained, high tension). When $N_{\text{free}}$ is high (early in the walk, or on a high-coordination lattice), the texture is open and exploratory.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices:** Each voice $v$ corresponds to one SAW $\omega^{(v)}$ on a 2D lattice $L_v$ (pitch × time). The voice count $V$ is the number of simultaneous walks. Voices may share a single lattice (with mutual avoidance: $L_v = L$ for all $v$, and $\omega^{(v)}_i \neq \omega^{(w)}_j$ for all $v \neq w$ and all $i, j$) or use independent lattices (no mutual avoidance, $L_v$ independent copies of the same topology). The mutual-avoidance case generates harmonically coherent textures where no two voices play the same pitch at the same time — an emergent polyphonic voice-leading principle. Independent lattices generate freely contrapuntal textures where voice crossings and unisons are permitted. Percussion voice uses a 1D lattice (time only) or a 2D lattice where the vertical axis is drum-map instrument index.
+
+**Sections:** Each section $s$ defines:
+- Lattice topology $T_s \in \{\text{square}, \text{hexagonal}, \text{triangular}, \text{Kagome}, \text{custom}\}$
+- Boundary conditions $B_s \in \{\text{absorbing}, \text{reflecting}, \text{periodic}, \text{mixed}\}$
+- Walk length $N_s$ (number of notes in the section for each voice)
+- Lattice dimensions (pitch range in semitones $\times$ time slots)
+- Step set $S_s$ (nearest-neighbor only, or including diagonals, or including $(\pm 2, \pm 1)$ knight-like moves)
+- Connection rule: continue the same walk from the previous section (carry over the set of visited sites) or reset with a fresh walk (independent per section)
+
+The section boundary seam is handled by one of:
+- **Continue mode**: the walk's current position at the end of section $s$ is the start position for section $s+1$, and the lattice changes at the seam. The walk carries its memory across the boundary.
+- **Reset mode**: each section starts a new walk from a fresh seed. The end of section $s$ is a cadence (absorption or boundary hit); section $s+1$ starts a new walk from a new origin.
+- **LERW bridge**: use loop-erased random walk from the end of section $s$ to a target pitch in section $s+1$, bridging the sections with a provably uniform SAW connection.
+
+**Cell filling:** For cell $(v, s)$, the walk $\omega^{(v)}$ restricted to the $N_s$ steps of section $s$ is sampled. Each step $\omega_i$ maps to a `MusicEvent`:
+- Pitch $p = \omega_i^{(y)} \bmod 12$ (chromatic) or mapped to the nearest scale degree in the section's mode.
+- Onset $t = \omega_i^{(x)} \cdot \text{tick\_per\_slot}$ (the $x$-coordinate times the tick resolution of one lattice unit).
+- Velocity $v_i = f(\omega_i, \omega_{i-1})$: e.g., velocity is proportional to the step's "newness" (first visit to a pitch region gets high velocity, revisiting a neighbor gets lower velocity), or proportional to the local entropy $\log_2(N_{\text{free}})$ (more choices = louder, fewer choices = softer).
+- Duration $d_i = g(\omega_{i+1}^{(x)} - \omega_i^{(x)})$: the gap in time coordinates to the next step determines note duration. If the next step is at the same time coordinate (diagonal step), the note is short; if the next step is far ahead in time, the note is long.
+
+The resulting `MusicEvent` array fills the cell. The zero-drift invariant is satisfied if the last event's end time equals the section length (padded with a rest event if needed).
+
+### Pitfalls
+
+1. **Attrition / death.** Naive sequential generation of long SAWs suffers from attrition: the walk gets trapped when all neighbors are visited. Survival probability decays exponentially with $N$. The pivot algorithm avoids this by growing the walk globally, but it requires a valid initial SAW (which itself must be generated). LERW avoids attrition by construction but produces a different ensemble (uniform over SAWs between two fixed endpoints, not over all SAWs). Recommended: use the pivot algorithm for $N > 60$, LERW for targeted end-point composition, and naive backtracking only for short motifs ($N \leq 30$).
+
+2. **Lattice resolution.** If the lattice is too coarse (e.g., 12 pitch rows $\times$ 16 time columns), the walk exhausts the available space quickly and dies. If too fine (128 pitch rows $\times$ 1024 time columns), the walk explores only a tiny fraction of the space and the music sounds sparse. The lattice dimensions should scale as $O(N^{2/3})$ to match the Flory exponent — the walk's expected span is $N^{3/4}$ in each dimension, so the lattice should be approximately $N^{3/4} \times N^{3/4}$.
+
+3. **Monotonic time requirement.** Music must move forward in time. The SAW must be *directed* in the time axis: steps with negative $\Delta x$ (moving backward in time) are forbidden. This breaks the isotropy of the standard SAW model and changes the statistics. Directed SAWs (DSAWs) have a different connective constant ($\mu_{\text{DSAW}} \approx 2.523$ for the square lattice, less than the isotropic 2.638) and a different Flory exponent ($\nu_{\text{DSAW}} = 1$ in 2D — the walk is ballistic in the time direction). The music must account for this: the walk stretches forward in time faster than it explores pitch, meaning the pitch range grows only as $N^{1/2}$ rather than $N^{3/4}$.
+
+4. **Multiple walks on the same lattice.** When $V$ walks run simultaneously with mutual avoidance, the problem becomes a system of $V$ interacting SAWs — a much harder combinatorial problem. The mutual avoidance constraint couples all walks, making the generation exponentially slower. For $V > 3$, independent lattices are strongly recommended.
+
+5. **Entropic tension vs. harmonic tension.** The SAW's natural entropic tension (decreasing survival probability as the walk ages) may not correspond to traditional harmonic tension (dominant → tonic resolution). Composers must overlay a harmonic schedule (section targets, cadence points) that the walk's boundary conditions enforce. Pure entropic tension produces music that "runs out of steam" — interesting for process music but potentially monotonous for tonal forms.
+
+6. **Pivot algorithm ergodicity.** The pivot algorithm is conjectured but not proven to be ergodic (it can reach any SAW from any other). In practice, for $N < 10^6$ on the square lattice, the pivot algorithm mixes well, but users should burn in at least $O(N)$ rejected pivots before recording a sample. The LERW algorithm is provably uniform over the set of SAWs between two fixed endpoints — use LERW when uniformity guarantees are important.
+
+7. **Connection to existing lattice methods.** SAWC's lattice shares concepts with 021 CA (cellular automata), 033 WFCGS (wave function collapse), 069 CWCC (Christoffel words), 076 PTM-ASC (Thue-Morse), 077 DBUC (de Bruijn), 078 IMEC (Ising), 083 QTSC (quasicrystal), 088 VTEP (Voronoi), 090 GRDC (Golomb ruler), 091 CCFPC (frieze patterns), 111 VTCC (Vuza canons), 112 CADDC (Costas arrays), 122 HCSC (Hilbert curve), 125 LDSC (low-discrepancy sequences), 126 KTC (knight's tour), 139 LSAC (Latin squares), 141 ACMTPC (cat map), and 144 LSPC (Langford–Skolem). What distinguishes SAWC is the excluded-volume constraint: all other lattice methods allow or even require repeated site occupation; SAWC is the ONLY method that forbids it. This single constraint generates fundamentally different statistics ($\mu$ exponent, $R_N \sim N^{3/4}$, non-Markovian memory) that no other method captures.
+
+# Sound Production Method SP-159 — Automatic Pitch Correction Synthesis (APCS)
+
+### Source
+Hildebrand, A. (1997). US Patent 6,212,752. — Original Auto-Tune algorithm (Antares Audio Technologies).  
+De Cheveigné, A. & Kawahara, H. (2002). "YIN, a Fundamental Frequency Estimator for Speech and Music." *J. Acoust. Soc. Am.* 121(4), 988–1003.  
+Moulines, E. & Charpentier, F. (1990). "Pitch-Synchronous Waveform Processing Techniques for Text-to-Speech Synthesis Using Diphones." *Speech Communication* 9(5), 453–459. (TD-PSOLA)  
+Baran, T. (2009). "Autotalent v0.2 — Real-Time Pitch Correction LADSPA Plugin." Massachusetts Institute of Technology.  
+Laroche, J. & Dolson, M. (1999). "Improved Phase Vocoder Time-Scale Modification of Audio." *IEEE Trans. Speech and Audio Processing* 7(3), 239–248.  
+Roebel, A. (2010). "A Shape-Invariant Phase Vocoder for Speech Transformation." *Proc. DAFx-10*, Graz, Austria.  
+
+### Layer
+**absolute** — Sound Production (Post-Processing / DSP). Operates on a rendered mono or stereo buffer as a zero-drift-safe, sample-count preserving insert effect. Applied per-voice (monophonic sources only — one pitch at a time). The candidate code path is `sound/effects/pitch_correction.py`, pluggable into `workflows.musicom_workflow.produce(method="SP-159")`.
+
+### Description
+**Automatic Pitch Correction Synthesis (APCS)** — colloquially "Autotune" — is a real-time-capable audio DSP pipeline that detects the fundamental frequency (F0) of a monophonic vocal or instrumental source, compares it against a user-specified musical scale (key and allowed pitch classes), and shifts the pitch to the nearest allowed target note. The pipeline comprises three stages: **(1) pitch detection** (autocorrelation or YIN algorithm), **(2) correction target selection** (scale-quantized note with controlled retune speed), and **(3) pitch shifting resynthesis** (TD-PSOLA or phase vocoder), optionally followed by **(4) formant correction** (LPC source-filter re-synthesis). The defining parameter, **retune speed**, controls the transition time from the detected pitch to the target: fast (0–10 ms) produces the iconic "Cher/T-Pain" glitch step effect; slow (20–50 ms) gives transparent, natural-sounding correction. APCS is the most commercially impactful audio effect of the last three decades, appearing on nearly all modern vocal productions.
+
+Unlike SP-026 (phase vocoder for general time/pitch modification) which is a manual-effect tool, APCS automates the detection-to-correction loop. Unlike SP-037 PSOLA which requires explicit pitch marks, APCS generates them internally. Unlike SP-108 MQSAS (sinusoidal modeling resynthesis), APCS modifies a single dominant pitch rather than tracking multiple partials.
+
+### Technical Mechanics
+
+#### 1. Pitch Detection — Autocorrelation
+
+The input signal $x[n]$ is divided into overlapping analysis frames. For each frame, the normalized autocorrelation is computed via the Wiener–Khinchin theorem:
+
+$$R[k] = \\frac{\\sum_{n=0}^{N-1} x[n] \\, x[n+k]}{\\sqrt{E[0] \\, E[k]}}$$
+
+where $E[k] = \\sum_{n=0}^{N-1} x^2[n+k]$ is the frame energy at lag $k$. The first significant peak after lag $k=0$ gives the pitch period $T_0$ in samples:
+
+$$T_0 = \\arg \\max_{k_{\\min} < k < k_{\\max}} R[k]$$
+
+The pitch range sets the search bounds: $k_{\\min} = \\lfloor f_s / f_{\\max} \\rfloor$ (e.g., ~32 @ 48 kHz for C8) and $k_{\\max} = \\lceil f_s / f_{\\min} \\rceil$ (e.g., ~3200 for C1 @ 48 kHz). Parabolic interpolation around the selected peak gives sub-sample period resolution:
+
+$$\\hat{T}_0 = T_0 - \\frac{R[T_0+1] - R[T_0-1]}{2(2R[T_0] - R[T_0-1] - R[T_0+1])}$$
+
+Pitch frequency in Hz: $f_0 = f_s / \\hat{T}_0$.
+
+#### 2. Pitch Detection — YIN Algorithm (Refinement)
+
+The YIN algorithm (De Cheveigné & Kawahara 2002) replaces the autocorrelation with a squared-difference function:
+
+$$d[k] = \\sum_{n=0}^{W-1} (x[n] - x[n+k])^2 = R[0] + R[k] - 2R'[k]$$
+
+where $R'[k] = \\sum_n x[n] \\, x[n+k]$ uses the shorter frame. The cumulative mean normalized difference function removes the bias toward short lags:
+
+$$d'[k] = \\begin{cases} 1 & k = 0 \\\\ d[k] / \\left(\\frac{1}{k}\\sum_{j=1}^{k} d[j]\\right) & k > 0 \\end{cases}$$
+
+The first lag $k$ where $d'[k]$ falls below a threshold (typically $\\tau = 0.1$) is the candidate period. If none qualifies, the global minimum is selected. A voiced/unvoiced decision flags frames where $d'[T_0] < \\theta_v$ — noisy/breathy frames are left uncorrected to prevent artifacts.
+
+#### 3. Correction Target Selection
+
+The detected frequency $f_0$ is converted to cents relative to MIDI note 69 (A4 = 440 Hz):
+
+$$c = 1200 \\cdot \\log_2\\left(\\frac{f_0}{440}\\right)$$
+
+The raw MIDI note number: $m = 69 + c/100$. The target note $m_t$ is the nearest allowed scale degree (filtered through the key/scale mask). Correction amount in cents:
+
+$$\\Delta c = \\text{round}(c / 100) \\cdot 100 - c$$
+
+The **retune speed** $\\tau_r$ (ms) controls the transition: the effective correction $\\Delta c(t)$ follows a smoothed (leaky integrator or cubic spline) trajectory from the pre-correction cent deviation toward zero:
+
+$$\\frac{d\\Delta c(t)}{dt} = -\\frac{\\Delta c(t)}{\\tau_r / 1000}$$
+
+At $\\tau_r = 0$ ms, correction applies instantly — each new frame jumps directly to the target, causing the characteristic stepped "Cher effect." At $\\tau_r = 30$ ms, the transition is spread over ~2–3 analysis frames, transparent to most listeners.
+
+#### 4. Pitch Shifting — TD-PSOLA
+
+**Time-Domain Pitch-Synchronous Overlap-Add** (Moulines & Charpentier 1990) is the canonical resynthesis engine for monophonic pitch correction:
+
+**Analysis:** Pitch marks (epochs) $t_a^i$ are placed at each period $T_0$ via the detected period: $t_a^{i+1} = t_a^i + \\hat{T}_0$, refined by local cross-correlation to maximize phase alignment.
+
+**Grain extraction:** Around each mark $t_a^i$, a Hann-windowed grain of length $2T_0$ samples is cut:
+
+$$g_i[n] = w[n] \\cdot x[t_a^i - T_0 + n], \\quad n = 0,\\ldots,2T_0-1$$
+
+where $w[n] = \\frac{1}{2}\\left(1 - \\cos\\frac{\\pi n}{T_0}\\right)$ is the Hann window.
+
+**Synthesis:** Grains are placed on a new output grid with spacing $T_s = \\hat{T}_0 / r$, where $r = 2^{\\Delta c/1200}$ is the pitch-shift ratio. For $r > 1$ (upward correction), grains are packed closer: $T_s < T_0$, raising pitch. For $r < 1$ (downward), grains are spread: $T_s > T_0$, lowering pitch.
+
+**Overlap-add:** Grains are summed, and the output is normalized by the accumulated window weight:
+
+$$y[n] = \\frac{\\sum_i g_i[n - t_s^i]}{\\sum_i w[n - t_s^i + T_0]}$$
+
+#### 5. Pitch Shifting — Phase Vocoder (Alternative)
+
+The phase vocoder (Laroche & Dolson 1999) operates in the frequency domain:
+
+**STFT analysis:** Overlapping frames $x_m[n] = x[mH + n]$, windowed and FFT-transformed: $X_m[k] = \\sum_n w[n] x[mH + n] e^{-2\\pi j kn / N}$.
+
+**Phase estimation:** Instantaneous frequency for each bin is estimated from the phase difference between frames:
+
+$$\\hat{\\omega}_k = \\angle X_{m+1}[k] - \\angle X_m[k] + 2\\pi k H / N$$
+
+**Synthesis:** The corrected pitch ratio $r$ scales the frequency axis: bins are remapped and phase-incremented to maintain coherence across frames. The inverse STFT reconstructs the time-domain signal via overlap-add with a synthesis window.
+
+#### 6. Optional Formant Correction (LPC Source-Filter)
+
+Large corrections ($\\lvert\\Delta c\\rvert > 200$ cents) shift the spectral envelope, altering the singer's perceived vocal tract length (the "chipmunk" effect). Optionally, LPC analysis factors out the envelope:
+
+**LPC analysis:** For each frame, the Levinson–Durbin recursion solves the Yule–Walker equations for all-pole coefficients $a_p$ of order $p \\approx f_s / 1000 + 10$:
+
+$$\\begin{bmatrix} R[0] & R[1] & \\ldots & R[p-1] \\\\ R[1] & R[0] & \\ldots & R[p-2] \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ R[p-1] & R[p-2] & \\ldots & R[0] \\end{bmatrix} \\begin{bmatrix} a_1 \\\\ a_2 \\\\ \\vdots \\\\ a_p \\end{bmatrix} = -\\begin{bmatrix} R[1] \\\\ R[2] \\\\ \\vdots \\\\ R[p] \\end{bmatrix}$$
+
+**Inverse filtering:** The residual (source) $e[n] = x[n] + \\sum_{k=1}^p a_k x[n-k]$ is pitch-corrected via TD-PSOLA, then re-filtered through the original LPC coefficients (keeping formants fixed), or through warped coefficients (formant shifting for throat-length changes).
+
+**Formant-preserved output:** $y_c[n] = e'[n] - \\sum_{k=1}^p a_k y_c[n-k]$, where $e'[n]$ is the pitch-corrected residual.
+
+#### Complexity
+
+- **Autocorrelation/YIN:** $\\mathcal{O}(N \\log N)$ per frame (FFT-based autocorrelation) or $\\mathcal{O}(N \\cdot K)$ direct evaluation.
+- **TD-PSOLA:** $\\mathcal{O}(N)$ per sample — the dominating cost is grain windowing and overlap-add.
+- **Phase vocoder:** $\\mathcal{O}(N \\log N)$ per frame (FFT + phase propagation).
+- **LPC formant correction:** $\\mathcal{O}(pN)$ per frame, $p \\approx 10{-}20$.
+
+Real-time operation at 48 kHz on modern hardware is standard for all configurations.
+
+### Musical Elements Framework
+
+**PITCH**: The essence of APCS: detected pitch is quantized to the nearest allowed scale degree. Retune speed controls whether pitch transitions are smooth glides (slow) or stepped (fast). Formant correction preserves original vocal character. Natural expression is maintained via Flex-Tune (deadband around each target) and Humanize (variable retune rate across note duration). Pitch correction is purely reactive — it does not generate new melodies, only snaps existing ones to a target grid.
+
+**RHYTHM**: APCS does not alter rhythm — TD-PSOLA and the phase vocoder preserve temporal positions exactly (provided the analysis hop size matches the synthesis hop). Onset timing, note durations, and inter-onset intervals are unchanged. The correction transient (the moment the pitch lands on the target) can create a subtle rhythmic accent when retune is fast — a side-effect that can be used expressively.
+
+**HARMONY**: By snapping each note to the nearest allowed scale degree, APCS enforces the selected key/scale. A chromatic scale allows all 12 notes (no harmonic constraint); a diatonic scale (e.g., C major) enforces strict diatonicism; a pentatonic or user-defined scale permits only the specified pitch classes. Multi-voice APCS on separate tracks enforces vertical consonance by snapping each voice to the same harmonic grid. Applied globally, APCS can "harmonize" an out-of-tune performance.
+
+**STRUCTURE**: Macro-form is governed by per-section key, scale, and retune-speed automation. A verse in C major with slow retune (20 ms) sounds natural and transparent; a chorus with fast retune (0 ms) snaps each note, creating an intentionally robotic effect. Section transitions can ramp retune speed or change the scale mask to modulate harmonic tension. The LPC throat-length parameter can automate vocal character changes across sections (e.g., darker bridge, brighter chorus).
+
+**TEXTURE**: APCS is fundamentally monophonic — it expects one pitch at a time. For polyphonic voices, each voice is processed independently. Texture emerges from (a) the density of pitch corrections across the ensemble, (b) the distribution of retune speeds (faster = more "glitch", slower = more transparent), and (c) the formant correction bypass (no formant correction = natural, formant correction on = consistent voice across range, formant warping = deliberately unnatural voice morphing). The characteristic "hard-tuned" texture (the Cher/T-Pain sound) comes from zero retune speed combined with no formant correction — the most widely imitated vocal effect of the 2000s.
+
+### UnitMatrix Integration
+
+**Voices = rows = independent monophonic audio buffers.** Each voice is rendered by its upstream synthesis engine (SP-001 FluidSynth, SP-029 subtractive, SP-011 Karplus-Strong, SP-094 TZFM, SP-110 PWM, etc.) into a mono buffer. APCS then processes each voice independently:
+
+```
+Voice render → SP-159 APCS (per-voice, mono in/out) → SP-007 EQ → ... → mix bus
+```
+
+Because APCS expects a single dominant pitch per buffer, only monophonic voice rows should be routed through it. Chord pads and polyphonic instruments (piano, guitar) must either be split into monophonic tracks or use the phase-vocoder mode (which handles chords with reduced quality).
+
+**Cells = MusicUnit** — each cell carries APCS parameters that override the row defaults:
+- `key`: tonic (C/D/Eb...), default = C
+- `scale`: chromatic / major / natural-minor / harmonic-minor / pentatonic-major / pentatonic-minor / blues / user-defined (bitmask of 12 pitch classes)
+- `retune_ms`: 0–100 ms (0 = instant snap, 30 = transparent, ≥50 = barely perceptible)
+- `formant_correction`: none / LPC-fixed / LPC-warp (with throat-length factor 0.8–1.2)
+- `flex_cents`: deadband around each target where no correction is applied (0–50 cents)
+- `vibrato_preserve`: on/off (when on, the retune filter bypasses pitch modulation within 1 octave/second)
+
+**Sections = columns** — section-level automation changes the key, scale, retune speed, and formant correction for an entire section, enabling structural arcs (breathy, transparent verse → hard-tuned chorus).
+
+**Produce dispatch:**
+```python
+produce(midi_path, method="SP-159", params={
+    "key": "C",
+    "scale": "major",
+    "retune_ms": 20,
+    "formant_correction": "none",
+    "flex_cents": 10,
+    "vibrato_preserve": True,
+    "algorithm": "td_psola"     # "td_psola" | "phase_vocoder"
+})
+```
+
+### Pitfalls
+
+1. **Monophonic requirement.** APCS performs poorly on polyphonic material (chords, piano, mixed stems). The pitch detector reports only one dominant frequency, causing random jumps between chord tones. Always route individual monophonic voices per APCS instance. For polyphonic sources, use the phase-vocoder mode or fall back to SP-026/SP-108 manual manipulation.
+
+2. **Octave errors.** Autocorrelation-based pitch detection frequently locks onto octave harmonics (double or half the true period). Mitigation: (a) restrict the search range to the expected voice type (bass, tenor, alto, soprano), (b) apply a median filter to the pitch track (window ~3–5 frames), (c) use YIN instead of raw autocorrelation, (d) compare adjacent frame pitch estimates before applying correction.
+
+3. **Breathy/unvoiced artifacts.** When the noise floor is high (breathy vocals, sibilance, room tone), the pitch detector reports spurious values. Solution: a confidence threshold from YIN's $d'[T_0]$ — below threshold, the frame is marked unvoiced and bypassed. Crossfade between corrected and uncorrected frames to avoid clicks at voiced/unvoiced transitions.
+
+4. **Formant processing artifacts.** LPC source-filter splitting assumes the vocal tract is an all-pole filter; spectral zeros (nasals, fricatives) are poorly modeled, producing "lispy" artifacts on /s/, /z/, /ʃ/ sounds. Mitigation: restrict formant correction to voiced frames only; keep unvoiced frames in their natural formant state.
+
+5. **Phase coherence in phase-vocoder mode.** Large pitch shifts (> 500 cents) in phase-vocoder mode cause phase dispersion artifacts — a hollow, metallic "phasey" quality. TD-PSOLA is preferred for shifts > ±200 cents on monophonic material. The phase-vocoder mode should be reserved for polyphonic material or when formant preservation is secondary.
+
+6. **Latency.** Minimum theoretical latency = 2× the analysis frame size: ~43 ms at 48 kHz for a 2048-sample FFT (phase vocoder) or ~23 ms for TD-PSOLA (one period buffer). Lower-latency operation requires shorter frames at the cost of reduced pitch accuracy at low frequencies.
+
+*Appended 2026-12-09 by sound-production research cron job. Layer tag: absolute. Paradigm: Sound Production / Post-Processing / DSP. ID SP-159 confirmed free at append time (max SP-ID was SP-158; no `sound_method_SP-159*` or `report_SP-159*` existed).*
+

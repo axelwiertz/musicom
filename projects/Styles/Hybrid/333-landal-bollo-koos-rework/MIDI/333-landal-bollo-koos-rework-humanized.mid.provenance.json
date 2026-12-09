@@ -1,0 +1,145 @@
+{
+  "artifact": "333-landal-bollo-koos-rework-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "random-walk + musicom rules + style humanization (phase 2, humanized)",
+  "sources": [],
+  "parameters": {
+    "key": "Bb",
+    "bpm": 110,
+    "bars": 32.0,
+    "sections": [
+      "Intro",
+      "FolkA",
+      "FolkA2",
+      "DiscoB",
+      "DiscoB2",
+      "Bridge",
+      "HybridD",
+      "Outro"
+    ],
+    "style": "hybrid",
+    "phase": "2-humanized",
+    "humanize_seed": 2702264955,
+    "humanize": {
+      "Folk Melody": {
+        "seed": 272928760455,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 7.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.02,
+          "layback_ms": 1.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 128,
+        "mean_abs_shift_ticks": 3.883,
+        "max_abs_shift_ticks": 12,
+        "mean_abs_vel_delta": 6.0,
+        "timing_sigma_ticks": 6.16
+      },
+      "Synth Lead": {
+        "seed": 272928760456,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.01,
+          "layback_ms": 1.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 48,
+        "mean_abs_shift_ticks": 4.708,
+        "max_abs_shift_ticks": 16,
+        "mean_abs_vel_delta": 3.146,
+        "timing_sigma_ticks": 6.16
+      },
+      "Pad": {
+        "seed": 272928760457,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.01,
+          "layback_ms": 1.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 96,
+        "mean_abs_shift_ticks": 3.438,
+        "max_abs_shift_ticks": 11,
+        "mean_abs_vel_delta": 2.896,
+        "timing_sigma_ticks": 6.16
+      },
+      "Guitar": {
+        "seed": 272928760458,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 6.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.02,
+          "layback_ms": 1.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 384,
+        "mean_abs_shift_ticks": 4.354,
+        "max_abs_shift_ticks": 14,
+        "mean_abs_vel_delta": 4.625,
+        "timing_sigma_ticks": 6.16
+      },
+      "Bass": {
+        "seed": 272928760459,
+        "profile": {
+          "timing_sigma_ms": 5.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.01,
+          "layback_ms": 8.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 128,
+        "mean_abs_shift_ticks": 7.235,
+        "max_abs_shift_ticks": 14,
+        "mean_abs_vel_delta": 3.328,
+        "timing_sigma_ticks": 4.4
+      },
+      "Drums": {
+        "seed": 272928760460,
+        "profile": {
+          "timing_sigma_ms": 2.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.008,
+          "layback_ms": 0.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 404,
+        "mean_abs_shift_ticks": 1.109,
+        "max_abs_shift_ticks": 5,
+        "mean_abs_vel_delta": 3.161,
+        "timing_sigma_ticks": 1.76
+      }
+    }
+  },
+  "notes": "style-derived humanization applied; dual-version contract",
+  "sha256": "b1df5e33e60c410558a0f2835dcb5c818f48d37a3f2de4673725e21b4e4cc88a",
+  "bytes": 9632,
+  "created_utc": "2026-12-09T01:12:43.316931+00:00",
+  "provenance_version": "1.0"
+}
