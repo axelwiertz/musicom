@@ -369,6 +369,9 @@ SP_METHODS = {
     "SP-176": ("sound.effects.spectral_reverb", "FFT Spectral Reverb w/ Spectral Processing Blocks — configurable block/hop/smooth, spectral maps, freeze, 4 block slots (Spectral Gate/Ducker/Harmony Follow/Enhancer/Pitch Shift/Freq Shift) (BLEASS Spectral Reverb-style)"),
     "SP-177": ("sound.modular.drawable_shapes", "Drawable Modulation Shapes / Motion LFO — user-drawn breakpoint shapes with linear/cubic interpolation, Hz or tempo-synced rate, depth/offset/smoothing (Zero9 Earthwave-style)"),
     "SP-178": ("sound.effects.percolate_granular", "Percolate Granular Engine — random impulse selector/combiner from transient-detected segments, controlled density/overlap/amplitude jitter/probability (ebbandflow Lanes Percolate-style)"),
+    # 2026-12-10 surveillance scan
+    "SP-179": ("sound.modular.event_modulator", "Event Modulator — per-note/event modulation curves that move with the event; per-voice spread, breakpoint interpolation, multi-target (Bitwig Studio 6.2 Event Modulators-style)"),
+    "SP-180": ("sound.effects.reverb_designer", "Reverb Designer — draw-in reverb with procedural IR generation from Level/Density/Width/Randomness/Noise/Filtering curves; presets (Plate/Hall/Room); convolution processing (MeldaProduction MReverbDesigner-style)"),
 }
 
 

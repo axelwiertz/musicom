@@ -203,7 +203,9 @@ Status: `implemented` = in sound/ package · `partial` = some pieces exist · `r
 ||||||||| SP-171 | Drum Replacement / Reinforcement — envelope-peak hit detection (threshold min level, detail vs local median baseline, retrigger time anti-double-trigger), phase-vs-transient sample alignment, energy-scaled sample playout (velocity), manual add/remove hits, Keep Similar / Remove Similar by 4-dim hit feature distance (Drumagog 6-style) | implemented | sound/effects/drum_replacer.py |
 ||| SP-176 | FFT Spectral Reverb w/ Spectral Processing Blocks — configurable block/hop/smooth, spectral maps, freeze, 4 processing block slots (Spectral Gate, Spectral Ducker, Harmony Follow, Spectral Enhancer, Pitch Shifter, Frequency Shifter) (BLEASS Spectral Reverb-style) | implemented | sound/effects/spectral_reverb.py |
 ||| SP-177 | Drawable Modulation Shapes / Motion LFO — user-drawn breakpoint shapes with linear/cubic interpolation, Hz or tempo-synced rate, depth/offset/smoothing (Zero9 Earthwave-style) | implemented | sound/modular/drawable_shapes.py |
-||| SP-178 | Percolate Granular Engine — random impulse selector/combiner from transient-detected segments, controlled density/overlap/amplitude jitter/probability (ebbandflow Lanes Percolate-style) | implemented | sound/effects/percolate_granular.py |
+|||| SP-178 | Percolate Granular Engine — random impulse selector/combiner from transient-detected segments, controlled density/overlap/amplitude jitter/probability (ebbandflow Lanes Percolate-style) | implemented | sound/effects/percolate_granular.py |
+||||| SP-179 | Event Modulator — per-note/audio-event modulation curves that move with the event; per-voice spread, breakpoint interpolation, multi-target (Bitwig Studio 6.2 Event Modulators-style) | implemented | sound/modular/event_modulator.py |
+||||| SP-180 | Reverb Designer — draw-in reverb with procedural IR generation from Level/Density/Width/Randomness/Noise/Filtering curves; presets (Plate/Hall/Room); convolution processing (MeldaProduction MReverbDesigner-style) | implemented | sound/effects/reverb_designer.py |
 |
 ## Mastering (from MusicTech workflow)
 
