@@ -1,0 +1,20 @@
+{
+  "artifact": "335-balfolk-cinematic-rework-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "balfolk-cinematic-rework (phase 1: random-walk raw draft)",
+  "sources": [
+    "/opt/data/projects/Styles/Balfolk/014-balfolk-cinematic/MIDI/balfolk_cinematic_v1.mid"
+  ],
+  "parameters": {
+    "phase": 1,
+    "bpm": 118,
+    "method": "seeded random walk",
+    "notes": "pre-rules chromatic draft, off-grid, single voice",
+    "seed": 335007
+  },
+  "notes": "",
+  "sha256": "fbe89b976de4fdf38c858eb3c14332bb4d5ead63fb50a4a8656a8cc17362dcbd",
+  "bytes": 854,
+  "created_utc": "2026-12-10T01:10:35.305707+00:00",
+  "provenance_version": "1.0"
+}

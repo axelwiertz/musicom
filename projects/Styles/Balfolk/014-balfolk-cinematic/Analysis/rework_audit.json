@@ -1,0 +1,49 @@
+{
+  "chosen": "Balfolk/014-balfolk-cinematic",
+  "genre": "Balfolk",
+  "source_midi": "MIDI/balfolk_cinematic_v1.mid",
+  "audited_utc": "2026-12-10",
+  "rework_job": "nightly-rework",
+  "standard_failures": [
+    "engine_hand_rolled",
+    "fewer_than_4_voice_tracks",
+    "phase1_missing",
+    "provenance_json_missing",
+    "dual_version_missing"
+  ],
+  "checks": {
+    "engine": false,
+    "engine_note": "src/regen.py is a broken music21 hand-roll (sys.path.insert('/root/musicom'), calls undefined combine()), not UnitMatrixComposer",
+    "zero_drift": true,
+    "voice_lens": [977760, 977760],
+    "n_voice_tracks": 2,
+    "phase1_present": false,
+    "provenance_json": false,
+    "index_html": true,
+    "dual_version": false,
+    "ticks_per_beat_source": 10080
+  },
+  "redesign_required": true,
+  "source_identity": {
+    "style": "Balfolk 6/8 jig -> cinematic epic hybrid",
+    "bpm": 118,
+    "key": "D dorian (D E F G A B C)",
+    "motif": "ascending dorian pentachord run D-E-F-G-A-G in jig lilt (dotted-8th/16th/8th)",
+    "voices": ["Violin (40)", "Accordion (21)", "String Ensemble (48/49)", "Bass", "percussion"],
+    "form": "8-32 bars, folk-dance into epic finale",
+    "instruments": {"violin": 40, "accordion": 21, "strings": 49, "bass": "acoustic bass", "perc": "ch9"}
+  },
+  "rework_plan": {
+    "new_project": "Balfolk/335-balfolk-cinematic-rework",
+    "decision": "redesign",
+    "form": "8 sections x 2 bars (6/8) = 16 bars",
+    "variation_techniques": [
+      "inversion (JigB)",
+      "retrograde + register +12 (Phase3)",
+      "diminution / density rise (Phase4)",
+      "transposition +5 / relative-major modal shift (Bridge)",
+      "augmentation + bass counterline (Peak)",
+      "register -12 sparse decay (Coda)"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "artifact": "335-balfolk-cinematic-rework-perfect.ogg",
+  "classification": "ai-assisted",
+  "generator": "balfolk-cinematic-rework (render + master)",
+  "sources": [],
+  "parameters": {
+    "tag": "perfect",
+    "style": "folk",
+    "target_lufs": -16.0,
+    "integrated_lufs": -16.0,
+    "true_peak_db": -4.45,
+    "silence_ratio": 0.24628749544128373,
+    "soundfont": "FluidR3_GM.sf2"
+  },
+  "notes": "",
+  "sha256": "6210408869b9629dd77f9c12eb0a029b0e16c2f13c5c803b126fe6121995c36f",
+  "bytes": 131026,
+  "created_utc": "2026-12-10T01:13:38.163792+00:00",
+  "provenance_version": "1.0"
+}

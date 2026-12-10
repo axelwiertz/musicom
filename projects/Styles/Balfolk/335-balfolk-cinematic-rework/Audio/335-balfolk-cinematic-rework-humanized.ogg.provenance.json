@@ -1,0 +1,20 @@
+{
+  "artifact": "335-balfolk-cinematic-rework-humanized.ogg",
+  "classification": "ai-assisted",
+  "generator": "balfolk-cinematic-rework (render + master)",
+  "sources": [],
+  "parameters": {
+    "tag": "humanized",
+    "style": "folk",
+    "target_lufs": -16.0,
+    "integrated_lufs": -16.0,
+    "true_peak_db": -3.99,
+    "silence_ratio": 0.2505940880989181,
+    "soundfont": "FluidR3_GM.sf2"
+  },
+  "notes": "",
+  "sha256": "372e1670e87a841991468f33a868b6ec6d16874bae401899339f7940302be38c",
+  "bytes": 130046,
+  "created_utc": "2026-12-10T01:13:38.164360+00:00",
+  "provenance_version": "1.0"
+}

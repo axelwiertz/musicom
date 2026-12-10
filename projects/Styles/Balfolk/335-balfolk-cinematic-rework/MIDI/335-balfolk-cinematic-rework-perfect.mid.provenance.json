@@ -1,0 +1,107 @@
+{
+  "artifact": "335-balfolk-cinematic-rework-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "balfolk-cinematic-rework (phase 2: musicom rules)",
+  "sources": [
+    "/opt/data/projects/Styles/Balfolk/014-balfolk-cinematic/MIDI/balfolk_cinematic_v1.mid"
+  ],
+  "parameters": {
+    "phase": 2,
+    "bpm": 118,
+    "key": "D dorian",
+    "meter": "6/8 jig",
+    "form": "8 sections x 2 bars",
+    "sections": [
+      "Intro",
+      "JigA",
+      "JigB",
+      "Phase3",
+      "Phase4",
+      "Bridge",
+      "Peak",
+      "Coda"
+    ],
+    "chords_by_bar": [
+      1,
+      1,
+      1,
+      7,
+      4,
+      1,
+      7,
+      5,
+      5,
+      4,
+      3,
+      6,
+      4,
+      1,
+      1,
+      1
+    ],
+    "humanize_seed": 41588604,
+    "humanize_profiles": {
+      "Violin": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Accordion": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Strings": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 6.5,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bass": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 6.5,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Drums": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      }
+    },
+    "note": "rules-processed (grid-perfect)"
+  },
+  "notes": "",
+  "sha256": "9c834308f875edd1dfba1930b29dca49e1e74a463c348af012e24542181d4715",
+  "bytes": 1794,
+  "created_utc": "2026-12-10T01:10:35.390794+00:00",
+  "provenance_version": "1.0"
+}
