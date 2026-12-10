@@ -1,0 +1,25 @@
+{
+  "artifact": "336-cinematic-perlin-noise-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 336 (phase=2 rules, humanized layer, method 040 Perlin)",
+  "sources": [],
+  "parameters": {
+    "bpm": 80,
+    "bars": 32,
+    "seed": 2026121023,
+    "phase": 2,
+    "humanize": true,
+    "humanize_seed": 47150,
+    "key": "A major (ionian)",
+    "form": "cinematic-build",
+    "style": "cinematic",
+    "harmoniser": "functional",
+    "compose_order": "harmony-first",
+    "method": "040 Perlin"
+  },
+  "notes": "Phase-2 8th-grid-snapped, functional-harmonized cinematic texture. Perlin contour snapped to chord tones.",
+  "sha256": "17015b27964a904ab2c59ea4d30ad35d2249da65396134ad5e0ca4345b13ccd7",
+  "bytes": 3883,
+  "created_utc": "2026-12-10T23:05:26.525878+00:00",
+  "provenance_version": "1.0"
+}

@@ -1,0 +1,22 @@
+{
+  "artifact": "336-cinematic-perlin-noise-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 336 (phase=1 raw content, method 040 Perlin)",
+  "sources": [],
+  "parameters": {
+    "bpm": 80,
+    "bars": 32,
+    "seed": 2026121023,
+    "phase": 1,
+    "quantized": false,
+    "key": "A major (ionian)",
+    "form": "cinematic-build",
+    "style": "cinematic",
+    "method": "040 Perlin Noise Composition (fBm)"
+  },
+  "notes": "Raw fBm Perlin contour -> single flute lead, off-grid float pitch. pitch/onset/velocity from independent Perlin fields.",
+  "sha256": "67bac417c15d16a6e74b06a62c2f118642f38e42b8a0489b4e42c1c78afd1ff7",
+  "bytes": 1112,
+  "created_utc": "2026-12-10T23:05:26.461184+00:00",
+  "provenance_version": "1.0"
+}

@@ -1,0 +1,23 @@
+{
+  "phase1": {
+    "midi_bytes": 1112,
+    "ogg_bytes": 888103,
+    "off_grid_8th": 71,
+    "total_pitched": 106,
+    "unique_track_lengths": 1
+  },
+  "perfect": {
+    "midi_bytes": 3879,
+    "ogg_bytes": 695258,
+    "off_grid_8th": 0,
+    "total_pitched": 448,
+    "unique_track_lengths": 1
+  },
+  "humanized": {
+    "midi_bytes": 3883,
+    "ogg_bytes": 698134,
+    "off_grid_8th": 406,
+    "total_pitched": 448,
+    "unique_track_lengths": 1
+  }
+}

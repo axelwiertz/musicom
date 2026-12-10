@@ -1,0 +1,141 @@
+{
+  "method": "040 Perlin Noise Composition (fBm, 4 octaves)",
+  "phase1_events": 104,
+  "off_8th_perfect": 0,
+  "off_16th_perfect": 0,
+  "tiered_audit": {
+    "Lead": {
+      "audible": 104,
+      "strong_ok": 56,
+      "weak_in_scale": 48,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Shimmer": {
+      "audible": 184,
+      "strong_ok": 46,
+      "weak_in_scale": 138,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Harmony": {
+      "audible": 96,
+      "strong_ok": 96,
+      "weak_in_scale": 0,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bass": {
+      "audible": 64,
+      "strong_ok": 64,
+      "weak_in_scale": 0,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    }
+  },
+  "chords": [
+    "Chord(root_midi=57, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=64, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='min', degree='vi', tension=0.0, tones=())",
+    "Chord(root_midi=62, quality='maj', degree='IV', tension=0.0, tones=())",
+    "Chord(root_midi=57, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=64, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='min', degree='vi', tension=0.0, tones=())",
+    "Chord(root_midi=62, quality='maj', degree='IV', tension=0.0, tones=())",
+    "Chord(root_midi=57, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=64, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='min', degree='vi', tension=0.0, tones=())",
+    "Chord(root_midi=62, quality='maj', degree='IV', tension=0.0, tones=())",
+    "Chord(root_midi=57, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=64, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='min', degree='vi', tension=0.0, tones=())",
+    "Chord(root_midi=62, quality='maj', degree='IV', tension=0.0, tones=())",
+    "Chord(root_midi=57, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=64, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='min', degree='vi', tension=0.0, tones=())",
+    "Chord(root_midi=62, quality='maj', degree='IV', tension=0.0, tones=())",
+    "Chord(root_midi=57, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=64, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='min', degree='vi', tension=0.0, tones=())",
+    "Chord(root_midi=62, quality='maj', degree='IV', tension=0.0, tones=())",
+    "Chord(root_midi=57, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=64, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='min', degree='vi', tension=0.0, tones=())",
+    "Chord(root_midi=62, quality='maj', degree='IV', tension=0.0, tones=())",
+    "Chord(root_midi=57, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=64, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=64, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=57, quality='maj', degree='I', tension=0.0, tones=())"
+  ],
+  "form": "cinematic-build",
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Build",
+      8
+    ],
+    [
+      "Rise",
+      8
+    ],
+    [
+      "Peak",
+      8
+    ],
+    [
+      "Resolve",
+      4
+    ]
+  ],
+  "harmoniser": "functional",
+  "compose_order": "harmony-first",
+  "humanize": {
+    "seed": 47150,
+    "profiles": {},
+    "stats": {
+      "Lead": {
+        "seed": 4762150,
+        "n_notes": 104,
+        "mean_abs_shift_ticks": 3.365,
+        "max_abs_shift_ticks": 13,
+        "mean_abs_vel_delta": 5.395,
+        "timing_sigma_ticks": 4.48
+      },
+      "Shimmer": {
+        "seed": 4762151,
+        "n_notes": 184,
+        "mean_abs_shift_ticks": 3.141,
+        "max_abs_shift_ticks": 11,
+        "mean_abs_vel_delta": 3.804,
+        "timing_sigma_ticks": 4.48
+      },
+      "Harmony": {
+        "seed": 4762152,
+        "n_notes": 96,
+        "mean_abs_shift_ticks": 3.073,
+        "max_abs_shift_ticks": 10,
+        "mean_abs_vel_delta": 4.146,
+        "timing_sigma_ticks": 4.48
+      },
+      "Bass": {
+        "seed": 4762153,
+        "n_notes": 64,
+        "mean_abs_shift_ticks": 6.812,
+        "max_abs_shift_ticks": 22,
+        "mean_abs_vel_delta": 4.812,
+        "timing_sigma_ticks": 6.4
+      }
+    }
+  }
+}
