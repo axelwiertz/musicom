@@ -3168,3 +3168,47 @@ quirk**: write single-note leads or octave-doubled lines, NOT 3+ note chords
 Resolves the GM84 candidate — second of the missing Lead block after GM83
 (Lead 4 chiff). Remaining siblings: GM85–87 Leads, GM93–103 pads/FX,
 GM118 Synth Drum, GM119 Reverse Cymbal.
+
+**Pad 6 (metallic) added** (2026-12-10): GM93, Synth-family seventh pad entry —
+the classic METALLIC SYNTH PAD: saw wave through a resonant bandpass filter
+(~2400 Hz, Q 2.0) creating the iconic cold, clangorous, ringing metallic
+character. The metallic/glass sibling of the pad family: where pad_1 new-age
+is digital air, pad_2 warm is round analog, pad_4 choir is vocal wash, pad_5
+bowed is glassy shimmer, pad_6 metallic is cold, ringing, inharmonic metal.
+(instrument.md + pad_6_metallic.py), verified end-to-end UnitMatrixComposer →
+zero-drift ✓ → MIDI (75 bytes) → FluidSynth WAV (1.49 MB, solo render) ✓;
+RenderPipeline stem label `trackXX_Pad_6_metallic.wav` ✓ (GM_PROGRAMS[93] =
+"Pad 6 (metallic)", FluidR3 preset 93 = "Metal Pad" — FluidR3 renames it,
+**cosmetic only, no routing impact**; stem label follows GM_PROGRAMS).
+Polysynth recommended (subtractive architecture: saw + resonant bandpass at
+2400 Hz, Q 2.0 — the resonance peak IS the metallic character). Additive
+secondary (inharmonic stretched stack 1:2.01:3.02:4.04 for cold clangorous
+beating). PhaseModSynth tertiary (FM alt, ratio 1.5, mod_depth 3.5 — high
+depth for metallic sidebands). Solo-render spectral check: 4–8 kHz buzz
+**3.6%** (clean single voice, no comb-filtering). Empirical FluidR3 pitch
+sweep (RMS, notes 36–96): preset 93 audible across the full span, strongest
+character in the mid-upper register 60–84 — SF2 never clips a composition.
+Registration proof: `by_name('pad 6 (metallic)')` → Pad 6 (metallic),
+`by_program(93)` → Pad 6 (metallic), `in_sweet_spot(74)` = True,
+`in_sweet_spot(30)` = False, `stem_label = 'Pad_6_metallic'`,
+`synthesis = 'polysynth'`; `registry_table()` row "| Synth | Pad 6 (metallic)
+| 93 | 36–96 | pad, harmony, texture, drone, accent, fx |"; convenience
+constant `PAD_6_METALLIC`; registry load count now **112 keys**.
+Role: **pad** (slow-moving metallic chord pads — the cold atmospheric bed for
+trance, dark ambient, sci-fi cinematic, industrial), **harmony** (3–4 note
+metallic clusters in the mid register), **texture** (metallic drone, sustained
+clangour), **drone** (static metallic sustained harmony), **accent** (short
+metallic stabs, rhythmic gate effects — the classic 90s trance metallic-gate
+pad), **fx** (clang articulation, metallic filter-sweeps, cold ambience).
+Chordal quirk: polyphonic voice — chords ARE idiomatic (3–4 notes in the mid
+register), unlike the monophonic line instruments. Avoid very low clusters
+below C2 (the metallic partials turn to mud). Range 36–96 = GM-patch span
+(idiomatic writing band C2–C7); sweet spot 65–84 (D4–C6 — fullest metallic
+ringing body, clearest inharmonic partials). REVERB_TAIL 3.0 s (between
+warm_pad 3.0 and synth_pad 3.2 — metallic pad blooms in a hall but keeps its
+cold body). EQ: cut 350 Hz (−2.5 dB), boost 3.2 kHz (+3.0 dB — THE metallic
+peak band), air shelf 8.5 kHz (+2.0 dB). PAN 0.0 (center; ±0.5 L/R spread on
+wide metallic swells — wider than other pads: the metallic pad's cold width
+IS part of its identity). Resolves GM93 candidate — first of the missing Pad
+block after GM92 (Pad 5 bowed). Remaining siblings: GM94–95 Pads, GM96–103
+FX, GM118 Synth Drum, GM119 Reverse Cymbal.

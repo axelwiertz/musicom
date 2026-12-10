@@ -387,8 +387,9 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 ||| **SP-156** | Shimmer / Pitch-Shifted Feedback Reverb (SHRV) | **Post-Processing / DSP** | Pitch-Shifted Harmonic-Cascade Ambience / Ethereal Reverb | Inserts a pitch shifter inside the reverb's feedback loop to generate infinite harmonic overtone cascades. Two architectures: cascaded allpass diffuser network (Valhalla) or FDN + phase-vocoder/granular pitch shifter (CCRMA). Per-voice independent +12/-12 semitone shifts produce ethereal, orchestral, or celestial "shimmer" wash. $O(M)$ per sample (cascaded allpass) + $O(W\log W)$ per frame (phase vocoder). Sample-count preserving, DC-blocked. Candidate: `sound/effects/shimmer_reverb.py`. |
 ||| **SP-157** | Through-Zero Flanging / Barberpole Flanging (TZFL) | **Post-Processing / DSP** | Infinite Spectral Notch Sweep / Barberpole Illusion | Synchronized dual flanger with crossfade switching between two delay lines to produce an endless ascending/descending comb filter sweep — the flanging analogue of the Shepard-Risset glissando. Three architectures: (1) synchronized dual flanger with 90°-offset LFOs and crossfade (primary), (2) cascaded parametric notch filters one octave apart (barberpole phaser), (3) SSB modulation with delay (Bode barberpole). Fractional delay eliminates zipper noise. $O(1)$ per sample per delay line; sample-count preserving, zero-drift safe. Candidate: `sound/effects/through_zero_flanger.py`. |
 | **SP-158** | Multiband Crossover Dynamics Processor (MBCD) | **Post-Processing / DSP** | Crossover-Based Multiband Dynamics / Per-Band Compression, Expansion, Gating | Splits audio into N frequency bands via Linkwitz-Riley 4th-order crossover filters (flat summed response), applies independent dynamics processing per band (compressor/expander/limiter/gate with per-band threshold, ratio, attack, release, knee, makeup gain), then recombines. Zero-latency transient-preserving counterpart to STFT-domain spectral dynamics (SP-114). $O(N)$ per sample per band. Candidate: `sound/effects/multiband_dynamics.py`. |
-| **SP-159** | Automatic Pitch Correction Synthesis (APCS) | **Post-Processing / DSP** | Real-Time Pitch Quantization / Vocal Tuning & Autotune Effect | Detects the fundamental frequency of a monophonic audio buffer via autocorrelation/YIN, quantizes pitch to the nearest allowed scale degree (key/scale mask), and resynthesizes via TD-PSOLA or phase vocoder with controllable retune speed (0 ms = instant snap / Cher effect, 20–50 ms = transparent). Optional LPC formant correction preserves original vocal character. $O(N)$ per sample TD-PSOLA, $O(N\log N)$ phase vocoder. Per-voice monophonic, zero-drift safe. Candidate: `sound/effects/pitch_correction.py`. |
-||
+|| **SP-159** | Automatic Pitch Correction Synthesis (APCS) | **Post-Processing / DSP** | Real-Time Pitch Quantization / Vocal Tuning & Autotune Effect | Detects the fundamental frequency of a monophonic audio buffer via autocorrelation/YIN, quantizes pitch to the nearest allowed scale degree (key/scale mask), and resynthesizes via TD-PSOLA or phase vocoder with controllable retune speed (0 ms = instant snap / Cher effect, 20–50 ms = transparent). Optional LPC formant correction preserves original vocal character. $O(N)$ per sample TD-PSOLA, $O(N\log N)$ phase vocoder. Per-voice monophonic, zero-drift safe. Candidate: `sound/effects/pitch_correction.py`. |
+|| **SP-160** | LPC Residual-Excited Cross-Synthesis (LPC-RX) | **Post-Processing / DSP** | Source-Filter Timbre Morphing / Hybrid Timbres | Decomposes two audio signals into source (residual) and filter (LPC all-pole coefficients) via autocorrelation LPC analysis (Levinson-Durbin), then swaps the residual of the carrier signal into the modulator's all-pole filter. The carrier's pitch/rhythm/transients drive the modulator's spectral envelope (formants/resonances), producing "speech through wind" or "violin through bell" hybrid timbres. Frame-by-frame IIR synthesis with overlap-add. $O(Np + p^2)$ analysis, $O(N)$ synthesis per frame. Candidate: `sound/effects/lpc_cross_synthesis.py`. |
+|||
 |
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 
@@ -35707,3 +35708,84 @@ The intensity is piecewise-constant: Λ(t) = λ_{S(t)} where S(t) is a continuou
 6. **Non-stationarity of intensity.** The Cox process assumes that the intensity integrates to a finite expected event count. If the GP mean m(t) grows without bound, the event count explodes. Mitigation: normalize the mean to produce the desired total event count E[N_total] = ∫ Λ(t) dt and rescale post-hoc: multiply Λ(t) by K / ∫ Λ(t) dt so the expected total equals K. Alternatively, use a proper Cox process on a finite domain where the GP mean is bounded.
 
 7. **Edge effects at section boundaries.** For LGCP and SNCP, the intensity path is typically sampled on [0, T], and events near Tₛ may be influenced by events before the section start. Mitigation: generate a longer intensity path than needed (warmup = 2ℓ before the first section) and discard the warmup events to eliminate start-up transients. For MMCP, start the chain in the correct state at t=0.
+# LPC Residual-Excited Cross-Synthesis (Method SP-160)
+
+### Source
+Hyung-Suk Kim (CCRMA), Bishnu S. Atal (Bell Labs), J. D. Markel & A. H. Gray Jr. (Linear Prediction of Speech, Springer 1976). The cross-synthesis technique emerges from the source-filter separation property of LPC: after analysis, the residual carries the excitation (pitch, noise, transient micro-structure) and the all-pole filter carries the spectral envelope (formants, resonances, timbre). Swapping residuals between signals yields hybrid timbres — making speech "sound like" wind, or a violin "play through" a resonant cavity.
+
+### Layer
+absolute (sound production — Post-Processing / DSP). Candidate code path: `sound/effects/lpc_cross_synthesis.py`.
+
+### Description
+LPC Residual-Excited Cross-Synthesis (LPC-RX) is a two-signal DSP technique that creates hybrid timbres by exchanging the source (excitation/residual) of one sound with the spectral envelope (all-pole filter coefficients) of another. The method works in five stages:
+
+1. **LPC Analysis** — For each frame of both signals (carrier and modulator), compute the LPC coefficients $a_k$ via the autocorrelation method (Levinson-Durbin recursion) and extract the residual $e[n] = x[n] - \sum_{k=1}^{p} a_k x[n-k]$.
+
+2. **Filter Estimation** — The LPC coefficients define an all-pole synthesis filter $H(z) = 1 / (1 - \sum_{k=1}^{p} a_k z^{-k})$. This filter captures the spectral envelope (formants, resonances) of the source signal.
+
+3. **Residual Preservation** — The carrier residual $e_c[n]$ preserves the fine temporal structure (pitch pulses, noise bursts, transients) of the carrier signal. This is what makes the output sound like the carrier "speaking" or "playing" through the modulator's body.
+
+4. **Cross-Synthesis** — The carrier residual $e_c[n]$ drives the modulator's all-pole filter $H_m(z)$:
+   $$y[n] = e_c[n] * h_m[n] = e_c[n] - \sum_{k=1}^{p} a_k^{(m)} y[n-k]$$
+   where $a_k^{(m)}$ are the modulator's LPC coefficients and $h_m[n]$ is the impulse response of $H_m(z)$.
+
+5. **Overlap-Add Reconstruction** — Frame-by-frame synthesis with windowed overlap-add (50% Hann window, hop size $R = N/2$) ensures seamless reconstruction. The constant overlap-add property $\sum_m w[n - mR] = 1$ guarantees zero gain modulation artifacts.
+
+### Technical Mechanics
+
+**LPC Analysis (Autocorrelation Method)**
+
+For a frame $x_m[n] = w[n] x[n + mR]$ windowed by a Hann window $w[n]$ of length $N$:
+
+1. Compute the autocorrelation up to lag $p$:
+   $$R[i] = \sum_{n=0}^{N-1-i} x_m[n] \, x_m[n+i], \quad i = 0, 1, \dots, p$$
+
+2. Solve the Yule-Walker equations via Levinson-Durbin recursion:
+   $$E^{(0)} = R[0]$$
+   For $i = 1, 2, \dots, p$:
+   $$k_i = \frac{R[i] - \sum_{j=1}^{i-1} a_j^{(i-1)} R[i-j]}{E^{(i-1)}}$$
+   $$a_i^{(i)} = k_i$$
+   $$a_j^{(i)} = a_j^{(i-1)} - k_i a_{i-j}^{(i-1)}, \quad j = 1, \dots, i-1$$
+   $$E^{(i)} = (1 - k_i^2) E^{(i-1)}$$
+
+3. Final coefficients: $a_k = a_k^{(p)}$. The residual variance is $E^{(p)}$.
+
+**Residual Extraction**
+$$e_m[n] = x_m[n] - \sum_{k=1}^{p} a_k x_m[n-k]$$
+The residual $e_m[n]$ has a spectrally flat power spectrum (within the modeling accuracy of the all-pole assumption).
+
+**Cross-Synthesis Filtering**
+$$y_m[n] = e_c[n] - \sum_{k=1}^{p} a_k^{(m)} y_m[n-k]$$
+where $a_k^{(m)}$ are the modulator's LPC coefficients and $e_c[n]$ is the carrier's residual. This is direct-form IIR filtering: the carrier residual excites the modulator's resonant structure.
+
+**Frame Reconstruction**
+$$y[n] = \sum_m w[n - mR] \, y_m[n - mR]$$
+
+**Complexity**: $O(Np + p^2)$ per frame for analysis (autocorrelation + Levinson-Durbin), $O(N)$ per frame for synthesis (IIR direct form). Typical values: $N = 1024$–$2048$, $p = 6$–$40$, $R = N/2$.
+
+### Musical Elements Framework
+
+- **PITCH**: The carrier's pitch content is preserved in its residual (pitch pulses in $e_c[n]$). The modulator's filter shapes the spectral envelope but does not change pitch. Formant-preserving pitch transposition can be applied to the residual before synthesis.
+- **RHYTHM**: The carrier's temporal envelope (attack transients, rhythmic articulation, noise bursts) is fully preserved in the residual. The modulator's filter does not alter timing — the output rhythm is the carrier's rhythm.
+- **HARMONY**: The modulator's spectral envelope determines the harmonic/timbral color. For voiced sounds, the modulator's formant structure (vowel quality, instrument body resonance) is imposed on the carrier's pitch. Inharmonic spectra in the modulator produce metallic/bell-like timbres.
+- **STRUCTURE**: Cross-synthesis operates frame-by-frame with independent analysis per frame. A time-varying blend of coefficients (crossfade between two modulator filters, or morphing carrier/modulator weights) creates a macro-form arc.
+- **TEXTURE**: The residual's noise content (frication, breath, bow noise) is preserved, so textures range from clean pitched (impulsive residual) to noisy/gritty (turbulent residual). Per-voice independent LPC analysis allows different hybrid timbres per row.
+
+### UnitMatrix Integration
+
+- **Rows (Voices)**: Each UnitMatrix voice can be assigned its own carrier-modulator pair. Voice 0 = "speech through wind", Voice 1 = "violin through wood block", etc. Independent LPC analysis per row preserves per-voice identity.
+- **Columns (Sections)**: Sections define the carrier and modulator source selections, blend ratios, and filter order $p$. A section change can swap modulator filters (e.g., section A = modulator "ah" vowel, section B = modulator "ee" vowel) while keeping the same carrier residual.
+- **Cells (MusicUnit)**: Each cell $U_{v,s}$ carries:
+  - Carrier source buffer (MIDI-rendered audio or recorded sample)
+  - Modulator source buffer (spectral template sound)
+  - Per-cell parameters: LPC order $p$, blend ratio $\alpha$ (0 = pure carrier, 1 = pure cross-synthesis), residual gain $g_r$, filter gain $g_f$
+- **Pipeline placement**: LPC-RX is a post-processing / DSP stage applied after per-voice rendering (SP-001/SP-029/SP-141) and before mix/loudness (SP-126/SP-122). The modulator source can be a pre-recorded IR, a synthetic resonance (SP-003 modal), or another rendered voice from the UnitMatrix.
+
+### Pitfalls
+
+- **Order selection**: Too low $p$ (under-modeling) leaves residual resonances — the cross-synthesis sounds like both signals mixed, not morphed. Too high $p$ (over-modeling) captures fine spectral detail and pitch in the filter, leaving the residual white-noise-like (voiced cross-synthesis becomes whispered). Rule: $p = f_s / 1000 + 2$ (speech), $p = 20$–$30$ (music), $p = 4$–$6$ (percussion/noise).
+- **Transient smearing**: LPC assumes stationarity within a frame (~20–40 ms). Attacks shorter than one frame get smeared. Use pre-echo detection and transient-preserving window switching (shorter frames on attacks).
+- **Phase continuity**: Cross-synthesis filtering is causal IIR — the state carries across frame boundaries. Resetting the filter state per frame causes clicks. Solution: carry the IIR state vector across frames.
+- **Modulator quality**: If the modulator is too short, the cross-synthesis sounds repetitive. Use a long modulator sample or a time-varying modulator with its own LPC coefficient trajectory.
+- **Numerical stability**: The all-pole filter can become unstable if the LPC analysis window contains silence or DC offset. Pre-emphasis filter $1 - \mu z^{-1}$ (typically $\mu = 0.97$) conditions the input; post-de-emphasis recovers the spectrum. Clip reflection coefficients $|k_i| < 1$ during Levinson-Durbin.
+- **DC buildup**: The IIR synthesis filter can accumulate DC offset. Insert a DC-blocking first-order highpass $H(z) = 1 - z^{-1}$ after synthesis.

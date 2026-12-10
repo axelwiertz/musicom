@@ -1,0 +1,62 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-10",
+  "seed": 20261210,
+  "method": "SP-106",
+  "method_module": "sound.effects.frequency_shifter",
+  "method_desc": "SSB Frequency Shifter w/ Spiral Feedback \u2014 stereo/mono quadrature modes, ratio-coupled channels, delay+blur+shelf filter feedback path (FAC Gravity-style)",
+  "layer": "ABSOLUTE - one frequency-shifter chain on the whole dry mix (per-channel stereo instances, no cross-channel leakage)",
+  "params": {
+    "shift_hz": 24.0,
+    "ratio": 0.65,
+    "mix": 0.7,
+    "mode": "stereo",
+    "spiral": {
+      "feedback": 0.28,
+      "delay_ms": 24.0,
+      "blur": 0.2,
+      "low_cutoff": 150.0,
+      "low_gain_db": -3.0,
+      "high_cutoff": 10000.0,
+      "high_gain_db": 0.0
+    },
+    "sample_rate": 44100
+  },
+  "target_lufs": -14.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/African/276-african-contour-suite/MIDI/276-african-contour-suite-perfect.mid",
+  "phase1_midi": "/opt/data/repos/musicom/projects/Styles/African/276-african-contour-suite/MIDI/276-african-contour-suite-phase1.mid",
+  "source_key": "C major pentatonic",
+  "source_pitch_classes": [
+    0,
+    2,
+    4,
+    7,
+    9
+  ],
+  "source_bpm": 112.0,
+  "ppqn": 480,
+  "bars": 32,
+  "source_form": "African contour suite (Method 095 CTC): Intro|Theme|Variation|Development|Bridge|Climax|Outro|Coda (8x4 bars), kalimba/flute/marimba/bass/counter/djembe",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP106-frequency-shifter-276-african-contour-suite/SP106-frequency-shifter-276-african-contour-suite.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP106-frequency-shifter-276-african-contour-suite/SP106-frequency-shifter-276-african-contour-suite.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP106-frequency-shifter-276-african-contour-suite/dry_full_mix_sp001_reference.wav",
+  "lufs": -14.233495147221817,
+  "peak": 0.8912509381337457,
+  "silence_pct": 8.09732323133319,
+  "rms": 0.12427328940957236,
+  "stereo_width_ratio": 0.6030441602786163,
+  "shift_verdict": "PASS",
+  "mean_dominant_offset_hz": -15.782608695652174,
+  "frac_windows_shifted": 0.7463768115942029,
+  "preflight": {
+    "pitched": 460,
+    "drum": 472,
+    "off_grid": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "zero_drift": true,
+    "n_note_tracks": 6,
+    "track_end": 61440
+  }
+}

@@ -128,6 +128,7 @@ _INSTRUMENT_MODULES = {
     "Synth.lead_1_square.lead_1_square": "lead_1_square",
     "Synth.lead_2_sawtooth.lead_2_sawtooth": "lead_2_sawtooth",
     "Synth.bowed_pad.bowed_pad": "bowed_pad",
+    "Synth.pad_6_metallic.pad_6_metallic": "pad_6_metallic",
     "Synth.charang.charang": "charang",
     "Synth.lead_4_chiff.lead_4_chiff": "lead_4_chiff",
 }
@@ -401,6 +402,7 @@ ORCHESTRA_HIT = ALL_INSTRUMENTS["orchestra_hit"]
 LEAD_1_SQUARE = ALL_INSTRUMENTS["lead_1_square"]
 LEAD_2_SAWTOOTH = ALL_INSTRUMENTS["lead_2_sawtooth"]
 BOWED_PAD = ALL_INSTRUMENTS["bowed_pad"]
+PAD_6_METALLIC = ALL_INSTRUMENTS["pad_6_metallic"]
 LEAD_4_CHIFF = ALL_INSTRUMENTS["lead_4_chiff"]
 CHARANG = ALL_INSTRUMENTS["charang"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
@@ -616,6 +618,8 @@ def registry_table():
             role = "accent, stab, rhythm, punctuation, texture, lead"
         elif low == "pad 5 (bowed)":
             role = "pad, harmony, texture, drone, accent, shimmer"
+        elif low == "pad 6 (metallic)":
+            role = "pad, harmony, texture, drone, accent, fx"
         else:
             role = "lead, harmony, accent"
         rng = f"{inst.range_min}–{inst.range_max}" if inst.range_min else "-"
@@ -1337,3 +1341,16 @@ if __name__ == "__main__":
     print("  BOWED_PAD.synthesis =", repr(BOWED_PAD.synthesis))
     print("  BOWED_PAD.zones =", BOWED_PAD.zones)
     print("  BOWED_PAD.articulations =", list(BOWED_PAD.articulations or {}))
+
+    print()
+    print("=== Pad 6 (metallic, GM93) ===")
+    print("  PAD_6_METALLIC.midi_program =", PAD_6_METALLIC.midi_program, "(should be 93)")
+    print("  by_name('pad 6 (metallic)') =", by_name("pad 6 (metallic)"))
+    print("  by_name('Pad 6 (metallic)') =", by_name("Pad 6 (metallic)"))
+    print("  by_program(93) =", by_program(93))
+    print("  PAD_6_METALLIC.in_sweet_spot(74) =", PAD_6_METALLIC.in_sweet_spot(74))
+    print("  PAD_6_METALLIC.in_sweet_spot(30) =", PAD_6_METALLIC.in_sweet_spot(30))
+    print("  PAD_6_METALLIC.stem_label =", repr(PAD_6_METALLIC.stem_label))
+    print("  PAD_6_METALLIC.synthesis =", repr(PAD_6_METALLIC.synthesis))
+    print("  PAD_6_METALLIC.zones =", PAD_6_METALLIC.zones)
+    print("  PAD_6_METALLIC.articulations =", list(PAD_6_METALLIC.articulations or {}))

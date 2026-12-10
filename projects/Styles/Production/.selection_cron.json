@@ -1,20 +1,19 @@
 {
   "job": "random-style production (SP) layer-aligned",
   "date": "2026-12-09",
-  "seed": 20261209,
-  "method": "SP-094",
-  "method_module": "sound.generators.random_note_gen",
-  "method_desc": "Random Note Generator + Note Chance Sequencer (Maschine 3.7 Random Note Gen / Note Event Chance-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/Experimental/032-lsystem-study/MIDI/lsystem_study.mid",
-  "source_project": "Experimental/032-lsystem-study/MIDI/lsystem_study.mid",
-  "registry_size": 115,
+  "seed": 20261210,
+  "method": "SP-106",
+  "method_module": "sound.effects.frequency_shifter",
+  "method_desc": "SSB Frequency Shifter w/ Spiral Feedback \u2014 stereo/mono quadrature modes, ratio-coupled channels, delay+blur+shelf filter feedback path (FAC Gravity-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/African/276-african-contour-suite/MIDI/276-african-contour-suite-humanized.mid",
+  "source_project": "African/276-african-contour-suite/MIDI/276-african-contour-suite-humanized.mid",
+  "registry_size": 117,
   "recent_excluded": [
+    "SP-094",
     "SP-135",
     "SP-167"
   ],
-  "already_on_source": [
-    "SP-036"
-  ],
+  "already_on_source": [],
   "baseline_excluded": [
     "SP-001"
   ],
@@ -28,6 +27,7 @@
     "SP-033",
     "SP-034",
     "SP-035",
+    "SP-036",
     "SP-037",
     "SP-069",
     "SP-070",
@@ -50,7 +50,6 @@
     "SP-090",
     "SP-091",
     "SP-092",
-    "SP-094",
     "SP-095",
     "SP-096",
     "SP-097",
@@ -129,10 +128,12 @@
     "SP-175",
     "SP-176",
     "SP-177",
-    "SP-178"
+    "SP-178",
+    "SP-179",
+    "SP-180"
   ],
-  "n_candidates": 512,
-  "n_well_formed": 407,
-  "n_meaningful": 406,
+  "n_candidates": 516,
+  "n_well_formed": 409,
+  "n_meaningful": 408,
   "rejected_degenerate": []
 }
