@@ -1,0 +1,20 @@
+{
+  "artifact": "337-lsystem-chorale-suite-perfect.ogg",
+  "classification": "ai-assisted",
+  "generator": "337-lsystem-chorale-suite (render + master)",
+  "sources": [],
+  "parameters": {
+    "tag": "perfect",
+    "style": "classical",
+    "target_lufs": -18.0,
+    "integrated_lufs": -18.0,
+    "true_peak_db": -7.58,
+    "silence_ratio": 0.11496912135510286,
+    "soundfont": "FluidR3_GM.sf2"
+  },
+  "notes": "",
+  "sha256": "864afa46b63fa3fbd43da049f31e9f21335bb2d7a5f02bf8d0cfd4a295c70fdd",
+  "bytes": 379677,
+  "created_utc": "2026-12-11T01:08:00.000975+00:00",
+  "provenance_version": "1.0"
+}

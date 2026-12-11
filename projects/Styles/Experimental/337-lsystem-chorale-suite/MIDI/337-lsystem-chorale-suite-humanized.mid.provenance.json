@@ -1,0 +1,118 @@
+{
+  "artifact": "337-lsystem-chorale-suite-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "337-lsystem-chorale-suite (phase 2: musicom rules)",
+  "sources": [
+    "/opt/data/projects/Styles/Experimental/068-lsystem-chorale/compose.py"
+  ],
+  "parameters": {
+    "phase": 2,
+    "bpm": 76,
+    "key": "A minor (aeolian)",
+    "meter": "4/4",
+    "form": "8 sections x 2 bars (16 bars)",
+    "sections": [
+      "Intro",
+      "VerseA",
+      "VerseB",
+      "Chorus",
+      "Bridge",
+      "Dev",
+      "Chorus2",
+      "Coda"
+    ],
+    "variations": [
+      "statement",
+      "statement",
+      "inversion",
+      "statement",
+      "retrograde",
+      "statement",
+      "statement",
+      "statement"
+    ],
+    "chords_by_bar": [
+      0,
+      0,
+      0,
+      4,
+      4,
+      0,
+      2,
+      5,
+      5,
+      3,
+      1,
+      4,
+      2,
+      6,
+      4,
+      0
+    ],
+    "word": "ABAABABAABAABABAABABA",
+    "humanize_seed": 2089412525,
+    "humanize_profiles": {
+      "Soprano": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Alto": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Tenor": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Bass": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Drums": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      }
+    },
+    "note": "rules-processed + humanized (classical profile)"
+  },
+  "notes": "",
+  "sha256": "cc77fbc0c736c55edb9eef4f7b545c980cfdfe2d24e4c0d174af45b17cf7085a",
+  "bytes": 1806,
+  "created_utc": "2026-12-11T01:04:33.181920+00:00",
+  "provenance_version": "1.0"
+}

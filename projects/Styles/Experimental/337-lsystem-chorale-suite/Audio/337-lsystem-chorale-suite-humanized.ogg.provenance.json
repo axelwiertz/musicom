@@ -1,0 +1,20 @@
+{
+  "artifact": "337-lsystem-chorale-suite-humanized.ogg",
+  "classification": "ai-assisted",
+  "generator": "337-lsystem-chorale-suite (render + master)",
+  "sources": [],
+  "parameters": {
+    "tag": "humanized",
+    "style": "classical",
+    "target_lufs": -18.0,
+    "integrated_lufs": -18.0,
+    "true_peak_db": -6.28,
+    "silence_ratio": 0.11760928057733606,
+    "soundfont": "FluidR3_GM.sf2"
+  },
+  "notes": "",
+  "sha256": "f32d01ce94d60551c137f90fe2b6062bb4baffbafb708f7982d0cbc9307f7a57",
+  "bytes": 381264,
+  "created_utc": "2026-12-11T01:10:26.566972+00:00",
+  "provenance_version": "1.0"
+}

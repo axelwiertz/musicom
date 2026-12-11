@@ -1,0 +1,35 @@
+{
+  "chosen": "Experimental/068-lsystem-chorale",
+  "genre": "Experimental",
+  "primary_midi": "/opt/data/projects/Styles/Experimental/068-lsystem-chorale/MIDI/068-lsystem-chorale.mid",
+  "audit_date": "2026-12-11",
+  "standard_failures": [
+    "standard_6_index_html: provenance.json present (.provenance.json sidecars), but index.html dashboard MISSING"
+  ],
+  "standard_results": {
+    "1_engine_not_handrolled": "PASS",
+    "2_zero_drift": "PASS (4 voice tracks all len 15360)",
+    "3_rhythm_grid_sync": "PASS (off-grid onsets = 0)",
+    "4_valid_track_setup": "PASS (4 voice tracks; SATB, no ch9 drums — chorale idiom)",
+    "5_two_phase_artifacts": "PASS (068-lsystem-chorale.mid + -phase1.mid)",
+    "6_provenance_and_index": "PARTIAL (provenance OK, index.html missing)"
+  },
+  "redesign_required": false,
+  "redesign_note": "All MUSICAL standards (engine, zero-drift, grid-sync, track setup, two-phase) PASS. The single failure is a missing index.html dashboard sidecar — a non-musical deliverable recreated fresh in every new project anyway. Rebuilding from scratch would discard a fully-compliant composition. Decision: EXTENSION (reuse the compliant L-system material as the DNA seed).",
+  "source_identity": {
+    "method": "Method 019 L-System (Fibonacci word)",
+    "axiom": "A",
+    "rules": {"A": "AB", "B": "A"},
+    "iterations": 6,
+    "word": "ABAABABAABAABABAABABA",
+    "symbol_semantics": "A -> pitch +2 semitones / quarter; B -> pitch -2 semitones / eighth",
+    "key": "A minor (aeolian)",
+    "key_pcs": [9, 11, 0, 2, 4, 5, 7],
+    "bpm": 76,
+    "meter": "4/4",
+    "form": "4 sections x 2 bars = 8 bars",
+    "progression": "i - VI - v - i (Am - F - Em - Am)",
+    "instrumentation": ["Soprano (Flute)", "Alto (Strings)", "Tenor (Strings)", "Bass"],
+    "voices": 4
+  }
+}

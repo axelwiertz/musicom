@@ -1,0 +1,27 @@
+{
+  "artifact": "337-lsystem-chorale-suite-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "337-lsystem-chorale-suite (phase 1: Fibonacci-word raw draft)",
+  "sources": [
+    "/opt/data/projects/Styles/Experimental/068-lsystem-chorale/compose.py"
+  ],
+  "parameters": {
+    "phase": 1,
+    "bpm": 76,
+    "method": 19,
+    "axiom": "A",
+    "rules": {
+      "A": "AB",
+      "B": "A"
+    },
+    "iterations": 6,
+    "word": "ABAABABAABAABABAABABA",
+    "seed": 337001,
+    "notes": "pre-rules chromatic walk, jittered off-grid onsets, single voice"
+  },
+  "notes": "",
+  "sha256": "f054196bf5517b4fac4ecac5b31e363daa80f6ac3d8605fb22f19396c991f3c5",
+  "bytes": 709,
+  "created_utc": "2026-12-11T01:04:32.935228+00:00",
+  "provenance_version": "1.0"
+}
