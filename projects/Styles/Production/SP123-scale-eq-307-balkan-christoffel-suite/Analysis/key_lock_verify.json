@@ -1,0 +1,187 @@
+{
+  "global_gain_eq_alone": 1.4399,
+  "mean_in_key_band_ratio": 1.5045,
+  "mean_out_key_band_ratio": 1.4353,
+  "in_key_energy_fraction_dry": 0.6833,
+  "in_key_energy_fraction_wet": 0.7099,
+  "christom_probe_rows": {
+    "50": {
+      "pc": 2,
+      "in_key": true,
+      "dry": 0.0131,
+      "wet": 0.01841,
+      "ratio": 1.406
+    },
+    "51": {
+      "pc": 3,
+      "in_key": false,
+      "dry": 0.01352,
+      "wet": 0.01827,
+      "ratio": 1.352
+    },
+    "52": {
+      "pc": 4,
+      "in_key": true,
+      "dry": 0.01571,
+      "wet": 0.02277,
+      "ratio": 1.449
+    },
+    "53": {
+      "pc": 5,
+      "in_key": true,
+      "dry": 0.01971,
+      "wet": 0.02873,
+      "ratio": 1.457
+    },
+    "54": {
+      "pc": 6,
+      "in_key": false,
+      "dry": 0.02637,
+      "wet": 0.03594,
+      "ratio": 1.363
+    },
+    "55": {
+      "pc": 7,
+      "in_key": true,
+      "dry": 0.0397,
+      "wet": 0.05716,
+      "ratio": 1.44
+    },
+    "56": {
+      "pc": 8,
+      "in_key": false,
+      "dry": 0.03979,
+      "wet": 0.0518,
+      "ratio": 1.302
+    },
+    "57": {
+      "pc": 9,
+      "in_key": true,
+      "dry": 0.04863,
+      "wet": 0.07161,
+      "ratio": 1.473
+    },
+    "58": {
+      "pc": 10,
+      "in_key": false,
+      "dry": 0.03114,
+      "wet": 0.04266,
+      "ratio": 1.37
+    },
+    "59": {
+      "pc": 11,
+      "in_key": true,
+      "dry": 0.02541,
+      "wet": 0.03799,
+      "ratio": 1.495
+    },
+    "60": {
+      "pc": 0,
+      "in_key": true,
+      "dry": 0.02648,
+      "wet": 0.04182,
+      "ratio": 1.579
+    },
+    "61": {
+      "pc": 1,
+      "in_key": false,
+      "dry": 0.02214,
+      "wet": 0.03351,
+      "ratio": 1.514
+    },
+    "62": {
+      "pc": 2,
+      "in_key": true,
+      "dry": 0.03147,
+      "wet": 0.04835,
+      "ratio": 1.536
+    },
+    "63": {
+      "pc": 3,
+      "in_key": false,
+      "dry": 0.02223,
+      "wet": 0.03385,
+      "ratio": 1.523
+    },
+    "64": {
+      "pc": 4,
+      "in_key": true,
+      "dry": 0.02792,
+      "wet": 0.04377,
+      "ratio": 1.568
+    },
+    "65": {
+      "pc": 5,
+      "in_key": true,
+      "dry": 0.03318,
+      "wet": 0.05236,
+      "ratio": 1.578
+    },
+    "66": {
+      "pc": 6,
+      "in_key": false,
+      "dry": 0.02306,
+      "wet": 0.03465,
+      "ratio": 1.502
+    },
+    "67": {
+      "pc": 7,
+      "in_key": true,
+      "dry": 0.0282,
+      "wet": 0.04218,
+      "ratio": 1.496
+    },
+    "68": {
+      "pc": 8,
+      "in_key": false,
+      "dry": 0.02171,
+      "wet": 0.0321,
+      "ratio": 1.479
+    },
+    "69": {
+      "pc": 9,
+      "in_key": true,
+      "dry": 0.02975,
+      "wet": 0.04468,
+      "ratio": 1.502
+    },
+    "70": {
+      "pc": 10,
+      "in_key": false,
+      "dry": 0.0224,
+      "wet": 0.03245,
+      "ratio": 1.448
+    },
+    "71": {
+      "pc": 11,
+      "in_key": true,
+      "dry": 0.02755,
+      "wet": 0.04225,
+      "ratio": 1.533
+    },
+    "72": {
+      "pc": 0,
+      "in_key": true,
+      "dry": 0.0341,
+      "wet": 0.0528,
+      "ratio": 1.549
+    },
+    "73": {
+      "pc": 1,
+      "in_key": false,
+      "dry": 0.02817,
+      "wet": 0.04227,
+      "ratio": 1.5
+    },
+    "74": {
+      "pc": 2,
+      "in_key": true,
+      "dry": 0.0438,
+      "wet": 0.06596,
+      "ratio": 1.506
+    }
+  },
+  "peak_dry": 1.0,
+  "peak_wet_premaster": 1.4460635020971708,
+  "key_lock_verdict": "PASS"
+}

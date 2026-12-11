@@ -1,0 +1,109 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-11",
+  "seed": 20261211,
+  "method": "SP-123",
+  "method_module": "sound.effects.scale_eq",
+  "method_desc": "Scale-Aware Harmonic EQ \u2014 key/scale-locked peaking bank (boost in-key, cut out-of-key), M/S Magic Shelf (Scaler EQ Pro-style)",
+  "layer": "ABSOLUTE - one ScaleEQ chain on the whole dry mix (key-locked harmonic peak bank + M/S Magic Shelf)",
+  "params": {
+    "root_midi": 62,
+    "scale": "dorian",
+    "boost_db": 4.0,
+    "cut_db": -4.0,
+    "q": 30.0,
+    "midi_lo": 36,
+    "midi_hi": 96,
+    "low_shelf_mid_db": 2.0,
+    "high_shelf_side_db": 1.5,
+    "sample_rate": 44100
+  },
+  "target_lufs": -14.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Balkan/307-balkan-christoffel-suite/MIDI/307-balkan-christoffel-suite-perfect.mid",
+  "humanized_midi": "/opt/data/repos/musicom/projects/Styles/Balkan/307-balkan-christoffel-suite/MIDI/307-balkan-christoffel-suite-humanized.mid",
+  "phase1_midi": "/opt/data/repos/musicom/projects/Styles/Balkan/307-balkan-christoffel-suite/MIDI/307-balkan-christoffel-suite-phase1.mid",
+  "source_key": "D Dorian + bVI (Bb)",
+  "source_pitch_classes": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10,
+    11
+  ],
+  "source_bpm": 160.0,
+  "ppqn": 480,
+  "bars": 32,
+  "meter": "11/8 (2+2+3+2+2)",
+  "source_form": "Balkan Christoffel suite (Method 069 CWCC): 8 sections x 4 bars; Clarinet/Fiddle/Tambura/Bass/Drums",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP123-scale-eq-307-balkan-christoffel-suite/SP123-scale-eq-307-balkan-christoffel-suite.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP123-scale-eq-307-balkan-christoffel-suite/SP123-scale-eq-307-balkan-christoffel-suite.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP123-scale-eq-307-balkan-christoffel-suite/dry_full_mix_sp001_reference.wav",
+  "lufs": -14.0,
+  "peak": 0.6724177992539503,
+  "silence_pct": 19.95630190195553,
+  "rms": 0.12888894669980686,
+  "stereo_width_ratio": 0.16869199116760655,
+  "key_lock_verdict": "PASS",
+  "key_lock_verification_note": "corrected: measured on PRE-MASTER ScaleEQ output vs dry (normalised by EQ global gain), full chromatic probe D3..D5. In-key fundamental bands boosted 1.504x vs global 1.440x; out-key bands 1.435x (net cut). In-key energy fraction 0.6833 -> 0.7099. Details in Analysis/key_lock_verify.json.",
+  "global_gain_eq_alone": 1.44,
+  "mean_in_key_ratio_premaster": 1.504,
+  "mean_out_key_ratio_premaster": 1.435,
+  "in_key_energy_fraction_dry": 0.6833,
+  "in_key_energy_fraction_wet": 0.7099,
+  "premaster_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP123-scale-eq-307-balkan-christoffel-suite/premaster_sp123_scale_eq.wav",
+  "band_report": {
+    "in_50": {
+      "dry": 0.0131,
+      "wet": 0.00907,
+      "ratio": 0.692
+    },
+    "in_62": {
+      "dry": 0.03147,
+      "wet": 0.02366,
+      "ratio": 0.752
+    },
+    "in_69": {
+      "dry": 0.02975,
+      "wet": 0.0219,
+      "ratio": 0.736
+    },
+    "in_74": {
+      "dry": 0.0438,
+      "wet": 0.0323,
+      "ratio": 0.737
+    },
+    "out_51": {
+      "dry": 0.01352,
+      "wet": 0.00901,
+      "ratio": 0.667
+    },
+    "out_66": {
+      "dry": 0.02306,
+      "wet": 0.01694,
+      "ratio": 0.734
+    },
+    "out_68": {
+      "dry": 0.02171,
+      "wet": 0.01576,
+      "ratio": 0.726
+    },
+    "out_70": {
+      "dry": 0.0224,
+      "wet": 0.01594,
+      "ratio": 0.711
+    }
+  },
+  "preflight": {
+    "pitched": 852,
+    "drum": 513,
+    "off_grid": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "zero_drift": true,
+    "track_len": 42240
+  }
+}

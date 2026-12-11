@@ -3212,3 +3212,23 @@ wide metallic swells — wider than other pads: the metallic pad's cold width
 IS part of its identity). Resolves GM93 candidate — first of the missing Pad
 block after GM92 (Pad 5 bowed). Remaining siblings: GM94–95 Pads, GM96–103
 FX, GM118 Synth Drum, GM119 Reverse Cymbal.
+
+**Pad 7 (halo) added** (2026-12-11): GM94, Synth-family fifth pad entry — the
+bright ethereal synth pad (Roland D-50 "Halo" preset lineage, Enya watermark
+pads, Vangelis cosmic pads; instrument.md + pad_7_halo.py), verified
+end-to-end UnitMatrixComposer → zero-drift ✓ → MIDI (75 bytes) → FluidSynth
+WAV (1.88 MB) ✓; RenderPipeline stem label `trackXX_Pad_7_halo.wav` ✓
+(GM_PROGRAMS[94] = "Pad 7 (halo)", FluidR3 preset 94 = "Halo Pad" — cosmetic
+rename only, **no routing impact**). Additive recommended (bright detuned
+harmonic stack with the widest chorus of any pad: ±0.015 detune, 4 voices,
+stronger upper partials than warm_pad for the ethereal shimmer). PhaseModSynth
+secondary (saw carrier, mod_depth 2.2 — between warm_pad 1.5 and bowed_pad
+2.0). Polysynth tertiary (saw/triangle stack, filter_cutoff 2000 Hz, resonance
+0.6). Solo-render spectral check: 4–8 kHz buzz 11.0% (below 20% gate, clean
+single voice, no comb-filtering). Range 36–96 (C2–C7); sweet spot 65–84
+(D4–C6). Chordal voice OK: the halo pad is designed for 3–5 note harmony in
+the mid register (60–79). Empirical FluidR3 sweep confirms audibility across
+full range. Registry constant `PAD_7_HALO` with `by_name('pad 7 (halo)')` and
+`by_program(94)` verified. Resolves GM94 candidate — third of the missing Pad
+block after GM93 (Pad 6 metallic). Remaining siblings: GM95 Pad 8 (sweep),
+GM96–103 FX, GM118 Synth Drum, GM119 Reverse Cymbal.

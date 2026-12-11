@@ -1,15 +1,16 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-09",
-  "seed": 20261210,
-  "method": "SP-106",
-  "method_module": "sound.effects.frequency_shifter",
-  "method_desc": "SSB Frequency Shifter w/ Spiral Feedback \u2014 stereo/mono quadrature modes, ratio-coupled channels, delay+blur+shelf filter feedback path (FAC Gravity-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/African/276-african-contour-suite/MIDI/276-african-contour-suite-humanized.mid",
-  "source_project": "African/276-african-contour-suite/MIDI/276-african-contour-suite-humanized.mid",
+  "date": "2026-12-11",
+  "seed": 20261211,
+  "method": "SP-123",
+  "method_module": "sound.effects.scale_eq",
+  "method_desc": "Scale-Aware Harmonic EQ \u2014 key/scale-locked peaking bank: boosts only in-key note freqs, cuts only out-of-key; Live Band (bands at played MIDI notes); dynamic comp/exp per band; M/S Magic Shelf (low shelf on Mid, high shelf on Sides) (Scaler EQ Pro-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Balkan/307-balkan-christoffel-suite/MIDI/307-balkan-christoffel-suite-humanized.mid",
+  "source_project": "Balkan/307-balkan-christoffel-suite/MIDI/307-balkan-christoffel-suite-humanized.mid",
   "registry_size": 117,
   "recent_excluded": [
     "SP-094",
+    "SP-106",
     "SP-135",
     "SP-167"
   ],
@@ -61,7 +62,6 @@
     "SP-103",
     "SP-104",
     "SP-105",
-    "SP-106",
     "SP-107",
     "SP-108",
     "SP-109",
@@ -132,8 +132,8 @@
     "SP-179",
     "SP-180"
   ],
-  "n_candidates": 516,
-  "n_well_formed": 409,
-  "n_meaningful": 408,
+  "n_candidates": 520,
+  "n_well_formed": 413,
+  "n_meaningful": 412,
   "rejected_degenerate": []
 }

@@ -131,6 +131,7 @@ _INSTRUMENT_MODULES = {
     "Synth.pad_6_metallic.pad_6_metallic": "pad_6_metallic",
     "Synth.charang.charang": "charang",
     "Synth.lead_4_chiff.lead_4_chiff": "lead_4_chiff",
+    "Synth.pad_7_halo.pad_7_halo": "pad_7_halo",
 }
 
 _FIELDS = (
@@ -405,6 +406,7 @@ BOWED_PAD = ALL_INSTRUMENTS["bowed_pad"]
 PAD_6_METALLIC = ALL_INSTRUMENTS["pad_6_metallic"]
 LEAD_4_CHIFF = ALL_INSTRUMENTS["lead_4_chiff"]
 CHARANG = ALL_INSTRUMENTS["charang"]
+PAD_7_HALO = ALL_INSTRUMENTS["pad_7_halo"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
 # key is the umbrella (vox humana); each member is also addressable directly.
 VOICE_LIKE = ALL_INSTRUMENTS["voice_like"]
@@ -620,6 +622,8 @@ def registry_table():
             role = "pad, harmony, texture, drone, accent, shimmer"
         elif low == "pad 6 (metallic)":
             role = "pad, harmony, texture, drone, accent, fx"
+        elif low == "pad 7 (halo)":
+            role = "pad, harmony, texture, drone, accent, shimmer"
         else:
             role = "lead, harmony, accent"
         rng = f"{inst.range_min}–{inst.range_max}" if inst.range_min else "-"
