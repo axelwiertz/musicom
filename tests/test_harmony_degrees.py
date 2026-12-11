@@ -15,6 +15,7 @@ import pytest
 from rules.harmony import (
     degree_offset, infer_mode, parse_degree, progression_roots,
     tonic_offset, degree_intervals, chord_interval, DIATONIC_QUALITY7,
+    style_mode, degree_chord,
 )
 from workflows.paths import progression_roots as paths_progression_roots
 
@@ -160,3 +161,35 @@ def test_degree_intervals_rejects_out_of_range():
 def test_diatonic_quality_seven_maps():
     assert DIATONIC_QUALITY7[7] == "half_dim7"
     assert DIATONIC_QUALITY7[5] == "dom7"
+
+
+# ------------------------------------------------- style mode / degree chord --
+
+def test_style_mode_maps_minor_and_major_flavors():
+    assert style_mode("cinematic") == "minor"
+    assert style_mode("metal") == "minor"
+    assert style_mode("trap") == "minor"
+    assert style_mode("latin") == "minor"
+    assert style_mode("rock") == "major"
+    assert style_mode("jazz") == "major"
+    assert style_mode("blues") == "major"
+    assert style_mode("minimalism") is None          # no registered flavor
+
+
+def test_degree_chord_mode_aware_roots_and_quality():
+    # minor key: i/VI/III/VII resolve aeolian (min/maj/maj/maj)
+    assert degree_chord("i", "Am") == (57, "min")
+    assert degree_chord("VI", "Am") == (65, "maj")
+    assert degree_chord("III", "Am") == (60, "maj")
+    assert degree_chord("VII", "Am") == (67, "maj")
+    # major key: I/V/vi/IV resolve ionian
+    assert degree_chord("I", "C") == (48, "maj")
+    assert degree_chord("V", "C") == (55, "maj")
+    assert degree_chord("vi", "C") == (57, "min")
+    assert degree_chord("IV", "C") == (53, "maj")
+
+
+def test_degree_chord_diminished_seventh_in_major():
+    # vii in a major key is diminished, not minor (case-based rule would err)
+    assert degree_chord("vii", "C") == (59, "dim")
+    assert degree_chord("VII", "C") == (59, "dim")   # case-agnostic degree

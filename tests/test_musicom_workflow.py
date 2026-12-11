@@ -26,6 +26,17 @@ def test_compose_produces_valid_midi(composed):
     assert composed.method == "001"
 
 
+def test_compose_minor_style_resolves_aeolian(tmp_path):
+    # A minor-flavored style (cinematic) defaults to a minor key natively --
+    # the workflow (not the cron) forces key -> "Cm" and harmony -> aeolian.
+    from workflows.analyze import analyze_midi
+    r = compose(style="cinematic", key="C", bpm=80,
+                out_dir=str(tmp_path), humanize=False)
+    rep = analyze_midi(r.midi_path, key="Cm")
+    assert rep.mode == "minor"
+    assert "i" in set(rep.roman_progression)
+
+
 def test_compose_writes_provenance(composed):
     assert composed.provenance_path
     assert os.path.exists(composed.provenance_path)

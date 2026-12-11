@@ -262,3 +262,35 @@ def chord_tones(degree: str, root_midi: int) -> List[int]:
     root = root_midi + scale_off
     intervals = QUALITY_INTERVALS[qual]
     return [root + i for i in intervals]
+
+
+def style_mode(style: str) -> Optional[str]:
+    """'major'/'minor' implied by a style's PROGRESSIONS flavor, else None.
+
+    Uses the same substring rule as ``FunctionalHarmonizer.plan`` (first flavor
+    whose name matches the style) and reports the mode its degree spelling
+    encodes (a lowercase tonic "i" anywhere => natural minor). Returns None for
+    styles without a registered flavor, so callers can leave the key's explicit
+    mode untouched.
+    """
+    s = (style or "").lower()
+    for flavor, degrees in PROGRESSIONS.items():
+        if flavor in s:
+            return infer_mode("", degrees)
+    return None
+
+
+def degree_chord(degree: str, key: str, base_octave: int = 48) -> Tuple[int, str]:
+    """(root_midi, quality) for a roman degree resolved in the KEY's mode.
+
+    Single source of truth for "what chord is degree X in key Y". Resolves both
+    the root offset and the diatonic triad quality from the key's mode — exact
+    for the diminished vii° (major) / ii° (minor) and the major subtonic VII
+    (minor), which a case-based maj/min rule gets wrong.
+    """
+    mode = infer_mode(key)
+    idx, _ = parse_degree(degree)
+    root = base_octave + tonic_offset(key) + degree_offset(degree, mode)
+    qual = (DIATONIC_QUALITY_MINOR if mode == "minor"
+            else DIATONIC_QUALITY).get(idx + 1, "maj")
+    return root, qual

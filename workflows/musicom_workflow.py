@@ -624,6 +624,15 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
          ("Arp", "Clarinet"), ("Drums", "Drum Kit")])
     method = method or "001"  # Skeleton-First default
 
+    # Style -> key mode (a native workflow concern, not cron-specific): minor
+    # styles (cinematic / metal / trap / latin / ...) default to a MINOR key so
+    # harmony resolves aeolian. A bare major key gains the "m" suffix; an
+    # already-minor key ("Am") is left alone.
+    from rules.harmony import KEY_OFFSET, style_mode  # noqa: E402
+    if (key and not key.endswith("m") and key in KEY_OFFSET
+            and style_mode(style) == "minor"):
+        key = key + "m"
+
     out_dir = Path(out_dir or f"outputs/{style.title()}/workflow-demo")
     midi_dir = out_dir / "MIDI"
     midi_dir.mkdir(parents=True, exist_ok=True)
@@ -650,13 +659,19 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
     for sname, nbars in zip(section_names, bars_per):
         composer.add_section(sname, bars=nbars)
 
-    # --- fill cells with a real framework (I–V–vi–IV skeleton) --------------
-    # Key → scale degree pitch sets; canonical tables live in rules/harmony.py
-    from rules.harmony import CHORD_SHAPES, KEY_OFFSET, QUALITY_INTERVALS
-    off = KEY_OFFSET.get(key, 0)
-    # chords: [I, V, vi, IV] as (root, quality) where quality is
-    # "maj" (0,4,7) or "min" (0,3,7)
-    PROG = [("I", 0), ("V", 1), ("vi", 2), ("IV", 3)]  # per 2-bar slot
+    # --- fill cells with a real harmonic framework (style- + mode-aware) ----
+    # The progression comes from the style's PROGRESSIONS flavor (fallback pop
+    # I-V-vi-IV); each degree resolves root+quality in the KEY's mode via
+    # degree_chord() — so "cinematic" gets aeolian i-VI-III-VII (minor key),
+    # "jazz" gets ii-V-I-vi, instead of a forced I-V-vi-IV for every style.
+    from rules.harmony import (PROGRESSIONS, QUALITY_INTERVALS,
+                               degree_chord)  # noqa: E402
+    _prog_degrees = None
+    for _flavor, _degs in PROGRESSIONS.items():
+        if _flavor in (style or "").lower():
+            _prog_degrees = _degs
+            break
+    _prog_degrees = list(_prog_degrees or ["I", "V", "vi", "IV"])
     BAR = 1920
     # ---- abstract path: ABS-* method -> subset-network progression --------
     # LAYER_ARCHITECTURE.md: abstract layer designs the harmony as a walk
@@ -701,17 +716,12 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             chord_tones_by_section.append(realize_tonal_cluster(pat))
         # provenance hook: the walk is embedded in the method string below
         method = f"{method}:subset_walk={','.join(walk)}"
-    chord_roots = []
-    for deg, _ in PROG:
-        root, qual = CHORD_SHAPES[deg]
-        # roots: I=C, V=G, vi=A, IV=F in C major → scale offsets
-        root_midi = 48 + off + root  # bass octave
-        chord_roots.append((root_midi, qual))
-    # 5 sections × 4 bars each = 20 bars; repeat the 4-chord prog
+    chord_roots = [degree_chord(d, key) for d in _prog_degrees]
+    # 5 sections × 4 bars each = 20 bars; repeat the progression per section
     slots = []
     for s in range(5):
         for b in range(4):
-            slots.append(chord_roots[(b) % 4])
+            slots.append(chord_roots[(b) % len(chord_roots)])
     # --- harmonization method (HARMONIZATION_METHOD_PLAN.md P0) -------------
     # When ``harmonizer`` is set, build a per-bar HarmonyPlan and let the fillers
     # + realize_spine snap to the chord active in each bar (instead of one chord
@@ -755,10 +765,9 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             root_midi = chord_tones[0]
             harmony_plan = None
         else:
-            root_midi, qual = chord_roots[s % 4]
-            third = 3 if qual == "min" else 4
-            fifth = 7
-            chord_tones = [root_midi, root_midi + third, root_midi + fifth]
+            root_midi, qual = chord_roots[s % len(chord_roots)]
+            ivs = QUALITY_INTERVALS.get(qual, QUALITY_INTERVALS["maj"])
+            chord_tones = [root_midi + i for i in ivs]
             harmony_plan = None
         section_len = section_bars * BAR
         ctx = CellContext(
