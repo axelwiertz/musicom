@@ -32,17 +32,41 @@ KEY_OFFSET = {
     "F#m": 3, "Gm": 4, "G#m": 5, "Am": 6, "A#m": 7, "Bm": 8,
 }
 
-# Common progressions by style flavor (degree lists)
+# Common progressions by style flavor (degree lists).
+#
+# Spelling convention: lowercase tonic/iv/v = natural-minor (aeolian) triads,
+# uppercase = major triads. Degrees use IONIAN or AEOLIAN spellings only (no
+# modal borrowings like bVII) so the mode-aware ``degree_offset`` / case-based
+# quality resolution in harmony_method._degrees_to_plan resolve them correctly.
+# A lowercase tonic "i" anywhere => infer_mode() treats the progression as minor.
+#
+# NOTE: order matters for the substring lookup in FunctionalHarmonizer.plan()
+# (first ``flavor in style.lower()`` match wins). Keep composite names
+# ("blues-rock", "pop-ballad", "pop-punk") BEFORE their shorter stems so the
+# more specific flavor is tried first.
 PROGRESSIONS = {
-    "pop": ["I", "V", "vi", "IV"],
+    "blues-rock": ["I", "IV", "I", "V"],
     "pop-ballad": ["I", "vi", "IV", "V"],
-    "andalucian": ["i", "VII", "VI", "V"],  # flamenco flavor
+    "pop": ["I", "V", "vi", "IV"],
+    "andalucian": ["i", "VII", "VI", "V"],  # flamenco / andalusian cadence
     "doo-wop": ["I", "vi", "IV", "V"],
     "minor-aeolian": ["i", "VI", "III", "VII"],
     "major-asc": ["I", "III", "IV", "V"],
-    "blues-rock": ["I", "IV", "I", "V"],
     "sinterklaas": ["I", "IV", "V"],
     "kinderlied": ["I", "IV", "V"],
+    # --- genre flavors (mode-correct) -------------------------------------
+    "cinematic": ["i", "VI", "III", "VII"],        # natural-minor epic lift
+    "ambient": ["I", "IV", "vi", "V"],
+    "rock": ["I", "V", "vi", "IV"],
+    "metal": ["i", "VI", "VII", "i"],
+    "blues": ["I", "IV", "I", "V"],
+    "jazz": ["ii", "V", "I", "vi"],
+    "country": ["I", "IV", "V", "I"],
+    "folk": ["I", "V", "vi", "IV"],
+    "latin": ["i", "VII", "VI", "V"],
+    "trap": ["i", "VI", "III", "VII"],
+    "edm": ["I", "V", "vi", "IV"],
+    "house": ["i", "VI", "III", "VII"],
 }
 
 # Chord quality -> semitone offsets from root.
@@ -184,6 +208,11 @@ def progression_roots(progression, total_bars: int, key: str,
 # the perfect 5th (+7) that a naive `root + 7` bass builder assumes.
 DIATONIC_QUALITY = {
     1: "maj", 2: "min", 3: "min", 4: "maj", 5: "maj", 6: "min", 7: "dim",
+}
+# Natural-minor (aeolian) diatonic triad quality per degree index 1..7.
+# Degree 7 is the MAJOR subtonic (bVII); degree 2 is diminished (ii°).
+DIATONIC_QUALITY_MINOR = {
+    1: "min", 2: "dim", 3: "maj", 4: "min", 5: "min", 6: "maj", 7: "maj",
 }
 DIATONIC_QUALITY7 = {
     1: "maj7", 2: "min7", 3: "min7", 4: "maj7", 5: "dom7", 6: "min7",

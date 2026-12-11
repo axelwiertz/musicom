@@ -62,6 +62,13 @@ p2 = produce(r.midi_path, method="SP-011")          # Karplus-Strong WAV + OGG
 - `compose()` picks a style template (bpm, form, default voices), fills a
   real I–V–vi–IV framework across intro/verse/chorus/bridge/outro, validates,
   exports MIDI + provenance.
+- **Harmonization is selectable & varied** (`compose(harmonizer=…)` / the
+  nightly job via `select_harmonizer`): `functional` is style-flavored or a
+  seeded tonal-gravity walk (NOT a hardcoded pop loop) — see
+  `workflows/harmony_method.py` + `rules/harmony.PROGRESSIONS`. A style in the
+  `PROGRESSIONS` table gets its own mode-correct progression; an unknown style
+  with a seed gets a deterministic-per-seed functional walk; `seed=0` keeps the
+  legacy I–V–vi–IV baseline. Harmony always resolves in the KEY's mode.
 - `produce()` dispatches SP methods to the shared `sound/` modules.
 - Tables for docs/ are generated: `method_table()`, `sp_method_table()`,
   `style_table()` — never hand-maintain them.

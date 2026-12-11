@@ -16,8 +16,10 @@ Contract (parallel to ``CellMethod``):
 
 Four concrete harmonisers fold existing assets (no re-invention):
 
-  * ``FunctionalHarmonizer`` — I–V–vi–IV (or style progression) per bar — the
-    current default path, re-encoded as a method.
+  * ``FunctionalHarmonizer`` — style-flavored progression, or a seeded
+    tonal-gravity degree walk (one chord per bar) — the default path,
+    re-encoded as a method. No style + seed=0 -> deterministic I–V–vi–IV
+    (major) / i–VI–III–VII (minor) baseline.
   * ``SATBHarmonizer``        — ``HarmonyWriter`` voice-led SATB (melody-derived).
   * ``ChordArpHarmonizer``    — ``ChordDrivenArranger`` chord/arp/bass.
   * ``AbstractHarmonizer``    — ``rules.subset_network`` ABS-002 subset walk.
@@ -37,7 +39,8 @@ from typing import List, Optional, Sequence
 
 from structures import MusicEvent
 
-from rules.harmony import CHORD_SHAPES, KEY_OFFSET, PROGRESSIONS
+from rules.harmony import (PROGRESSIONS, DIATONIC_QUALITY, DIATONIC_QUALITY_MINOR,
+                           degree_offset, infer_mode, parse_degree, tonic_offset)
 from workflows.harmony_plan import Chord, HarmonyPlan
 
 __all__ = [
@@ -76,14 +79,35 @@ _MARKOV_TRANSITIONS = {
 }
 
 
+# degree index -> roman spelling, per mode (1..7). Used both to label resolved
+# chords and to spell the seeded functional walk.
+_DEGREE_SPELL = {
+    "major": {1: "I", 2: "ii", 3: "iii", 4: "IV", 5: "V", 6: "vi", 7: "vii"},
+    "minor": {1: "i", 2: "ii", 3: "III", 4: "iv", 5: "v", 6: "VI", 7: "VII"},
+}
+
+
 def _degrees_to_plan(degrees, key: str) -> HarmonyPlan:
-    """Roman-numeral degree list -> per-bar Chord plan (root in bass octave)."""
-    off = KEY_OFFSET.get(key, 0)
+    """Roman degree list -> per-bar Chord plan, resolved in the KEY's mode.
+
+    The KEY's mode is authoritative (the nightly job fixes key+mode and snaps
+    the melody to its pitch classes, so harmony MUST match it). The degree list
+    is a SHAPE (scale degrees); root + quality resolve via the mode's diatonic
+    triads, and the ``degree`` label is re-spelled to that mode. This is exact
+    for the diminished vii° (major) / ii° (minor) and the major subtonic VII
+    (minor), which a case-based maj/min rule gets wrong.
+    """
+    mode = infer_mode(key)
+    base = 48 + tonic_offset(key)
+    qual_table = DIATONIC_QUALITY_MINOR if mode == "minor" else DIATONIC_QUALITY
+    spell = _DEGREE_SPELL[mode]
     chords = []
     for deg in degrees:
-        root_iv, qual = CHORD_SHAPES.get(deg, CHORD_SHAPES["I"])
-        chords.append(Chord(root_midi=48 + off + root_iv, quality=qual,
-                            degree=deg))
+        idx, _ = parse_degree(deg)              # 0-based scale degree index
+        root = base + degree_offset(deg, mode)
+        qual = qual_table.get(idx + 1, "maj")
+        label = spell.get(idx + 1, deg)         # honest, mode-resolved spelling
+        chords.append(Chord(root_midi=root, quality=qual, degree=label))
     return HarmonyPlan(chords=tuple(chords))
 
 
@@ -144,6 +168,55 @@ _METHOD_PLAN_BUILDERS = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Seeded functional (tonal-gravity) degree walk — the "functional" default that
+# is NOT the hardcoded pop loop. Degree index 1..7; transition weights encode
+# tonal gravity (tonic -> {V,vi,IV,...}, dominant -> tonic, ...). The diminished
+# triads (vii° in major, ii° in minor) are excluded from the walk so every
+# emitted chord is a clean maj/min triad the case-based quality rule resolves.
+# ---------------------------------------------------------------------------
+
+# transition weights by degree index (1..7). Mirrors _MARKOV_TRANSITIONS but in
+# index space so one table serves both modes.
+_FUNC_TRANSITIONS = {
+    1: [(5, 4), (6, 3), (4, 3), (2, 1), (3, 1)],   # I  -> V, vi, IV, ii, iii
+    2: [(5, 4), (4, 2), (1, 1)],                    # ii -> V, IV, I
+    3: [(6, 3), (4, 2), (2, 2), (1, 1)],            # iii -> vi, IV, ii, I
+    4: [(5, 3), (1, 2), (2, 2)],                    # IV -> V, I, ii
+    5: [(1, 4), (6, 2), (3, 1)],                    # V  -> I, vi, iii
+    6: [(4, 3), (2, 2), (5, 2), (1, 1)],            # vi -> IV, ii, V, I
+    7: [(1, 4), (3, 2), (6, 1)],                    # vii -> I, iii, vi
+}
+
+# safe triad degree indices per mode (exclude the diminished triad).
+_SAFE_MAJOR = (1, 2, 3, 4, 5, 6)
+_SAFE_MINOR = (1, 3, 4, 5, 6, 7)
+
+
+def _seeded_functional_degrees(total: int, mode: str, seed: int) -> list:
+    """A seeded tonal-gravity walk over safe triads, closed with a cadence.
+
+    Deterministic per seed; different seeds (almost always) yield different
+    progressions. Cadence: V->I (major) / iv->i (minor, plagal). Returns a list
+    of roman spells (mode-appropriate case).
+    """
+    rng = __import__("random").Random(seed or 0)
+    safe = _SAFE_MAJOR if mode == "major" else _SAFE_MINOR
+    spell = _DEGREE_SPELL[mode]
+    out = [1]                                   # start on the tonic
+    for _ in range(total - 1):
+        opts = [(n, w) for (n, w) in _FUNC_TRANSITIONS.get(out[-1], [(1, 1)])
+                if n in safe]
+        if not opts:
+            opts = [(1, 1)]
+        ns, ws = zip(*opts)
+        out.append(rng.choices(ns, weights=ws)[0])
+    if total >= 2:                              # cadence closure
+        out[-2] = 5 if mode == "major" else 4   # V (major) / iv (minor)
+        out[-1] = 1                             # I (major) / i (minor)
+    return [spell[i] for i in out]
+
+
 class HarmonizationMethod:
     """The harmonisation contract (structural, not runtime-enforced)."""
 
@@ -169,27 +242,47 @@ class HarmonizationMethod:
 
 
 # ---------------------------------------------------------------------------
-# Functional — I–V–vi–IV (or style progression), one chord per bar
+# Functional — style progression, or seeded tonal-gravity walk (one chord/bar)
 # ---------------------------------------------------------------------------
 
 class FunctionalHarmonizer(HarmonizationMethod):
-    """Template harmony: a Roman-numeral progression tiled per bar."""
+    """Template harmony: style-flavored or seeded functional progression.
+
+    Resolution order in ``plan()``:
+
+      1. a ``PROGRESSIONS`` flavor matching the style -> tile that loop per bar
+         (style-correct; a 4-chord loop cycling is idiomatic, not monotony);
+      2. no flavor and ``seed == 0`` -> deterministic tonal default
+         (I-V-vi-IV major / i-VI-III-VII minor) — the backward-compatible
+         baseline pinned by the P0 gate tests;
+      3. no flavor and ``seed != 0`` -> a seeded tonal-gravity degree walk
+         (varied per seed, cadence-closed).
+    """
 
     id = "functional"
     source = "template"
     phase_semantics = "progression"
 
     def plan(self, key, section_names, bars_per, style="", seed=0, phase1=None):
-        # style -> progression flavor; fall back to pop I-V-vi-IV
-        prog = None
-        for flavor, degrees in PROGRESSIONS.items():
-            if flavor in (style or "").lower():
-                prog = degrees
-                break
-        if prog is None:
-            prog = PROGRESSIONS["pop"]
         total = sum(bars_per)
-        degrees = [prog[b % len(prog)] for b in range(total)]
+        # 1. style -> progression flavor (substring match; composite names
+        #    precede their stems in PROGRESSIONS, so specific wins).
+        flavor = None
+        for flavor_name, degrees in PROGRESSIONS.items():
+            if flavor_name in (style or "").lower():
+                flavor = degrees
+                break
+        if flavor is not None:
+            degrees = [flavor[b % len(flavor)] for b in range(total)]
+        elif not seed:
+            # deterministic tonal default (backward-compatible baseline)
+            mode = infer_mode(key)
+            default = (["i", "VI", "III", "VII"] if mode == "minor"
+                       else ["I", "V", "vi", "IV"])
+            degrees = [default[b % len(default)] for b in range(total)]
+        else:
+            # seeded functional (tonal-gravity) walk, cadence-closed
+            degrees = _seeded_functional_degrees(total, infer_mode(key), seed)
         return _degrees_to_plan(degrees, key)
 
     def voice(self, plan, key="C", seed=0, lead=None, ctx=None):

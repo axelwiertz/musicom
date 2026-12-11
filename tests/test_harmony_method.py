@@ -80,6 +80,46 @@ def test_functional_plan_is_per_bar_iv_vi_iv():
     assert plan.chord_at(2).quality == "min"          # vi = A minor
 
 
+def test_functional_style_flavor_resolves_in_key_mode():
+    # "jazz" flavor -> ii-V-I-vi in the key's (major) mode, not the pop loop
+    plan = harmonizer_plan("functional", "C", ["A"], [4], style="jazz")
+    assert list(plan.roots) == [50, 55, 48, 57]       # D G C A
+    assert plan.chord_at(0).degree == "ii"
+    assert plan.chord_at(0).quality == "min"
+    assert plan.chord_at(1).quality == "maj"          # V
+
+
+def test_functional_minor_key_default_is_aeolian():
+    # seed=0 + minor key -> i-VI-III-VII, not a forced major I-V-vi-IV
+    plan = harmonizer_plan("functional", "Dm", ["A"], [4])
+    assert list(plan.roots) == [50, 58, 53, 60]       # D Bb F C
+    assert plan.chord_at(0).degree == "i"
+    assert plan.chord_at(0).quality == "min"
+    assert plan.chord_at(1).quality == "maj"          # VI
+
+
+def test_functional_seeded_walk_deterministic_varied_cadence():
+    plan = harmonizer_plan("functional", "C", ["A"], [8], seed=11)
+    again = harmonizer_plan("functional", "C", ["A"], [8], seed=11)
+    assert plan.roots == again.roots                  # deterministic
+    # cadence V -> I
+    assert plan.chord_at(6).degree == "V"
+    assert plan.chord_at(7).degree == "I"
+    # in C major: safe triads only (no diminished vii°)
+    assert all(r % 12 in {0, 2, 4, 5, 7, 9} for r in plan.roots)
+    # genuinely varied walk, not the hardcoded pop loop
+    assert [c.degree for c in plan.chords] != ["I", "V", "vi", "IV"] * 2
+
+
+def test_functional_seeded_minor_walk_plagal_cadence():
+    plan = harmonizer_plan("functional", "Am", ["A"], [6], seed=7)
+    assert plan.chord_at(4).degree == "iv"            # plagal iv -> i
+    assert plan.chord_at(5).degree == "i"
+    # A natural-minor safe triads: i III iv v VI VII (ii° excluded)
+    # -- shared pitch classes with C major (Am = relative minor of C)
+    assert all(r % 12 in {0, 2, 4, 5, 7, 9} for r in plan.roots)
+
+
 def test_abstract_plan_walks_in_key_and_homes():
     plan = harmonizer_plan("abstract", "C", ["A"], [8], seed=7)
     assert plan.n_bars == 8

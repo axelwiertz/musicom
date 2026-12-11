@@ -99,8 +99,10 @@ p2 = produce(r.midi_path, method="SP-011")   # Karplus-Strong plucked strings
 
 `compose()` fills a real I–V–vi–IV framework across intro/verse/chorus/bridge/
 outro from a style template; `produce()` dispatches SP methods to the shared
-`sound/` modules. For full control drop to the low-level composer (next
-section) — every intermediate value is yours.
+`sound/` modules. Pass `harmonizer=` for varied harmony: `functional` resolves
+a style-flavored or seeded tonal-gravity progression (see
+`rules/harmony.PROGRESSIONS`), not a fixed pop loop. For full control drop to
+the low-level composer (next section) — every intermediate value is yours.
 
 ### Reverse — analyze a MIDI back into its plan
 
