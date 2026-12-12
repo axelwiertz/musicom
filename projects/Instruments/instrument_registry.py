@@ -132,6 +132,12 @@ _INSTRUMENT_MODULES = {
     "Synth.charang.charang": "charang",
     "Synth.lead_4_chiff.lead_4_chiff": "lead_4_chiff",
     "Synth.pad_7_halo.pad_7_halo": "pad_7_halo",
+    "Synth.pad_8_sweep.pad_8_sweep": "pad_8_sweep",
+    "Synth.lead_6_voice.lead_6_voice": "lead_6_voice",
+    "Synth.lead_7_fifths.lead_7_fifths": "lead_7_fifths",
+    "Synth.lead_8_bass_lead.lead_8_bass_lead": "lead_8_bass_lead",
+    "Percussion.synth_drum.synth_drum": "synth_drum",
+    "Percussion.reverse_cymbal.reverse_cymbal": "reverse_cymbal",
 }
 
 _FIELDS = (
@@ -407,6 +413,12 @@ PAD_6_METALLIC = ALL_INSTRUMENTS["pad_6_metallic"]
 LEAD_4_CHIFF = ALL_INSTRUMENTS["lead_4_chiff"]
 CHARANG = ALL_INSTRUMENTS["charang"]
 PAD_7_HALO = ALL_INSTRUMENTS["pad_7_halo"]
+PAD_8_SWEEP = ALL_INSTRUMENTS["pad_8_sweep"]
+LEAD_6_VOICE = ALL_INSTRUMENTS["lead_6_voice"]
+LEAD_7_FIFTHS = ALL_INSTRUMENTS["lead_7_fifths"]
+LEAD_8_BASS_LEAD = ALL_INSTRUMENTS["lead_8_bass_lead"]
+SYNTH_DRUM = ALL_INSTRUMENTS["synth_drum"]
+REVERSE_CYMBAL = ALL_INSTRUMENTS["reverse_cymbal"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
 # key is the umbrella (vox humana); each member is also addressable directly.
 VOICE_LIKE = ALL_INSTRUMENTS["voice_like"]

@@ -673,6 +673,7 @@ Zero-drift pitfall: drum units MUST end with a terminal landmark
 | Synth | Pad 1 (new age) | 88 | 36–96 | pad, harmony, texture, drone, accent |
 | Synth | Pad 2 (warm) | 89 | 36–96 | pad, harmony, texture, drone, accent |
 | Synth | Pad 3 (polysynth) | 90 | 36–96 | pad, harmony, texture, drone, accent |
+| Synth | Pad 8 (sweep) | 95 | 36–96 | pad, harmony, texture, drone, accent, fx, tension |
 | Synth | Orchestra Hit | 55 | 36–96 | accent, stab, rhythm, punctuation, texture, lead |
 | Synth | Lead 3 (calliope) | 82 | 60–96 | lead, melody, ornament, accent, countermelody |
 | Synth | Synth Brass 1 | 62 | 36–96 | lead, harmony, accent, stab, pad, countermelody |
@@ -3232,3 +3233,63 @@ full range. Registry constant `PAD_7_HALO` with `by_name('pad 7 (halo)')` and
 `by_program(94)` verified. Resolves GM94 candidate — third of the missing Pad
 block after GM93 (Pad 6 metallic). Remaining siblings: GM95 Pad 8 (sweep),
 GM96–103 FX, GM118 Synth Drum, GM119 Reverse Cymbal.
+
+
+**Pad 8 (sweep) added** (2026-12-12): GM95, Synth-family sixth pad entry — the
+classic filter-sweep synth pad (Roland Jupiter-8/Juno-60 filter-env presets,
+Oberheim OB-X "Sweep Pad", Prophet-5 filter-sweep patches that defined 80s
+cinematic pads — Blade Runner, Terminator, John Carpenter scores;
+instrument.md + pad_8_sweep.py), verified end-to-end UnitMatrixComposer →
+zero-drift ✓ → MIDI (162 bytes) → FluidSynth WAV (1.87 MB) ✓; RenderPipeline
+stem label `trackXX_Pad_8_sweep.wav` ✓ (GM_PROGRAMS[95] = "Pad 8 (sweep)",
+FluidR3 preset 95 = "Sweep Pad" — cosmetic rename only, **no routing impact**).
+Polysynth recommended (polyBLEP subtractive — the exact analog-pad architecture:
+saw/triangle osc stack + 24dB low-pass VCF with envelope modulation; the filter
+env IS the instrument's identity: filter_env_amount 0.70, filter_env_attack
+0.30 s, filter_env_decay 0.80 s, filter_env_sustain 0.45, filter_env_release
+0.60 s). PhaseModSynth secondary (saw carrier, mod_depth 2.8). Additive
+tertiary (harmonic stack with sweep-like rolloff). Solo-render spectral check:
+4–8 kHz buzz 2.9% (below 20% gate, clean single voice, no comb-filtering).
+Range 36–96 (C2–C7); sweet spot 60–79 (C4–G5). Chordal voice OK: the sweep
+pad is designed for 3–4 note harmony in the mid register (55–79) where the
+filter sweep is most audible. Empirical FluidR3 sweep confirms audibility
+across full range. Registry constant `PAD_8_SWEEP` with `by_name('pad_8_sweep')`
+and `by_program(95)` verified. Completes the GM pad family (pads 1-8, GM88-95,
+all now registered). Remaining siblings: GM96–103 FX, GM118 Synth Drum,
+GM119 Reverse Cymbal.
+
+**Lead 6 (voice) added** (2026-12-12): GM85, Synth-family formant/vocal lead
+(instrument.md + lead_6_voice.py), verified zero-drift ✓ → MIDI (101 B) →
+FluidSynth WAV (994 KB) ✓; stem label `trackXX_Lead_6_voice.wav` (no quirk).
+PhaseModSynth recommended (saw carrier, ratio 2.0, depth 3.0). Range 36–96
+(C2–C7), sweet spot 60–84 (C4–C6). `by_name('lead_6_voice')` ✓ / `by_program(85)` ✓.
+
+**Lead 7 (fifths) added** (2026-12-12): GM86, Synth-family parallel-fifth lead
+(instrument.md + lead_7_fifths.py), verified zero-drift ✓ → MIDI (101 B) →
+WAV (804 KB) ✓, peak −7.9 dBFS; stem `trackXX_Lead_7_fifths.wav` (no quirk).
+Polysynth recommended (osc2 +700 cents = the parallel fifth). Range 36–96,
+sweet spot 55–79. `by_name('lead_7_fifths')` ✓ / `by_program(86)` ✓.
+
+**Lead 8 (bass + lead) added** (2026-12-12): GM87, Synth-family layered
+bass+lead (instrument.md + lead_8_bass_lead.py), verified zero-drift ✓ → MIDI
+(101 B) → WAV (758 KB) ✓, peak −6.4 dBFS. Stem-label QUIRK: `+` survives
+sanitization → `trackXX_Lead_8_bass_+_lead.wav`. Polysynth recommended (osc2
+−1200 cents sub bass). Range 24–96 (C1–C7), sweet spot 48–72. `by_name`/`by_program(87)` ✓.
+
+**Synth Drum added** (2026-12-12): GM118, Percussion-family pitched synthetic
+drum (instrument.md + synth_drum.py), verified zero-drift ✓ → MIDI (101 B) →
+WAV (811 KB) ✓, peak −6.7 dBFS; stem `trackXX_Synth_Drum.wav` (no quirk).
+DrumSynth606 recommended. Melodic channel with program 118 (ch9 = drum-kit map).
+Range 36–72 (C2–C5), sweet spot 40–60. `by_name('synth_drum')` / `by_program(118)` ✓.
+
+**Reverse Cymbal added** (2026-12-12): GM119, Percussion-family reverse-cymbal
+swell riser (instrument.md + reverse_cymbal.py), verified zero-drift ✓ → MIDI
+(101 B) → WAV (788 KB) ✓, peak −19.9 dBFS (reverse ramp = quietest before the
+climax); stem `trackXX_Reverse_Cymbal.wav` (no quirk). ModalSynth recommended
+(MODAL_PRESET bell). Melodic channel with program 119. Range 36–84, sweet spot
+55–72. `by_name('reverse_cymbal')` / `by_program(119)` ✓.
+
+The five remaining *musical* GM programs (85/86/87/118/119) are now registered
+— 112 GM programs covered. Remaining GM slots are the FX block (96–103) and
+the non-pitched SFX block (120–127), which are effects/one-shots, not pitched
+composition voices.
