@@ -531,13 +531,15 @@ SECTION_METHODS = {
 
 
 def _fill_method_cell(composer, vname, sname, ctx, role, method_id,
-                      voice_idx, instrument_name):
+                      voice_idx, instrument_name, variation=None, section_idx=0):
     """Fill one (voice, section) cell from a method, realized through the spine.
 
     Builds a method CellContext with a role-appropriate register, runs the
     method's ``generate``, and realizes raw notes via ``realize_spine.realize``
-    (snap -> harmonize -> grid-lock -> zero-drift landmark). 16th-note grid
-    lock so 8th/16th method onsets all land on-grid.
+    (snap -> harmonize -> grid-lock -> vary -> zero-drift landmark). 16th-note
+    grid lock so 8th/16th method onsets all land on-grid. ``variation`` (a
+    string or spec list) enables method/style-dependent variation; the seed is
+    section-offset so each section varies differently.
     """
     from workflows.cell_engine import CellContext
     from workflows.method_adapters import ROLE_REGISTER
@@ -556,11 +558,14 @@ def _fill_method_cell(composer, vname, sname, ctx, role, method_id,
     method = registry_method(method_id)
     resolved = method.resolve_role(mctx)
     raw = method.generate(mctx, resolved)
-    unit = realize(raw, mctx, resolved, grid=120)
+    vseed = ((ctx.seed or 0) * 1009 + section_idx) if variation else None
+    unit = realize(raw, mctx, resolved, grid=120, variation=variation,
+                   method_id=method_id, variation_seed=vseed)
     composer.fill_voice_section(vname, sname, unit)
 
 
-def _role_events(ctx, role, method_id, voice_idx, instrument_name):
+def _role_events(ctx, role, method_id, voice_idx, instrument_name,
+                 variation=None, section_idx=0):
     """Generate (not fill) the concrete events for one role in a section.
 
     Mirrors the fill path exactly — ``_fill_method_cell`` for method-driven
@@ -586,7 +591,9 @@ def _role_events(ctx, role, method_id, voice_idx, instrument_name):
         method = registry_method(method_id)
         resolved = method.resolve_role(mctx)
         raw = method.generate(mctx, resolved)
-        unit = realize(raw, mctx, resolved, grid=120)
+        vseed = ((ctx.seed or 0) * 1009 + section_idx) if variation else None
+        unit = realize(raw, mctx, resolved, grid=120, variation=variation,
+                       method_id=method_id, variation_seed=vseed)
         return [e for e in unit.events if e.pitch > 0]
     from workflows.style_rhythm import style_fillers
     return style_fillers(getattr(ctx, "style", "") or "")[role](ctx)
@@ -595,7 +602,7 @@ def _role_events(ctx, role, method_id, voice_idx, instrument_name):
 def compose(style="pop", method=None, form=None, key="C", bpm=None,
             voices=None, num_bars=32, seed=None, out_dir=None,
             sections=None, loop=False, humanize=True, section_methods=None,
-            harmonizer=None):
+            harmonizer=None, variation=None):
     """Compose a piece through the musicom engine (zero-drift guaranteed).
 
     Uses the UnitMatrixComposer with the requested voices. If `method` is
@@ -782,7 +789,8 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
         def fill_one(vname, role, vi, inst_name):
             if method_id is not None and role != "rhythm":
                 _fill_method_cell(composer, vname, sname, ctx, role, method_id,
-                                  vi, inst_name)
+                                  vi, inst_name, variation=variation,
+                                  section_idx=s)
             else:
                 cell.fill_cell(vname, sname, ctx, role)
 
@@ -799,7 +807,8 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             lead_dicts = None
             if harm_order == "lead-first" and "lead" in role_voice:
                 vi, vname, inst_name = role_voice["lead"]
-                lead_events = _role_events(ctx, "lead", method_id, vi, inst_name)
+                lead_events = _role_events(ctx, "lead", method_id, vi, inst_name,
+                                           variation=variation, section_idx=s)
                 composer.fill_voice_section(
                     vname, sname, _unit_from_events(lead_events, section_len))
                 filled.add("lead")

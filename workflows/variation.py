@@ -21,7 +21,9 @@ from structures import MusicEvent
 
 __all__ = [
     "invert", "retrograde", "transpose", "density_scale", "displace",
-    "audible", "landmarks",
+    "diatonic_invert", "augment", "diminish", "rotate", "permute",
+    "octave_displace",
+    "audible", "landmarks", "invert_snap",
 ]
 
 
@@ -103,6 +105,8 @@ def density_scale(events: Sequence[MusicEvent], factor: float) -> List[MusicEven
     keep = max(1, int(round(n * factor)))
     if keep >= n:
         return list(events)
+    if keep == 1:
+        return [aud[0]] + lms
     # evenly-spaced indices over [0, n-1], endpoints included
     idx = {int(round(i * (n - 1) / (keep - 1))) for i in range(keep)}
     out = [aud[i] for i in sorted(idx)]
@@ -130,6 +134,165 @@ def displace(events: Sequence[MusicEvent], offset_ticks: int) -> List[MusicEvent
         if e_ <= s:
             e_ = min(L, s + 1)
         out.append(MusicEvent(e.pitch, e.volume, s, e_))
+    return out
+
+
+def invert_snap(pitch: int, axis: int, scale_pcs: Sequence[int],
+                lo: int | None = None, hi: int | None = None) -> int:
+    """Invert ``pitch`` around ``axis`` and snap to the nearest in-scale pitch.
+
+    The single source of truth for diatonic (key-aware) inversion — used by
+    ``diatonic_invert`` and by ``HarmonyWriter._counter_transform``. When
+    ``lo``/``hi`` are given, the snap is constrained to that register window
+    (the counter role's idiom); otherwise it snaps within ±6 semitones of the
+    inverted pitch. Deterministic.
+    """
+    pcs = set(p % 12 for p in scale_pcs)
+    inv = 2 * axis - pitch
+    if lo is not None and hi is not None:
+        cands = [p for p in range(lo, hi + 1) if (p % 12) in pcs]
+        if cands:
+            return min(cands, key=lambda p: abs(p - inv))
+        return pitch
+    return min((p for p in range(inv - 6, inv + 7) if (p % 12) in pcs),
+               key=lambda p: abs(p - inv))
+
+
+def diatonic_invert(events: Sequence[MusicEvent], scale_pcs: Sequence[int],
+                    axis: int) -> List[MusicEvent]:
+    """Chromatic inversion around ``axis``, then snap to the nearest in-scale
+    pitch. Unlike ``invert`` (raw chromatic mirror, which CAN leave the key),
+    this guarantees every resulting pitch is a key tone — so the result stays
+    zero-un-tagged under ``pitch_audit.audit_voice``. Landmarks preserved.
+
+    E.g. C-major C-E-G (60,64,67) around 60 -> 60,55,53 (all in key). Deterministic.
+    """
+    out: List[MusicEvent] = []
+    for e in events:
+        if e.pitch == 0:
+            out.append(e)
+            continue
+        out.append(MusicEvent(invert_snap(e.pitch, axis, scale_pcs),
+                              e.volume, e.start_tick, e.end_tick))
+    return out
+
+
+def augment(events: Sequence[MusicEvent], factor: float,
+            section_len: int | None = None) -> List[MusicEvent]:
+    """Rhythmic augmentation: scale every onset + duration by ``factor`` (>1
+    stretches). Note onsets and tails are clamped to ``section_len``; the
+    terminal landmark stays at the cell boundary. factor < 1 = diminution
+    (same function — see ``diminish``). Landmarks preserved.
+    """
+    if factor <= 0:
+        raise ValueError(f"augment factor must be > 0, got {factor}")
+    L = section_len if section_len is not None else max(
+        (e.end_tick for e in events), default=0)
+    out: List[MusicEvent] = []
+    for e in events:
+        if e.pitch == 0:
+            continue
+        s = int(e.start_tick * factor)
+        e_ = int(e.end_tick * factor)
+        if s >= L:
+            continue
+        e_ = min(e_, L)
+        if e_ <= s:
+            e_ = min(L, s + 1)
+        out.append(MusicEvent(e.pitch, e.volume, s, e_))
+    out.sort(key=lambda e: e.start_tick)
+    out.append(MusicEvent(0, 0, L, L))
+    return out
+
+
+def diminish(events: Sequence[MusicEvent], factor: float = 0.5,
+             section_len: int | None = None) -> List[MusicEvent]:
+    """Rhythmic diminution — ``augment`` with ``factor`` in (0,1)."""
+    if not (0 < factor < 1):
+        raise ValueError(f"diminish factor must be in (0,1), got {factor}")
+    return augment(events, factor, section_len)
+
+
+def rotate(events: Sequence[MusicEvent], shift_ticks: int,
+           section_len: int | None = None) -> List[MusicEvent]:
+    """Rotate every audible onset forward by ``shift_ticks`` (modulo the cell
+    length). Durations preserved, tails clamped to the boundary. This is the
+    process-minimalism \"phase shift\" primitive — rotate a pattern one grid slot
+    per section to build a Reich-style phasing texture. Landmarks preserved.
+    """
+    L = section_len if section_len is not None else max(
+        (e.end_tick for e in events), default=0)
+    if L <= 0:
+        return list(events)
+    out: List[MusicEvent] = []
+    for e in events:
+        if e.pitch == 0:
+            continue
+        dur = e.end_tick - e.start_tick
+        s = (e.start_tick + shift_ticks) % L
+        e_ = min(s + dur, L)
+        if e_ <= s:
+            e_ = min(L, s + 1)
+        out.append(MusicEvent(e.pitch, e.volume, s, e_))
+    out.sort(key=lambda e: e.start_tick)
+    out.append(MusicEvent(0, 0, L, L))
+    return out
+
+
+def permute(events: Sequence[MusicEvent], k: int, seed: int = 0,
+            section_len: int | None = None) -> List[MusicEvent]:
+    """Split the audible events into ``k`` contiguous groups (by onset) and
+    reorder the groups with a seeded shuffle — sub-phrase permutation
+    (A B C D -> B D A C). Each group is placed at the destination window's
+    ORIGINAL start tick, so onsets stay grid-aligned and non-colliding; the
+    terminal landmark is preserved. Deterministic per (k, seed).
+    """
+    import random
+    aud = sorted(audible(events), key=lambda e: e.start_tick)
+    lms = landmarks(events)
+    n = len(aud)
+    if n == 0 or k <= 1 or k > n:
+        return list(events)
+    size = (n + k - 1) // k
+    groups = [aud[i:i + size] for i in range(0, n, size)]
+    rng = random.Random(seed)
+    order = list(range(len(groups)))
+    rng.shuffle(order)
+    starts = [g[0].start_tick for g in groups]  # one window per group
+    out: List[MusicEvent] = []
+    for dst, src_idx in enumerate(order):
+        src = groups[src_idx]
+        base = starts[dst]
+        s0 = src[0].start_tick
+        for e in src:
+            delta = e.start_tick - s0
+            dur = e.end_tick - e.start_tick
+            out.append(MusicEvent(e.pitch, e.volume,
+                                  base + delta, base + delta + dur))
+    out.sort(key=lambda e: e.start_tick)
+    return out + lms
+
+
+def octave_displace(events: Sequence[MusicEvent], octaves: int = 1,
+                    seed: int = 0) -> List[MusicEvent]:
+    """Register warp: move a seeded ~half of the audible notes up/down
+    ``octaves`` octaves. Pitch class is unchanged (octave shift), so the result
+    stays in-key AND in-chord — safe under the pitch audit. Notes are clamped
+    to the MIDI range [0,127]. Deterministic per seed. Landmarks preserved.
+    """
+    import random
+    rng = random.Random(seed)
+    out: List[MusicEvent] = []
+    for e in events:
+        if e.pitch == 0:
+            out.append(e)
+            continue
+        if rng.random() < 0.5:
+            shift = octaves * 12 * rng.choice([-1, 1])
+            p = max(0, min(127, e.pitch + shift))
+        else:
+            p = e.pitch
+        out.append(MusicEvent(p, e.volume, e.start_tick, e.end_tick))
     return out
 
 

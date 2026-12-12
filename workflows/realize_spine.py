@@ -54,7 +54,9 @@ def _snap(raw_pitch: float, weight: str, scale_pcs: set,
 
 def realize(method_output: Sequence[MethodOutput], ctx: CellContext,
             role: str = "lead", grid: int = 240,
-            scale_pcs: Optional[Sequence[int]] = None) -> MusicUnit:
+            scale_pcs: Optional[Sequence[int]] = None,
+            variation=None, method_id: Optional[str] = None,
+            variation_seed: Optional[int] = None) -> MusicUnit:
     """Realize raw (or pre-realized) method output into a zero-drift MusicUnit.
 
     Raw ``RawNote`` -> mapped into ``ctx.register``, weight-classified from the
@@ -62,6 +64,14 @@ def realize(method_output: Sequence[MethodOutput], ctx: CellContext,
     ``grid`` ticks, deduped by (start, pitch). ``MusicEvent`` -> passed through
     unchanged (already realized). A terminal silent landmark guarantees the
     unit ends exactly at ``ctx.section_len``.
+
+    ``variation`` (Phase 3 P2 — METHOD/STYLE-DEPENDENT, opt-in): after
+    snap/harmonize/grid-lock, apply structural/micro variation transforms.
+    ``None`` = off (byte-neutral default — the golden-hash path). A string
+    ``"style"``/``"method"``/``"both"`` resolves weighted (op, params) specs
+    from ``workflows.style_variation`` given ``ctx.style`` + ``method_id``; a
+    list of ``(op, params)`` tuples is applied verbatim. Every op is
+    landmark-preserving and the in-key ops keep ``pitch_audit`` at 0.
 
     ``role`` is threaded through for the P2 vary/embellish stages; it does not
     change the P0 snap/harmonize behaviour.
@@ -111,6 +121,24 @@ def realize(method_output: Sequence[MethodOutput], ctx: CellContext,
             continue
         seen[key] = 1
         events.append(MusicEvent(pitch, note.velocity, onset, end))
+
+    if variation:
+        from workflows.style_variation import apply_variation, resolve_variation
+        vseed = variation_seed if variation_seed is not None \
+            else (getattr(ctx, "seed", 0) or 0)
+        if isinstance(variation, str):
+            specs = resolve_variation(
+                style=getattr(ctx, "style", ""), method_id=method_id,
+                seed=vseed, n=1)
+        else:
+            specs = list(variation)
+        for spec in specs:
+            events = apply_variation(
+                events, spec, section_len=section_len, scale_pcs=list(pcs),
+                key=getattr(ctx, "key", "C"), register_lo=lo, seed=vseed)
+        # variation ops may re-add a terminal landmark; strip all pitch-0 so
+        # _unit() below emits exactly ONE landmark (zero-drift invariant).
+        events = [e for e in events if e.pitch > 0]
 
     return _unit(events, section_len)
 

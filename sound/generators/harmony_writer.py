@@ -312,24 +312,21 @@ class HarmonyWriter:
                            scale_pcs: set, lo: int, hi: int, grid: int,
                            seed: int) -> List[dict]:
         """Counter via inversion of the lead's contour, then re-snap to key."""
+        from workflows.variation import invert_snap
         # tonic = the key's tonic pitch class in a stable octave
         tonic = NOTE_NAMES.index(self.key if len(self.key) == 1
                                  else self.key[0].upper() + self.key[1:])
         # invert around the tonic (six octaves up from C0) so the contour
         # mirrors; then snap each to the nearest scale tone in the register
         axis = tonic + 12 * 6  # a stable high tonic reference
+        scale_tup = tuple(sorted(scale_pcs))
         out: List[dict] = []
         # place one counter note per lead note, on the following free grid slot
         slot = 0
         span = max(e["end_tick"] for e in melody)
         lead = sorted(melody, key=lambda e: e["start_tick"])
         for e in lead:
-            inv = 2 * axis - e["pitch"]
-            # snap to nearest scale tone in register
-            best = min((p for p in range(lo, hi + 1) if (p % 12) in scale_pcs),
-                       key=lambda p: abs(p - inv), default=None)
-            if best is None:
-                continue
+            best = invert_snap(e["pitch"], axis, scale_tup, lo=lo, hi=hi)
             # find a free slot at or after the lead's onset
             while slot in lead_onsets or slot < e["start_tick"]:
                 slot += grid
