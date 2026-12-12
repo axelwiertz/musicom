@@ -1,0 +1,74 @@
+{
+  "phase1": {
+    "tpb": 480,
+    "tracks": 2,
+    "measurable_track_lens": 61440,
+    "distinct_lens": 1,
+    "zero_drift": true,
+    "n_pitched_onsets": 256,
+    "per_track": {
+      "track1": {
+        "n": 256,
+        "drum": false
+      }
+    },
+    "off_16th": 249,
+    "off_8th": 249
+  },
+  "perfect": {
+    "tpb": 480,
+    "tracks": 6,
+    "measurable_track_lens": 61440,
+    "distinct_lens": 1,
+    "zero_drift": true,
+    "n_pitched_onsets": 352,
+    "per_track": {
+      "track1": {
+        "n": 84,
+        "drum": false
+      },
+      "track2": {
+        "n": 96,
+        "drum": false
+      },
+      "track3": {
+        "n": 44,
+        "drum": false
+      },
+      "track4": {
+        "n": 128,
+        "drum": false
+      }
+    },
+    "off_16th": 0,
+    "off_8th": 0
+  },
+  "humanized": {
+    "tpb": 480,
+    "tracks": 6,
+    "measurable_track_lens": 61440,
+    "distinct_lens": 1,
+    "zero_drift": true,
+    "n_pitched_onsets": 352,
+    "per_track": {
+      "track1": {
+        "n": 84,
+        "drum": false
+      },
+      "track2": {
+        "n": 96,
+        "drum": false
+      },
+      "track3": {
+        "n": 44,
+        "drum": false
+      },
+      "track4": {
+        "n": 128,
+        "drum": false
+      }
+    },
+    "off_16th": 340,
+    "off_8th": 340
+  }
+}

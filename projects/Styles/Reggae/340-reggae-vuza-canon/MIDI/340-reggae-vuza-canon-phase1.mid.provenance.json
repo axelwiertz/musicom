@@ -1,0 +1,47 @@
+{
+  "artifact": "340-reggae-vuza-canon-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 340 (phase=1 raw, method 111 Vuza Tiling Canon)",
+  "sources": [],
+  "parameters": {
+    "bpm": 120,
+    "bars": 32,
+    "seed": 2026121223,
+    "phase": 1,
+    "quantized": false,
+    "key": "Bb natural minor (aeolian)",
+    "form": "strophic",
+    "style": "reggae",
+    "method": "111 Vuza Tiling Canon (VTCC)",
+    "canon": {
+      "n": 72,
+      "A": [
+        0,
+        1,
+        5,
+        6,
+        12,
+        25,
+        29,
+        36,
+        42,
+        48,
+        49,
+        53
+      ],
+      "B": [
+        0,
+        8,
+        18,
+        26,
+        40,
+        58
+      ]
+    }
+  },
+  "notes": "Raw composite hocket (one onset per 8th slot) as a single trumpet line \u2014 chromatic pitch + off-grid jitter, no scale/chord snap (the honest pre-rules Vuza signature).",
+  "sha256": "9df71e555a56cdba73ccdeacd9d0413fadcfe208bcabba8508158c5122492c67",
+  "bytes": 2190,
+  "created_utc": "2026-12-12T23:09:17.407732+00:00",
+  "provenance_version": "1.0"
+}

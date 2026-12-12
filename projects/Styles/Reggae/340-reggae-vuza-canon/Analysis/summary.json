@@ -1,0 +1,173 @@
+{
+  "method": "111 Vuza Tiling Canon Composition (VTCC)",
+  "method_layer": "concrete",
+  "phase1_events": 256,
+  "canon": {
+    "n": 72,
+    "A": [
+      0,
+      1,
+      5,
+      6,
+      12,
+      25,
+      29,
+      36,
+      42,
+      48,
+      49,
+      53
+    ],
+    "B": [
+      0,
+      8,
+      18,
+      26,
+      40,
+      58
+    ],
+    "aperiodic": true
+  },
+  "off_8th_perfect": 0,
+  "off_16th_perfect": 0,
+  "tiered_audit": {
+    "Lead": {
+      "audible": 84,
+      "strong_ok": 21,
+      "weak_in_scale": 63,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Harmony": {
+      "audible": 96,
+      "strong_ok": 96,
+      "weak_in_scale": 0,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bass": {
+      "audible": 44,
+      "strong_ok": 15,
+      "weak_in_scale": 29,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Skank": {
+      "audible": 128,
+      "strong_ok": 28,
+      "weak_in_scale": 100,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    }
+  },
+  "chords": [
+    "Chord(root_midi=58, quality='min', degree='i', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='maj', degree='VI', tension=0.0, tones=())",
+    "Chord(root_midi=65, quality='min', degree='v', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='maj', degree='VI', tension=0.0, tones=())",
+    "Chord(root_midi=63, quality='min', degree='iv', tension=0.0, tones=())",
+    "Chord(root_midi=65, quality='min', degree='v', tension=0.0, tones=())",
+    "Chord(root_midi=61, quality='maj', degree='III', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='maj', degree='VI', tension=0.0, tones=())",
+    "Chord(root_midi=65, quality='min', degree='v', tension=0.0, tones=())",
+    "Chord(root_midi=61, quality='maj', degree='III', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='maj', degree='VI', tension=0.0, tones=())",
+    "Chord(root_midi=65, quality='min', degree='v', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='maj', degree='VI', tension=0.0, tones=())",
+    "Chord(root_midi=65, quality='min', degree='v', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='maj', degree='VI', tension=0.0, tones=())",
+    "Chord(root_midi=63, quality='min', degree='iv', tension=0.0, tones=())",
+    "Chord(root_midi=65, quality='min', degree='v', tension=0.0, tones=())",
+    "Chord(root_midi=58, quality='min', degree='i', tension=0.0, tones=())",
+    "Chord(root_midi=65, quality='min', degree='v', tension=0.0, tones=())",
+    "Chord(root_midi=58, quality='min', degree='i', tension=0.0, tones=())",
+    "Chord(root_midi=66, quality='maj', degree='VI', tension=0.0, tones=())",
+    "Chord(root_midi=63, quality='min', degree='iv', tension=0.0, tones=())",
+    "Chord(root_midi=58, quality='min', degree='i', tension=0.0, tones=())",
+    "Chord(root_midi=61, quality='maj', degree='III', tension=0.0, tones=())",
+    "Chord(root_midi=63, quality='min', degree='iv', tension=0.0, tones=())",
+    "Chord(root_midi=65, quality='min', degree='v', tension=0.0, tones=())",
+    "Chord(root_midi=61, quality='maj', degree='III', tension=0.0, tones=())",
+    "Chord(root_midi=63, quality='min', degree='iv', tension=0.0, tones=())",
+    "Chord(root_midi=58, quality='min', degree='i', tension=0.0, tones=())",
+    "Chord(root_midi=63, quality='min', degree='iv', tension=0.0, tones=())",
+    "Chord(root_midi=63, quality='min', degree='iv', tension=0.0, tones=())",
+    "Chord(root_midi=58, quality='min', degree='i', tension=0.0, tones=())"
+  ],
+  "form": "strophic",
+  "sections": [
+    [
+      "Verse",
+      8
+    ],
+    [
+      "Verse",
+      8
+    ],
+    [
+      "Verse",
+      8
+    ],
+    [
+      "Verse",
+      8
+    ]
+  ],
+  "harmoniser": "functional",
+  "compose_order": "harmony-first",
+  "variation": "style",
+  "key": "Bbm",
+  "humanize": {
+    "seed": 29743,
+    "stats": {
+      "Lead": {
+        "seed": 3004043,
+        "n_notes": 84,
+        "mean_abs_shift_ticks": 6.072,
+        "max_abs_shift_ticks": 20,
+        "mean_abs_vel_delta": 5.548,
+        "timing_sigma_ticks": 7.68
+      },
+      "Harmony": {
+        "seed": 3004044,
+        "n_notes": 96,
+        "mean_abs_shift_ticks": 6.792,
+        "max_abs_shift_ticks": 20,
+        "mean_abs_vel_delta": 3.865,
+        "timing_sigma_ticks": 7.68
+      },
+      "Bass": {
+        "seed": 3004045,
+        "n_notes": 44,
+        "mean_abs_shift_ticks": 7.523,
+        "max_abs_shift_ticks": 17,
+        "mean_abs_vel_delta": 3.477,
+        "timing_sigma_ticks": 4.8
+      },
+      "Skank": {
+        "seed": 3004046,
+        "n_notes": 128,
+        "mean_abs_shift_ticks": 6.211,
+        "max_abs_shift_ticks": 19,
+        "mean_abs_vel_delta": 5.062,
+        "timing_sigma_ticks": 7.68
+      },
+      "Drums": {
+        "seed": 3004047,
+        "n_notes": 321,
+        "mean_abs_shift_ticks": 1.29,
+        "max_abs_shift_ticks": 7,
+        "mean_abs_vel_delta": 3.352,
+        "timing_sigma_ticks": 1.92
+      }
+    }
+  }
+}

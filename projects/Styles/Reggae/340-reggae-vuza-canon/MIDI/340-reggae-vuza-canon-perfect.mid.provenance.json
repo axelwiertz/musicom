@@ -1,0 +1,26 @@
+{
+  "artifact": "340-reggae-vuza-canon-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 340 (phase=2 rules, perfect layer, method 111 VTCC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 120,
+    "bars": 32,
+    "seed": 2026121223,
+    "phase": 2,
+    "humanize": false,
+    "humanize_seed": 29743,
+    "key": "Bb natural minor (aeolian)",
+    "form": "strophic",
+    "style": "reggae",
+    "harmoniser": "functional",
+    "compose_order": "harmony-first",
+    "method": "111 VTCC",
+    "variation": "style (reggae family)"
+  },
+  "notes": "Phase-2 via realize_spine (tiered snap + 16th grid-lock + style variation); harmony = FunctionalHarmonizer.voice(); drums = reggae one-drop.",
+  "sha256": "f05186afbb52c44493c3f79980afed5d67981af73d619779093c0ecb41ad7b90",
+  "bytes": 5428,
+  "created_utc": "2026-12-12T23:09:17.493715+00:00",
+  "provenance_version": "1.0"
+}

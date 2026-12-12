@@ -1,0 +1,26 @@
+{
+  "artifact": "340-reggae-vuza-canon-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 340 (phase=2 rules, humanized layer, method 111 VTCC)",
+  "sources": [],
+  "parameters": {
+    "bpm": 120,
+    "bars": 32,
+    "seed": 2026121223,
+    "phase": 2,
+    "humanize": true,
+    "humanize_seed": 29743,
+    "key": "Bb natural minor (aeolian)",
+    "form": "strophic",
+    "style": "reggae",
+    "harmoniser": "functional",
+    "compose_order": "harmony-first",
+    "method": "111 VTCC",
+    "variation": "style (reggae family)"
+  },
+  "notes": "Phase-2 via realize_spine (tiered snap + 16th grid-lock + style variation); harmony = FunctionalHarmonizer.voice(); drums = reggae one-drop.",
+  "sha256": "56254459982ec943a12a6a2796c13aff8b85b6ccf424ae4fa41a7b87cc07bff6",
+  "bytes": 5445,
+  "created_utc": "2026-12-12T23:09:17.493942+00:00",
+  "provenance_version": "1.0"
+}
