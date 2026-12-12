@@ -1,0 +1,22 @@
+{
+  "artifact": "338-hybrid-cml-lattice-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 338 (phase=1 raw content, method 070 CML-C)",
+  "sources": [],
+  "parameters": {
+    "bpm": 92,
+    "bars": 28,
+    "seed": 2026121123,
+    "phase": 1,
+    "quantized": false,
+    "key": "F major (ionian)",
+    "form": "intro-verse-chorus-bridge-outro",
+    "style": "hybrid",
+    "method": "070 Coupled Map Lattice Composition (CML-C)"
+  },
+  "notes": "Raw CML-C argmax contour -> single flute lead, chromatic detune + off-grid jittered onsets (spatiotemporal chaos of an L=8 diffusively-coupled logistic-map ring).",
+  "sha256": "e0686a866582d29476fd762371fda3a34d0346722a8f7b4ca48c571e6c7c99bc",
+  "bytes": 1948,
+  "created_utc": "2026-12-11T23:04:51.433778+00:00",
+  "provenance_version": "1.0"
+}

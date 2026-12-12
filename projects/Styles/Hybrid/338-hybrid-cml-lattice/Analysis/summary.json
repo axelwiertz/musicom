@@ -1,0 +1,142 @@
+{
+  "method": "070 Coupled Map Lattice Composition (CML-C)",
+  "phase1_events": 224,
+  "cml": {
+    "L": 8,
+    "r": 3.8,
+    "eps": 0.3,
+    "steps": 224
+  },
+  "off_8th_perfect": 0,
+  "off_16th_perfect": 0,
+  "tiered_audit": {
+    "Lead": {
+      "audible": 224,
+      "strong_ok": 56,
+      "weak_in_scale": 168,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Harmony": {
+      "audible": 440,
+      "strong_ok": 111,
+      "weak_in_scale": 329,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Bass": {
+      "audible": 56,
+      "strong_ok": 56,
+      "weak_in_scale": 0,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    },
+    "Texture": {
+      "audible": 90,
+      "strong_ok": 23,
+      "weak_in_scale": 67,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0,
+      "passes": true
+    }
+  },
+  "chords": [
+    "Chord(root_midi=53, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=60, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=53, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=62, quality='min', degree='vi', tension=0.0, tones=())",
+    "Chord(root_midi=58, quality='maj', degree='IV', tension=0.0, tones=())",
+    "Chord(root_midi=60, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=53, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=58, quality='maj', degree='IV', tension=0.0, tones=())",
+    "Chord(root_midi=55, quality='min', degree='ii', tension=0.0, tones=())",
+    "Chord(root_midi=53, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=62, quality='min', degree='vi', tension=0.0, tones=())",
+    "Chord(root_midi=60, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=62, quality='min', degree='vi', tension=0.0, tones=())",
+    "Chord(root_midi=60, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=57, quality='min', degree='iii', tension=0.0, tones=())",
+    "Chord(root_midi=58, quality='maj', degree='IV', tension=0.0, tones=())",
+    "Chord(root_midi=55, quality='min', degree='ii', tension=0.0, tones=())",
+    "Chord(root_midi=58, quality='maj', degree='IV', tension=0.0, tones=())",
+    "Chord(root_midi=55, quality='min', degree='ii', tension=0.0, tones=())",
+    "Chord(root_midi=60, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=53, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=55, quality='min', degree='ii', tension=0.0, tones=())",
+    "Chord(root_midi=60, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=53, quality='maj', degree='I', tension=0.0, tones=())",
+    "Chord(root_midi=58, quality='maj', degree='IV', tension=0.0, tones=())",
+    "Chord(root_midi=55, quality='min', degree='ii', tension=0.0, tones=())",
+    "Chord(root_midi=60, quality='maj', degree='V', tension=0.0, tones=())",
+    "Chord(root_midi=53, quality='maj', degree='I', tension=0.0, tones=())"
+  ],
+  "form": "intro-verse-chorus-bridge-outro",
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Verse",
+      8
+    ],
+    [
+      "Chorus",
+      8
+    ],
+    [
+      "Bridge",
+      4
+    ],
+    [
+      "Outro",
+      4
+    ]
+  ],
+  "harmoniser": "satb",
+  "compose_order": "lead-first",
+  "humanize": {
+    "seed": 88851,
+    "stats": {
+      "Lead": {
+        "seed": 8973951,
+        "n_notes": 224,
+        "mean_abs_shift_ticks": 3.205,
+        "max_abs_shift_ticks": 10,
+        "mean_abs_vel_delta": 5.786,
+        "timing_sigma_ticks": 5.152
+      },
+      "Harmony": {
+        "seed": 8973952,
+        "n_notes": 440,
+        "mean_abs_shift_ticks": 3.827,
+        "max_abs_shift_ticks": 12,
+        "mean_abs_vel_delta": 4.659,
+        "timing_sigma_ticks": 5.152
+      },
+      "Bass": {
+        "seed": 8973953,
+        "n_notes": 56,
+        "mean_abs_shift_ticks": 7.554,
+        "max_abs_shift_ticks": 19,
+        "mean_abs_vel_delta": 5.679,
+        "timing_sigma_ticks": 7.36
+      },
+      "Texture": {
+        "seed": 8973954,
+        "n_notes": 90,
+        "mean_abs_shift_ticks": 3.411,
+        "max_abs_shift_ticks": 11,
+        "mean_abs_vel_delta": 4.722,
+        "timing_sigma_ticks": 5.152
+      }
+    }
+  }
+}

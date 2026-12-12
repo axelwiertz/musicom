@@ -170,6 +170,7 @@ Classification of active Musicom composition methods categorized by their primar
 ||| **160** | concrete | Self-Avoiding Walk Composition (SAWC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Lattice-boundary-guided: HOME = endpoint-anchored termination/absorption; LIFT = new lattice topology or step-set expansion; TENSE = dead-end approach/trapped subwalk/entropic bottleneck; TURN = return to origin or boundary reflection) | Grid-Locked / Continuous (lattice sites quantize to tick grid; step timing = inter-onset intervals; walk is intrinsically discrete but gap between sites can be continuous) | Local / Walk Length (full-history non-repeating: each step depends on set of all previously visited sites; walk has NO Markov property — self-avoidance couples every step to entire past) | $\mathcal{O}(N \cdot D)$ generation ($D$ = max degree of lattice site; $D=4$ square, $D=6$ triangular, $D=3$ hexagonal); pivot algorithm $\mathcal{O}(N)$ amortized per accepted move; enumeration $\mathcal{O}(\mu^N)$ | Generates pitch sequences and rhythmic patterns from self-avoiding walks on a 2D lattice (pitch x time). Each step visits a distinct lattice site, guaranteeing no repeated pitch-time coordinates. Walk's connective constant $\mu\approx2.638$ bounds branching ratio; Flory exponent $\nu=3/4$ controls end-to-end span vs length. Multiple walks = voices, independent or mutually avoiding. Lattice topology (square/hexagonal/triangular) and boundary conditions (absorbing/reflecting/periodic) define macro-form. Feeds `generators/self_avoiding_walk.py`. |
 | **161** | concrete | Cox Process Composition (CPC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Intensity-guided: HOME = median log-intensity / LGCP baseline / shot-noise quiescence; LIFT = rising intensity / secondary triggering; TENSE = intensity overshoot / clustered overdispersion; TURN = intensity decay to baseline) | Continuous / Fluid (event times sampled in continuous time from Poisson(Cox); marks optionally quantized to tick grid) | Meso / Stochastic Intensity Horizon (intensity path correlation lengthscale ℓ sets phrase/arc length; events are conditionally independent given the path) | $\mathcal{O}(G + N \log N)$ thinning ($G$ = GP grid resolution; $N$ = candidate events); LGCP $\mathcal{O}(G^3)$ GP + $\mathcal{O}(G + N \log N)$ thinning; MMCP $\mathcal{O}(S^2 + N \log N)$ | Generates event sequences from a Cox (doubly stochastic Poisson) process: the intensity $\Lambda(t)$ is itself a stochastic process, creating textural arcs and density climaxes before individual events are sampled. Log-Gaussian CP: $\log\Lambda(t)\sim\mathcal{GP}(m(t),k(t,t'))$ yields organic density swells. Shot-Noise CP: $\Lambda(t)=\mu+\sum h(t-t_i)\Gamma_i$ generates clustered aftershocks. Markov-Modulated CP: $\Lambda(t)=\lambda_{S(t)}$ switches among density regimes per section. Continuous-time rhythmic density control distinct from 045 HPSEC (self-exciting, deterministic-given-history) and 053 LFC (step-length distribution). Feeds generators/cox_process.py. |
 || **162** | concrete | Mittag-Leffler Fractional Renewal Composition (MLFRC) | **Stochastic** | Pitch, Rhythm | Moderate ($\alpha$-clustering-guided: HOME = $\alpha{\to}1$ Poisson steady, LIFT = $\alpha{\downarrow}$ burst buildup, TENSE = $\alpha{\to}0$ extreme cluster, TURN = $\alpha$ reset to steady) | Continuous / Fluid (ML waiting times in continuous time; quantized to tick grid) | None / Infinite (Power-law $t^{-\alpha}$ correlation tail, no Markov order) | $\mathcal{O}(N \cdot K)$ series ($K \approx 50$), $\mathcal{O}(N)$ subordination | Generates event timings from a fractional renewal process with Mittag-Leffler survival $P(W{>}t)=E_\alpha(-\lambda t^\alpha)$. Order $\alpha{\in}(0,1]$ interpolates Poisson steady ($\alpha=1$) and extreme burst clusters ($\alpha{\to}0$), matching the $1/f^\alpha$ rhythm spectra of real music (Levitin 2012). Per-section $(\alpha_s, \lambda_s)$ schedule = macro-form. Multi-voice coupling via shared $\alpha$-stable subordinator. Feeds generators/fractional_renewal.py. |
+|| **163** | concrete | Dynamic Mode Decomposition Composition (DMDC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (Data-learned, Mode-guided) | Grid-Locked / Continuous (snapshot discretization) | Macro / Snapshot Horizon (Koopman operator spectrum) | $\mathcal{O}(M N^2 + r^3)$ (SVD + eigendecomposition) | Decomposes snapshot sequences into coherent spatiotemporal DMD modes with fixed oscillation frequencies and growth/decay rates via Koopman operator approximation. Generates new music by evolving the learned linear model forward, editing the eigenvalue spectrum, or mixing modes from multiple sources. Feeds `generators/dynamic_mode_decomposition.py`. |
 ||
 ### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
@@ -390,8 +391,8 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 | **SP-158** | Multiband Crossover Dynamics Processor (MBCD) | **Post-Processing / DSP** | Crossover-Based Multiband Dynamics / Per-Band Compression, Expansion, Gating | Splits audio into N frequency bands via Linkwitz-Riley 4th-order crossover filters (flat summed response), applies independent dynamics processing per band (compressor/expander/limiter/gate with per-band threshold, ratio, attack, release, knee, makeup gain), then recombines. Zero-latency transient-preserving counterpart to STFT-domain spectral dynamics (SP-114). $O(N)$ per sample per band. Candidate: `sound/effects/multiband_dynamics.py`. |
 || **SP-159** | Automatic Pitch Correction Synthesis (APCS) | **Post-Processing / DSP** | Real-Time Pitch Quantization / Vocal Tuning & Autotune Effect | Detects the fundamental frequency of a monophonic audio buffer via autocorrelation/YIN, quantizes pitch to the nearest allowed scale degree (key/scale mask), and resynthesizes via TD-PSOLA or phase vocoder with controllable retune speed (0 ms = instant snap / Cher effect, 20–50 ms = transparent). Optional LPC formant correction preserves original vocal character. $O(N)$ per sample TD-PSOLA, $O(N\log N)$ phase vocoder. Per-voice monophonic, zero-drift safe. Candidate: `sound/effects/pitch_correction.py`. |
 || **SP-160** | LPC Residual-Excited Cross-Synthesis (LPC-RX) | **Post-Processing / DSP** | Source-Filter Timbre Morphing / Hybrid Timbres | Decomposes two audio signals into source (residual) and filter (LPC all-pole coefficients) via autocorrelation LPC analysis (Levinson-Durbin), then swaps the residual of the carrier signal into the modulator's all-pole filter. The carrier's pitch/rhythm/transients drive the modulator's spectral envelope (formants/resonances), producing "speech through wind" or "violin through bell" hybrid timbres. Frame-by-frame IIR synthesis with overlap-add. $O(Np + p^2)$ analysis, $O(N)$ synthesis per frame. Candidate: `sound/effects/lpc_cross_synthesis.py`. |
-|| **SP-161** | Vector Synthesis (VS) | **Synthesis Engines** | Four-Source Crossfade / Animated Timbre Morphing | Bilinear interpolation of four independent oscillators (wavetable/saw/pulse/sine/noise/PCM) arranged at the corners of a 2D vector plane, controlled by joystick/LFO/envelope/automation trajectory. Equal-power crossfade $g_i=\sqrt{L_i}$ ensures constant perceived loudness during morphs. Per-oscillator independent pitch, waveform, and detune; post-mix resonant filter. $O(N)$ per sample ($N=4$ oscillators). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/vector_synthesis.py`. |
-|||
+||| **SP-161** | Vector Synthesis (VS) | **Synthesis Engines** | Four-Source Crossfade / Animated Timbre Morphing | Bilinear interpolation of four independent oscillators (wavetable/saw/pulse/sine/noise/PCM) arranged at the corners of a 2D vector plane, controlled by joystick/LFO/envelope/automation trajectory. Equal-power crossfade $g_i=\sqrt{L_i}$ ensures constant perceived loudness during morphs. Per-oscillator independent pitch, waveform, and detune; post-mix resonant filter. $O(N)$ per sample ($N=4$ oscillators). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/vector_synthesis.py`. |
+| **SP-162** | Haas Effect / Precedence Effect Panning (HEPP) | **Post-Processing / DSP** | Stereo Widening / Psychoacoustic Spatialization | Exploits the precedence effect (Haas 1951) to widen mono signals: delaying one channel by 1–40 ms tricks the ear into perceiving a single fused sound whose apparent width and spaciousness increase. $O(1)$ per sample, zero-drift safe. Mid-side variant preserves mono compatibility. Candidate: `sound/effects/haas_effect.py`. |
 |
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 
@@ -36042,3 +36043,239 @@ After the vector mixer, the summed signal typically passes through:
 5. **DC offset from asymmetric crossfades**: If the vector point stays in one quadrant (e.g., always near oscillator A), the bilinear weights produce a DC offset in the summed signal if the oscillator has DC content (e.g., naive sawtooth without DC blocking). Ensure all oscillators are DC-free (PolyBLEP saws are DC-free; subtract the mean from wavetables).
 
 6. **Computational cost**: Four oscillators per voice × polyphonic voices = $4 \\times V$ oscillator evaluations per sample. Each oscillator needs phase increment, wavetable lookup (with interpolation), and gain multiply. At 16 voices and 48 kHz: $4 \\times 16 \\times 48000 = 3.07$ million oscillator calls per second. Optimize with precomputed wavetables, vectorized phase increments, and SIMD-able bilinear weight calculation.
+\n### Method 163 — Dynamic Mode Decomposition Composition (DMDC)
+
+| Method ID | Layer | Method Name | Paradigm | Primary Elements | Tonal Gravity | Metric Binding | Memory Depth | Time Complexity | Description / UnitMatrix Integration |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **163** | concrete | Dynamic Mode Decomposition Composition (DMDC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (Data-learned, Mode-guided) | Grid-Locked / Continuous (snapshot discretization) | Macro / Snapshot Horizon (Koopman operator spectrum) | $\mathcal{O}(M N^2 + r^3)$ (SVD + eigendecomposition) | Decomposes snapshot sequences into coherent spatiotemporal DMD modes with fixed oscillation frequencies and growth/decay rates via Koopman operator approximation. Generates new music by evolving the learned linear model forward, editing the eigenvalue spectrum, or mixing modes from multiple sources. Feeds `generators/dynamic_mode_decomposition.py`. |
+
+### Source
+Schmid, P. J. (2010). "Dynamic mode decomposition of numerical and experimental data." *Journal of Fluid Mechanics* 656, 5–28. doi:10.1017/S0022112010001217. — Tu, J. H., Rowley, C. W., Luchtenburg, D. M., Brunton, S. L. & Kutz, J. N. (2014). "On Dynamic Mode Decomposition: Theory and Applications." *Journal of Computational Dynamics* 1(2), 391–421. arXiv:1312.0041. — Brunton, S. L. & Kutz, J. N. (2019). *Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control.* Cambridge University Press. ISBN 978-1-108-42209-3. — Rowley, C. W., Mezić, I., Bagheri, S., Schlatter, P. & Henningson, D. S. (2009). "Spectral analysis of nonlinear flows." *Journal of Fluid Mechanics* 641, 85–113. — Kutz, J. N., Brunton, S. L., Brunton, B. W. & Proctor, J. L. (2016). *Dynamic Mode Decomposition: Data-Driven Modeling of Complex Systems.* SIAM. ISBN 978-1-61197-449-2.
+
+### Layer
+**concrete** — DMD decomposes snapshot sequences (piano-roll matrices of MIDI pitch × time) into coherent spatiotemporal modes with fixed oscillation frequencies and growth/decay rates via the Koopman operator approximation. The forward evolution of these modes generates concrete note events (pitch, onset, duration, velocity) that fill UnitMatrix cells. NOT abstract (it does not design pc-subsets/tension curves for subset_network), NOT absolute (no sound production). Feeds `generators/dynamic_mode_decomposition.py`.
+
+### Paradigm
+**AI-Driven** — DMD is a data-driven, equation-free method that learns coherent spatiotemporal structures directly from data. The linear Koopman operator is approximated from snapshot pairs via SVD; DMD modes, eigenvalues, and mode amplitudes are the learned representation. New music is generated by evolving this learned linear model forward in time with optional modifications to eigenvalues (changing mode frequencies/decay rates) or amplitudes (emphasizing different patterns). Although the core algorithm is deterministic linear algebra, the data-driven nature and the interpretable learned representation place it in the AI-Driven paradigm — distinct from both hand-crafted Rules-Based and stochastic sampling.
+
+### Description
+**Dynamic Mode Decomposition Composition (DMDC)** applies the DMD algorithm from fluid dynamics and Koopman operator theory to decompose musical snapshot sequences into a set of coherent spatiotemporal modes, each with a fixed oscillation frequency and growth/decay rate. Composition proceeds by evolving the learned linear model forward to generate new material, or by modifying the spectral content (mode frequencies, amplitudes, or phases) to produce variations, developments, and structural transitions.
+
+#### The DMD Algorithm (SVD-based, Exact DMD variant)
+
+Given a time series of snapshot vectors $\\mathbf{x}_k \\in \\mathbb{R}^M$ (e.g., $M$ pitch classes × velocity bins at time step $k$), arranged into two matrices:
+
+$$\\mathbf{X} = [\\mathbf{x}_1, \\mathbf{x}_2, \\ldots, \\mathbf{x}_{N-1}] \\in \\mathbb{R}^{M \\times (N-1)}$$
+$$\\mathbf{X}' = [\\mathbf{x}_2, \\mathbf{x}_3, \\ldots, \\mathbf{x}_N] \\in \\mathbb{R}^{M \\times (N-1)}$$
+
+DMD assumes there exists a linear operator $\\mathbf{A}$ such that $\\mathbf{x}_{k+1} = \\mathbf{A} \\mathbf{x}_k$ for all $k$, and computes the leading eigendecomposition of $\\mathbf{A}$ without ever forming it explicitly:
+
+1. **SVD of the data**: $\\mathbf{X} \\approx \\mathbf{U}_r \\mathbf{\\Sigma}_r \\mathbf{V}_r^*$ (truncated to rank $r$)
+2. **Reduced Koopman operator**: $\\tilde{\\mathbf{A}} = \\mathbf{U}_r^* \\mathbf{X}' \\mathbf{V}_r \\mathbf{\\Sigma}_r^{-1} \\in \\mathbb{C}^{r \\times r}$
+3. **Eigendecomposition**: $\\tilde{\\mathbf{A}} \\mathbf{W} = \\mathbf{W} \\mathbf{\\Lambda}$, where $\\mathbf{\\Lambda} = \\mathrm{diag}(\\lambda_1, \\ldots, \\lambda_r)$ are the DMD eigenvalues
+4. **DMD modes**: $\\mathbf{\\Phi} = \\mathbf{U}_r \\mathbf{W}$ (spatial patterns)
+5. **Mode amplitudes**: $\\mathbf{b} = \\mathbf{\\Phi}^\\dagger \\mathbf{x}_1$ (initial condition projected onto the modes)
+6. **Continuous-time eigenvalues**: $\\omega_k = \\log(\\lambda_k) / \\Delta t$
+
+The reconstructed or forecast state at any future time $t$ is:
+
+$$\\mathbf{x}(t) = \\sum_{k=1}^{r} b_k \\phi_k \\, e^{\\omega_k t} = \\mathbf{\\Phi} \\, \\mathrm{diag}(e^{\\boldsymbol{\\omega} t}) \\, \\mathbf{b}$$
+
+where $\\phi_k$ is the $k$-th DMD mode (spatial pattern), $\\omega_k = \\mu_k + i 2\\pi f_k$ is the complex eigenvalue (growth rate $\\mu_k$ and oscillation frequency $f_k$), and $b_k$ is the mode amplitude.
+
+#### Musical Interpretation
+
+Each DMD mode $\\phi_k$ is a **spatial pattern** — a pitch-class or pitch-velocity profile that represents a chord voicing, melodic contour, or textural fingerprint. The eigenvalue $\\lambda_k$ (or $\\omega_k$) determines how that pattern evolves in time:
+- **$|\\lambda_k| = 1$** ($\\mu_k = 0$): Sustained oscillation — the pattern repeats periodically, like a loop or ostinato
+- **$|\\lambda_k| < 1$** ($\\mu_k < 0$): Decaying mode — the pattern fades, like a dying resonance or a cadential resolution
+- **$|\\lambda_k| > 1$** ($\\mu_k > 0$): Growing mode — the pattern amplifies, like a crescendo or build-up
+- **$\\arg(\\lambda_k) = 2\\pi f_k \\Delta t$**: Oscillation frequency — how fast the pattern cycles
+
+The **mode amplitude** $b_k$ determines the initial strength of each pattern. Together, the triplet $(\\phi_k, \\omega_k, b_k)$ completely characterizes the musical dynamics.
+
+#### Composition Strategies
+
+1. **Direct reconstruction**: Decompose a reference piece, then re-synthesize it from a subset of modes (mode truncation = simplification). This is a form of style-aware compression.
+
+2. **Forecasting**: Evolve the DMD model beyond the training window to generate new material that continues the learned patterns. The forecast horizon is limited by mode growth/decay — stable modes ($|\\lambda| \\approx 1$) give longer coherent forecasts.
+
+3. **Spectral editing**: Modify DMD eigenvalues before reconstruction:
+   - Rotate $\\arg(\\lambda_k)$ by $\\theta$ to shift oscillation frequency (tempo/rhythm variation)
+   - Scale $|\\lambda_k|$ to change decay rate (tension/relaxation)
+   - Zero out modes (remove harmonic components)
+   - Phase-shift modes to create canons
+
+4. **Amplitude modulation**: Scale $b_k$ per section to create dynamic arcs. Section $s$ uses $b_k^{(s)} = b_k \\cdot w_k(s)$ where $w_k(s)$ is a per-mode weight schedule — macro-form emerges from the weight trajectory.
+
+5. **Mode mixing**: Take modes from two different pieces and cross-mix: $\\mathbf{x}(t) = \\mathbf{\\Phi}^{(1)} \\mathrm{diag}(e^{\\boldsymbol{\\omega}^{(2)} t}) \\mathbf{b}^{(2)}$ — the spatial patterns of piece 1 evolve at the temporal rates of piece 2.
+
+6. **Multi-resolution DMD (mrDMD)**: Decompose at multiple time scales: fast modes (ornamentation, short motifs) separated from slow modes (phrase arcs, macro-form). Generate by combining slow backbone + fast detail layers.
+
+7. **DMD with control (DMDc)**: Disambiguate open-loop dynamics from controlled inputs, enabling interactive composition where the user's real-time input (MIDI controller, parameter changes) is the control signal.
+
+### Musical Elements Framework
+
+- **PITCH**: DMD modes $\\phi_k$ are spatial pitch profiles — each mode contains the relative pitch-class/register distribution. Pitch evolution is the linear combination of modes weighted by $b_k e^{\\omega_k t}$. Mode editing (zeroing, phase-shifting) directly modifies pitch content. The mode spectrum encodes the tonal center: the mean-subtracted data ensures the $\\lambda=1$ mode captures the DC (average pitch distribution).
+
+- **RHYTHM**: The DMD eigenvalues $\\omega_k = \\mu_k + i 2\\pi f_k$ directly encode rhythmic frequencies $f_k$. A mode with $f_k = 2$ Hz at 120 BPM produces half-note oscillations; $f_k = 8$ Hz = eighth-notes. The growth/decay rate $\\mu_k$ controls accent patterns (crescendo/diminuendo envelopes). Onset detection from the reconstructed envelope — zero-crossings or threshold crossings of the mode amplitude evolution — provides event timing.
+
+- **HARMONY**: Mode superposition produces vertical pitch structures. A mode with energy on scale degrees 0, 4, 7 (C, E, G) represents a C major triad. The eigenvalue phase $\\arg(\\lambda_k)$ controls chord rotation: a $\\pi/2$ phase shift per time step moves through the four-note cycle Cmaj → Emin → Gdim → Cmaj (for a 3-note chord). Multiple modes with harmonically related frequencies create functional chord progressions. The mean mode ($\\lambda=1$) holds the tonic reference.
+
+- **STRUCTURE**: Macro-form emerges from three mechanisms: (1) section-dependent mode amplitude schedules $b_k^{(s)}$ create dynamic arcs (verse/chorus/bridge), (2) mrDMD slow modes provide the phrase/period backbone while fast modes add ornamentation, (3) DMD with control (DMDc) separates the autonomous dynamics from section-switching control inputs. Per-section eigenvalue modifications (spectral editing) create contrast — stable $|\\lambda|=1$ modes for consonance, decaying modes for tension, growing modes for build-up.
+
+- **TEXTURE**: Texture density = number of active DMD modes $r$ (the rank of the approximation). Sparse mode selection (via sparsity-promoting DMD or hard thresholding) gives thin textures; full-rank reconstruction gives dense textures. The growth rate $\\mu_k$ controls textural evolution: modes with $\\mu_k > 0$ grow in prominence (texture thickening), $\\mu_k < 0$ modes fade (texture thinning). The spatial profile $\\phi_k$ encodes registral spread — wide modes (energy across many pitch classes) give full textures, narrow modes (few pitch classes) give focused textures.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices (Rows)**: Each UnitMatrix voice corresponds to a row-group in the snapshot matrix $\\mathbf{X}$. Two approaches:
+- **Single DMD model per voice**: Each voice gets its own snapshot sequence and DMD decomposition. Voices are independent — mode editing per voice enables individual character.
+- **Multi-channel DMD**: The snapshot vector $\\mathbf{x}_k$ concatenates all voices: $\\mathbf{x}_k = [\\mathbf{v}_1^{(k)}; \\mathbf{v}_2^{(k)}; \\ldots; \\mathbf{v}_V^{(k)}]$. The DMD modes then capture cross-voice correlations (harmonic coherence, voice-leading coupling). The mode $\\phi_k$ has blocks $\\phi_k^{(v)}$ per voice — the spatial pattern simultaneously defines all voices.
+
+**Sections (Columns)**: Each UnitMatrix section $s$ maps to a segment of the snapshot time series. Three composition modes:
+1. **Single global model**: One DMD model trained on the entire piece. Sections are segments of the continuous mode evolution $\\mathbf{x}(t)$. Macro-form = section-dependent amplitude schedule $b_k^{(s)}$ or eigenvalue modification per section.
+2. **Per-section models**: Each section $s$ has its own DMD model $(\\mathbf{\\Phi}^{(s)}, \\boldsymbol{\\Lambda}^{(s)}, \\mathbf{b}^{(s)})$ trained on a reference or designed snapshot matrix. Section transitions are mode-space jumps — the last state of section $s$ seeds section $s+1$.
+3. **Hierarchical mrDMD**: Slow modes span the full piece (form-level), medium modes span sections (phrase-level), fast modes span cells (note-level). Section boundaries are mrDMD decomposition-scale transitions.
+
+**Cells (MusicUnit)**: Each cell $U_{v,s}$ contains the events reconstructed from the DMD model at the corresponding voice/section time window. The reconstruction $\\mathbf{x}(t)$ is decoded to note events by:
+- Pitch: $\\phi_k$ amplitudes at pitch indices
+- Onset: threshold-crossing times of the reconstructed envelope
+- Duration: time until the next onset or until the envelope falls below threshold
+- Velocity: envelope amplitude at onset time
+
+The zero-drift invariant is maintained by ensuring each cell's total event duration equals the section length in ticks — DMD's continuous-time evolution is sampled and quantized to the tick grid with terminal-landmark padding.
+
+### Pitfalls
+
+1. **DMD assumes approximately linear dynamics**: Real music is nonlinear — melodies modulate, rhythms swing, phrases develop. DMD's linear assumption means that long forecasts will diverge from realistic musical structure. Mitigation: use short forecast horizons (4–8 bars per section), combined with per-section re-initialization (mode amplitudes reseeded each section). Extended DMD (EDMD) with nonlinear observables (polynomial, radial-basis, or dictionary functions) can capture nonlinear dynamics at higher computational cost.
+
+2. **SVD truncation rank $r$ is critical**: Too low $r$ = underfitting (modes miss important harmonic/melodic detail); too high $r$ = overfitting (noise modes corrupt generation). Three heuristics: (a) hard threshold based on singular value decay (e.g., retain 95% energy), (b) optimal hard threshold (Gavish & Donoho 2014), (c) cross-validation: split snapshots into train/validation, pick $r$ minimizing validation reconstruction error. For most musical data, $r = 10$–$50$ suffices for a full piece.
+
+3. **Complex-valued modes**: DMD modes and eigenvalues are generally complex. The reconstructed signal is real only when modes come in conjugate pairs or the complex part cancels. Ensure conjugate-pair completeness: for every mode $\\lambda_k$, its conjugate $\\bar{\\lambda}_k$ must be present with $\\bar{\\phi}_k$ and $\\bar{b}_k$. This is automatically satisfied if the data matrix is real and the SVD is real.
+
+4. **Mode selection / spurious modes**: Not all DMD modes are physically meaningful — some correspond to noise or numerical artifacts. Use sparsity-promoting DMD ($\\ell_1$ regularization on $\\mathbf{b}$) to select only the most dynamically important modes. Alternatively, filter by: (a) $|\\lambda_k|$ near 1 (stable modes), (b) mode energy $\\|b_k \\phi_k\\|$ above threshold, (c) coherence with a target harmonic template.
+
+5. **Phase wrapping and aliasing**: DMD eigenvalues have frequencies modulo the Nyquist limit $f_s/2$ where $f_s = 1/\\Delta t$ (the snapshot sampling rate). If the snapshot rate is too low relative to the musical events, high-frequency oscillations (fast ornaments, rapid arpeggios) alias to lower frequencies. Mitigation: set $\\Delta t$ to the shortest note value (e.g., 16th note = 480 ticks at 120 BPM), or use multi-rate DMD with different $\\Delta t$ per voice.
+
+6. **Computational cost**: Full SVD of $\\mathbf{X} \\in \\mathbb{R}^{M \\times (N-1)}$ is $\\mathcal{O}(M N^2)$; eigendecomposition of $\\tilde{\\mathbf{A}} \\in \\mathbb{C}^{r \\times r}$ is $\\mathcal{O}(r^3)$. For a typical piece with $M = 128$ (MIDI pitch range) and $N = 1000$ (snapshots), the SVD is $\\mathcal{O}(10^8)$ — fast on modern hardware (< 1 second). For real-time use, use streaming/online DMD (bagging, incremental SVD) that updates modes incrementally without full recomputation.
+
+7. **Snapshot construction matters**: The snapshot matrix encoding determines what DMD learns. Options: (a) binary piano roll (note on/off per pitch per time step) — learns onset patterns; (b) velocity-weighted piano roll — learns dynamics; (c) chromagram (12 pitch classes) — learns harmonic progression; (d) multi-channel (pitch + velocity + duration stacked) — learns all parameters jointly. The choice should match the compositional goal.
+
+8. **Quantization drift**: The continuous-time DMD reconstruction produces real-valued pitch and timing. Quantizing to MIDI note numbers and tick grid can accumulate drift. After generating each cell's events, apply the same zero-drift validation as the UnitMatrix: assert each voice's total tick duration equals the section length, and pad the final event to the terminal landmark if necessary.
+
+# Haas Effect / Precedence Effect Panning (Method SP-162)
+
+### Source
+Haas, H. (1951). "Über den Einfluss eines Einfachechos auf die Hörsamkeit von Sprache." *Acustica* 1, 49–58. — Wallach, H., Newman, E. B. & Rosenzweig, M. R. (1949). "The Precedence Effect in Sound Localization." *The American Journal of Psychology* 62(3), 315–336. doi:10.2307/1418275. — Henry, J. (1851). "On the Limit of Perceptibility of a Direct and Reflected Sound." *Proceedings of the American Association for the Advancement of Science* 5, 101–105. — Zwicker, E. & Fastl, H. (1999). *Psychoacoustics: Facts and Models.* 2nd ed. Springer. Chapter 10: Spatial Hearing. — Blauert, J. (1997). *Spatial Hearing: The Psychophysics of Human Sound Localization.* MIT Press. Chapter 2: Precedence Effect.
+
+### Layer
+absolute (sound production — Post-Processing / DSP). Candidate code path: `sound/effects/haas_effect.py`.
+
+### Description
+**Haas Effect / Precedence Effect Panning (HEPP)** is a psychoacoustic spatialization technique that exploits the precedence effect (Haas 1951) to create a powerful stereo widening effect from a mono signal. When two identical sounds arrive at a listener within ~1–40 ms of each other, they are perceived as a single fused sound event, and the perceived direction is determined almost entirely by the first arrival — even if the delayed copy is up to 10 dB louder. By splitting a mono signal into two channels and delaying one channel by a short time (typically 5–35 ms), the ear localizes to the earlier channel, while the delayed channel contributes spaciousness and perceived width without being heard as a distinct echo. The result is a dramatic stereo image expansion from a mono source with a single scalar parameter (delay time), $O(1)$ per sample cost, and zero spectral coloration — unlike HRTF-based binaural processing (SP-021) or frequency-dependent panning.
+
+The technique is named after Helmut Haas (1951), who systematically measured the fusion threshold, localization dominance, and level tolerance of paired delays in his doctoral thesis. The underlying psychoacoustic mechanism — the **precedence effect** — was independently documented by Wallach et al. (1949) and earlier by Joseph Henry (1851). In production practice, the effect is implemented as a simple delay line on one channel of a stereo bus with no feedback, 100% wet, and a delay time in the Haas zone (1–40 ms). Optional lowpass filtering on the delayed copy reduces comb-filter artifacts.
+
+### Technical Mechanics
+
+**1. Core Algorithm**
+
+The simplest implementation is a single-sample-rate delay on one channel:
+
+$$y_L[n] = x[n]$$
+$$y_R[n] = g \cdot x[n - \tau]$$
+
+where $\tau = \lfloor \Delta \cdot f_s \rfloor$ is the delay in samples (or a fractional delay with interpolation), $\Delta$ is the delay in seconds (typically 0.001–0.040 s), $f_s$ is the sample rate, and $g$ is the level of the delayed channel (typically 0.5–1.0, but can be up to +10 dB relative to the direct channel per Haas's findings).
+
+**2. Fractional Delay Interpolation**
+
+For delay times that are not integer sample periods (most musically useful values are non-integer ms), linear interpolation provides a simple, low-latency fractional delay:
+
+$$\tau_{\text{samples}} = \Delta \cdot f_s$$
+$$i = \lfloor \tau_{\text{samples}} \rfloor, \quad \alpha = \tau_{\text{samples}} - i$$
+$$y_R[n] = g \cdot \big[(1-\alpha) \cdot x[n-i] + \alpha \cdot x[n-i-1]\big]$$
+
+Higher-quality interpolation (Lagrange, cubic Hermite, or allpass Thiran filter) improves high-frequency response at the cost of latency and computation. For the Haas effect where delays are ≥1 ms (≥44 samples at 44.1 kHz), the fractional part matters only for fine-tuning the perceived image position — integer-sample resolution is often sufficient.
+
+**3. Mid-Side Variant (for mono compatibility)**
+
+To improve mono compatibility, the effect can be implemented in the mid-side domain:
+
+$$M = L + R, \quad S = L - R$$
+
+Apply delay only to the side channel:
+
+$$S'[n] = S[n] + g \cdot S[n - \tau] - S[n] \quad \text{(delayed side content only)}$$
+
+Then decode back:
+
+$$L' = \frac{M + S'}{2}, \quad R' = \frac{M - S'}{2}$$
+
+This preserves the mid (mono) content unchanged, so the effect collapses to the original mono signal when summed to mono, eliminating comb filtering entirely. This is the recommended implementation for broadcast-safe widening.
+
+**4. Haas Zone Parameters**
+
+| Parameter | Typical Range | Effect |
+|-----------|--------------|--------|
+| Delay time $\Delta$ | 1–40 ms | <5 ms: subtle width; 5–15 ms: natural widening; 15–35 ms: dramatic spaciousness; >35 ms: audible echo/slap |
+| Level $g$ | 0.5–1.0 (or +10 dB) | Higher level shifts perceived image toward the delayed channel; unity gain gives symmetric widening |
+| Lowpass filter $f_c$ | 2–8 kHz | Reduces comb-filter artifacts by attenuating high-frequency cancellations; 4–6 kHz is typical |
+| Crossfeed $\alpha$ | 0–0.3 | Mixes a small amount of each channel into the opposite delay to reduce phasiness |
+
+**5. Comb Filtering and Mono Compatibility**
+
+The fundamental trade-off: delaying one channel creates a comb filter when summed to mono:
+
+$$|H(f)| = \sqrt{1 + g^2 + 2g \cos(2\pi f \Delta)}$$
+
+Notch frequencies: $f_k = \frac{2k+1}{2\Delta}$ for $k = 0, 1, 2, \dots$
+
+For $\Delta = 10$ ms: first notch at 50 Hz, then 150 Hz, 250 Hz, etc. — a highly audible spectral coloration. Mitigation strategies:
+- **Mid-side implementation** (above): preserves mono signal entirely
+- **Lowpass filtering** the delayed copy: reduces notch depth at high frequencies where combing is most audible
+- **Stereo decorrelation** (chorus/flanger modulation): smears the notches into noise
+- **Mix control**: blending dry/wet reduces notch depth
+
+**Complexity**: $O(1)$ per sample (one read + multiply + optional fractional interpolation). Sample-count preserving, zero-drift safe. Deterministic per seed.
+
+### Musical Elements Framework
+
+- **PITCH**: The Haas effect is pitch-neutral (pure time delay, no frequency shift). Pitch perception is unchanged; the widened stereo image can make sources appear more prominent without EQ changes. Lowpass filtering the delayed copy (common practice) slightly darkens the spatial image but does not alter pitch.
+
+- **RHYTHM**: At delays >20 ms, the delayed copy creates a subtle rhythmic doubling effect (the precedence fusion begins to break down, and the ear detects the delay as a spatial smear rather than a distinct repeat). For percussive sources, delays below 10 ms preserve transient impact; delays 15–30 ms add a pre-echo-like spaciousness that can soften attacks. Tempo-synced delays (e.g., 1/64 note at 120 BPM = 7.8 ms) create rhythmic spatial animation.
+
+- **HARMONY**: No harmonic content is altered. The effect operates purely in the time domain on a single audio stream; chord voicings, intervals, and harmonic progression are untouched. However, the perceived loudness increase from Haas widening can make soft harmonic details more audible.
+
+- **STRUCTURE**: Per-section delay time schedules create spatial macro-form: Section A = narrow/mono (delay 0 ms), Section B = natural width (8 ms), Section C = dramatic wide (25 ms), Section D = return to mono. The delay schedule is a spatial dynamics parameter — part of the per-column UnitMatrix spatialization parameters alongside panning (SP-053), binaural (SP-021), and reverb sends.
+
+- **TEXTURE**: The primary textural effect is perceived width and spaciousness. Monophonic sources (lead vocals, solo instruments, dialogue) benefit most — the effect transforms a centered mono source into a wide stereo image without audible doubling. For dense mixes, conservative delay (<10 ms) adds air without smearing the stereo image. The lowpass-filtered delayed copy creates a "warm width" texture distinct from chorus (SP-059) or reverb (SP-009).
+
+### UnitMatrix Integration
+
+- **Rows (Voices)**: Each UnitMatrix voice (or stem group) can have an independent Haas effect instance with its own delay time, level, and lowpass filter. This allows per-voice spatialization: lead vocal at 12 ms width, guitar at 8 ms, pad at 20 ms, bass at 0 ms (mono). Per-voice independent delay times create a layered spatial image without pan-pot automation.
+
+- **Columns (Sections)**: Sections define the Haas effect parameters for each voice:
+  - `haas_delay_ms`: delay time in milliseconds (0 = bypass)
+  - `haas_gain`: delayed channel gain (0.0–2.0)
+  - `haas_lowpass_hz`: optional lowpass cutoff for delayed copy (0 = no filter)
+  - `haas_mode`: "simple" (delay right channel), "mid_side" (delay only side), "crossfeed" (with bleed)
+  - `haas_mix`: wet/dry blend (0–1)
+
+- **Cells (MusicUnit)**: Cell-level overrides for delay time and mix allow spatial accents — a single cell with extended delay (30 ms) pops out as a wide gesture within an otherwise narrow passage. Per-cell automation of delay time creates spatial motion.
+
+- **Pipeline placement**: Haas effect is a post-processing spatialization stage. It sits after the synthesis engine (SP-001/SP-029/SP-141) and per-voice effects (SP-059 chorus, SP-106 phaser), in parallel with or before spatialization (SP-021 binaural, SP-053 VBAP, SP-132 rotary), and before bus dynamics (SP-008 compression, SP-107 limiter). The mid-side variant can be placed before or after reverb — before reverb preserves the spatial image through the reverb tail; after reverb widens the reverb itself.
+
+### Pitfalls
+
+1. **Mono compatibility (the #1 problem)**: Summing a Haas-processed stereo signal to mono produces a comb filter with deep notches at frequencies $f = (2k+1)/2\Delta$. Always check the mono fold-down. The mid-side implementation eliminates this entirely — use it as the default, not the simple channel-delay variant.
+
+2. **Delay time selection**: Delays below 2 ms sound like a center image shift rather than width (the ear integrates them as a single wavefront). Delays above 35 ms break the precedence fusion and become audible as a discrete slap echo (panned hard to one side). The "sweet spot" for natural width is 5–20 ms. Different sources need different delays: bass (<100 Hz) needs longer delays (20–40 ms) for audible width; high percussion needs shorter delays (2–10 ms) to avoid transient smearing.
+
+3. **Level imbalance**: If the delayed channel is significantly louder than the direct channel (more than ~10 dB difference), the perceived image shifts toward the delayed speaker, breaking the symmetric widening illusion. Keep $g$ within ±3 dB of unity for symmetric widening, or use the level difference deliberately for asymmetric placement.
+
+4. **Phasiness and comb filtering on headphones**: The Haas effect is most natural on loudspeakers where each ear hears both channels (crosstalk). On headphones with no crosstalk, the effect can sound "phasey" or hollow — the two ears receive uncorrelated signals with a pure delay, which the brain interprets differently. For headphone mixes, consider crossfeed (mixing a small amount of each channel into the opposite delay) or use binaural processing (SP-021) instead.
+
+5. **Cascade with other time-based effects**: Placing a Haas delay before a reverb (SP-009) can cause the reverb to process the delayed copy, creating a pre-delay effect that smears the spatial image. Place Haas after reverb for widest results, or before reverb for a more integrated space. Similarly, serial Haas delays (cascading on both channels) create complex comb patterns — usually undesirable.
+
+6. **Automation and parameter smoothing**: Changing the delay time during playback causes a discontinuity in the delay read pointer. Always smooth delay time changes with a ramp (interpolate over 1–5 ms) or use a fractional delay with crossfade to avoid clicks and zipper noise. The envelope follower in `haas_zone.py` provides a template for smooth modulation.
+
+7. **Sample rate dependence**: The delay in samples is $\tau = \Delta \cdot f_s$. At 48 kHz, 10 ms = 480 samples; at 96 kHz, 10 ms = 960 samples. The delay buffer must be sized for the maximum delay at the highest sample rate. The comb filter notch positions are frequency-dependent and sample-rate-independent (they depend only on $\Delta$ in seconds).

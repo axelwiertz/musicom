@@ -1,0 +1,25 @@
+{
+  "artifact": "338-hybrid-cml-lattice-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom composition 338 (phase=2 rules, humanized layer, method 070 CML-C)",
+  "sources": [],
+  "parameters": {
+    "bpm": 92,
+    "bars": 28,
+    "seed": 2026121123,
+    "phase": 2,
+    "humanize": true,
+    "humanize_seed": 88851,
+    "key": "F major (ionian)",
+    "form": "intro-verse-chorus-bridge-outro",
+    "style": "hybrid",
+    "harmoniser": "satb",
+    "compose_order": "lead-first",
+    "method": "070 CML-C"
+  },
+  "notes": "Phase-2 8th-grid-snapped; lead/texture/bass -> functional chord tones; harmony -> SATB voice() (melody-derived).",
+  "sha256": "9cd4b5d772df15bf439cab7826c8131715b4171cf8d537d3981e9fb81e4686cf",
+  "bytes": 6604,
+  "created_utc": "2026-12-11T23:04:51.517181+00:00",
+  "provenance_version": "1.0"
+}
