@@ -1,0 +1,30 @@
+{
+  "chosen": "Experimental/055-neural-spiking-delay",
+  "genre": "Experimental",
+  "primary_midi": "/opt/data/projects/Styles/Experimental/055-neural-spiking-delay/MIDI/055-neural-spiking-delay.mid",
+  "standard_failures": [
+    "std3_rhythm_grid_sync_342_offgrid",
+    "std5_two_phase_phase1_missing",
+    "std0_stale_imports_ai_dot_utils_deleted"
+  ],
+  "redesign_required": true,
+  "audit_details": {
+    "engine": "PASS (UnitMatrixComposer, no raw mido authoring)",
+    "zero_drift": "PASS (4 voice tracks x 30720 ticks)",
+    "rhythm_grid_sync": "FAIL (342/342 pitched onsets off-grid)",
+    "track_setup": "4 voices (Lead/Tenor/Bass/Pad) - no ch9 drums",
+    "two_phase": "FAIL (no -phase1.mid)",
+    "provenance_index": "PASS (provenance.json sidecar + index.html)",
+    "runnable": "FAIL (imports ai.utils.constants / ai.utils.visualizer - deleted in reorg)"
+  },
+  "source_identity": {
+    "key": "E natural minor (root pc 4, intervals [0,2,3,5,7,8,10])",
+    "bpm": 100,
+    "meter": "4/4",
+    "form": "A(4)-B(8)-A'(4) = 16 bars",
+    "method": "037 FitzHugh-Nagumo Neural Spiking (FHNS)",
+    "sp_method": "SP-013 Feedback Delay Line (post-render)",
+    "voices": ["Lead (Flute 73)", "Tenor (Piano 0)", "Bass (Electric Bass 33)", "Pad (String Ensemble 48)"],
+    "core_concept": "independent FHN neuron per voice; voltage threshold crossing -> onset; ISI -> pitch index; organic non-repetitive rhythm"
+  }
+}

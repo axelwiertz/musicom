@@ -1,0 +1,22 @@
+{
+  "artifact": "339-fhn-neural-spiking-rework-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom.workflows.unitmatrix_composer",
+  "sources": [],
+  "parameters": {
+    "project": "339-fhn-neural-spiking-rework",
+    "phase": 1,
+    "method": "037 FHN Neural Spiking",
+    "style": "Experimental",
+    "key": "E natural minor",
+    "raw_timing": "unquantized spike ticks (off-grid)",
+    "raw_pitch": "chromatic ISI mapping (no scale snap)",
+    "bpm": 100,
+    "seed": 339
+  },
+  "notes": "",
+  "sha256": "19c82655b18074de88f02aa134cec84c52f9288684b706770c7481a71a444641",
+  "bytes": 1831,
+  "created_utc": "2026-12-12T01:05:34.761779+00:00",
+  "provenance_version": "1.0"
+}

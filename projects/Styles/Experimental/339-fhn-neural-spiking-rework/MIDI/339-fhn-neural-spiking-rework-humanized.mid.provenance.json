@@ -1,0 +1,23 @@
+{
+  "artifact": "339-fhn-neural-spiking-rework-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom.workflows.unitmatrix_composer + workflows.humanize",
+  "sources": [],
+  "parameters": {
+    "project": "339-fhn-neural-spiking-rework",
+    "phase": 2,
+    "version": "humanized",
+    "method": "037 FHN Neural Spiking",
+    "style": "Experimental",
+    "key": "E natural minor",
+    "bpm": 100,
+    "seed": 339,
+    "humanize_seed": 339,
+    "form": "Intro(2) + Verse A(4) + Verse A'(2) + Chorus(4) + Bridge(2) + Verse B(4) + Chorus'(4) + Outro(2)"
+  },
+  "notes": "",
+  "sha256": "6eedbeb4da9793175e38b496563ba52a1a98a7bc8c31ab5e166fd3c3418961a8",
+  "bytes": 6024,
+  "created_utc": "2026-12-12T01:05:35.118492+00:00",
+  "provenance_version": "1.0"
+}

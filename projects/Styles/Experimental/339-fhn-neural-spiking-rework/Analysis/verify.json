@@ -1,0 +1,52 @@
+{
+  "phase1": {
+    "path": "/opt/data/projects/Styles/Experimental/339-fhn-neural-spiking-rework/MIDI/339-fhn-neural-spiking-rework-phase1.mid",
+    "bytes": 1831,
+    "n_tracks": 2,
+    "voice_lengths": [
+      46080
+    ],
+    "zero_drift": true,
+    "pitched_onsets": 199,
+    "off_grid": 192,
+    "scale_violations": 64,
+    "chord_violations": 133,
+    "size_ok": true
+  },
+  "perfect": {
+    "path": "/opt/data/projects/Styles/Experimental/339-fhn-neural-spiking-rework/MIDI/339-fhn-neural-spiking-rework-perfect.mid",
+    "bytes": 6040,
+    "n_tracks": 6,
+    "voice_lengths": [
+      46080,
+      46080,
+      46080,
+      46080,
+      46080
+    ],
+    "zero_drift": true,
+    "pitched_onsets": 495,
+    "off_grid": 0,
+    "scale_violations": 0,
+    "chord_violations": 0,
+    "size_ok": true
+  },
+  "humanized": {
+    "path": "/opt/data/projects/Styles/Experimental/339-fhn-neural-spiking-rework/MIDI/339-fhn-neural-spiking-rework-humanized.mid",
+    "bytes": 6024,
+    "n_tracks": 6,
+    "voice_lengths": [
+      46080,
+      46080,
+      46080,
+      46080,
+      46080
+    ],
+    "zero_drift": true,
+    "pitched_onsets": 495,
+    "off_grid": 444,
+    "scale_violations": 0,
+    "chord_violations": 4,
+    "size_ok": true
+  }
+}
