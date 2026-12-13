@@ -155,6 +155,14 @@ GENERATOR_REGISTRY = {
     "HC-105": (None, None, "Baroque Dance Suite Composition — Allemande-Courante-Sarabande-Gigue (spec in human_methods_db.md)"),
     "HC-106": (None, None, "Ottoman/Turkish Makam Composition — Fasil Suite Form & Seyir-Guided Craft (spec in human_methods_db.md)"),
     "HC-107": (None, None, "Sardinian Cantu a Tenore — Overtone Polyphonic Pastoral Song Craft (spec in human_methods_db.md)"),
+    # --- Human methods weekly promotion 2026-12-13 (reports HC-108..HC-114) ---
+    "HC-108": (None, None, "Dominican Merengue Típico (Cibaeño) — Güira–Tambora–Accordion Trio & Paseo–Jaleo Form (spec in human_methods_db.md)"),
+    "HC-109": (None, None, "Congolese Rumba / Soukous — Sebene-Led Two-Part & Guitar Interlock (spec in human_methods_db.md)"),
+    "HC-110": (None, None, "Salsa Dura Arranging — Montuno–Mambo–Moña Sectional Architecture (spec in human_methods_db.md)"),
+    "HC-111": (None, None, "African-American Gospel Choir Arranging — Climactic Modulation Stack (spec in human_methods_db.md)"),
+    "HC-112": (None, None, "Ewe (Ghana) Drum Ensemble — Vu Architecture & Time-Line Interlock (spec in human_methods_db.md)"),
+    "HC-113": (None, None, "Hip-Hop Sample-Based Beat (MPC/Drum-Machine) — Record Digging & Boom-Bap (spec in human_methods_db.md)"),
+    "HC-114": (None, None, "Electric Guitar Riff (Hard Rock / Metal) — Palm-Mute Chug & Power-Chord Grid (spec in human_methods_db.md)"),
 }
 
 

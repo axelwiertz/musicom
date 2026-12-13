@@ -307,6 +307,21 @@ METHOD_LEVELS = {
     "HC-105": ("L4", False),  # Baroque Dance Suite Composition (spec)
     "HC-106": ("L4", False),  # Ottoman/Turkish Makam Composition — Fasil Suite Form (spec)
     "HC-107": ("L3", False),  # Sardinian Cantu a Tenore — Overtone Polyphonic Pastoral Song (spec)
+    # REGISTERED 2026-12-13 (weekly prose->code promotion, reports 157..163, HC-108..114)
+    "157": ("L1", False),   # Stochastic Resonance Composition (SRC) (spec)
+    "158": ("L3", False),   # Lotka-Volterra Predator-Prey Composition (LVPPC) (spec)
+    "159": ("L3", False),   # Bézier Curve Trajectory Composition (BCTC) (spec)
+    "160": ("L1", False),   # Self-Avoiding Walk Composition (SAWC) (spec)
+    "161": ("L3", False),   # Cox Process Composition (CPC) (spec)
+    "162": ("L1", False),   # Mittag-Leffler Fractional Renewal Composition (MLFRC) (spec)
+    "163": ("L4", False),   # Dynamic Mode Decomposition Composition (DMDC) (spec)
+    "HC-108": ("L3", False),  # Dominican Merengue Típico (Cibaeño) Composition (spec)
+    "HC-109": ("L3", False),  # Congolese Rumba / Soukous Composition (spec)
+    "HC-110": ("L3", False),  # Salsa Dura Arranging (spec)
+    "HC-111": ("L4", False),  # African-American Gospel Choir Arranging (spec)
+    "HC-112": ("L3", False),  # Ewe (Ghana) Drum Ensemble Composition (spec)
+    "HC-113": ("L3", False),  # Hip-Hop Sample-Based Beat Composition (spec)
+    "HC-114": ("L3", False),  # Electric Guitar Riff Composition (spec)
     # --- L1 MICRO ---
     "002": ("L1", True),   # Markov Transitions
     "011": ("L1", False),  # Voice-Leading Graph Search
