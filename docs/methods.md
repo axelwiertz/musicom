@@ -171,6 +171,7 @@ Classification of active Musicom composition methods categorized by their primar
 | **161** | concrete | Cox Process Composition (CPC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Intensity-guided: HOME = median log-intensity / LGCP baseline / shot-noise quiescence; LIFT = rising intensity / secondary triggering; TENSE = intensity overshoot / clustered overdispersion; TURN = intensity decay to baseline) | Continuous / Fluid (event times sampled in continuous time from Poisson(Cox); marks optionally quantized to tick grid) | Meso / Stochastic Intensity Horizon (intensity path correlation lengthscale ℓ sets phrase/arc length; events are conditionally independent given the path) | $\mathcal{O}(G + N \log N)$ thinning ($G$ = GP grid resolution; $N$ = candidate events); LGCP $\mathcal{O}(G^3)$ GP + $\mathcal{O}(G + N \log N)$ thinning; MMCP $\mathcal{O}(S^2 + N \log N)$ | Generates event sequences from a Cox (doubly stochastic Poisson) process: the intensity $\Lambda(t)$ is itself a stochastic process, creating textural arcs and density climaxes before individual events are sampled. Log-Gaussian CP: $\log\Lambda(t)\sim\mathcal{GP}(m(t),k(t,t'))$ yields organic density swells. Shot-Noise CP: $\Lambda(t)=\mu+\sum h(t-t_i)\Gamma_i$ generates clustered aftershocks. Markov-Modulated CP: $\Lambda(t)=\lambda_{S(t)}$ switches among density regimes per section. Continuous-time rhythmic density control distinct from 045 HPSEC (self-exciting, deterministic-given-history) and 053 LFC (step-length distribution). Feeds generators/cox_process.py. |
 || **162** | concrete | Mittag-Leffler Fractional Renewal Composition (MLFRC) | **Stochastic** | Pitch, Rhythm | Moderate ($\alpha$-clustering-guided: HOME = $\alpha{\to}1$ Poisson steady, LIFT = $\alpha{\downarrow}$ burst buildup, TENSE = $\alpha{\to}0$ extreme cluster, TURN = $\alpha$ reset to steady) | Continuous / Fluid (ML waiting times in continuous time; quantized to tick grid) | None / Infinite (Power-law $t^{-\alpha}$ correlation tail, no Markov order) | $\mathcal{O}(N \cdot K)$ series ($K \approx 50$), $\mathcal{O}(N)$ subordination | Generates event timings from a fractional renewal process with Mittag-Leffler survival $P(W{>}t)=E_\alpha(-\lambda t^\alpha)$. Order $\alpha{\in}(0,1]$ interpolates Poisson steady ($\alpha=1$) and extreme burst clusters ($\alpha{\to}0$), matching the $1/f^\alpha$ rhythm spectra of real music (Levitin 2012). Per-section $(\alpha_s, \lambda_s)$ schedule = macro-form. Multi-voice coupling via shared $\alpha$-stable subordinator. Feeds generators/fractional_renewal.py. |
 || **163** | concrete | Dynamic Mode Decomposition Composition (DMDC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (Data-learned, Mode-guided) | Grid-Locked / Continuous (snapshot discretization) | Macro / Snapshot Horizon (Koopman operator spectrum) | $\mathcal{O}(M N^2 + r^3)$ (SVD + eigendecomposition) | Decomposes snapshot sequences into coherent spatiotemporal DMD modes with fixed oscillation frequencies and growth/decay rates via Koopman operator approximation. Generates new music by evolving the learned linear model forward, editing the eigenvalue spectrum, or mixing modes from multiple sources. Feeds `generators/dynamic_mode_decomposition.py`. |
+| **164** | concrete | Maximum Caliber Composition (MCC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Path-ensemble: HOME = stationary flow, LIFT = flux divergence, TENSE = high-path-entropy burst, TURN = return flux) | Continuous / Fluid (continuous-time path ensemble; grid quantization optional) | Macro / Path Ensemble (full-trajectory partition function) | $\mathcal{O}(|S|^N)$ exact (#P-hard), $\mathcal{O}(|S|^2)$ effective-Markov, $\mathcal{O}(K \cdot I \cdot |S|^2)$ Sinkhorn | Path-space generalization of 097 MaxEnt (Jaynes 1980, Pressé et al. 2013): maximizes Shannon entropy over TRAJECTORIES (paths), not states, constrained on DYNAMICAL averages — transition counts, fluxes, first-passage times, n-step correlations. Lagrange multipliers = creative dials: flux controls irreversibility/TENSION direction, first-passage sets phrase length, n-step correlation enforces periodic returns. Effective-Markov closed form gives tractable generative dynamics. Path-integral Monte Carlo for high-D state spaces. Feeds generators/maximum_caliber.py. |
 ||
 ### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
@@ -391,9 +392,10 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 | **SP-158** | Multiband Crossover Dynamics Processor (MBCD) | **Post-Processing / DSP** | Crossover-Based Multiband Dynamics / Per-Band Compression, Expansion, Gating | Splits audio into N frequency bands via Linkwitz-Riley 4th-order crossover filters (flat summed response), applies independent dynamics processing per band (compressor/expander/limiter/gate with per-band threshold, ratio, attack, release, knee, makeup gain), then recombines. Zero-latency transient-preserving counterpart to STFT-domain spectral dynamics (SP-114). $O(N)$ per sample per band. Candidate: `sound/effects/multiband_dynamics.py`. |
 || **SP-159** | Automatic Pitch Correction Synthesis (APCS) | **Post-Processing / DSP** | Real-Time Pitch Quantization / Vocal Tuning & Autotune Effect | Detects the fundamental frequency of a monophonic audio buffer via autocorrelation/YIN, quantizes pitch to the nearest allowed scale degree (key/scale mask), and resynthesizes via TD-PSOLA or phase vocoder with controllable retune speed (0 ms = instant snap / Cher effect, 20–50 ms = transparent). Optional LPC formant correction preserves original vocal character. $O(N)$ per sample TD-PSOLA, $O(N\log N)$ phase vocoder. Per-voice monophonic, zero-drift safe. Candidate: `sound/effects/pitch_correction.py`. |
 || **SP-160** | LPC Residual-Excited Cross-Synthesis (LPC-RX) | **Post-Processing / DSP** | Source-Filter Timbre Morphing / Hybrid Timbres | Decomposes two audio signals into source (residual) and filter (LPC all-pole coefficients) via autocorrelation LPC analysis (Levinson-Durbin), then swaps the residual of the carrier signal into the modulator's all-pole filter. The carrier's pitch/rhythm/transients drive the modulator's spectral envelope (formants/resonances), producing "speech through wind" or "violin through bell" hybrid timbres. Frame-by-frame IIR synthesis with overlap-add. $O(Np + p^2)$ analysis, $O(N)$ synthesis per frame. Candidate: `sound/effects/lpc_cross_synthesis.py`. |
-||| **SP-161** | Vector Synthesis (VS) | **Synthesis Engines** | Four-Source Crossfade / Animated Timbre Morphing | Bilinear interpolation of four independent oscillators (wavetable/saw/pulse/sine/noise/PCM) arranged at the corners of a 2D vector plane, controlled by joystick/LFO/envelope/automation trajectory. Equal-power crossfade $g_i=\sqrt{L_i}$ ensures constant perceived loudness during morphs. Per-oscillator independent pitch, waveform, and detune; post-mix resonant filter. $O(N)$ per sample ($N=4$ oscillators). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/vector_synthesis.py`. |
-| **SP-162** | Haas Effect / Precedence Effect Panning (HEPP) | **Post-Processing / DSP** | Stereo Widening / Psychoacoustic Spatialization | Exploits the precedence effect (Haas 1951) to widen mono signals: delaying one channel by 1–40 ms tricks the ear into perceiving a single fused sound whose apparent width and spaciousness increase. $O(1)$ per sample, zero-drift safe. Mid-side variant preserves mono compatibility. Candidate: `sound/effects/haas_effect.py`. |
-|
+|||| **SP-161** | Vector Synthesis (VS) | **Synthesis Engines** | Four-Source Crossfade / Animated Timbre Morphing | Bilinear interpolation of four independent oscillators (wavetable/saw/pulse/sine/noise/PCM) arranged at the corners of a 2D vector plane, controlled by joystick/LFO/envelope/automation trajectory. Equal-power crossfade $g_i=\sqrt{L_i}$ ensures constant perceived loudness during morphs. Per-oscillator independent pitch, waveform, and detune; post-mix resonant filter. $O(N)$ per sample ($N=4$ oscillators). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/vector_synthesis.py`. |
+|| **SP-162** | Haas Effect / Precedence Effect Panning (HEPP) | **Post-Processing / DSP** | Stereo Widening / Psychoacoustic Spatialization | Exploits the precedence effect (Haas 1951) to widen mono signals: delaying one channel by 1–40 ms tricks the ear into perceiving a single fused sound whose apparent width and spaciousness increase. $O(1)$ per sample, zero-drift safe. Mid-side variant preserves mono compatibility. Candidate: `sound/effects/haas_effect.py`. |
+|| **SP-163** | Automatic Double Tracking / ADT Vocal Doubler Synthesis (ADT-VDS) | **Post-Processing / DSP** | Vocal Doubling / Stereo Widening / Texture Enhancement | Uses a modulated delay line (center 15–30 ms, LFO/noise-modulated read pointer to induce ±3–12¢ pitch drift) to simulate the sound of a second performer. The delayed, pitch-warped copy is mixed with the original and panned opposite for width without discrete echo. $O(1)$ per sample, zero-drift safe, mono-compatible mid-side variant available. Candidate: `sound/effects/adt_doubler.py`. |
+||
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 
 ### **Description**
@@ -36279,3 +36281,232 @@ For $\Delta = 10$ ms: first notch at 50 Hz, then 150 Hz, 250 Hz, etc. — a high
 6. **Automation and parameter smoothing**: Changing the delay time during playback causes a discontinuity in the delay read pointer. Always smooth delay time changes with a ramp (interpolate over 1–5 ms) or use a fractional delay with crossfade to avoid clicks and zipper noise. The envelope follower in `haas_zone.py` provides a template for smooth modulation.
 
 7. **Sample rate dependence**: The delay in samples is $\tau = \Delta \cdot f_s$. At 48 kHz, 10 ms = 480 samples; at 96 kHz, 10 ms = 960 samples. The delay buffer must be sized for the maximum delay at the highest sample rate. The comb filter notch positions are frequency-dependent and sample-rate-independent (they depend only on $\Delta$ in seconds).
+### Source
+Jaynes, E. T. (1980). "The Minimum Entropy Production Principle." *Annual Review of Physical Chemistry* 31, 579–601. — Pressé, S., Ghosh, K., Lee, J. & Dill, K. A. (2013). "Principles of Maximum Entropy and Maximum Caliber in Statistical Physics." *Reviews of Modern Physics* 85(3), 1115–1141. — Dixit, P. D., Wagoner, J., Weistuch, C., Pressé, S., Ghosh, K. & Dill, K. A. (2018). "Maximum caliber is a general variational principle for dynamical processes." *The Journal of Chemical Physics* 148(1), 010901. — Shore, J. E. & Johnson, R. W. (1980). "Axiomatic derivation of the principle of maximum entropy and the principle of minimum cross-entropy." *IEEE Transactions on Information Theory* 26(1), 26–37.
+
+### Layer
+**concrete** — generates probability distributions over sequences of musical events (trajectories/paths) that fill UnitMatrix cells. The MaxCal path ensemble assigns a probability to every possible sequence of notes/rests/chords, and sampling/weighting produces the actual cell contents. Feeds generators/ directly via path sampling.
+
+### Description
+**Maximum Caliber Composition (MCC)** extends Jaynes' Maximum Entropy principle from equilibrium (static distributions over states) to **non-equilibrium dynamics (distributions over paths)**. Where MaxEnt (097) constrains static averages (e.g., pitch-class histogram, pairwise co-occurrence frequency), MaxCal constrains **dynamical averages** over entire trajectories — transition counts, mean first-passage times, fluxes, escape rates, and path-integral observables. The result is the least-biased distribution over musical event sequences consistent with observed or designed dynamical constraints.
+
+**Core idea.** Let $\Gamma$ be a set of all possible trajectories $\gamma = (s_0, t_0, s_1, t_1, \ldots, s_N, t_N)$ of length $N$ through a state space $S$ (pitch classes, scale degrees, chord types, rest tokens) with transitions occurring at times $t_i$. The **caliber** (path entropy) is:
+
+$$C = -\sum_{\gamma \in \Gamma} P[\gamma] \ln P[\gamma]$$
+
+subject to dynamical constraints:
+
+$$\sum_{\gamma} P[\gamma] \, f_k(\gamma) = \langle f_k \rangle_{\text{obs}}$$
+
+where $f_k$ are path functionals: transition counts $N_{a \to b}$, mean first-passage times $\tau_{a \to b}$, number of visits to state $a$, $n$-step correlation functions $\langle s_t s_{t+n} \rangle$, or any other time-dependent observable. Maximizing $C$ yields:
+
+$$P[\gamma] = \frac{1}{Z} \exp\left(-\sum_k \lambda_k f_k(\gamma)\right)$$
+
+where $Z = \sum_\gamma \exp(-\sum_k \lambda_k f_k(\gamma))$ is the **dynamical partition function** and $\lambda_k$ are Lagrange multipliers enforcing the constraints.
+
+**Relationship to MaxEnt (097).** In the static limit (single-time distributions), MaxCal reduces to MaxEnt. But MaxCal is strictly more general: it captures irreversibility, detailed-balance breaking, non-equilibrium steady states (NESS), autocorrelation functions, and long-range temporal structure that static constraints cannot express. For a Markov system with stationary distribution $p_a$ and transition probabilities $k_{ab}$, the path entropy factorizes as:
+
+$$C = -\sum_a p_a \ln p_a - \sum_{a,b} p_a k_{ab} \ln k_{ab}$$
+
+The first term is the static Shannon entropy; the second is the **caliber correction** — the entropy of the dynamics itself. This term is zero in standard MaxEnt but non-zero in MaxCal, capturing the arrow of time and temporal correlations.
+
+**Trajectory generation.** Once the Lagrange multipliers $\lambda_k$ are determined (typically by likelihood maximization, match-moments, or the Sinkhorn-like iterative scaling for path ensembles), new musical sequences are generated by:
+
+1. **Direct sampling from $P[\gamma]$** when the path space is tractable (short $N$, small $|S|$) — enumerate or Markov-chain sample trajectories with weights proportional to $\exp(-\sum \lambda_k f_k(\gamma))$.
+
+2. **Effective dynamics** for infinite-state/long-horizon settings: the MaxCal distribution induces a renormalized Markovian dynamics with modified transition rates $k_{ab}^{\text{eff}} = k_{ab} e^{-\sum_k \lambda_k \Delta f_k(a\to b)}$ where $\Delta f_k(a\to b)$ is the change in functional $f_k$ when moving from $a$ to $b$. This gives a tractable, closed-form generative process.
+
+3. **Path-integral Monte Carlo** for high-dimensional state spaces: Metropolis-Hastings on trajectory space with the MaxCal weight as the target, proposing local moves (pitch flips, duration rescalings, insertions/deletions).
+
+**Musical control via constraint design.** The Lagrange multipliers are the creative dials:
+  - $\lambda_{\text{trans}}$ for the transition-count tensor — sets tonal gravity and harmonic grammar
+  - $\lambda_{\text{flux}}$ for directional flux $J_{ab} = p_a k_{ab} - p_b k_{ba}$ — controls irreversibility and tension direction (HOME→TENSE→TURN arcs)
+  - $\lambda_{\text{FP}}$ for first-passage times — sets phrase lengths and cadence timing
+  - $\lambda_{\text{corr}}$ for 2-point correlation at lag $n$ — controls long-range periodic structure (rondo returns, verse-chorus)
+  - $\lambda_{\text{ent}}$ for entropy rate — the global randomness-vs-structure dial
+
+MaxCal is the **path-space generalization** of 097 MaxEnt-C: MaxEnt constrains what happens on average; MaxCal constrains how it happens in time. The distinction mirrors equilibrium vs non-equilibrium statistical physics (Pressé et al. 2013).
+
+### Paradigm
+**Stochastic** — the maximum-caliber principle is an inference principle over path probabilities, not a deterministic rewrite rule, not a nature-inspired physical simulation (though it can describe one), and not an AI training procedure. The path distribution is the least-biased Jaynesian distribution over trajectories given the dynamical constraints.
+
+### Musical Elements Framework
+
+| Element | MaxCal Realization |
+|---|---|
+| **PITCH** | The state space $S$ includes pitch classes (0–11) or scale degrees. The transition-count tensor $N_{a\to b}$ encodes melodic interval preferences — Lagrange multipliers $\lambda_{a\to b}$ control the allowed/prohibited intervals, exactly like a Markov transition matrix but inferred or designed as a MaxCal constraint. The stationary distribution $p_a$ emerging from the effective dynamics sets tonal gravity. |
+| **RHYTHM** | Inter-onset intervals (IOIs) are encoded as state duration times $t_{i+1}-t_i$. The path functional $f_{\text{dur}}(d) = \sum_i \mathbb{1}[t_{i+1}-t_i = d]$ constrains the duration distribution. The flux constraint $J_{ab}$ biases short→long or long→short patterns (accelerando/rallentando). First-passage-time constraints $\tau_{a\to\text{terminus}}$ set phrase lengths and cadence timing. |
+| **HARMONY** | Chords are composite states or factorized over pitch-class subsets. The transition-count constraint at the chord level encodes harmonic grammar (ii→V→I weight). The flux constraint $J_{\text{ii}\to\text{V}} - J_{\text{V}\to\text{ii}}$ captures functional progressions vs retrogradations. Correlation constraints $\langle s_t s_{t+4}\rangle$ at 4-bar lag enforce periodic harmonic returns. |
+| **STRUCTURE** | Macroscopic form is a hierarchy of constrained path ensembles. Each section has its own Lagrange multipliers $\lambda^{(s)}$, and the section-to-section transition is a higher-level path process. Seam constraints (common-tone counts, cadential arrival flux) couple sections. The global partition function $Z$ decomposes by section. Recursive constraint application yields self-similar form (micro→meso→macro). |
+| **TEXTURE** | Multi-voice texture = coupled or conditionally independent path ensembles. Independent voices share the same tone-state $S$ but have independent transition constraints, giving correlated but distinct trajectories. Coupled texture via a joint state space $S = S_1 \times \cdots \times S_V$ with interaction terms $\lambda_{ab}^{(vw)}$ encoding voice-leading rules, parallel-motion penalties, and imitation preferences. Entropy rate ratio $h_\mu^{(v)}/h_\mu^{(w)}$ dials relative voice activity/density. |
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices (rows).** Each voice $v$ is governed by its own path ensemble with Lagrange multipliers $\lambda^{(v)}$. The full joint multi-voice distribution factorizes with coupling terms:
+
+$$P[\gamma^{(1)},\ldots,\gamma^{(V)}] \propto \exp\left(-\sum_{v=1}^V \sum_k \lambda^{(v)}_k f_k(\gamma^{(v)}) - \sum_{v<w} \sum_c \kappa^{(vw)}_c g_c(\gamma^{(v)},\gamma^{(w)})\right)$$
+
+where $g_c$ are cross-voice path functionals (vertical consonance count at each time slice, parallel-motion flag, overlapping-pitch penalty) with coupling strengths $\kappa^{(vw)}_c$. Sampling from this joint distribution fills all voice rows simultaneously with coherent harmony and voice-leading.
+
+**Sections (columns).** Each section $s$ defines its own constraint set $(\lambda^{(s)}, \kappa^{(s)})$, and the path ensemble is conditioned on the seam state $x_s$ at the section boundary. The Lagrange multipliers follow a schedule $\lambda^{(s)}_k = \lambda^{\text{base}}_k + \Delta\lambda_k(s)$ where $\Delta\lambda_k(s)$ is a per-section offset. For example:
+- INTRO: high $\lambda_{\text{corr}}$ (repetitive), low $J_{\text{flux}}$ (static)
+- VERSE: moderate $\lambda_{\text{trans}}$, increasing $J_{\text{flux}}$
+- CHORUS: low $\lambda_{\text{corr}}$, high $\lambda_{\text{ent}}$ (varied), peak $J_{\text{flux}}$
+- BRIDGE: high $\lambda_{\text{FP}}$ (long phrases), shifted $\lambda_{\text{trans}}$ (new key area)
+- OUTRO: decreasing $J_{\text{flux}}$, increasing $\lambda_{\text{corr}}$ (return to opening)
+
+**Cells (MusicUnit).** Each cell $c_{vs}$ is filled by sampling the path segment $\gamma^{(v)}_s$ from the conditioned MaxCal distribution for voice $v$ in section $s$, whose boundary states and duration are fixed by the seam constraints and section length $L_s$ ticks. The path segment is decoded into a `MusicUnit` containing `MusicEvent` objects with pitch, onset tick, duration, and velocity.
+
+### Pitfalls
+1. **Computational cost of full path sum.** The partition function $Z$ sums over all trajectories, which is #P-hard in general. Practical implementations use mean-field approximations, cavity methods, or the effective-Markov closed form (which is exact when only single-step path functionals are constrained).
+2. **Constraint feasibility.** Not all moment constraints $\langle f_k \rangle$ are simultaneously realizable by any path distribution. The constraint set must satisfy consistency conditions (e.g., non-negative flux, detailed balance for equilibrium states). Feasibility checking via linear programming on the cycle space is a necessary preprocessing step.
+3. **Multiplier identifiability.** Different Lagrange multiplier sets can produce identical path distributions (particularly when constraints are redundant). Regularization (L1 on $\lambda_k$, encouraging sparse constraint sets) improves identifiability and musical interpretability.
+4. **Markov order vs constraint scope.** Constraining only one-step transition counts yields a Markov-1 process identical to 002's Markov model at the level of individual transitions, but MaxCal's trajectory-level ensemble differs in the fluctuation spectrum (variance of counts, path probabilities). True MaxCal benefits appear when constraining $n$-step functionals ($n>1$), which require $n$-th order effective dynamics. The user must set constraint scope thoughtfully — too local collapses to Markov; too global may overconstrain.
+5. **Seam continuity.** Section transitions require matching joint probabilities across the boundary. Naive independent section sampling produces audible seams; proper conditioning on the seam state (a two-time constraint $\langle s_{t^-} s_{t^+} \rangle$) is essential for smooth continuity.
+6. **Relation to existing methods.** MaxCal is the dynamical sibling of 097 MaxEnt-C (static) and the principled, non-iterative counterpart to 086 HMM-C (which learns transition matrices from data via EM — MaxCal infers them from constraints). It also subsumes 045 HPSEC (self-exciting processes are a special case with long-memory path functionals). Do not duplicate — this method adds path-entropy, non-equilibrium, and constraint-inference capabilities that none of those methods possess.
+
+### Candidate Code Path
+`generators/maximum_caliber.py`
+
+# Automatic Double Tracking / ADT Vocal Doubler Synthesis (Method SP-163)
+
+### Source
+Townsend, K. (1966). Artificial Double Tracking (ADT). Abbey Road Studios, EMI.
+Bigwood, R. (2014). "Easy As A-D-T." *Sound on Sound*, September 2014.
+Dattorro, J. (1997). "Effect Design — Part 2: Delay-Line Modulation and Chorus." *Journal of the Audio Engineering Society* 45(10).
+Zölzer, U. (2011). *DAFX: Digital Audio Effects.* 2nd ed. Wiley. Ch. 3: Modulated Delay Effects.
+Roads, C. (1996). *The Computer Music Tutorial.* MIT Press.
+Smith, J. O. (2010). *Physical Audio Signal Processing.* W3K Publishing.
+
+### Layer
+**absolute** — sound production (Post-Processing / DSP). Candidate code path: `sound/effects/adt_doubler.py`.
+
+### Description
+Automatic Double Tracking (ADT) is a heavily used studio production effect that simulates the sound of two performers singing or playing the same part simultaneously, without requiring a second performance. Invented by Ken Townsend at Abbey Road in 1966 for The Beatles, the original analog implementation used two tape machines: one playing the original recording, the other recording and replaying it through a variable-speed oscillator that induced slight, random pitch wander. The combined signal — original plus the slightly delayed, pitch-modulated copy — produces a fuller, wider, "doubled" texture.
+
+In the digital domain, ADT is implemented as a modulated delay line: a short delay (centered around 15–30 ms) whose read pointer is continuously modulated by a low-frequency oscillator (LFO) or a pseudo-random noise source. The varying delay induces frequency modulation via the Doppler effect: $f_{\text{out}} = f_{\text{in}}(1 - \dot{\tau}(t)/f_s)$, where $\dot{\tau}(t)$ is the derivative of the delay modulation. This pitch variation combined with the delay creates the illusion of a distinct second performance. The dry and wet signals are typically panned opposite (L/R) for stereo width.
+
+ADT occupies a specific position on the delay-time continuum:
+- **< 1 ms**: Comb filter (interference, coloration)
+- **1–15 ms**: Flanging (swept comb filter)
+- **15–40 ms**: Doubling/ADT (fused, thickened, no discrete echo)
+- **40–70 ms**: Slapback echo (discrete repeat begins)
+- **> 70 ms**: Discrete echo/delay
+
+ADT is distinct from chorus (which mixes multiple modulated taps to simulate an ensemble), flanging (shorter delays, feedback, characteristic swept notch), and Haas panning (no modulation, purely positional). It is the thinnest and most natural-sounding of the modulated-delay family.
+
+### Technical Mechanics
+
+**Core algorithm (modulated delay line):**
+
+$$y[n] = (1-g)\, x[n] + g\, x[n - \tau[n]]$$
+
+where:
+- $x[n]$ = input sample
+- $y[n]$ = output sample
+- $\tau[n] = \tau_0 + d_{\text{lfo}} \cdot m[n]}$ = time-varying delay in samples (fractional)
+- $\tau_0$ = center delay (15-30 ms converted toamples) 
+- $d_{\text lfo}}$ = modulation depth (amplitude of delay variation inamples)
+- $m[n]$ = modulation signal (LFO or noise) normalized to $[-1, 1]$
+- $g$ = wet/dry mix gain
+
+**Fractional delay interpolation (linear):**
+
+$$i = \lfloor \tau[n] \rfloor,\quad \alpha = tau[n] - i$$
+
+$$x[n - \tau[n]] \approx (1-\alpha) \cdot x[n-i] + \alpha \cdot x[n-i-1]$$
+
+Better results use 3rd- or 4th-order Lagrange interpolation for lower distortion:
+
+$$x[n - tau[n]] \approx \sum_{k=0}^{M-1} h_k(\alpha) \cdot x[n - i - k]$$
+
+where $h_k(alpha)$ are Lagrange coefficients for the read offset $\alpha$.
+
+**Pitch variation from modulation:**
+
+The instantaneous frequency of the delayed copy is:
+
+$$f_{\text{out}}[n] = f_{\text{in}} \left(1 - \frac{\dot{\tau}[n]}{f_s}\right)$$
+
+where $\dot{\tau}[n] \approx \tau[n] - \tau[n-1]$ is the discrete difference of the delay modulation. The pitch deviation in cents is:
+
+$$\Delta\text{cents} = 1200 \cdot \log_2\left(1 - \frac{\dot{\tau}[n]}{f_s}\right) \approx -\frac{1200}{\ln 2} \cdot \frac{\dot{\tau}[n]}{f_s}$$
+
+For a sinusoidal modulation $\tau[n] = \tau_0 + d_{\text{lfo}} \cdot \sin(2\pi f_{\text{lfo}} n / f_s)$, the maximum pitch deviation is:
+
+$$|\Delta f|_{\text{max}} = f_{\text{in}} \cdot \frac{2\pi f_{\text{lfo}} \cdot d_{\text{lfo}}}{f_s}$$
+
+A typical ADT uses $f_{\text{lfo}} = 0.5$–$2$ Hz with $d_{\text{lfo}} = 0.5$–$2$ ms, giving $\pm 3$–$12$ cents of pitch variation — similar to the natural pitch instability of a singer.
+
+**Pseudo-random modulation (closer to the original ADT):**
+
+Rather than a periodic LFO, the original Townsend system used the irregular speed fluctuations of a second tape machine driven by a variac. Digitally, this is best approximated by interpolated white noise (lowpass-filtered at 2–5 Hz):
+
+$$m[n] = \text{LPF}(\text{white noise}[n], f_c)$$
+
+or by a random walk (cumulative Brownian motion) clamped at $[-1, 1]$:
+
+$$m[n] = \text{clamp}(m[n-1] + \epsilon[n], -1, 1), \quad \epsilon[n] \sim \mathcal{N}(0, \sigma^2)$$
+
+The random modulation produces pitch drift that sounds more natural and less "chorusy" than a periodic LFO.
+
+**Stereo configuration:**
+
+The standard stereo ADT routes dry to one channel and wet to the other:
+
+$$L[n] = (1-g) \cdot x[n]$$$$R[n] = g \cdot x[n - \tau[n]]$$
+
+To maintain mono compatibility, a mid-side variant applies the doubler only to the side channel:
+
+$$M = L + R, \quad S = L -R$$$$S'[n] = S[n] \cdot (1 - g) + g \cdot S[n - \tau[n]]$$$$L' = (M + S') / 2, \quad R' = (M - S') / 2$$
+
+**Enhanced ADT (modern implementations):**
+
+Modern vocal doubler plugins add:
+- Dual modulated delay lines with independent LFO rates/phases
+- Per-voice EQ differences (high shelf on the wet copy, low cut)
+- Pitch detune (+/- cents via a pitch shifter, not just delay modulation)
+- Formant preservation (LPC or phase vocoder pitch shift)
+- Dynamic filtering (sidechain from dry to modulate wet EQ)
+- Haas-wide mode (combine ADT with Haas delay for maximum width)
+
+### Musical Elements Framework
+
+| Element | ADT Realization |
+|---|---|
+| **PITCH** | The delayed copy's pitch is warped by the delay modulation: $\pm3$–$12$ cents of natural drift. The **detune** knob (if implemented as a pitch shifter post-delay) adds a fixed offset of $+/-$5–15 cents. No notes are added or removed — the original pitch contour is preserved with micro-variation. |
+| **RHYTHM** | ADT does not change the rhythm of the source. The delay ($\approx 15$–$30$ ms) is below the echo threshold, so no temporal offset is perceived as a separate event. The rhythmic impact is purely textural: the doubled voice feels "thicker" on each onset. |
+| **HARMONY** | No new harmonies are introduced (unlike a harmonizer). The pitch drift is too small to alter the perceived chord. ADT is harmonically transparent — it thickens the existing harmony without adding new pitch classes. |
+| **STRUCTURE** | ADT is typically applied per-voice or per-bus, not per-section, though section-variant depth/width can articulate form (e.g., dry verse → doubled chorus). The effect's presence/absence is a structural marker. |
+| **TEXTURE** | TEXTURE is ADT's primary domain. Texture density doubles (one voice → perceived as two). The slight pitch drift and delay decorrelation create a wider, more spacious mono-to-stereo conversion. The enhanced texture maps to increased perceived loudness, width, and presence without raising peak level. |
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices (rows).** ADT is a per-voice or per-bus post-process. Each voice $v$ has its own ADT parameters:enabled, delay_ms, modulation_rate, modulation_depth, wet_gain, stereo_spread, pan_position. All parameters are scalar floats; no state beyond the delay buffer is voice-specific. The process maps one voice's sample buffer to a stereo output buffer:
+
+$$\mathbf{y}_v = \text{ADT}(\mathbf{x}_v \;|\; \tau_0^{(v)}, d_{\text{lfo}}^{(v)}, f_{\text{lfo}}^{(v)}, g^{(v)})$$
+
+Independent per-voice parameter sets allow, e.g., lead vocal doubled but backing vocals dry, or a guitar bus with heavy ADT and bass with none.
+
+**Sections (columns).** Each section $s$ defines its own ADT parameter set $(\tau_0^{(s)}, d_{\text{lfo}}^{(s)}, f_{\text{lfo}}^{(s)}, g^{(s)}, \text{enabled}^{(s)})$. Parameter ramping between sections (linear crossfade over the section boundary) prevents audible clicks. A typical macro-form:
+- INTRO: ADT off (dry, centered)
+- VERSE: ADT light (delay=18 ms, depth=0.5 ms, random mod, 30% wet)
+- CHORUS: ADT full (delay=25 ms, depth=1.5 ms, dual LFO per channel, 60% wet + detune +8¢)
+- BRIDGE: ADT medium-harmonic (delay=20 ms, depth=0.8 ms, subtle, R channel)
+- OUTRO: ADT fade to dry
+
+**Cells (MusicUnit).** ADT operates on the rendered sample buffer of a cell/post-cell stage. It is sample-count preserving: the number of output samples equals the number of input samples (zero-drift invariant). The process is applied either pre- or post-FluidSynth/udioSynth output, typically in the mixing chain between source and reverb.
+
+### Pitfalls
+
+1. **Mono compatibility.** The simplest L/R hard-panned ADT (dry L, wet R) collapses 6 dB in mono and can sound hollow. The mid-side variant or a stereo-width-controlled version (adusting correlation) is strongly recommended when mono playback is possible.
+
+2. **Phase cancellation.** When the dry and wet signals are summed (mono or near-field stereo), any correlation between the two can produce comb-filtering at $f = (2k+1) / (2\tau_0)$. Keeping $\tau_0 > 15$ ms pushes the first notch below ~33 Hz, where it is less audible. Using random (non-periodic) modulation spreads the nulls.
+
+3. **Excessive modulation depth.** Depth > 2 ms at 1 Hz causes audible wow/pitch flutter (perceptible as seasickness on sustained notes). The original ADT had very slow, subtle variation. Typical depth is 0.5–1.5 ms.
+
+4. **Latency.** The delay buffer introduces $\tau_0$ samples of latency. For live monitoring, this may be problematic. Use lookahead-free forward operation or compensate with a dry-path delay for sample-aligned mix.
+
+5. **Distinction from chorus.** ADT is a single modulated voice; chorus uses 2–4+ voices. Do not label a multi-voice chorus as ADT. The effect character is distinctly different: ADT is subtle/natural; chorus is obviously artificial.
+
+6. **Overuse.** Multiple voices with ADT stacked can sound muddy, phasey, and indistinct. ADT is most effective on a single lead vocal or solo instrument. Use sparingly on backing vocals — genuine double tracking (two takes) sounds much better.

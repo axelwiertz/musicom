@@ -135,6 +135,7 @@ _INSTRUMENT_MODULES = {
     "Synth.pad_8_sweep.pad_8_sweep": "pad_8_sweep",
     "Synth.lead_6_voice.lead_6_voice": "lead_6_voice",
     "Synth.lead_7_fifths.lead_7_fifths": "lead_7_fifths",
+    "Synth.glass_harmonica.glass_harmonica": "glass_harmonica",
     "Synth.lead_8_bass_lead.lead_8_bass_lead": "lead_8_bass_lead",
     "Percussion.synth_drum.synth_drum": "synth_drum",
     "Percussion.reverse_cymbal.reverse_cymbal": "reverse_cymbal",
@@ -417,6 +418,7 @@ PAD_8_SWEEP = ALL_INSTRUMENTS["pad_8_sweep"]
 LEAD_6_VOICE = ALL_INSTRUMENTS["lead_6_voice"]
 LEAD_7_FIFTHS = ALL_INSTRUMENTS["lead_7_fifths"]
 LEAD_8_BASS_LEAD = ALL_INSTRUMENTS["lead_8_bass_lead"]
+GLASS_HARMONICA = ALL_INSTRUMENTS["glass_harmonica"]
 SYNTH_DRUM = ALL_INSTRUMENTS["synth_drum"]
 REVERSE_CYMBAL = ALL_INSTRUMENTS["reverse_cymbal"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`

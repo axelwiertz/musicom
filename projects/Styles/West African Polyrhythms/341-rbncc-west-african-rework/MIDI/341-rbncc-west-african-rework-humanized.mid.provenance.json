@@ -1,0 +1,23 @@
+{
+  "artifact": "341-rbncc-west-african-rework-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom.workflows.unitmatrix_composer + workflows.humanize",
+  "sources": [],
+  "parameters": {
+    "project": "341-rbncc-west-african-rework",
+    "phase": 2,
+    "version": "humanized",
+    "method": "082 RBNCC",
+    "style": "West African Polyrhythms",
+    "key": "G major",
+    "bpm": 112,
+    "seed": 20260928,
+    "humanize_seed": 341,
+    "form": "Intro(2) + Verse A(4) + Verse A'(4) + Chorus(4) + Verse B(4) + Break(2) + Chorus'(4) + Bridge(4) + Chorus''(4) + Outro(2)"
+  },
+  "notes": "",
+  "sha256": "246e3c53574188e4f9b1e1bde6087fc12873d46f4284ee5464e812afcb6dbdbc",
+  "bytes": 11305,
+  "created_utc": "2026-12-13T01:04:35.089118+00:00",
+  "provenance_version": "1.0"
+}

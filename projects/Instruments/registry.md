@@ -570,6 +570,33 @@ confirms audibility across full 36–96 span. Registered in `instrument_registry
 as BRASS_SECTION convenience constant. Ensemble voice quirk: use for tutti
 fanfares/harmonies, NOT for solo lines (use individual brass patches for that).
 
+**Glass Harmonica added** (2026-12-13): GM96, Synth-family novel-instrument
+entry — Benjamin Franklin's 1761 glass harmonica (armonica), a set of rotating
+glass bowls played with moistened fingers, producing a pure ethereal singing
+tone (instrument.md + glass_harmonica.py), verified end-to-end via PhaseModSynth
+render_note → spectral analysis ✓; RenderPipeline stem label
+`trackXX_Glass_Harmonica.wav` ✓ (GM_PROGRAMS[96] = "Glass Harmonica" — no
+FluidR3 preset at program 96, audio is synthesis-only, **no quirk**).
+PhaseModSynth primary (sine carrier + sine modulator, mod_depth 0.5 —
+shallowest in the KB, the near-pure glass tone; attack 0.18 s for slow
+finger-on-glass pressure building; release 0.9 s for long glass resonance
+tail). Solo-render spectral verification at F5 (698.5 Hz): peak -2.51 dBFS,
+RMS -8.97 dBFS, FFT peak 698.50 Hz = fundamental MATCH, spectral centroid
+747.2 Hz (< 2.5x f0), fundamental dominance **93.1%** (h=2 at 6.8%, h>=3
+vanish — purest tone in the KB, even purer than ocarina's vessel flute),
+4-8 kHz buzz **0.0%** (clean single voice). Motif WAV rendered (F4-F5 arpeggio,
+4.2 s, 370 KB). Range 36–96 (C2–C7, synthesised compass); sweet spot
+65–84 (F4–C6). Identity quirk: SYNTHESIS is "phase_mod" — a FM-engine
+instrument where the mod_depth is deliberately the SHALLOWEST in the KB
+(0.5 vs ocarina's PM depth 0.8 and piccolo's 1.2); the extreme fundamental
+dominance IS the identity (the glass bowl suppresses all upper partials;
+this is the purest sustained tone in the library). Production: REVERB_TAIL
+2.8 s hall ambiance, EQ body 400 Hz/-1.8 dB, presence 3200 Hz/+3.0 dB, air
+8500 Hz/+2.0 dB, pan 0.0. Registered in `instrument_registry.py` as
+GLASS_HARMONICA convenience constant. Line/pad voice quirk: use for sustained
+ethereal leads, floating pads, ghost countermelodies, NOT for percussion or
+bass — the armonica is purely a "voice of the angels" texture instrument.
+
 ## Python usage
 
 ```python
@@ -680,7 +707,8 @@ Zero-drift pitfall: drum units MUST end with a terminal landmark
 | Synth | Synth Strings 1 | 50 | 36–96 | pad, harmony, texture, drone, lead, countermelody, accent |
 | Synth | Synth Strings 2 | 51 | 36–96 | pad, harmony, texture, drone, swell, countermelody |
 | Synth | Synth Voice | 54 | 36–96 | lead, melody, harmony, pad, countermelody, accent |
-| Synth | Lead 1 (square) | 80 | 36u201396 | lead, melody, accent, ornament |
+| Synth | Lead 1 (square) | 80 | 36–96 | lead, melody, accent, ornament |
+| Synth | Glass Harmonica | 96 | 36–96 | lead, pad, counter, ethereal accent, drone, ornament |
 | Vocal | Choir Aahs | 52 | 40–88 | pad, harmony, melody, countermelody, anthem, texture |
 | Woodwind | Bagpipe | 109 | 53–96 | lead, melody, ornament, drone, accent |
 | Woodwind | Ocarina | 79 | 55–96 | lead, harmony, accent |

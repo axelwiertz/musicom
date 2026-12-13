@@ -1,0 +1,27 @@
+{
+  "project": "341-rbncc-west-african-rework",
+  "genre": "West African Polyrhythms",
+  "source": "West African Polyrhythms/210-rbncc-west-african-polyrhythm",
+  "decision": "REDESIGN (std6: missing root provenance.json + index.html)",
+  "method": "082 Random Boolean Network Criticality Composition (RBNCC)",
+  "key": "G major",
+  "tempo": 112,
+  "meter": "4/4",
+  "form": "10 sections / 34 bars",
+  "bpm_note": "480 TPB, BAR=1920",
+  "humanize_seed": 341,
+  "style": "west african polyrhythms",
+  "variation_techniques": [
+    "augmentation (Verse A')",
+    "inversion (Verse B)",
+    "retrograde (Break)",
+    "octave displacement +12 (Chorus')",
+    "octave doubling -12 (Chorus'')",
+    "density rise (Chorus drums)",
+    "counterline (Bridge balafon density)",
+    "diminution (Outro fade)"
+  ],
+  "rbn": {"n": 16, "k": 2, "p": 0.5, "transient": 1, "cycle": 12, "frozen": [5]},
+  "generator": "musicom.workflows.unitmatrix_composer (UnitMatrixComposer) + rules/harmony Scale7ChordDegree + workflows.humanize export_dual",
+  "classification": "ai-assisted"
+}

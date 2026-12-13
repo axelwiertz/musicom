@@ -1,0 +1,97 @@
+{
+  "Gankogui": {
+    "seed": 34441,
+    "profile": {
+      "timing_sigma_ms": 7.0,
+      "velocity_sigma": 5.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.01,
+      "layback_ms": 1.0,
+      "phrase_corr": 0.4,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "n_notes": 184,
+    "mean_abs_shift_ticks": 4.027,
+    "max_abs_shift_ticks": 16,
+    "mean_abs_vel_delta": 3.94,
+    "timing_sigma_ticks": 6.272
+  },
+  "LeadKora": {
+    "seed": 34442,
+    "profile": {
+      "timing_sigma_ms": 7.0,
+      "velocity_sigma": 6.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.02,
+      "layback_ms": 1.0,
+      "phrase_corr": 0.4,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "n_notes": 456,
+    "mean_abs_shift_ticks": 4.206,
+    "max_abs_shift_ticks": 19,
+    "mean_abs_vel_delta": 4.513,
+    "timing_sigma_ticks": 6.272
+  },
+  "BassDunun": {
+    "seed": 34443,
+    "profile": {
+      "timing_sigma_ms": 10.0,
+      "velocity_sigma": 6.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.03,
+      "layback_ms": 8.0,
+      "phrase_corr": 0.4,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "n_notes": 102,
+    "mean_abs_shift_ticks": 9.01,
+    "max_abs_shift_ticks": 31,
+    "mean_abs_vel_delta": 4.706,
+    "timing_sigma_ticks": 8.96
+  },
+  "Balafon": {
+    "seed": 34444,
+    "profile": {
+      "timing_sigma_ms": 7.0,
+      "velocity_sigma": 5.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.01,
+      "layback_ms": 1.0,
+      "phrase_corr": 0.4,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "n_notes": 137,
+    "mean_abs_shift_ticks": 3.307,
+    "max_abs_shift_ticks": 11,
+    "mean_abs_vel_delta": 4.204,
+    "timing_sigma_ticks": 6.272
+  },
+  "Drums": {
+    "seed": 34445,
+    "profile": {
+      "timing_sigma_ms": 2.0,
+      "velocity_sigma": 4.0,
+      "duration_scale": 1.0,
+      "duration_sigma": 0.008,
+      "layback_ms": 0.0,
+      "phrase_corr": 0.4,
+      "velocity_min": 20,
+      "velocity_max": 127,
+      "couple_thresh": 15.0
+    },
+    "n_notes": 512,
+    "mean_abs_shift_ticks": 1.096,
+    "max_abs_shift_ticks": 5,
+    "mean_abs_vel_delta": 3.16,
+    "timing_sigma_ticks": 1.792
+  }
+}

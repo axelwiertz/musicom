@@ -1,0 +1,32 @@
+{
+  "artifact": "341-rbncc-west-african-rework-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom.workflows.unitmatrix_composer",
+  "sources": [],
+  "parameters": {
+    "project": "341-rbncc-west-african-rework",
+    "phase": 1,
+    "method": "082 RBNCC",
+    "style": "West African Polyrhythms",
+    "key": "G major",
+    "raw_timing": "unquantized micro-jitter (off-grid)",
+    "raw_pitch": "chromatic (48 + deg*3), no scale snap",
+    "bpm": 112,
+    "seed": 20260928,
+    "rbn": {
+      "n": 16,
+      "k": 2,
+      "p": 0.5,
+      "transient": 1,
+      "cycle": 12,
+      "frozen": [
+        5
+      ]
+    }
+  },
+  "notes": "",
+  "sha256": "b60c36b31f8032a3467b63e394764ca6e440770a64e0ecf9774541bf10a99bbc",
+  "bytes": 3230,
+  "created_utc": "2026-12-13T01:04:34.508205+00:00",
+  "provenance_version": "1.0"
+}

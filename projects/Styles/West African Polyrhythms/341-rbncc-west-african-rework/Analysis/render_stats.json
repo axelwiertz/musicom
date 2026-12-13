@@ -1,0 +1,4 @@
+[
+  {"tag": "perfect", "duration_s": 78.54, "target_lufs": -14.0, "integrated_lufs": -14.13, "true_peak_db": -1.0, "peak": 0.891, "silence_ratio": 0.071},
+  {"tag": "humanized", "duration_s": 78.55, "target_lufs": -14.0, "integrated_lufs": -14.12, "true_peak_db": -1.0, "peak": 0.891, "silence_ratio": 0.047}
+]

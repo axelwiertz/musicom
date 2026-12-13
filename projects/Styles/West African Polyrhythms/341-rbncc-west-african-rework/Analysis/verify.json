@@ -1,0 +1,52 @@
+{
+  "phase1": {
+    "path": "/opt/data/projects/Styles/West African Polyrhythms/341-rbncc-west-african-rework/MIDI/341-rbncc-west-african-rework-phase1.mid",
+    "bytes": 3230,
+    "n_tracks": 2,
+    "voice_lengths": [
+      65280
+    ],
+    "zero_drift": true,
+    "pitched_onsets": 407,
+    "off_grid": 391,
+    "scale_violations": 90,
+    "chord_violations": 331,
+    "size_ok": true
+  },
+  "perfect": {
+    "path": "/opt/data/projects/Styles/West African Polyrhythms/341-rbncc-west-african-rework/MIDI/341-rbncc-west-african-rework-perfect.mid",
+    "bytes": 11496,
+    "n_tracks": 6,
+    "voice_lengths": [
+      65280,
+      65280,
+      65280,
+      65280,
+      65280
+    ],
+    "zero_drift": true,
+    "pitched_onsets": 879,
+    "off_grid": 0,
+    "scale_violations": 0,
+    "chord_violations": 0,
+    "size_ok": true
+  },
+  "humanized": {
+    "path": "/opt/data/projects/Styles/West African Polyrhythms/341-rbncc-west-african-rework/MIDI/341-rbncc-west-african-rework-humanized.mid",
+    "bytes": 11305,
+    "n_tracks": 6,
+    "voice_lengths": [
+      65280,
+      65280,
+      65280,
+      65280,
+      65280
+    ],
+    "zero_drift": true,
+    "pitched_onsets": 879,
+    "off_grid": 798,
+    "scale_violations": 0,
+    "chord_violations": 20,
+    "size_ok": true
+  }
+}
