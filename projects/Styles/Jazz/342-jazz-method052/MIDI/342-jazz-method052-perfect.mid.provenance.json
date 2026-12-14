@@ -1,0 +1,19 @@
+{
+  "artifact": "342-jazz-method052-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "nightly-composition-job",
+  "sources": [],
+  "parameters": {
+    "method": "052",
+    "style": "jazz",
+    "key": "F",
+    "bpm": 140,
+    "phase": 2,
+    "humanized": false
+  },
+  "notes": "Quantum Walk Composition, nightly job 342",
+  "sha256": "53f18b1eae3d740874136bfe822ffb87fd954a5740b58dc1687733f0c8146907",
+  "bytes": 5169,
+  "created_utc": "2026-12-13T23:09:52.670444+00:00",
+  "provenance_version": "1.0"
+}

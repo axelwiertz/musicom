@@ -372,6 +372,9 @@ SP_METHODS = {
     # 2026-12-10 surveillance scan
     "SP-179": ("sound.modular.event_modulator", "Event Modulator — per-note/event modulation curves that move with the event; per-voice spread, breakpoint interpolation, multi-target (Bitwig Studio 6.2 Event Modulators-style)"),
     "SP-180": ("sound.effects.reverb_designer", "Reverb Designer — draw-in reverb with procedural IR generation from Level/Density/Width/Randomness/Noise/Filtering curves; presets (Plate/Hall/Room); convolution processing (MeldaProduction MReverbDesigner-style)"),
+    # 2026-12-14 surveillance scan
+    "SP-181": ("sound.synthesis.image_sounder", "Image-to-Additive-Synthesis — image pixel columns as harmonic amplitude spectra for additive oscillator banks, frame interpolation, RGB→stereo mapping (MeldaProduction MSoundFactory ImageSounder-style)"),
+    "SP-182": ("sound.generators.sq1_seq", "2×8 Step Sequencer — transpose, custom scales (4 user), active step skip, step jump, slide/glide, MIDI clock sync, CV/Gate (V/Oct + Hz/V), 8 playback modes (Korg SQ-1 mkII-style)"),
 }
 
 

@@ -1,0 +1,18 @@
+{
+  "artifact": "342-jazz-method052-humanized.ogg",
+  "classification": "ai-assisted",
+  "generator": "nightly-composition-job",
+  "sources": [],
+  "parameters": {
+    "method": "052",
+    "style": "jazz",
+    "key": "F",
+    "bpm": 140,
+    "master_lufs": -14.0
+  },
+  "notes": "FluidSynth render + master",
+  "sha256": "b6aa07f4eea5ff1ff32b4685d233eae2742bda3e5005f69b61ee46729d191018",
+  "bytes": 229823,
+  "created_utc": "2026-12-13T23:09:52.671990+00:00",
+  "provenance_version": "1.0"
+}

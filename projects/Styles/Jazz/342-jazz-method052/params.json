@@ -1,0 +1,45 @@
+{
+  "project": "342-jazz-method052",
+  "proj_num": 342,
+  "style": "jazz",
+  "method_id": "052",
+  "layer": "concrete",
+  "form": "aba",
+  "key": "F",
+  "bpm": 140,
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 1315346653,
+  "sections": [
+    [
+      "A",
+      8
+    ],
+    [
+      "B",
+      8
+    ],
+    [
+      "A",
+      8
+    ]
+  ],
+  "voices": [
+    [
+      "Lead",
+      "Trumpet"
+    ],
+    [
+      "Harmony",
+      "Piano"
+    ],
+    [
+      "Bass",
+      "Double Bass"
+    ],
+    [
+      "Drums",
+      "Drum Kit"
+    ]
+  ]
+}

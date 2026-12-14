@@ -205,7 +205,9 @@ Status: `implemented` = in sound/ package · `partial` = some pieces exist · `r
 ||| SP-177 | Drawable Modulation Shapes / Motion LFO — user-drawn breakpoint shapes with linear/cubic interpolation, Hz or tempo-synced rate, depth/offset/smoothing (Zero9 Earthwave-style) | implemented | sound/modular/drawable_shapes.py |
 |||| SP-178 | Percolate Granular Engine — random impulse selector/combiner from transient-detected segments, controlled density/overlap/amplitude jitter/probability (ebbandflow Lanes Percolate-style) | implemented | sound/effects/percolate_granular.py |
 ||||| SP-179 | Event Modulator — per-note/audio-event modulation curves that move with the event; per-voice spread, breakpoint interpolation, multi-target (Bitwig Studio 6.2 Event Modulators-style) | implemented | sound/modular/event_modulator.py |
-||||| SP-180 | Reverb Designer — draw-in reverb with procedural IR generation from Level/Density/Width/Randomness/Noise/Filtering curves; presets (Plate/Hall/Room); convolution processing (MeldaProduction MReverbDesigner-style) | implemented | sound/effects/reverb_designer.py |
+|||||| SP-180 | Reverb Designer — draw-in reverb with procedural IR generation from Level/Density/Width/Randomness/Noise/Filtering curves; presets (Plate/Hall/Room); convolution processing (MeldaProduction MReverbDesigner-style) | implemented | sound/effects/reverb_designer.py |
+|||||| SP-181 | Image-to-Additive-Synthesis — image pixel columns as harmonic amplitude spectra for additive oscillator banks, frame interpolation, RGB→stereo mapping (MeldaProduction MSoundFactory ImageSounder-style) | implemented | sound/synthesis/image_sounder.py |
+|||||| SP-182 | 2×8 Step Sequencer — transpose, custom scales (4 user), active step skip, step jump, slide/glide, MIDI clock sync, CV/Gate (V/Oct + Hz/V), 8 playback modes (Korg SQ-1 mkII-style) | implemented | sound/generators/sq1_seq.py |
 |
 ## Mastering (from MusicTech workflow)
 

@@ -1,0 +1,18 @@
+{
+  "artifact": "342-jazz-method052-perfect.ogg",
+  "classification": "ai-assisted",
+  "generator": "nightly-composition-job",
+  "sources": [],
+  "parameters": {
+    "method": "052",
+    "style": "jazz",
+    "key": "F",
+    "bpm": 140,
+    "master_lufs": -14.0
+  },
+  "notes": "FluidSynth render + master",
+  "sha256": "b84814e8d0e64e161d097914891ea92ad838d6f809a32e7fdaa3379857d6a554",
+  "bytes": 237111,
+  "created_utc": "2026-12-13T23:09:52.671549+00:00",
+  "provenance_version": "1.0"
+}

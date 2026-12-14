@@ -1,0 +1,42 @@
+{
+  "project": "342-jazz-method052",
+  "proj_num": 342,
+  "style": "jazz",
+  "method_id": "052",
+  "method_name": "Quantum Walk Composition (QWC)",
+  "layer": "concrete",
+  "form": "aba",
+  "key": "F",
+  "mode": "ionian",
+  "bpm": 140,
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 1315346653,
+  "hz_seed": 132850011960,
+  "scale_pcs": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10
+  ],
+  "grid": {
+    "perfect_off16": 0,
+    "perfect_off8": 160,
+    "humanized_off16": 515
+  },
+  "harmony": {
+    "passes": true,
+    "untagged_out": 0,
+    "tagged_nonres": 0,
+    "strong_viol": 0
+  },
+  "lufs": {
+    "target": -14.0,
+    "perfect": -14.02,
+    "humanized": -14.01,
+    "phase1": -14.08
+  }
+}

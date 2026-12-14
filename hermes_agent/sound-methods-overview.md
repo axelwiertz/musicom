@@ -171,10 +171,12 @@ comparable to, and how do I use it in a workflow?*
 |||||||||| `sound/effects/spectral_reverb.py` | SpectralReverb, SpectralGate, SpectralDucker, HarmonyFollow, SpectralEnhancer, PitchShifter, FrequencyShifter | effects (spectral reverb) | BLEASS Spectral Reverb | audio → FFT spectral reverb w/ configurable block/hop/smooth, spectral maps, 4 block slots |
 ||||||||| `sound/modular/drawable_shapes.py` | DrawableShape, MotionLFO | modulation (drawable shapes) | Zero9 Earthwave | breakpoints → shape values (Hz or tempo-synced, bipolar/unipolar, depth/offset/smoothing) |
 ||||||||| `sound/effects/percolate_granular.py` | PercolateEngine | effects (granular) | ebbandflow Lanes Percolate | audio → transient-detected impulse pool → random-selected recombined impulses |
-|| `sound/sync/clock.py` | DAWClockBridge | sync | MTC/MIDI clock | bpm → clock pulses |
-| `sound/render/fluidsynth.py` | FluidSynthRenderer | render | SF2 synth | MIDI → WAV |
-| `sound/render/vst.py` | VSTRenderer | render | DAW VST3 | MIDI → VST audio |
-| `sound/render/pipeline.py` | RenderPipeline | render | export chain | MIDI → WAV/OGG/stems |
+||| `sound/sync/clock.py` | DAWClockBridge | sync | MTC/MIDI clock | bpm → clock pulses |
+|| `sound/render/fluidsynth.py` | FluidSynthRenderer | render | SF2 synth | MIDI → WAV |
+|| `sound/render/vst.py` | VSTRenderer | render | DAW VST3 | MIDI → VST audio |
+|| `sound/render/pipeline.py` | RenderPipeline | render | export chain | MIDI → WAV/OGG/stems |
+|| `sound/synthesis/image_sounder.py` | ImageSounder | synthesis (additive/image sonification) | MeldaProduction MSoundFactory ImageSounder | image path → spectral frames → additive WAV (pixel rows = harmonic amplitudes, columns = time frames; RGB → stereo L/R/C) |
+|| `sound/generators/sq1_seq.py` | SQ1Sequencer, SQ1Channel, SQ1Step | sequencing (step sequencer) | Korg SQ-1 mkII | 2×8 steps + scale quantise + transpose + active step + step jump + slide → CV/gate events; 8 playback modes (parallel/chain/random/pingpong) |
 
 ## 2. Categories at a glance
 
