@@ -57,7 +57,7 @@ i via a plagal-tinged Cm→Gm).
 
 Section roots (midpoint chord): **Cm, Bb, Gm, Dm, Bb, Adim, Dm, Gm** — varied,
 never all-tonic. **8 distinct variation techniques** (transposition, inversion,
-retrograde, augmentation, diminution, register shift, embellishment,
+augmentation, diminution, register shift, embellishment, sparsening,
 density/fade).
 
 ---
