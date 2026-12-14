@@ -1,0 +1,46 @@
+{
+  "artifact": "full_mix.wav",
+  "classification": "ai-assisted",
+  "method": "SP-037",
+  "method_desc": "Pitch-Tracked 3-Band Sub-Harmonic Generator (Penteo 8 Synthesized LFE-style)",
+  "method_module": "sound.effects.subharmonic",
+  "source_composition": "/opt/data/projects/Styles/Rock/223-rock-euclidean-extended/MIDI/223-rock-euclidean-extended.mid",
+  "parameters": {
+    "sample_rate": 44100,
+    "frame_size": 2048,
+    "hop": 512,
+    "depth": 1.0,
+    "add_fifth": false,
+    "sub_sub": false,
+    "mix_gain": 0.6,
+    "bands": [
+      {"name": "sub", "lo": 20, "hi": 60, "gain": 1.0, "depth": 1.0},
+      {"name": "low", "lo": 60, "hi": 120, "gain": 0.8, "depth": 0.9},
+      {"name": "mid", "lo": 120, "hi": 240, "gain": 0.5, "depth": 0.7}
+    ],
+    "master_target_lufs": -11.0,
+    "master_ceiling_db": -1.0,
+    "soundfont": "FluidR3_GM.sf2",
+    "fluidsynth_gain": 1.2
+  },
+  "verification": {
+    "pitch_verification": "N/A (effect layer — primary tones from FluidSynth render; SP-037 adds pitch-tracked sub-octave, verified via low-band energy fingerprint)",
+    "low_band_20_60hz_ratio": 1.47,
+    "sub_rms": 0.0367,
+    "sub_peak": 0.1822,
+    "integrated_lufs": -11.48,
+    "true_peak_db": -1.0,
+    "silence_ratio": 0.1423,
+    "per_second_rms_mean": 0.1634,
+    "per_second_rms_max": 0.2197
+  },
+  "preflight_audit": {
+    "zerodrift": "PASS (7 note tracks = 61440 ticks)",
+    "off_grid": 0,
+    "out_of_scale": 0,
+    "out_of_chord": 0,
+    "total_pitched_onsets": 896
+  },
+  "created_utc": "2026-12-14T00:00:00Z",
+  "provenance_version": "1.0"
+}

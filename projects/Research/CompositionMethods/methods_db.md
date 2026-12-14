@@ -396,9 +396,10 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 |||| **SP-161** | Vector Synthesis (VS) | **Synthesis Engines** | Four-Source Crossfade / Animated Timbre Morphing | Bilinear interpolation of four independent oscillators (wavetable/saw/pulse/sine/noise/PCM) arranged at the corners of a 2D vector plane, controlled by joystick/LFO/envelope/automation trajectory. Equal-power crossfade $g_i=\sqrt{L_i}$ ensures constant perceived loudness during morphs. Per-oscillator independent pitch, waveform, and detune; post-mix resonant filter. $O(N)$ per sample ($N=4$ oscillators). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/vector_synthesis.py`. |
 || **SP-162** | Haas Effect / Precedence Effect Panning (HEPP) | **Post-Processing / DSP** | Stereo Widening / Psychoacoustic Spatialization | Exploits the precedence effect (Haas 1951) to widen mono signals: delaying one channel by 1–40 ms tricks the ear into perceiving a single fused sound whose apparent width and spaciousness increase. $O(1)$ per sample, zero-drift safe. Mid-side variant preserves mono compatibility. Candidate: `sound/effects/haas_effect.py`. |
 || **SP-163** | Automatic Double Tracking / ADT Vocal Doubler Synthesis (ADT-VDS) | **Post-Processing / DSP** | Vocal Doubling / Stereo Widening / Texture Enhancement | Uses a modulated delay line (center 15–30 ms, LFO/noise-modulated read pointer to induce ±3–12¢ pitch drift) to simulate the sound of a second performer. The delayed, pitch-warped copy is mixed with the original and panned opposite for width without discrete echo. $O(1)$ per sample, zero-drift safe, mono-compatible mid-side variant available. Candidate: `sound/effects/adt_doubler.py`. |
+|| **SP-164** | Handpan Modal Synthesis (HPM) | **Synthesis Engines** | Physical Handpan / Struck Elliptical-Plate Modal Timbre | Models a handpan (hang drum) via modal synthesis: each note-field is a bank of 3 parallel biquad resonators tuned to $f_0, 2f_0, 3f_0$ (1:2:3 harmonic ratio) with frequency-dependent damping, plus a Helmholtz cavity resonance at ~82 Hz and cross-note sympathetic coupling. Strike-position controls per-mode amplitude (center = fundamental, node lines = octave/twelfth). $\mathcal{O}(N_{\text{notes}} \cdot M)$ per sample. Candidate: `sound/synthesis/handpan_modal.py`. |
 ||
-# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 
+# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
 
@@ -36575,3 +36576,229 @@ The distribution has mean 1 and variance $\\approx 0.088$. Mapping $\\delta_n$ t
 4. **Not a generative RNG**: The zeros are a fixed deterministic sequence. Every piece seeded with the same zero range produces identical output. Use per-section zero-index offsets or prime-limit schedules as the creative dials, not the zeros themselves.
 5. **Overlap with RMTC (120)**: Both use GUE eigenvalue statistics. However, RMTC draws eigenvalues from random matrix ensembles (Gaussian/orthogonal/unitary) while RZFC draws from the concrete, pre-computed Riemann zero sequence — the zeros are the same for every piece (deterministic), whereas RMTC samples new eigenvalues each time (stochastic). RZFC additionally provides the explicit-formula prime spectrum (harmonic grammar) and Gram-point EDO tuning anchors that RMTC lacks.
 6. **Overlap with Collins sonification**: Collins (2019) focuses on direct audification/sonification (mapping zeros to synthesis parameters, additive resynthesis). RZFC extends this to a full UnitMatrix composition framework with voice/section architecture, harmonic vocabulary from prime limits, and structural form from zero-index bands and Gram points.
+
+# Handpan Modal Synthesis (HPM) — SP-164
+
+### Source
+- Schärer, S. & Rohner, F. (2007). "Acoustics of the Hang: A hand-played steel instrument." *International Symposium on Musical Acoustics*, Barcelona.
+- Rossing, T. D. et al. (2008). "The extraordinary sound of the hang." *Physics Today* 61(3), 60–61. doi:10.1063/1.2896089.
+- Hansen, U. et al. (2008). "Acoustics of the Hang." *Archives of Acoustics* 33(1), 69–75.
+- Dziwak, M. (2024). "Sound of the handpan: analysis and synthesis." *MSc Acoustics*, University of Salford.
+- Alon, A. (2021). "Analysis and Synthesis of the Handpan Sound." MUMT 307 final project, McGill University. https://carrieeex.github.io/MUMT307-project/
+- Reddy, J. N. (2007). *Theory and Analysis of Elastic Plates and Shells.* 2nd ed. CRC Press. (Elliptical plate modal frequencies).
+- Smith, J. O. (2010). *Physical Audio Signal Processing.* W3K Publishing. (Modal synthesis, biquad resonator banks).
+
+### Layer
+**absolute** — sound production (Synthesis Engines). Candidate code path: `sound/synthesis/handpan_modal.py`.
+
+### Description
+**Handpan Modal Synthesis (HPM)** generates the acoustic timbre of a handpan (hang drum) — a nitrided-steel idiophone with elliptically shaped note-fields arranged around a central dome (Ding) on a Helmholtz-resonant hemispherical shell. When a note-field is struck, three vibrational modes resonate at the harmonic ratio 1:2:3 (fundamental, octave, compound perfect fifth), giving the instrument its characteristic bell-like but warm, pitched timbre. The Helmholtz cavity resonance (~82 Hz, E2) couples all note-fields, adding depth and cross-note sympathy. Striking position selects which harmonics are emphasized (center = fundamental, nodal lines = octave or twelfth). The synthesis model uses a bank of parallel second-order IIR biquad resonators per note, excited by a shaped impulse (mallet/finger contact) with frequency-dependent exponential decay, plus a brief noise burst for the attack transient.
+
+This is a **modal synthesis** approach — computationally efficient (one biquad per mode, typically 3–4 modes per note) and physically accurate, as the handpan has a relatively small number of strongly decaying modes. It fills the gap between generic modal plate synthesis (SP-003/SP-040/SP-042) and a specific, calibrated handpan model with the unique 1:2:3 harmonic ratio, cross-note coupling, and Helmholtz cavity resonance.
+
+### Technical Mechanics
+
+**Modal synthesis architecture.** Each note-field is modeled as a lightly-damped 2D elliptical plate with three tuned eigenmodes:
+
+$$y(t) = \sum_{m=1}^{M} a_m(t) \cdot \sin(2\pi f_m t + \phi_m)$$
+
+where $M=3$ (or optionally 4–5 for higher partials), $f_m$ are the mode frequencies, and $a_m(t)$ is the time-varying amplitude envelope.
+
+**Mode frequencies (1:2:3 ratio).** The three tuned modes of each note-field are:
+
+$$f_1 = f_0, \quad f_2 = 2f_0, \quad f_3 = 3f_0$$
+
+where $f_0$ is the fundamental pitch of the note (e.g., D4 = 293.66 Hz for the Ding). The second mode $(1,1)a$ at $2f_0$ is the octave; the third mode $(1,1)b$ at $3f_0$ is a compound perfect fifth above the octave. For an untuned elliptical plate, these ratios would not be harmonic — skilled hammering introduces compressive in-plane stresses (buckling) that align the eigenfrequencies (Schärer & Rohner 2007).
+
+The elliptical plate eigenfrequencies before tuning are approximated by:
+
+$$f_{mn} \approx \frac{\lambda_{mn}^2}{2\pi a^2} \sqrt{\frac{D}{\rho h}}$$
+
+where:
+- $\lambda_{mn}$ = frequency parameter for mode $(m,n)$ of an elliptical plate with clamped/free edge
+- $a$ = ellipse semi-major axis
+- $D = Eh^3 / [12(1-\nu^2)]$ = plate flexural rigidity
+- $E$ = Young's modulus, $h$ = thickness, $\rho$ = density, $\nu$ = Poisson's ratio
+
+For the handpan's tuned note-fields, the in-plane compressive stress $\sigma_0$ modifies the effective stiffness, shifting the $(1,1)a$ and $(1,1)b$ modes into harmonic alignment.
+
+**Helmholtz cavity resonance.** The enclosed air cavity and the Gu (port) form a Helmholtz resonator:
+
+$$f_H = \frac{c}{2\pi} \sqrt{\frac{S}{V L_{\text{eff}}}}$$
+
+where:
+- $c = 343$ m/s = speed of sound
+- $S$ = port area (Gu opening)
+- $V$ = cavity volume
+- $L_{\text{eff}} = L + \Delta L$ = effective neck length (with end correction)
+
+For a typical handpan, $f_H \approx 82$ Hz (E2). This low-frequency resonance adds body and couples all note-fields: striking one note excites the cavity, which in turn excites other note-fields whose modal frequencies are close to harmonics of $f_H$.
+
+**Per-note biquad resonator bank.** Each mode is a second-order IIR biquad:
+
+$$H_m(z) = \frac{b_0}{1 + a_1 z^{-1} + a_2 z^{-2}}$$
+
+with coefficients derived from the mode frequency $f_m$ and quality factor $Q_m$:
+
+$$b_0 = 1 - r_m$$
+$$a_1 = -2 r_m \cos(2\pi f_m / f_s)$$
+$$a_2 = r_m^2$$
+
+where $r_m = e^{-\pi f_m / (Q_m f_s)}$ controls the decay rate. The total output of one note is the sum of its $M$ biquad outputs:
+
+$$y_{\text{note}}[n] = \sum_{m=1}^{M} \text{biquad}_m(x_{\text{exc}}[n])$$
+
+**Excitation model.** The strike excitation is a short impulse-shaped signal:
+
+$$x_{\text{exc}}[n] = \begin{cases}
+A \cdot \sin^2\left(\frac{\pi n}{N_{\text{contact}}}\right), & 0 \le n < N_{\text{contact}} \\
+0, & \text{otherwise}
+\end{cases}$$
+
+where $N_{\text{contact}} = \lfloor f_s \cdot t_{\text{contact}} \rfloor$, $t_{\text{contact}} \approx 1$–$3$ ms. The amplitude $A$ encodes strike velocity (harder = brighter = higher $A$). For finger vs. palm strikes, $t_{\text{contact}}$ varies.
+
+An attack noise burst (brief white noise, 2–5 ms, $A_{\text{noise}} \propto A_{\text{strike}}$) is added to simulate the initial finger-contact transient:
+
+$$y_{\text{total}}[n] = y_{\text{note}}[n] + A_{\text{noise}} \cdot w[n] \cdot e^{-n / \tau_{\text{noise}}}$$
+
+where $w[n]$ is white noise and $\tau_{\text{noise}} \approx 1$ ms.
+
+**Striking-position control.** The amplitude ratio $a_1 : a_2 : a_3$ is determined by the strike location relative to the nodal lines of each mode:
+
+- Center strike: $a_1 \gg a_2, a_3$ (fundamental dominant)
+- Strike at $(1,1)a$ node line: $a_2 \gg a_1, a_3$ (octave dominant)
+- Strike at $(1,1)b$ node line: $a_3 \gg a_1, a_2$ (twelfth dominant)
+- Off-center/mixed: intermediate ratios
+
+This is parameterized as a 2D position vector $(u,v)$ on the note-field surface, with per-mode gain functions $g_m(u,v)$ derived from the mode shape $\psi_m(u,v)$.
+
+**Cross-note coupling.** The Helmholtz cavity creates sympathetic coupling. For each note $k$, the cavity displacement excites other notes:
+
+$$y_{\text{total}}^{(k)}[n] = y_{\text{note}}^{(k)}[n] + \sum_{j \neq k} c_{jk} \cdot y_{\text{note}}^{(j)}[n]$$
+
+where $c_{jk}$ is the coupling coefficient (typically $c_{jk} \approx 0.05$–$0.15$ for nearby notes, $< 0.05$ for distant notes). The coupling matrix is sparse and symmetric.
+
+**Digital waveguide (optional extension).** For more accurate body resonance, the shell can be modeled as a 1D or 2D waveguide, but modal synthesis with 3–4 biquads per note is sufficient for convincing handpan timbre at low computational cost ($\mathcal{O}(N_{\text{notes}} \cdot M)$ per sample).
+
+**Python/NumPy implementation sketch:**
+
+```python
+import numpy as np
+
+class HandpanNote:
+    """One note-field of a handpan with 3 tuned modes."""
+    def __init__(self, f0, fs=44100, Q=(800, 600, 400), 
+                 strike_pos=(0.0, 0.0), amp=1.0):
+        self.fs = fs
+        self.freqs = np.array([f0, 2*f0, 3*f0])  # 1:2:3 ratio
+        self.Q = np.array(Q)  # quality factors per mode
+        self.amp = amp
+        # Strike position gains [0,1] per mode
+        self.gains = self._position_gains(strike_pos)
+        # Init biquad states
+        self.biquad_states = np.zeros((3, 2))
+        self._init_coeffs()
+    
+    def _position_gains(self, pos):
+        """Map 2D strike position to per-mode amplitude gains."""
+        u, v = pos
+        # Simplified: center=fund, node lines=octave/twelfth
+        g1 = np.exp(-5 * (u**2 + v**2))  # fundamental strongest at center
+        g2 = np.exp(-5 * ((u-0.3)**2 + v**2))  # octave at node line
+        g3 = np.exp(-5 * ((u+0.3)**2 + v**2))  # twelfth at other node line
+        return np.array([g1, g2, g3]) / (g1 + g2 + g3 + 1e-10)
+    
+    def _init_coeffs(self):
+        """Compute biquad coefficients for each mode."""
+        self.b0 = np.zeros(3)
+        self.a1 = np.zeros(3)
+        self.a2 = np.zeros(3)
+        for m in range(3):
+            r = np.exp(-np.pi * self.freqs[m] / (self.Q[m] * self.fs))
+            self.b0[m] = 1 - r
+            self.a1[m] = -2 * r * np.cos(2 * np.pi * self.freqs[m] / self.fs)
+            self.a2[m] = r**2
+    
+    def process(self, excitation):
+        """Process excitation through 3 parallel biquads."""
+        output = np.zeros_like(excitation)
+        for m in range(3):
+            s1, s2 = self.biquad_states[m]
+            for n in range(len(excitation)):
+                y = self.b0[m] * excitation[n] - self.a1[m] * s1 - self.a2[m] * s2
+                s2, s1 = s1, y
+                output[n] += self.gains[m] * y
+            self.biquad_states[m] = (s1, s2)
+        return output * self.amp
+
+
+class HandpanModel:
+    """Full handpan model with N note-fields + Helmholtz cavity."""
+    def __init__(self, note_freqs, fs=44100, cavity_freq=82.0, 
+                 cavity_Q=20, coupling=0.1):
+        self.fs = fs
+        self.notes = [HandpanNote(f, fs) for f in note_freqs]
+        self.n_notes = len(note_freqs)
+        # Helmholtz cavity resonator
+        r_c = np.exp(-np.pi * cavity_freq / (cavity_Q * fs))
+        self.cav_b0 = 1 - r_c
+        self.cav_a1 = -2 * r_c * np.cos(2 * np.pi * cavity_freq / fs)
+        self.cav_a2 = r_c**2
+        self.cav_state = (0.0, 0.0)
+        # Coupling matrix (symmetric)
+        self.coupling = coupling * np.ones((self.n_notes, self.n_notes))
+        np.fill_diagonal(self.coupling, 0)
+    
+    def strike(self, note_idx, velocity=0.8, strike_pos=(0, 0)):
+        """Generate audio for a single note strike."""
+        n_contact = int(0.002 * self.fs)  # 2 ms contact
+        n_samples = int(2.0 * self.fs)     # 2 s decay
+        t = np.arange(n_contact) / n_contact
+        excitation = velocity * np.sin(np.pi * t)**2  # shaped impulse
+        # Pad to full duration
+        exc_full = np.zeros(n_samples)
+        exc_full[:n_contact] = excitation
+        # Attack noise burst
+        noise_amp = 0.05 * velocity
+        exc_full[:int(0.003 * self.fs)] += noise_amp * np.random.randn(
+            int(0.003 * self.fs))
+        # Process through note's biquads
+        audio = self.notes[note_idx].process(exc_full)
+        # Apply cavity resonance (sum of all active notes)
+        # Simplified: cavity adds low-end body
+        return audio
+```
+
+### Musical Elements Framework
+
+| Element | HPM Realization |
+|---|---|
+| **PITCH** | Each note-field has a tuned fundamental $f_0$ with harmonics at $2f_0$ and $3f_0$ (octave + twelfth). The pitch is determined by the note-field's geometry (diameter, depth, curvature) and the compressive pre-stress from hammering. The Helmholtz cavity adds a fixed low drone at ~82 Hz (E2) independent of the struck note, enriching the harmonic spectrum. Multiple notes arranged in a pentatonic/heptatonic scale around the Ding center note. |
+| **RHYTHM** | The handpan is a struck idiophone — rhythm is purely percussive, generated by the strike events from the concrete layer. Each strike triggers the modal synthesis engine; decay time ($T_{60} \approx 1$–$3$ s depending on note and strike velocity) determines note overlap and rhythmic density. Fast passages produce wash/texture; slow strikes produce clear pitched decays. |
+| **HARMONY** | The 1:2:3 harmonic ratio means every note has a natural octave-fifth chord built in. When multiple notes are struck simultaneously or in quick succession, the cavity coupling creates sympathetic ringing (notes whose $f_0$ or harmonics align with the cavity $f_H$ or other notes' harmonics will resonate). The pentatonic scale layout avoids dissonant cross-notes. |
+| **STRUCTURE** | Macro-form is expressed through strike-velocity/position patterns (piano → forte, center-strike → edge-strike) and the choice of which notes to play (scale degree). Cavity buildup across a section creates a sub-audible tension arc. |
+| **TEXTURE** | Texture is the primary synthesis output: the per-note decay tail, cross-note sympathetic ringing, cavity resonance, and attack noise combine into the handpan's rich, evolving sound mass. Texture density is controlled by strike frequency, velocity, and position (center strike = purer tone, edge strike = more metallic/nasal). |
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices (rows).** Each UnitMatrix voice maps to a handpan note-field. The voice's MIDI pitch selects which note-field's modal parameters (fundamental $f_0$) are used. Additional parameters per voice: strike_velocity (0–1), strike_position_u (0–1), strike_position_v (0–1), coupling_enable (bool). Percussion channel (channel 9) maps to full-hand strikes on the shell body (noise-dominant metallic thud).
+
+**Sections (columns).** Each section $s$ defines the global handpan state: cavity_resonance_gain, coupling_strength, global_damping (scales all $Q_m$), noise_attack_gain. A section with high cavity gain and low damping produces the characteristic handpan sustain/wash. A dry, short-decay section produces staccato percussive strikes.
+
+**Cells (MusicUnit).** Each cell (voice $v$, section $s$) receives a strike event (note-on) from the concrete layer. The modal synthesis engine renders the strike through the per-note biquad bank with the section's global parameters. Multiple strike events within a cell accumulate (the biquad state is not reset between strikes — real handpan ringing carries across). The cell's audio buffer length equals the section length in ticks (zero-drift invariant).
+
+### Pitfalls
+
+1. **Tuning accuracy.** The 1:2:3 ratio is critical to the handpan sound. Slight detuning (even a few cents) causes beating that sounds like a poorly made instrument. The modal frequencies must be exact integers: $f_0$, $2f_0$, $3f_0$.
+
+2. **Cavity coupling calibration.** Too little coupling produces thin, dry notes (like a tuning fork). Too much coupling produces a muddy, boomy wash. The coupling coefficients $c_{jk}$ should be calibrated from measurements or perceptually tuned.
+
+3. **Attack transient.** The initial strike transient is crucial for perceptual realism. A purely sinusoidal excitation (no noise burst) sounds synthetic and dull. The noise burst should be short (2–5 ms) and spectrally shaped to match finger-on-steel contact.
+
+4. **Computational cost.** With 8–9 notes and 3 biquads per note, the cost is $\mathcal{O}(27)$ per sample — very low. However, if the digital waveguide shell extension is used, cost scales with grid resolution. The modal synthesis approach is the recommended default.
+
+5. **No damping variation.** Real handpan notes have frequency-dependent damping: higher modes decay faster than the fundamental. The $Q$ values should decrease with mode index: $Q_1 > Q_2 > Q_3$. Typical values: $Q_1 \approx 800$, $Q_2 \approx 600$, $Q_3 \approx 400$.
+
+6. **Stereo spatialization.** A real handpan radiates differently from different note positions (Ding is central, other notes are at the edge). Per-note panning and slight delay differences (based on note position on the shell) improve realism.
+
+7. **Overlap with SP-003/SP-040/SP-042.** Modal plate/bar synthesis (SP-003), FDTD (SP-040), and modal bank decomposition (SP-042) are general-purpose physical modeling frameworks. HPM is a **calibrated, instrument-specific** model with the exact 1:2:3 tuning, Helmholtz cavity resonance, strike-position-dependent harmonic selection, and cross-note coupling that define the handpan. Use HPM when you need a handpan; use SP-003/SP-040/SP-042 when designing arbitrary struck-plate sounds.

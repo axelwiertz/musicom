@@ -3321,3 +3321,28 @@ The five remaining *musical* GM programs (85/86/87/118/119) are now registered
 — 112 GM programs covered. Remaining GM slots are the FX block (96–103) and
 the non-pitched SFX block (120–127), which are effects/one-shots, not pitched
 composition voices.
+
+**Heliotrope added** (2026-12-14): GM97, **Synth-family fourteenth entry** — the
+coupled mass-spring resonator percussion instrument (3D physics: two masses
+exchanging energy through springs, producing two interacting pitch centers with
+a characteristic warble/beating). The FIRST instrument in the KB powered by
+`MassSpringSystem` (3D mass-spring physical modelling). Files:
+`Synth/heliotrope/instrument.md` + `heliotrope.py`. Verified end-to-end through
+mass_spring synthesis engine (no FluidSynth — GM97 is an FX slot stand-in):
+`render_heliotrope_note()` produces 0.0 dBFS peak, −7.9 dBFS RMS at C4, with
+95.3% inharmonic content (coupled-resonator signature), spectral centroid
+862 Hz, FFT peak at 281 Hz (1.075× target — within 7.5%). Coupled-resonator
+normal-mode structure confirmed: lower mode cluster at 277–283 Hz, upper mode
+at 477–493 Hz (1.694–1.751×). Warble articulation (tight coupling 0.9) gives
+upper mode at 1.639× with pronounced beating; ping articulation (loose coupling
+0.5) gives 99.0% inharmonic content with upper mode at 1.961×. Four
+articulations: strike, warble, ping, muffled. Four-note C4-E4-G4-C5 arpeggio
+motif WAV rendered (229 KB) — placed in instrument folder. Range 48–96
+(C3–C7), sweet spot 60–84 (C4–C6). Registration proof: `by_name('heliotrope')`
+→ Heliotrope ✓, `by_program(97)` → Heliotrope ✓, `registry_table()` row
+"| Synth | Heliotrope | 97 | 48–96 | lead, harmony, accent |", convenience
+constant `HELIOTROPE`. No program collision (1 instrument at 97). This is the
+first novel-invention instrument — a timbre that does not exist in General MIDI,
+created entirely through synthesis (no SoundFont patch at program 97 produces
+this sound). Inharmonic quirk: write single-note lines and sparse intervals;
+dense chords clash due to the coupled-resonator partial structure.
