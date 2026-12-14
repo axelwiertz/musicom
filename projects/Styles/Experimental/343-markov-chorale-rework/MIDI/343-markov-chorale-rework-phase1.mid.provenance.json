@@ -1,0 +1,32 @@
+{
+  "artifact": "343-markov-chorale-rework-phase1.mid",
+  "classification": "ai-generated",
+  "generator": "musicom nightly 343-markov-chorale-rework",
+  "sources": [
+    "methods_db:022 Markov-Constraint Wavefront Sequencing",
+    "style:Experimental",
+    "phase:1 raw draft"
+  ],
+  "parameters": {
+    "phase": 1,
+    "seed": 20261214,
+    "key": "G aeolian (natural minor)",
+    "bpm": 84,
+    "form": [
+      "Intro",
+      "ChoraleA",
+      "ChoraleB",
+      "PassingTones",
+      "ChoraleA2",
+      "Bridge",
+      "Climax",
+      "Coda"
+    ],
+    "notes": "raw order-1 reflected pitch-index walk"
+  },
+  "notes": "",
+  "sha256": "ef5a1c0310d0a55588bc2f59b608d1370e52e8f70525249667643fe69702d997",
+  "bytes": 2237,
+  "created_utc": "2026-12-14T01:04:43.173331+00:00",
+  "provenance_version": "1.0"
+}

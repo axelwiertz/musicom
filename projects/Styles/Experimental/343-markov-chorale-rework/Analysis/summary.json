@@ -1,0 +1,47 @@
+{
+  "project": "343-markov-chorale-rework",
+  "genre": "Experimental",
+  "key": "G aeolian (natural minor)",
+  "bpm": 84,
+  "form": [
+    "Intro",
+    "ChoraleA",
+    "ChoraleB",
+    "PassingTones",
+    "ChoraleA2",
+    "Bridge",
+    "Climax",
+    "Coda"
+  ],
+  "bars": 32,
+  "total_ticks": 61440,
+  "source": "064-markov-constraint-chorale",
+  "decision": "redesign (phase1.mid + index.html missing)",
+  "variations": {
+    "Intro": "register shift (low) + sparse",
+    "ChoraleA": "base Markov motif",
+    "ChoraleB": "transposition (+2 degrees)",
+    "PassingTones": "embellishment (16th) + density rise + 7th chords",
+    "ChoraleA2": "inversion (pivot degree 2)",
+    "Bridge": "register shift + darker subdominant motion",
+    "Climax": "augmentation (x2) + tutti + 7th chords",
+    "Coda": "diminution fragment + fade + plagal resolve"
+  },
+  "section_roots_midpoint": {
+    "Intro": "Cm",
+    "ChoraleA": "Bb",
+    "ChoraleB": "Gm",
+    "PassingTones": "Adim",
+    "ChoraleA2": "Bb",
+    "Bridge": "Adim",
+    "Climax": "F",
+    "Coda": "Cm"
+  },
+  "voices": [
+    "Soprano",
+    "Alto",
+    "Tenor",
+    "Bass"
+  ],
+  "humanize_seed": 20261215
+}

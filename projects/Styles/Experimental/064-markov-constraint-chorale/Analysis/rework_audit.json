@@ -1,0 +1,29 @@
+{
+  "chosen": "064-markov-constraint-chorale",
+  "genre": "Experimental",
+  "audit_date": "2026-12-14",
+  "primary_midi": "/opt/data/projects/Styles/Experimental/064-markov-constraint-chorale/MIDI/064-markov-constraint-chorale.mid",
+  "standard_failures": [
+    "two_phase_artifacts: phase1.mid missing (only 064-markov-constraint-chorale.mid present)",
+    "index_html: dashboard index.html missing (no provenance.json at project root; no index.html)"
+  ],
+  "passes": [
+    "engine: compose.py imports UnitMatrixComposer (flat structures/workflows), no raw mido authoring",
+    "zero_drift: 4 voice tracks all equal length (validate() gate passed)",
+    "rhythm_grid: 16th-note resolution (step_ticks=120), grid-locked kind",
+    "track_setup: 4 voice tracks (Soprano/Alto/Tenor/Bass), no ch9 drums (SATB chorale)"
+  ],
+  "redesign_required": true,
+  "source_identity": {
+    "genre": "Experimental (SATB chorale)",
+    "key": "G aeolian (natural minor, pcs {7,9,10,0,2,3,5})",
+    "tempo": 84,
+    "meter": "4/4, 480 TPB, bar 1920",
+    "bars": 8,
+    "sections": ["i (Gm)", "VII (F)", "III (Bb)", "VI (Eb)"],
+    "method": "022 Markov-Constraint Wavefront Sequencing (generators/markov_constraint.py), order-1 walk |interval|<=7, band-constrained",
+    "progression": "i - VII - III - VI (Gm - F - Bb - Eb)",
+    "voices": [["Soprano", 74, "Flute"], ["Alto", 48, "String Ensemble"], ["Tenor", 48, "String Ensemble"], ["Bass", 32, "Bass"]],
+    "seed": 64
+  }
+}

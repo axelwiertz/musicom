@@ -1,0 +1,44 @@
+{
+  "phase1": {
+    "path": "343-markov-chorale-rework-phase1.mid",
+    "bytes": 2237,
+    "n_tracks": 2,
+    "voice_tracks": 1,
+    "voice_len": 61440,
+    "drift_ok": true,
+    "length_seconds": 91.43,
+    "total_notes": 259,
+    "pitched_notes": 259,
+    "offgrid": 258,
+    "scale_viol": 0,
+    "chord_viol": 141
+  },
+  "perfect": {
+    "path": "343-markov-chorale-rework-perfect.mid",
+    "bytes": 3607,
+    "n_tracks": 5,
+    "voice_tracks": 4,
+    "voice_len": 61440,
+    "drift_ok": true,
+    "length_seconds": 91.43,
+    "total_notes": 430,
+    "pitched_notes": 430,
+    "offgrid": 0,
+    "scale_viol": 0,
+    "chord_viol": 0
+  },
+  "humanized": {
+    "path": "343-markov-chorale-rework-humanized.mid",
+    "bytes": 3592,
+    "n_tracks": 5,
+    "voice_tracks": 4,
+    "voice_len": 61440,
+    "drift_ok": true,
+    "length_seconds": 91.43,
+    "total_notes": 430,
+    "pitched_notes": 430,
+    "offgrid": 381,
+    "scale_viol": 0,
+    "chord_viol": 28
+  }
+}
