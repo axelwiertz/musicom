@@ -257,6 +257,36 @@ def family_of(method_id: str) -> str:
     return METHOD_FAMILY.get(method_id, method_id)
 
 
+# Short generative signature — what a method ACTUALLY emits (family + rhythm +
+# identity), for auditing diversity in cron reports instead of a bare method ID.
+# Covers the 11 code-implemented methods; unknown IDs fall back to the bare ID
+# (the cron agent self-describes its bespoke generate() for spec-only methods).
+METHOD_SIGNATURE: Dict[str, str] = {
+    "001": "skeleton chord-tone walk @ 8th",
+    "002": "Markov degree walk @ 8th",
+    "003": "genetic fittest-chord walk @ 8th",
+    "010": "Markov-walk alias (diffusion base)",
+    "012": "Euclidean onset grid + chord-cycle pitch",
+    "018": "Schillinger resultant rhythm + chord-cycle pitch",
+    "023": "tendency corridor walk @ 8th",
+    "037": "FHN neural-spike ISI contour @ 16th",
+    "040": "Perlin smoothed contour @ 16th",
+    "043": "strange-attractor (Lorenz) orbit @ 16th",
+    "079": "tintinnabuli stepwise walk @ 8th",
+}
+
+
+def generative_signature(method_id: str) -> str:
+    """A short human-readable tag of what a method actually emits.
+
+    Distinct from ``family_of`` (coarse output family) and paradigm (generative
+    process): this is the family + rhythm + identity in one line, for audit. A
+    bare method ID tells you nothing about whether two pieces are actually
+    diverse; this does. Unknown IDs return the ID (self-describe for spec-only).
+    """
+    return METHOD_SIGNATURE.get(method_id, method_id)
+
+
 def _dedupe_families(results: List[Selection]) -> List[Selection]:
     """Keep only the highest-scoring method per family (fake-diversity guard).
 

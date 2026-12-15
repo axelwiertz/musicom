@@ -10,7 +10,7 @@ near-identical walks. Family is the *audible output* axis; paradigm
 
 from __future__ import annotations
 
-from workflows.selector import TaskProfile, family_of, select
+from workflows.selector import TaskProfile, family_of, generative_signature, select
 from workflows.style_variation import PARADIGM_BY_METHOD
 
 
@@ -49,3 +49,18 @@ def test_dedupe_families_is_default_off():
 def test_promoted_methods_are_nature_paradigm():
     assert PARADIGM_BY_METHOD["037"] == "nature"
     assert PARADIGM_BY_METHOD["043"] == "nature"
+
+
+def test_generative_signature_describes_walks_vs_nature():
+    # the whole point: distinguish the near-identical walks from the distinct methods
+    for mid in ("001", "002", "003", "023", "079"):
+        assert "@ 8th" in generative_signature(mid)  # walk cluster shares grid
+    assert generative_signature("037") != generative_signature("002")
+    assert "ISI" in generative_signature("037")
+    assert "attractor" in generative_signature("043")
+    assert "Euclidean" in generative_signature("012")
+    assert "Schillinger" in generative_signature("018")
+
+
+def test_generative_signature_unknown_falls_back_to_id():
+    assert generative_signature("099") == "099"
