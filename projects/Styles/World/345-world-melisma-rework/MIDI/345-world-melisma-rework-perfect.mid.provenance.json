@@ -1,0 +1,29 @@
+{
+  "artifact": "345-world-melisma-rework-perfect.mid",
+  "classification": "ai-generated",
+  "generator": "musicom MCWS (method 022)",
+  "sources": [
+    "methods_db:022",
+    "style_registry:world"
+  ],
+  "parameters": {
+    "style": "world",
+    "method_id": "022",
+    "method": "Markov-Constraint Wavefront Sequencing (MCWS)",
+    "layer": "concrete",
+    "paradigm": "Stochastic",
+    "key": "D dorian",
+    "bpm": 100,
+    "form": "through-composed",
+    "harmonizer": "functional",
+    "compose_order": "harmony-first",
+    "seed": 20261215,
+    "hz_seed": 20261215,
+    "source": "072-world-melisma"
+  },
+  "notes": "",
+  "sha256": "618dacc05688970f06193e407cf1496b9ecb91a0f5ffeffbac3433fc3ccbeace",
+  "bytes": 7774,
+  "created_utc": "2026-12-15T01:15:40.308354+00:00",
+  "provenance_version": "1.0"
+}

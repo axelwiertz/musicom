@@ -7,6 +7,9 @@
     "index.html: missing"
   ],
   "redesign_required": true,
+  "rework_completed_at": "2026-12-15",
+  "rework_project": "345-world-melisma-rework",
+  "rework_path": "/opt/data/projects/Styles/World/345-world-melisma-rework",
   "source_identity": {
     "key": "D dorian",
     "bpm": 100,

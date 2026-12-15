@@ -1,0 +1,70 @@
+{
+  "project": "345-world-melisma-rework",
+  "proj_num": 345,
+  "style": "world",
+  "method_id": "022",
+  "layer": "concrete",
+  "form": "through-composed",
+  "key": "D dorian",
+  "bpm": 100,
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 20261215,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Verse",
+      4
+    ],
+    [
+      "Chorus",
+      4
+    ],
+    [
+      "Bridge",
+      4
+    ],
+    [
+      "Verse2",
+      4
+    ],
+    [
+      "Chorus2",
+      4
+    ],
+    [
+      "Outro",
+      4
+    ]
+  ],
+  "voices": [
+    [
+      "Lead",
+      "pan_flute"
+    ],
+    [
+      "Counter",
+      "sitar"
+    ],
+    [
+      "Pad",
+      "warm_pad"
+    ],
+    [
+      "Bass",
+      "fretless_bass"
+    ],
+    [
+      "Arp",
+      "kalimba"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "source": "072-world-melisma"
+}

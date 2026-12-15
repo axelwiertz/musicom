@@ -1,0 +1,10 @@
+# Grid visualization — 345 world melisma rework
+D dorian, 100 BPM, Markov-Constraint Wavefront, 7 sections x 4 bars.
+
+Intro    dens=0.35 reg=60-72  16th: █████░░░░░░░░░░░
+Verse    dens=0.50 reg=62-80  16th: ████████░░░░░░░░
+Chorus   dens=0.70 reg=62-84  16th: ███████████░░░░░
+Bridge   dens=0.45 reg=55-72  16th: ███████░░░░░░░░░
+Verse2   dens=0.50 reg=62-80  16th: ████████░░░░░░░░
+Chorus2  dens=0.75 reg=64-84  16th: ████████████░░░░
+Outro    dens=0.30 reg=60-72  16th: ████░░░░░░░░░░░░

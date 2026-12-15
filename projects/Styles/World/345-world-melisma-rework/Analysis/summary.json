@@ -1,0 +1,309 @@
+{
+  "project": "345-world-melisma-rework",
+  "style": "world",
+  "method_id": "022",
+  "method": "Markov-Constraint Wavefront Sequencing (MCWS)",
+  "layer": "concrete",
+  "key": "D dorian",
+  "bpm": 100,
+  "form": "through-composed",
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 20261215,
+  "hz_seed": 20261215,
+  "source": "072-world-melisma",
+  "bars": 28,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Verse",
+      4
+    ],
+    [
+      "Chorus",
+      4
+    ],
+    [
+      "Bridge",
+      4
+    ],
+    [
+      "Verse2",
+      4
+    ],
+    [
+      "Chorus2",
+      4
+    ],
+    [
+      "Outro",
+      4
+    ]
+  ],
+  "scale_pcs": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
+  ],
+  "root_pc": 2,
+  "dorian_walk": [
+    "i",
+    "v",
+    "i",
+    "v",
+    "IV",
+    "v",
+    "i",
+    "IV",
+    "i",
+    "III",
+    "v",
+    "i",
+    "III",
+    "v",
+    "i",
+    "IV",
+    "i",
+    "III",
+    "v",
+    "IV",
+    "i",
+    "v",
+    "IV",
+    "v",
+    "i",
+    "III",
+    "IV",
+    "i"
+  ],
+  "voices": [
+    "Lead",
+    "Counter",
+    "Pad",
+    "Bass",
+    "Arp",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 954
+  },
+  "grid_humanized": {
+    "off_16": 786,
+    "total": 954
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      53760,
+      53760,
+      53760,
+      53760,
+      53760,
+      53760
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "track1": {
+      "audible": 52,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track2": {
+      "audible": 34,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track3": {
+      "audible": 84,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track4": {
+      "audible": 56,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track5": {
+      "audible": 448,
+      "passes": true,
+      "channel": 4,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track6": {
+      "audible": 0,
+      "passes": true
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 2046382715,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 52,
+      "mean_abs_shift_ticks": 3.404,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 4.192,
+      "timing_sigma_ticks": 5.6
+    },
+    "Counter": {
+      "seed": 2046382716,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 34,
+      "mean_abs_shift_ticks": 3.235,
+      "max_abs_shift_ticks": 11,
+      "mean_abs_vel_delta": 4.294,
+      "timing_sigma_ticks": 5.6
+    },
+    "Pad": {
+      "seed": 2046382717,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 84,
+      "mean_abs_shift_ticks": 3.012,
+      "max_abs_shift_ticks": 9,
+      "mean_abs_vel_delta": 2.678,
+      "timing_sigma_ticks": 5.6
+    },
+    "Bass": {
+      "seed": 2046382718,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 56,
+      "mean_abs_shift_ticks": 6.25,
+      "max_abs_shift_ticks": 11,
+      "mean_abs_vel_delta": 3.018,
+      "timing_sigma_ticks": 4.0
+    },
+    "Arp": {
+      "seed": 2046382719,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 448,
+      "mean_abs_shift_ticks": 3.609,
+      "max_abs_shift_ticks": 17,
+      "mean_abs_vel_delta": 4.699,
+      "timing_sigma_ticks": 5.6
+    },
+    "Drums": {
+      "seed": 2046382720,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 280,
+      "mean_abs_shift_ticks": 0.932,
+      "max_abs_shift_ticks": 4,
+      "mean_abs_vel_delta": 3.146,
+      "timing_sigma_ticks": 1.6
+    }
+  },
+  "renders": {
+    "345-world-melisma-rework-phase1": {
+      "wav_bytes": 12207404,
+      "ogg_bytes": 542294,
+      "lufs": -17.48,
+      "dbtp": -1.0,
+      "silence_ratio": 0.5513418134633532,
+      "target_lufs": -14.0,
+      "duration": 69.20272108843537
+    },
+    "345-world-melisma-rework-perfect": {
+      "wav_bytes": 12899116,
+      "ogg_bytes": 538761,
+      "lufs": -14.01,
+      "dbtp": -1.0,
+      "silence_ratio": 0.07374825103697383,
+      "target_lufs": -14.0,
+      "duration": 73.12399092970522
+    },
+    "345-world-melisma-rework-humanized": {
+      "wav_bytes": 12899116,
+      "ogg_bytes": 537770,
+      "lufs": -14.01,
+      "dbtp": -1.0,
+      "silence_ratio": 0.07440380207196301,
+      "target_lufs": -14.0,
+      "duration": 73.12399092970522
+    }
+  }
+}
