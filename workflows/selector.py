@@ -230,11 +230,59 @@ def _traits_of(method_id: str) -> Dict:
     return TRAITS.get(method_id, _DEFAULT_TRAITS)
 
 
-def select(profile: TaskProfile, limit: Optional[int] = None) -> List[Selection]:
+# ---------------------------------------------------------------------------
+# Output family — the fake-diversity guard (GENERATION_DIVERSITY_PLAN §4a)
+# ---------------------------------------------------------------------------
+# Methods in the SAME family emit near-identical material through the
+# method-contract funnel. The "tonal-walk" cluster (001 Skeleton / 002 Markov /
+# 003 Genetic / 010 Hierarchical-Diffusion / 023 Tendency / 079 Tintinnabuli)
+# all collapse to a chord-tone walk on the 8th grid — the audit found 5 of the
+# 9 adapters differ by a few lines of RNG. Family is a DIFFERENT axis from
+# paradigm (style_variation.PARADIGM_BY_METHOD): paradigm tags the *generative
+# process* (stochastic/rules/nature/ai); family tags the *audible output*.
+# Unlisted methods are their own family (family == method_id).
+
+METHOD_FAMILY: Dict[str, str] = {
+    "001": "tonal-walk",
+    "002": "tonal-walk",
+    "003": "tonal-walk",
+    "010": "tonal-walk",
+    "023": "tonal-walk",
+    "079": "tonal-walk",
+}
+
+
+def family_of(method_id: str) -> str:
+    """The audible-output family a method belongs to (default: itself)."""
+    return METHOD_FAMILY.get(method_id, method_id)
+
+
+def _dedupe_families(results: List[Selection]) -> List[Selection]:
+    """Keep only the highest-scoring method per family (fake-diversity guard).
+
+    ``results`` is already sorted by (-score, method_id); the first method seen
+    per family is the winner. Returns the same list with lower-scoring
+    same-family methods removed, preserving order.
+    """
+    winners: Dict[str, Selection] = {}
+    for s in results:
+        fam = family_of(s.method_id)
+        if fam not in winners:
+            winners[fam] = s
+    return [s for s in results if winners[family_of(s.method_id)] is s]
+
+
+def select(profile: TaskProfile, limit: Optional[int] = None,
+           dedupe_families: bool = False) -> List[Selection]:
     """Route a task profile to an ordered list of implemented methods.
 
     Pure function. Reads reality (METHOD_LEVELS + generator_registry) on every call,
     so methods added daily are picked up automatically.
+
+    ``dedupe_families`` (default False, byte-neutral) collapses the tonal-walk
+    cluster to a single representative so a multi-method chain can't stack
+    near-identical walks (GENERATION_DIVERSITY_PLAN §4a). The nightly cron picks
+    ONE method per night, so this is for ``select_chain`` / multi-method paths.
 
     Hard filters (a method is dropped if ANY fails):
       - must have working code (generator_registry ground truth)
@@ -302,6 +350,8 @@ def select(profile: TaskProfile, limit: Optional[int] = None) -> List[Selection]
                                  implemented=True))
 
     results.sort(key=lambda s: (-s.score, s.method_id))
+    if dedupe_families:
+        results = _dedupe_families(results)
     if limit is not None:
         results = results[:limit]
     return results

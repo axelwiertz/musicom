@@ -189,6 +189,8 @@ _DEFAULT_STYLE = [
 # ---------------------------------------------------------------------------
 
 # The 9 code-implemented methods, tagged by paradigm (see musicom-method-master-map)
+# P1 promoted methods added 2026-12-15: 037 FHN + 043 strange attractor are
+# nature-led (emergent dynamics), NOT stochastic walks.
 PARADIGM_BY_METHOD: Dict[str, str] = {
     "001": "rules",       # Skeleton-First
     "002": "stochastic",  # Markov
@@ -197,7 +199,9 @@ PARADIGM_BY_METHOD: Dict[str, str] = {
     "012": "rules",       # Euclidean
     "018": "rules",       # Schillinger
     "023": "stochastic",  # Tendency Masking
+    "037": "nature",      # FitzHugh-Nagumo neural spiking
     "040": "stochastic",  # Perlin (smoothed random)
+    "043": "nature",      # Strange Attractor trajectory
     "079": "rules",       # Tintinnabuli
 }
 
