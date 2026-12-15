@@ -107,10 +107,10 @@ METHOD_LEVELS = {
     "029": ("L2", False),  # Continuous Portamento Glide
     "031": ("L2", False),  # Boids Flocking
     "036": ("L2", False),  # Abelian Sandpile
-    "037": ("L2", False),  # FitzHugh-Nagumo Spiking
+    "037": ("L2", True),   # FitzHugh-Nagumo Spiking (generators/nature_sim)
     "038": ("L2", False),  # Kuramoto Phase Sync
     "040": ("L2", True),   # Perlin Noise (pitchpattern)
-    "043": ("L2", False),  # Strange Attractors
+    "043": ("L2", True),   # Strange Attractors (generators/nature_sim)
     "048": ("L2", False),  # Reflected Brownian Motion — spec only
     "051": ("L2", False),  # Spectral Graph Laplacian
     "053": ("L2", False),  # Levy Flight

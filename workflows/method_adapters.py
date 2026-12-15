@@ -27,6 +27,8 @@ from structures import MusicEvent  # noqa: F401 (re-export convenience)
 from workflows.cell_engine import CellContext, default_resolve_role
 from workflows.method_contract import CellMethod, RawNote
 
+from generators.nature_sim import fitzhugh_nagumo_spikes, lorenz, rossler
+
 __all__ = ["ADAPTERS", "adapter_for", "ROLE_REGISTER"]
 
 # role -> (lo, hi) MIDI register for RAW pitch_index mapping. The default
@@ -270,6 +272,115 @@ class _GeneticMethod(_BaseMethod):
         return notes
 
 
+# --- 037 FitzHugh-Nagumo neural spiking (nature-led, promoted P1) ------------
+
+class _FitzhughNagumoMethod(_BaseMethod):
+    """ISI -> pitch, not voltage (the documented monophonic-bug fix).
+
+    A noisy FHN neuron fires a sequence of spikes; the inter-spike interval is
+    inverted into a [0,1] pitch contour (shorter ISI = higher pitch). The result
+    is an aperiodic, self-exciting (bursty) contour — genuinely distinct from the
+    chord-walk cluster. Rhythm is the standard 16th grid (realize grid-locks
+    anyway); the *pitch contour* is the method's identity.
+    """
+
+    def _contour(self, rng: random.Random) -> List[float]:
+        spikes = fitzhugh_nagumo_spikes(20000, noise_std=0.15, rng=rng)
+        isis = [spikes[i + 1] - spikes[i] for i in range(len(spikes) - 1)]
+        if len(isis) < 2:
+            return [0.5]
+        # rank-normalize: the ISI distribution is skewed (tight limit-cycle cluster
+        # with a few long gaps), so a min-max inverse collapses to a flat-high pitch.
+        # Ranking spreads every ISI onto [0,1] uniformly while preserving ordering
+        # (a burst of short ISIs -> low rank -> high pitch; a gap -> low pitch).
+        order = sorted(range(len(isis)), key=lambda k: isis[k])  # ascending ISI
+        rank = {k: r for r, k in enumerate(order)}
+        n = len(isis)
+        return [1.0 - rank[k] / (n - 1) for k in range(n)]  # shorter ISI -> higher
+
+    def generate(self, ctx: CellContext, role: str) -> List[RawNote]:
+        rng = _rng(ctx, role)
+        contour = self._contour(rng)
+        step = 240  # 16th
+        notes = []
+        t = 0
+        i = 0
+        while t < ctx.section_len - step:
+            if rng.random() < ctx.density:
+                notes.append(RawNote(pitch_index=contour[i % len(contour)],
+                                     onset=float(t),
+                                     velocity=int(rng.randint(72, 98))))
+                i += 1
+            t += step
+        return notes
+
+
+# --- 043 Strange Attractor trajectory (nature-led, promoted P1) ---------------
+
+class _StrangeAttractorMethod(_BaseMethod):
+    """Lorenz/Rössler x-coordinate -> pitch; |y| -> velocity.
+
+    Bounded, aperiodic chaotic orbit. The x-signal gives a wide, structured
+    pitch spread (two-winged for Lorenz, single-funnel for Rössler); the y
+    magnitude scales velocity. ``generate_poly`` exposes all three axes as
+    CORRELATED voices (P0 ``realize_poly``), each carrying the full ``(x,y,z)``
+    state in its ``field`` payload.
+    """
+
+    _KIND = "lorenz"
+
+    def _traj(self, rng: random.Random):
+        n = 4000
+        kw = dict(x0=rng.uniform(-1, 1), y0=rng.uniform(-1, 1), z0=rng.uniform(-1, 1))
+        fn = rossler if self._KIND == "rossler" else lorenz
+        return fn(n, **kw)[500:]  # drop the transient
+
+    @staticmethod
+    def _norm(values: List[float]) -> List[float]:
+        lo, hi = min(values), max(values)
+        span = hi - lo or 1.0
+        return [(v - lo) / span for v in values]
+
+    def generate(self, ctx: CellContext, role: str) -> List[RawNote]:
+        rng = _rng(ctx, role)
+        pts = self._traj(rng)
+        xs = self._norm([p[0] for p in pts])
+        ys = [abs(p[1]) for p in pts]
+        step = 240  # 16th
+        n_slots = max(1, int(ctx.section_len // step))
+        stride = max(1, len(xs) // n_slots)
+        notes = []
+        t = 0
+        for s in range(n_slots):
+            if rng.random() < ctx.density:
+                j = min(s * stride, len(xs) - 1)
+                vel = int(min(100, 72 + (ys[j] / 30.0) * 26))
+                notes.append(RawNote(pitch_index=xs[j], onset=float(t),
+                                     velocity=vel))
+            t += step
+        return notes
+
+    def generate_poly(self, ctx: CellContext, role: str) -> List[List[RawNote]]:
+        rng = _rng(ctx, role)
+        pts = self._traj(rng)
+        axes = [self._norm([p[k] for p in pts]) for k in (0, 1, 2)]
+        step = 240  # 16th
+        n_slots = max(1, int(ctx.section_len // step))
+        stride = max(1, len(pts) // n_slots)
+        streams: List[List[RawNote]] = [[], [], []]
+        t = 0
+        for s in range(n_slots):
+            if rng.random() < ctx.density:
+                j = min(s * stride, len(pts) - 1)
+                for k in range(3):
+                    p = pts[j]
+                    streams[k].append(RawNote(
+                        pitch_index=axes[k][j], onset=float(t),
+                        layer=k, field=(p[0], p[1], p[2])))
+            t += step
+        return streams
+
+
 # --- registry ----------------------------------------------------------------
 
 ADAPTERS = {
@@ -280,7 +391,9 @@ ADAPTERS = {
     "012": _EuclideanMethod,
     "018": _SchillingerMethod,
     "023": _TendencyMethod,
+    "037": _FitzhughNagumoMethod,     # P1 — nature-led, promoted
     "040": _PerlinMethod,
+    "043": _StrangeAttractorMethod,   # P1 — nature-led, promoted
     "079": _TintinnabuliMethod,
 }
 

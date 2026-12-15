@@ -162,6 +162,8 @@ TRAITS: Dict[str, Dict] = {
     "067": {"gravity": "organic", "metric": "fluid", "corpus": True,
             "deterministic": True, "headless_ok": True},
     # nature-led / stochastic contour methods
+    "037": {"gravity": "organic", "metric": "fluid", "corpus": False,
+            "deterministic": True, "headless_ok": True},
     "043": {"gravity": "organic", "metric": "fluid", "corpus": False,
             "deterministic": True, "headless_ok": True},
     "048": {"gravity": "organic", "metric": "fluid", "corpus": False,
