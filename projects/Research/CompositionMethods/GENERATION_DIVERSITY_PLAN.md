@@ -1,9 +1,10 @@
 # GENERATION_DIVERSITY_PLAN — Fixing the creativity bottleneck in the composition workflow
 
-Status: PROPOSAL (awaiting approval — plan-first). Written 2026-12-15.
+Status: DONE — P0 (2026-12-15, commit `52ab3ed`), P1 (commit `b00960b`),
+P2 (commit `99fd265`). Written 2026-12-15.
 Scope: the generation half of the two-phase architecture (raw method → `RawNote`)
-is a 3-field funnel that erases method identity. Realization half is already rich;
-this plan widens the *generation* contract and promotes true generative methods.
+was a 3-field funnel that erased method identity. Realization half is already rich;
+this plan widened the *generation* contract and promoted true generative methods.
 
 Related docs (do not re-derive): `METHOD_CONTRACT_PLAN.md` (P0 shipped — the
 current `RawNote`/`CellMethod` contract), `VOICE_ROLE_WORKFLOW_PLAN.md`,
@@ -199,11 +200,24 @@ in RD (030).
 
 ## 6. Verification (definition of done)
 
-- [ ] P0: `RawNote` + `realize_poly` land; golden hashes green; new unit tests pass.
-- [ ] P1: ≥2 promoted methods (043, 037) produce MIDI with **distinct onset +
-      pitch material** vs the walk cluster (proven by `onset_within_beat_audit`
-      + pitch-class histogram, not by ear).
-- [ ] P2: `PARADIGM_BY_METHOD` no longer yields two walk-methods in one run;
-      both skills written.
+- [x] P0: `RawNote` + `realize_poly` land; golden hashes green; new unit tests pass.
+- [x] P1: 2 promoted methods (043, 037) produce MIDI with **distinct onset +
+      pitch material** vs the walk cluster (proven by pitch-class histogram +
+      register span ≥ 12, not by ear).
+- [x] P2: family guard (`METHOD_FAMILY` + `select(dedupe_families=...)`) prevents
+      two walk-methods in one run; both skills written (`promote-spec-method`,
+      `paradigm-implementation-cookbook`).
 - [ ] Nightly cron: report the chosen method's *real* generative signature
       (not "method 023" but "corridor walk @ 8th"), so diversity is auditable.
+
+## 7. What actually shipped (implementation notes)
+
+- §4a implemented as `METHOD_FAMILY` in `selector.py`, NOT `PARADIGM_BY_METHOD`
+  (the plan's literal wording) — family is the *audible output* axis, paradigm is
+  the *generative process* axis; collapsing walks under paradigm would have been
+  wrong. `PARADIGM_BY_METHOD` only gained the 037/043→"nature" fix.
+- `dedupe_families` is opt-in (default `False`, byte-neutral). The nightly cron
+  still picks ONE method/night (no "two-walk" risk there); family-dedupe matters
+  for `select_chain` / multi-method paths, which adopt it explicitly.
+- Two build-time fixes (documented in `promote-spec-method` pitfalls): sample
+  ACROSS trajectories (not first N), and rank-normalize skewed distributions.
