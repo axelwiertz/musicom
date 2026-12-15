@@ -23,14 +23,15 @@ Uses only the musicom engine. No mido authoring, no ad-hoc arrays.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Protocol, Sequence, Union
+from typing import List, Optional, Protocol, Sequence, Tuple, Union
 
 from structures import MusicEvent
 
 from workflows.cell_engine import ROLE_FILLERS, CellContext, default_resolve_role
 
 __all__ = [
-    "RawNote", "MethodOutput", "CellMethod", "DefaultMethod", "registry_method",
+    "RawNote", "MethodOutput", "CellMethod", "PolyMethod",
+    "DefaultMethod", "registry_method",
 ]
 
 
@@ -42,10 +43,28 @@ class RawNote:
     spine maps it into the cell register and snaps it to scale/chord. ``onset``
     may be fractional (off-grid) — the spine grid-locks it. This is the same
     shape the two-phase architecture's phase-1 draft already produces.
+
+    Structured channel (P0, GENERATION_DIVERSITY_PLAN.md §2a): a method whose
+    signal is NOT a 1-D height walk may attach richer material. Defaults are
+    ``None`` so the spine falls back to the height map exactly as before
+    (byte-neutral). The spine degrades gracefully when these are ``None``.
+
+    - ``pitch_class`` (0..11): explicit pitch class the note belongs to —
+      serial rows, sieves, spectral sets. Overrides the height→register map;
+      still passes the scale/chord snap (the in-key quality bar).
+    - ``interval``: semitone interval to the prior note — contour/stepwise
+      methods that define motion, not absolute height.
+    - ``layer``: polyphonic sub-voice index — correlated voices (flocking,
+      reaction-diffusion, IFS) emit one stream per layer.
+    - ``field``: dense per-note scalar/tuple (attractor axis, energy, flux).
     """
     pitch_index: float = 0.5
     onset: float = 0.0
     velocity: int = 100
+    pitch_class: Optional[int] = None
+    interval: Optional[int] = None
+    layer: int = 0
+    field: Optional[Tuple[float, ...]] = None
 
 
 # A method's generate() output is EITHER raw (RawNote -> the spine snaps it) OR
@@ -65,6 +84,21 @@ class CellMethod(Protocol):
     def resolve_role(self, ctx: CellContext) -> str: ...
 
     def generate(self, ctx: CellContext, role: str) -> Sequence[MethodOutput]: ...
+
+
+class PolyMethod(Protocol):
+    """Polyphonic/correlated method contract (P0 — GENERATION_DIVERSITY_PLAN §2b).
+
+    For methods that produce CORRELATED voices in one simulation pass (a flock,
+    a strange attractor's axes, a 2-D RD field, coupled oscillators). ``generate``
+    returns one RawNote stream per correlated voice; ``realize_poly`` turns that
+    into N role-aligned, zero-drift ``MusicUnit``s. A single-voice cell method
+    is the degenerate case (one stream).
+    """
+
+    def resolve_role(self, ctx: CellContext) -> str: ...
+
+    def generate_poly(self, ctx: CellContext, role: str) -> Sequence[Sequence[MethodOutput]]: ...
 
 
 class DefaultMethod:

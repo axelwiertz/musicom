@@ -28,7 +28,7 @@ from utilities.constants import SCALE_PATTERNS
 from workflows.cell_engine import CellContext
 from workflows.method_contract import MethodOutput, RawNote
 
-__all__ = ["realize"]
+__all__ = ["realize", "realize_poly"]
 
 
 def _nearest_scale_pitch(raw: float, scale_pcs: set) -> int:
@@ -36,6 +36,25 @@ def _nearest_scale_pitch(raw: float, scale_pcs: set) -> int:
     center = int(round(raw))
     return min((p for p in range(center - 6, center + 7) if (p % 12) in scale_pcs),
                key=lambda p: abs(p - raw))
+
+
+def _pc_to_pitch(pc: int, lo: int, hi: int, bias: float) -> int:
+    """Nearest MIDI pitch in ``[lo, hi]`` with pitch class ``pc``, biased by height.
+
+    P0 structured channel: a method that names an explicit pitch class (serial
+    row, sieve, spectral set) snaps into the register on that pc instead of
+    relying on the scalar height map. If no pitch of that pc sits inside the
+    window, the nearest pc outside is used (the scale/chord snap corrects it).
+    """
+    if hi < lo:
+        return lo
+    target = lo + bias * (hi - lo)
+    candidates = [q for q in range(lo, hi + 1) if q % 12 == pc]
+    if not candidates:
+        base = lo + ((pc - lo) % 12)
+        candidates = [base + 12 * k for k in range(-1, ((hi - lo) // 12) + 2)]
+        candidates = [q for q in candidates if q > 0]
+    return min(candidates, key=lambda q: abs(q - target))
 
 
 def _snap(raw_pitch: float, weight: str, scale_pcs: set,
@@ -99,7 +118,10 @@ def realize(method_output: Sequence[MethodOutput], ctx: CellContext,
             continue
 
         # RawNote -> snap + harmonize + grid-lock
-        raw_pitch = lo + note.pitch_index * (hi - lo)
+        if note.pitch_class is not None:
+            raw_pitch = _pc_to_pitch(note.pitch_class, lo, hi, note.pitch_index)
+        else:
+            raw_pitch = lo + note.pitch_index * (hi - lo)
         weight = _classify(note.onset, strong_grid, ctx.bar_ticks)
         chord_tones = default_tones
         if plan is not None:
@@ -141,6 +163,37 @@ def realize(method_output: Sequence[MethodOutput], ctx: CellContext,
         events = [e for e in events if e.pitch > 0]
 
     return _unit(events, section_len)
+
+
+def realize_poly(voices: Sequence[Sequence[MethodOutput]], ctx: CellContext,
+                 roles: Optional[Sequence[str]] = None, grid: int = 240,
+                 scale_pcs: Optional[Sequence[int]] = None,
+                 variation=None, method_id: Optional[str] = None,
+                 variation_seed: Optional[int] = None) -> List[MusicUnit]:
+    """Realize N correlated RawNote streams into N zero-drift ``MusicUnit``s.
+
+    P0 (GENERATION_DIVERSITY_PLAN §2b): nature-led / spectral methods emit
+    CORRELATED voices (a flock, an attractor's axes, a 2-D RD field). This maps
+    ``realize`` over each stream so every voice still gets its own tiered snap +
+    grid-lock + zero-drift landmark. The correlation lived in the *generation*
+    (the method emitted related streams); realization is per-voice by design.
+
+    ``voices[k]`` is the k-th correlated stream; ``roles[k]`` names its role
+    (defaults to ``"lead"`` for every stream). Each stream is realized against
+    the same ``ctx`` (same register/scale/chord context); per-role register
+    assignment is a P1 concern (ROLE_REGISTER in ``method_adapters``).
+
+    A single-voice cell method is the degenerate case: pass ``voices=[stream]``.
+    """
+    roles = roles or ["lead"] * len(voices)
+    if len(roles) != len(voices):
+        raise ValueError(f"len(roles)={len(roles)} != len(voices)={len(voices)}")
+    units = []
+    for stream, role in zip(voices, roles):
+        units.append(realize(stream, ctx, role=role, grid=grid,
+                             scale_pcs=scale_pcs, variation=variation,
+                             method_id=method_id, variation_seed=variation_seed))
+    return units
 
 
 def _classify(onset: float, strong_grid: tuple, bar_ticks: int) -> str:
