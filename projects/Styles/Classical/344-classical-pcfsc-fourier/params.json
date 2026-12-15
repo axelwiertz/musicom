@@ -1,0 +1,61 @@
+{
+  "project": "344-classical-pcfsc-fourier",
+  "proj_num": 344,
+  "style": "classical",
+  "method_id": "113",
+  "layer": "abstract",
+  "form": "through-composed",
+  "key": "Fm",
+  "bpm": 90,
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 1121,
+  "sections": [
+    [
+      "S1",
+      4
+    ],
+    [
+      "S2",
+      4
+    ],
+    [
+      "S3",
+      4
+    ],
+    [
+      "S4",
+      4
+    ],
+    [
+      "S5",
+      4
+    ],
+    [
+      "S6",
+      4
+    ]
+  ],
+  "voices": [
+    [
+      "Lead",
+      "violin"
+    ],
+    [
+      "Harmony",
+      "string_ensemble"
+    ],
+    [
+      "Bass",
+      "cello"
+    ],
+    [
+      "Arp",
+      "harp"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ]
+}

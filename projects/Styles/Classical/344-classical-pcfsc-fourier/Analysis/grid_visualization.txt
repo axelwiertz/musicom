@@ -1,0 +1,9 @@
+# Grid visualization — 344 classical PCFSC
+Pitch-class Fourier trajectory, F natural minor.
+
+S1: pool=[0, 1, 3, 5, 7, 8, 10]  16th-grid: █░░░█░░░█░░░█░░░
+S2: pool=[0, 3, 5, 8, 10]  16th-grid: █░░░█░░░█░░░█░░░
+S3: pool=[0, 2, 3, 5, 7, 8, 10]  16th-grid: █░░░█░░░█░░░█░░░
+S4: pool=[0, 1, 4, 5, 7, 8, 10]  16th-grid: █░░░█░░░█░░░█░░░
+S5: pool=[0, 3, 5, 8, 10]  16th-grid: █░░░█░░░█░░░█░░░
+S6: pool=[0, 1, 3, 5, 7, 8, 10]  16th-grid: █░░░█░░░█░░░█░░░

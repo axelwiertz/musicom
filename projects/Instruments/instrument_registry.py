@@ -140,6 +140,7 @@ _INSTRUMENT_MODULES = {
     "Percussion.synth_drum.synth_drum": "synth_drum",
     "Percussion.reverse_cymbal.reverse_cymbal": "reverse_cymbal",
     "Synth.heliotrope.heliotrope": "heliotrope",
+    "Synth.bbd_glass.bbd_glass": "bbd_glass",
 }
 
 _FIELDS = (
@@ -423,6 +424,7 @@ GLASS_HARMONICA = ALL_INSTRUMENTS["glass_harmonica"]
 SYNTH_DRUM = ALL_INSTRUMENTS["synth_drum"]
 REVERSE_CYMBAL = ALL_INSTRUMENTS["reverse_cymbal"]
 HELIOTROPE = ALL_INSTRUMENTS["heliotrope"]
+BBD_GLASS = ALL_INSTRUMENTS["bbd_glass"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
 # key is the umbrella (vox humana); each member is also addressable directly.
 VOICE_LIKE = ALL_INSTRUMENTS["voice_like"]

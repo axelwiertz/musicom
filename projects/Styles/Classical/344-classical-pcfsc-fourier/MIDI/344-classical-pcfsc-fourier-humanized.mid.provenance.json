@@ -1,0 +1,27 @@
+{
+  "artifact": "344-classical-pcfsc-fourier-humanized.mid",
+  "classification": "ai-generated",
+  "generator": "musicom PCFSC (method 113)",
+  "sources": [
+    "methods_db:113",
+    "style_registry:classical"
+  ],
+  "parameters": {
+    "style": "classical",
+    "method_id": "113",
+    "method": "Pitch-Class Fourier Spectrum Composition (PCFSC)",
+    "layer": "abstract",
+    "paradigm": "Rules-Based",
+    "key": "Fm",
+    "bpm": 90,
+    "form": "through-composed",
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "seed": 1121
+  },
+  "notes": "",
+  "sha256": "8b03a7d94bbd28469be64b896252e5db9b34e4961bc8e3b69d95a6e09eaf6f37",
+  "bytes": 17403,
+  "created_utc": "2026-12-14T23:24:16.224794+00:00",
+  "provenance_version": "1.0"
+}

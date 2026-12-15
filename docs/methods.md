@@ -173,6 +173,7 @@ Classification of active Musicom composition methods categorized by their primar
 || **163** | concrete | Dynamic Mode Decomposition Composition (DMDC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (Data-learned, Mode-guided) | Grid-Locked / Continuous (snapshot discretization) | Macro / Snapshot Horizon (Koopman operator spectrum) | $\mathcal{O}(M N^2 + r^3)$ (SVD + eigendecomposition) | Decomposes snapshot sequences into coherent spatiotemporal DMD modes with fixed oscillation frequencies and growth/decay rates via Koopman operator approximation. Generates new music by evolving the learned linear model forward, editing the eigenvalue spectrum, or mixing modes from multiple sources. Feeds `generators/dynamic_mode_decomposition.py`. |
 || **164** | concrete | Maximum Caliber Composition (MCC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Path-ensemble: HOME = stationary flow, LIFT = flux divergence, TENSE = high-path-entropy burst, TURN = return flux) | Continuous / Fluid (continuous-time path ensemble; grid quantization optional) | Macro / Path Ensemble (full-trajectory partition function) | $\mathcal{O}(|S|^N)$ exact (#P-hard), $\mathcal{O}(|S|^2)$ effective-Markov, $\mathcal{O}(K \cdot I \cdot |S|^2)$ Sinkhorn | Path-space generalization of 097 MaxEnt (Jaynes 1980, Pressé et al. 2013): maximizes Shannon entropy over TRAJECTORIES (paths), not states, constrained on DYNAMICAL averages — transition counts, fluxes, first-passage times, n-step correlations. Lagrange multipliers = creative dials: flux controls irreversibility/TENSION direction, first-passage sets phrase length, n-step correlation enforces periodic returns. Effective-Markov closed form gives tractable generative dynamics. Path-integral Monte Carlo for high-D state spaces. Feeds generators/maximum_caliber.py. |
 || **165** | concrete | Riemann Zeta Zero Composition (RZFC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Zero-density guided: HOME = low-index zero / Gram-point EDO anchor, LIFT = climbing zero index / harmonic-sum peak, TENSE = closely spaced zero pair / large $|\zeta(1/2+it)|$ valley, TURN = zero-index reprise or explicit-formula prime power echo) | Continuous / Fluid (zero heights $t_n$ are real numbers; quantized to tick grid) | Macro / Zero-Index Horizon (the full sequence of zeros; section = zero-index band) | $\mathcal{O}(N)$ precomputed lookup | Generates pitch, rhythm, harmony, structure, and texture from the non-trivial zeros $\rho_n = 1/2 + i t_n$ of the Riemann zeta function $\zeta(s)=\sum_{n=1}^{\infty} n^{-s}$ and its magnitude on the critical line. The Gram-point law $g_n$ provides EDO-quality peaks; the explicit formula couples zero positions to prime-number power spectra for harmonic development. GUE random-matrix spacing statistics (Montgomery–Odlyzko law) give level repulsion. Zeta-peak EDOs (5, 12, 19, 22, 31, 41, 53, 72, 99, 171…) provide built-in tuning anchors. Feeds `generators/riemann_zeta_zeros.py`. |
+|| **166** | concrete | Frieze-Wallpaper Symmetry Composition (FWSC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Motif-determined: HOME = untransformed motif statement, LIFT = transposition/vertical translation, TENSE = inversion or retrograde transformation, TURN = return to original orientation) | Grid-Locked (translation vectors quantize to tick grid; motif duration sets the period) | Local / Motif Duration (the motif is the fundamental cell; group operations extend it to the full section) | $\mathcal{O}(G \cdot V \cdot T)$ where $G$ = number of group generators, $V$ = voices, $T$ = repeats | Generates polyphonic musical textures by applying the 7 frieze groups and 14 musical wallpaper groups to a motif in the pitch×time plane. Each section is assigned a symmetry group whose operations (translation, reflection, rotation, glide reflection) generate transformed copies of the motif across voices and time slices. The 8 musical isometries (horizontal/vertical translation, horizontal/vertical reflection, 180° rotation, horizontal/vertical glide reflection, combined translation) exhaust all possible motif transformations. Conway footprint groups (Hop, Step, Jump, Sidle, Spinning Hop, Spinning Jump, Spinning Sidle) give 7 canonical frieze textures; the 14 wallpaper groups tile the full voice×section grid. Feeds `generators/frieze_wallpaper_symmetry.py`. |
 |||
 |### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
@@ -397,6 +398,7 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 || **SP-162** | Haas Effect / Precedence Effect Panning (HEPP) | **Post-Processing / DSP** | Stereo Widening / Psychoacoustic Spatialization | Exploits the precedence effect (Haas 1951) to widen mono signals: delaying one channel by 1–40 ms tricks the ear into perceiving a single fused sound whose apparent width and spaciousness increase. $O(1)$ per sample, zero-drift safe. Mid-side variant preserves mono compatibility. Candidate: `sound/effects/haas_effect.py`. |
 || **SP-163** | Automatic Double Tracking / ADT Vocal Doubler Synthesis (ADT-VDS) | **Post-Processing / DSP** | Vocal Doubling / Stereo Widening / Texture Enhancement | Uses a modulated delay line (center 15–30 ms, LFO/noise-modulated read pointer to induce ±3–12¢ pitch drift) to simulate the sound of a second performer. The delayed, pitch-warped copy is mixed with the original and panned opposite for width without discrete echo. $O(1)$ per sample, zero-drift safe, mono-compatible mid-side variant available. Candidate: `sound/effects/adt_doubler.py`. |
 || **SP-164** | Handpan Modal Synthesis (HPM) | **Synthesis Engines** | Physical Handpan / Struck Elliptical-Plate Modal Timbre | Models a handpan (hang drum) via modal synthesis: each note-field is a bank of 3 parallel biquad resonators tuned to $f_0, 2f_0, 3f_0$ (1:2:3 harmonic ratio) with frequency-dependent damping, plus a Helmholtz cavity resonance at ~82 Hz and cross-note sympathetic coupling. Strike-position controls per-mode amplitude (center = fundamental, node lines = octave/twelfth). $\mathcal{O}(N_{\text{notes}} \cdot M)$ per sample. Candidate: `sound/synthesis/handpan_modal.py`. |
+|| **SP-165** | Glass Harmonica / Friction-Driven Bowl Physical Modeling (GH-FDB) | **Synthesis Engines** | Friction-Driven Bowl Timbre / Stick-Slip Sustained Tones | Models a glass harmonica (Franklin's armonica, 1761) as a friction idiophone: each bowl is a thin spherical-shell modal resonator whose (2,0) azimuthal mode is self-excited by a Stribeck stick-slip friction model. Asymmetry-induced mode splitting (Δf ≈ 4–8 Hz) produces the characteristic beating. Nearly pure-tone spectrum (few overtones) with ethereal, flute-like sustain. $\mathcal{O}(N_{\text{modes}})$ per sample. Candidate: `sound/synthesis/glass_harmonica.py`. |
 ||
 
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
@@ -36802,3 +36804,341 @@ class HandpanModel:
 6. **Stereo spatialization.** A real handpan radiates differently from different note positions (Ding is central, other notes are at the edge). Per-note panning and slight delay differences (based on note position on the shell) improve realism.
 
 7. **Overlap with SP-003/SP-040/SP-042.** Modal plate/bar synthesis (SP-003), FDTD (SP-040), and modal bank decomposition (SP-042) are general-purpose physical modeling frameworks. HPM is a **calibrated, instrument-specific** model with the exact 1:2:3 tuning, Helmholtz cavity resonance, strike-position-dependent harmonic selection, and cross-note coupling that define the handpan. Use HPM when you need a handpan; use SP-003/SP-040/SP-042 when designing arbitrary struck-plate sounds.
+### Source
+- Hart, V. (2009). "Symmetry and Transformations in the Musical Plane." *Bridges Banff: Mathematics, Music, Art, Architecture, Culture*, pp. 169–176. https://archive.bridgesmathart.org/2009/bridges2009-169.pdf
+- Conway, J. H., Burgiel, H. & Goodman-Strauss, C. (2008). *The Symmetries of Things.* A K Peters. (Frieze and wallpaper group classification; orbifold notation; Conway footprint names.)
+- Hodges, W. (2003). "The geometry of music." In *Music and Mathematics: From Pythagoras to Fractals,* Oxford University Press, pp. 91–111. (Frieze patterns in music, seven types with musical examples.)
+- Johnson, R. (2014). "Frieze patterns in music." In *Mathematics and Music,* University of Huddersfield Press, pp. 75–96. (Seven frieze groups illustrated with Bach, Beethoven, Bartók, Debussy, Handel.)
+- Gallian, J. A. (2013). "Frieze Groups and Crystallographic Groups." In *Contemporary Abstract Algebra,* 8th ed., Chapter 28, Brooks/Cole. (Complete mathematical classification.)
+
+### Layer
+**concrete** — the symmetry operations (translation, reflection, rotation, glide reflection) are applied to a concrete motif (a set of MusicEvents with pitch, onset, duration, velocity) and produce concrete transformed events that fill UnitMatrix cells. The frieze/wallpaper group plan and motif are the creative inputs; the output is a fully populated voice/section grid. NOT abstract (does not design pc-subsets/tension curves for subset_network.py) and NOT absolute (no sound production). Feeds `generators/frieze_wallpaper_symmetry.py`.
+
+### Description
+**Frieze-Wallpaper Symmetry Composition (FWSC)** generates polyphonic musical textures by applying the 7 frieze groups (1D repeating patterns) and 14 musical wallpaper groups (2D repeating patterns) to a user-supplied musical motif. In the musical plane (pitch × time), the two dimensions are incomparable — time is horizontal, pitch is vertical — so the Euclidean isometry group is restricted to 8 transformations:
+
+| Transformation | Musical Operation | Geometric Realization |
+|---|---|---|
+| Horizontal translation | Repetition / sequence | Motif repeated at a later time |
+| Vertical translation | Transposition | Motif shifted up/down in pitch |
+| Horizontal reflection | Retrograde | Motif played backwards in time |
+| Vertical reflection | Inversion | Motif flipped upside-down in pitch |
+| 180° rotation | Retrograde inversion | Motif backwards AND upside-down |
+| Horizontal glide reflection | Inversion + transposition | Invert then shift in time (step) |
+| Vertical glide reflection | Retrograde + transposition | Retrograde then shift in pitch (sidle) |
+| Combined translation | Transposed repetition | Motif repeated in a different key |
+
+These 8 operations generate all possible isometric instances of a motif in musical space. The 7 **frieze groups** classify patterns that repeat in ONE dimension (time), combining subsets of these operations:
+
+| Conway Name | Orbifold | International | Symmetries | Musical Realization |
+|---|---|---|---|---|
+| HOP | ∞∞ | p111 | T (translation only) | Simple repetition / ostinato |
+| STEP | ∞× | p1a1 | T + glide reflection | Motif followed by its inversion |
+| JUMP | ∞* | p1m1 | T + horizontal mirror | Motif + simultaneous inversion |
+| SIDLE | *∞× | pm11 | T + vertical mirror | Motif + simultaneous retrograde |
+| SPINNING HOP | 22∞ | p112 | T + 180° rotation | Motif + retrograde inversion |
+| SPINNING JUMP | *22∞ | pmm2 | T + H mirror + V mirror + 180° rot | Full 4-voice canon: O, I, R, RI |
+| SPINNING SIDLE | 2*∞ | pma2 | T + V mirror + glide + 180° rot | 4-voice canon with glide reflection |
+
+The 17 Euclidean **wallpaper groups** classify patterns that repeat in TWO dimensions (pitch × time). Due to the incomparable dimensions, only 14 are realizable in musical space (Hart 2009), each appearing in a horizontal (H) or vertical (V) orientation where applicable. The groups are:
+
+| Orbifold | International | H-orientation | V-orientation | Musical Realization |
+|---|---|---|---|---|
+| o | p1 | oH | oV | Independent repetition in both axes |
+| ×× | pg | ××H | ××V | Glide reflection in one axis |
+| *× | cm | *×H | *×V | Mirror in one axis, glide in other |
+| ** | pm | **H | **V | Mirrors in both axes |
+| 22* | pgg | 22*H | 22*V | Perpendicular glide reflections |
+| 2*22 | pmg | 2*22 | — | Mirror + glide + rotation |
+| *2222 | pmm | *2222 | — | Full rectangle group |
+| 2222 | p2 | 2222H | 2222V | 180° rotations only |
+
+The method operates in four phases:
+
+**Phase 1 — Motif definition**: The composer specifies a motif as a short sequence of MusicEvents (pitch, onset-tick, duration, velocity) or selects one from a library. The motif defines the "fundamental cell" of the symmetry pattern.
+
+**Phase 2 — Group selection per section**: Each UnitMatrix section is assigned a frieze or wallpaper group, optionally with a per-voice orientation (which voice gets which transformed copy of the motif). The group choice determines the set of transformed copies that appear.
+
+**Phase 3 — Tiling**: The motif is placed at a lattice point (the fundamental domain of the group) and all symmetry operations of the group are applied to generate the full tiling of the voice×section cell. For frieze groups, the tiling extends in the time direction; for wallpaper groups, it extends in both pitch (voice) and time (section) directions.
+
+**Phase 4 — Rendering**: The transformed events are quantized to the tick grid and pitch grid (scale), assembled into MusicUnits per cell, and validated for zero drift.
+
+### Musical Elements Framework
+
+**PITCH**: Pitch is determined by the vertical component of symmetry operations. Vertical translation = transposition (pitch interval set by the composer). Vertical reflection = melodic inversion about a central pitch axis. The motif's pitch contour is transformed according to the group's operations; wallpaper groups produce multi-voice textures where each voice carries a differently transformed version (O, I, R, RI, transposed variants).
+
+**RHYTHM**: Rhythm is determined by the horizontal component of symmetry operations. Horizontal translation = repetition at a fixed time interval (the period). Horizontal reflection = retrograde (the motif's rhythm reversed in time). Glide reflection combines horizontal translation with vertical reflection (inversion + transposition). The time grid is set by the motif's duration and the group's translation vector; the resulting rhythm is the superposition of all transformed copies.
+
+**HARMONY**: Harmony emerges from the simultaneous vertical alignment of transformed copies. When multiple voices carry differently transformed motifs (e.g., O and I in a JUMP group, or O/I/R/RI in a SPINNING JUMP), the vertical sonorities at each time slice are the aggregate of all active notes. The composer controls harmony by: (a) choosing the motif's pitch content (consonant vs. dissonant intervals), (b) setting the transposition interval for vertical translations, (c) selecting the inversion axis for reflections, and (d) choosing which voices are active in which sections.
+
+**STRUCTURE**: Macro-form = the sequence of frieze/wallpaper groups assigned to sections. A typical arc: HOP (exposition, simple repetition) → SIDLE (development, retrograde) → STEP (further development, inversion) → SPINNING HOP (climax, retrograde inversion) → SPINNING JUMP (culmination, all four forms simultaneously) → HOP (recapitulation, return to simple form). Wallpaper groups give simultaneous multi-voice structure where the form is the group itself (the lattice of repetitions). Section transitions are group changes, which can be smooth (share a subgroup) or abrupt (orthogonal groups).
+
+**TEXTURE**: Texture density = number of transformed copies of the motif sounding simultaneously, multiplied by the motif's internal density. A HOP has 1 copy (monophonic texture); a SPINNING JUMP has 4 simultaneous copies (dense polyphonic canon). Wallpaper groups tile the plane with copies — the density increases with the group's co-volume (area of the fundamental domain). The composer controls texture by: (a) choosing groups with more generators (richer textures), (b) layering multiple groups across voices, (c) varying the motif's internal density.
+
+### UnitMatrix Integration (Voices & Sections)
+
+- **Rows (Voices)**: Each voice is assigned a transformed copy of the motif. In a frieze pattern, each voice typically carries one "strand" of the repeating pattern (e.g., Voice 1 = original motif, Voice 2 = inverted motif, Voice 3 = retrograde motif). In wallpaper patterns, each voice carries the motif at a specific lattice offset, with the full set of transformations distributed across voices. Voice count = number of symmetry-distinct copies needed to realize the group.
+
+- **Columns (Sections)**: Each section is assigned a symmetry group (frieze or wallpaper) and a motif (or motif variant). The section's length is a multiple of the motif's duration (for frieze groups, typically 4–8 repeats). Section boundaries are group-transition points — the form is the sequence of groups. A section can also use a wallpaper group where the "vertical" axis is the voice dimension and the "horizontal" axis is time within the section, creating a self-contained polyphonic block.
+
+- **Cells (MusicUnit)**: Each cell $U_{v,s}$ contains the events generated by applying the section's symmetry group to the motif, restricted to the time window of the section and the pitch range of the voice. The events are the set of transformed motif copies that fall within the cell's boundaries, assembled and validated for zero-drift.
+
+### Pitfalls
+
+1. **Motif length vs. section length mismatch**: If the motif's duration does not evenly divide the section length, the tiling leaves a partial repeat at the end. Fix: choose motif durations that are divisors of the section length, or use a "partial repeat" rule (truncate the last copy to fill the remaining time, or stretch the last copy to fit).
+
+2. **Pitch-range overflow**: Transposed/inverted copies may go outside the instrument's playable range. Fix: octave-fold the out-of-range notes, or define the motif in a middle register with sufficient headroom for all transformations.
+
+3. **Voice count explosion**: Wallpaper groups can generate many copies of the motif, exceeding the available UnitMatrix voices. Fix: limit the number of repetitions to a fixed bound, or collapse multiple copies into a single voice (rhythmic unison).
+
+4. **Motif selection bias**: The musical quality depends almost entirely on the motif. A poor motif produces poor music regardless of the symmetry group. Fix: use a well-crafted motif with clear contour and rhythmic identity; test the motif in a HOP (simple repetition) before applying complex groups.
+
+5. **Overlap with 089 CRCM**: Change-ringing (089) also uses permutations of voice orderings but is restricted to adjacent swaps (plain hunt) and has specific bell-ringing laws. FWSC is more general — it uses any of the 8 musical isometries in any combination, and the group classification is exhaustive rather than specific to a historical practice.
+
+6. **Overlap with 026 DPSM**: Deconstructive Phase-Shift Minimalism (026) uses identical looping voices with phase offsets, which is a special case of the HOP group (translation only). FWSC generalizes this to all 7 frieze groups and 14 wallpaper groups, adding reflections, rotations, and glide reflections.
+
+7. **Overlap with 065 TTSMC**: Twelve-tone serial (065) uses row forms (P, R, I, RI) which are the same 4 isometries as the SPINNING JUMP frieze group. However, TTSMC operates on 12-tone rows (aggregates) while FWSC operates on arbitrary motifs; TTSMC uses the 48-form set-complex while FWSC uses the exhaustive group classification; TTSMC is atonal/aggregate while FWSC is motif-agnostic (tonal or atonal).
+
+8. **Symmetry is audible**: Listeners perceive repetition (HOP) and canon (SPINNING HOP/JUMP) as coherent; more exotic groups (STEP glide reflection, SIDLE vertical mirror) can sound disorienting if overused. Use simpler groups for exposition and more complex groups for development/climax.
+### SP-165: Glass Harmonica / Friction-Driven Bowl Physical Modeling (GH-FDB)
+
+#### Source
+- Rossing, T. D. (2004). "Acoustics of Glass Harmonicas." *147th ASA Meeting*, New York, NY. Lay Language Paper 4pMU11.
+- French, A. P. (1983). "In Vino Veritas: A study of wineglass acoustics." *American Journal of Physics* 51(8), 688–694. doi:10.1119/1.13148.
+- Jundt, G. et al. (2006). "Vibrational modes of partly filled wine glasses." *Journal of the Acoustical Society of America* 119(6), 3673–3682.
+- Serafin, S., Wilkerson, C., & Smith, J. O. (2002). "Modeling Bowl Resonators Using Circular Waveguide Networks." *Proc. DAFx-02*, Hamburg, Germany.
+- Wilkerson, C., Serafin, S., & Ng, C. (2002). "Physical Model Synthesis and Performance Mappings of Bowl Resonators." *Proc. ICMC 2002*, Göteborg, Sweden.
+- Inácio, O. et al. (2006). "The dynamics of Tibetan singing bowls." *Acta Acustica united with Acustica* 92(4), 637–653.
+- Efimovskaya, A. et al. (2018). "On Ordering of Fundamental Wineglass Modes in Toroidal Ring Vibratory Gyroscopes." *Sensors and Actuators A: Physical* 279, 587–598.
+- Smith, J. O. (2010). *Physical Audio Signal Processing.* W3K Publishing.
+
+#### Layer
+absolute (sound production — Synthesis Engines)
+
+#### Description
+Glass Harmonica / Friction-Driven Bowl Physical Modeling (GH-FDB) generates the acoustic timbre of a glass harmonica (Benjamin Franklin's armonica, 1761) — a series of rotating glass bowls of graduated size, sounded by the friction of wet fingers pressed against their rims. The instrument is a friction idiophone: the player's finger acts as a bow, and the stick-slip friction process (Stribeck curve) excites the structural modes of the bowl-shaped glass, producing the instrument's characteristic ethereal, flute-like, sustained tone.
+
+The glass harmonica has two forms: Franklin's armonica (concentric glass bowls on a horizontal rotating axle, driven by a foot treadle) and the glass harp (individual wine glasses arranged on a table, rubbed by hand). In both cases, the fundamental vibrational mode is the (2,0) azimuthal mode (four nodal lines at 90° intervals around the rim), and rubbing tends to excite primarily this mode and its harmonics, while tapping excites higher modes as well. The player's finger rotating around the rim causes the mode patterns to rotate, producing a characteristic beating (4–8 Hz) that gives the instrument its shimmering quality.
+
+Pitch is determined by bowl geometry: larger bowls produce lower pitches, smaller bowls produce higher pitches. Fine tuning is done by grinding the rim (which raises the pitch) or thinning the bowl near the base (which lowers it). The glass harmonica's tone is nearly pure sine-wave-like at the fundamental, with very few strong overtones, making it one of the simplest spectral profiles in the orchestral instrument family.
+
+The synthesis model uses a bank of modal resonators (parallel second-order IIR biquad filters) tuned to the bowl's eigenfrequencies, excited by a stick-slip friction model (Stribeck curve coupled to the resonator velocity). The friction model converts the finger's tangential motion into a driving force that self-oscillates at the bowl's resonant frequencies. This modal synthesis approach is computationally efficient ($\mathcal{O}(N_{\text{modes}})$ per sample) and physically accurate.
+
+#### Technical Mechanics
+
+**Modal decomposition of a thin spherical shell / bowl.** A glass bowl is modeled as a truncated thin spherical shell with eigenmodes described by spherical harmonics. The fundamental vibration is the $(2,0)$ azimuthal mode (four nodal lines, also called the "wineglass mode"), with higher modes at $(3,0)$, $(4,0)$, etc.:
+
+$$f_{n,m} = \frac{\lambda_{n,m}}{2\pi a^2} \sqrt{\frac{D}{\rho h}}$$
+
+where $a$ = bowl radius, $h$ = glass thickness, $D = Eh^3/[12(1-\nu^2)]$ = flexural rigidity, $\rho$ = density, and $\lambda_{n,m}$ = frequency parameter for mode $(n,m)$.
+
+The fundamental $(2,0)$ mode frequency for a typical wine glass:
+
+$$f_{(2,0)} \approx \frac{0.27\,h}{a^2} \sqrt{\frac{E}{\rho(1-\nu^2)}}$$
+
+For a typical glass ($E \approx 70$ GPa, $\rho \approx 2500$ kg/m³, $\nu \approx 0.22$), a bowl of radius $a = 5$ cm and thickness $h = 2$ mm gives $f_{(2,0)} \approx 800$ Hz. Larger bowls (lower notes) follow $f \propto 1/a^2$.
+
+Higher mode ratios (approximate, from French 1983):
+$$f_{(3,0)} \approx 2.7\,f_{(2,0)}, \quad f_{(4,0)} \approx 5.0\,f_{(2,0)}$$
+
+**Stick-slip friction excitation (Stribeck model).** The finger-bowl friction follows the Stribeck curve:
+
+$$\mu(v_r) = \mu_k + (\mu_s - \mu_k) \cdot e^{-(|v_r|/v_s)^\delta}$$
+
+where $\mu_s$ = static friction coefficient (~0.3 wet glass), $\mu_k$ = kinetic friction (~0.1), $v_r = v_{\text{finger}} - v_{\text{rim}}$ = relative velocity, $v_s$ = Stribeck velocity (~0.01 m/s), $\delta$ = Stribeck exponent (~0.5–1.0).
+
+The friction force applied to the bowl rim:
+
+$$F_f = \mu(v_r) \cdot F_N \cdot \text{sgn}(v_r)$$
+
+where $F_N$ = normal force (finger pressure). When $v_r \approx 0$ (stick phase), the force resists motion; when $v_r$ exceeds a threshold (slip phase), the force drops, releasing energy into the bowl modes.
+
+**Mode-coupled friction driving.** Each mode's velocity $v_m(t) = \dot{q}_m(t)$ (time derivative of modal displacement $q_m$) contributes to the rim velocity at the contact point. The total rim velocity is the sum of modal contributions weighted by the mode shape at the contact point $\phi_m(\theta)$:
+
+$$v_{\text{rim}}(t) = \sum_m \phi_m(\theta) \cdot v_m(t)$$
+
+The friction force $F_f$ is distributed to each mode according to the mode shape:
+
+$$\ddot{q}_m + 2\zeta_m\omega_m\dot{q}_m + \omega_m^2 q_m = \phi_m(\theta) \cdot F_f(t)$$
+
+where $\omega_m = 2\pi f_m$, $\zeta_m = 1/(2Q_m)$ = damping ratio, $Q_m$ = quality factor.
+
+**Mode splitting and beating.** Due to slight asymmetry in real bowls, each degenerate $(n,0)$ mode splits into a doublet with slightly different frequencies:
+
+$$f_{(n,0)} \rightarrow f_n^+, f_n^- \quad \text{where} \quad \Delta f_n = |f_n^+ - f_n^-|$$
+
+This produces the characteristic beating at $\Delta f_n$ (typically 4–8 Hz for the $(2,0)$ mode), which is the source of the glass harmonica's shimmering quality. The doublet is modeled as two closely-tuned resonators per mode.
+
+**Per-mode biquad resonator.** Each modal component is a second-order IIR biquad:
+
+$$H_m(z) = \frac{b_0}{1 + a_1 z^{-1} + a_2 z^{-2}}$$
+
+with $b_0 = 1 - r_m$, $a_1 = -2 r_m \cos(2\pi f_m / f_s)$, $a_2 = r_m^2$, $r_m = e^{-\pi f_m / (Q_m f_s)}$.
+
+For the split doublet modes, two biquads with $f_m^+$ and $f_m^-$ are summed.
+
+**Python/NumPy implementation sketch:**
+
+```python
+import numpy as np
+
+class GlassBowlMode:
+    """One vibrational mode of a glass bowl."""
+    def __init__(self, freq, Q=2000, fs=44100, split_hz=0.0):
+        self.fs = fs
+        self.freq = freq
+        self.Q = Q
+        # Mode splitting (asymmetry doublet)
+        self.split = split_hz
+        self._init_biquad(freq, Q)
+        if split_hz > 0:
+            self._init_biquad_split(freq, Q, split_hz)
+    
+    def _init_biquad(self, f, Q):
+        r = np.exp(-np.pi * f / (Q * self.fs))
+        self.b0 = 1 - r
+        self.a1 = -2 * r * np.cos(2 * np.pi * f / self.fs)
+        self.a2 = r**2
+        self.state = np.zeros(2)
+    
+    def _init_biquad_split(self, f, Q, df):
+        f2 = f + df
+        r = np.exp(-np.pi * f2 / (Q * self.fs))
+        self.b0_split = 1 - r
+        self.a1_split = -2 * r * np.cos(2 * np.pi * f2 / self.fs)
+        self.a2_split = r**2
+        self.state_split = np.zeros(2)
+    
+    def process(self, input_sample):
+        """Process one sample through the mode resonator(s)."""
+        # Main mode
+        y = self.b0 * input_sample - self.a1 * self.state[0] - self.a2 * self.state[1]
+        self.state[1], self.state[0] = self.state[0], y
+        output = y
+        # Split doublet
+        if self.split > 0:
+            y2 = self.b0_split * input_sample - self.a1_split * self.state_split[0] - self.a2_split * self.state_split[1]
+            self.state_split[1], self.state_split[0] = self.state_split[0], y2
+            output += y2
+        return output
+
+
+class GlassHarmonicaModel:
+    """Physical model of a glass harmonica bowl with stick-slip friction."""
+    def __init__(self, bowl_radius=0.05, glass_thickness=0.002, 
+                 fs=44100, finger_velocity=0.2, finger_pressure=1.0):
+        self.fs = fs
+        self.radius = bowl_radius
+        self.thickness = glass_thickness
+        
+        # Compute fundamental (2,0) mode frequency from bowl geometry
+        E, rho, nu = 70e9, 2500, 0.22
+        D = E * glass_thickness**3 / (12 * (1 - nu**2))
+        self.f0 = (0.27 * glass_thickness / bowl_radius**2) * np.sqrt(E / (rho * (1 - nu**2)))
+        
+        # Higher modes
+        self.mode_freqs = [self.f0, self.f0 * 2.7, self.f0 * 5.0]
+        self.mode_Q = [3000, 1500, 800]  # Higher modes more damped
+        
+        # Mode splitting (asymmetry → beating)
+        self.mode_split = [6.0, 12.0, 0.0]  # Hz, typical beating rates
+        
+        # Build mode resonators
+        self.modes = []
+        for i in range(len(self.mode_freqs)):
+            self.modes.append(GlassBowlMode(
+                self.mode_freqs[i], self.mode_Q[i], fs, self.mode_split[i]))
+        
+        # Friction parameters (Stribeck model)
+        self.mu_s = 0.3       # Static friction coefficient
+        self.mu_k = 0.1       # Kinetic friction coefficient
+        self.v_s = 0.01       # Stribeck velocity (m/s)
+        self.delta = 0.7      # Stribeck exponent
+        self.F_N = finger_pressure * 0.5  # Normal force (N)
+        self.v_finger = finger_velocity   # Finger tangential velocity (m/s)
+        
+        # Mode shape amplitudes at contact point
+        self.phi = [1.0, 0.6, 0.3]  # Coupling from friction to each mode
+        
+        # State: modal displacement and velocity
+        self.q = np.zeros(len(self.mode_freqs))     # displacement
+        self.v = np.zeros(len(self.mode_freqs))     # velocity
+        
+    def _stribeck_mu(self, v_rel):
+        """Stribeck friction coefficient as function of relative velocity."""
+        abs_v = np.abs(v_rel)
+        if abs_v < 1e-12:
+            return self.mu_s
+        mu = self.mu_k + (self.mu_s - self.mu_k) * np.exp(-(abs_v / self.v_s)**self.delta)
+        return mu
+    
+    def process_sample(self):
+        """Process one audio sample: friction driving + modal response."""
+        # Sum modal velocities at rim contact point
+        v_rim = np.dot(self.phi, self.v)
+        v_rel = self.v_finger - v_rim
+        
+        # Friction force
+        mu = self._stribeck_mu(v_rel)
+        F_f = mu * self.F_N * np.sign(v_rel) if abs(v_rel) > 1e-12 else 0.0
+        
+        # Update each mode via modal ODE (semi-implicit Euler)
+        dt = 1.0 / self.fs
+        for i in range(len(self.modes)):
+            w = 2 * np.pi * self.mode_freqs[i]
+            zeta = 1.0 / (2 * self.mode_Q[i])
+            
+            # Modal acceleration
+            a_m = -2 * zeta * w * self.v[i] - w**2 * self.q[i] + self.phi[i] * F_f
+            
+            # Semi-implicit Euler integration
+            self.v[i] += a_m * dt
+            self.q[i] += self.v[i] * dt
+        
+        # Audio output = modal displacement sum
+        output = np.sum(self.q) * 100.0  # Scale factor
+        return output
+    
+    def render(self, n_samples):
+        """Render n_samples of audio."""
+        audio = np.zeros(n_samples)
+        for n in range(n_samples):
+            audio[n] = self.process_sample()
+        return audio
+```
+
+#### Musical Elements Framework
+
+| Element | GH-FDB Realization |
+|---|---|
+| **PITCH** | Pitch determined by bowl geometry: $f_{(2,0)} \propto h/a^2$. Larger bowls = lower pitch. Glass harmonica has graduated bowl sizes spanning C3–C7 (≈131–2093 Hz). Tuning by rim grinding or base thinning. |
+| **RHYTHM** | Friction idiophone — rhythm comes from concrete-layer finger contact events. Attack is gradual (stick-slip buildup, ~50–200 ms onset). Sustain is continuous as long as finger moves. Release is immediate on finger lift. Note overlap controlled by foot-treadle rotation speed. |
+| **HARMONY** | Each bowl produces a nearly pure tone (dominant (2,0) mode) with very few strong overtones. Multiple bowls can be voiced simultaneously (up to 10 fingers). The pure-tone quality makes chord voicings exceptionally clear. |
+| **STRUCTURE** | Macro-form from finger pattern selection (bowl sequence, velocity, pressure). The foot-treadle speed sets rotation tempo. Mode-splitting beating (4–8 Hz) adds sub-audible rhythmic texture. |
+| **TEXTURE** | Primary output: sustained, ethereal, nearly pure-tone timbre with slow attack, shimmering beat, and long sustain. Texture ranges from single pure tones to complex multi-bowl chords. The extreme spectral simplicity (few overtones) gives a "floating" quality that blends well with other instruments. |
+
+#### UnitMatrix Integration (Voices & Sections)
+
+**Voices (rows).** Each voice maps to one glass bowl with a specific size (radius, thickness, fundamental frequency). Per-voice parameters: finger_velocity (m/s, 0.05–0.5), finger_pressure (0–1.0 maps to $F_N$), bowl_radius (m, determines pitch), glass_thickness (m, determines pitch and brightness). Channel 9 = bowl body taps (impulsive excitation with richer mode content).
+
+**Sections (columns).** Each section defines: global_finger_pressure_scale, foot_treadle_speed (rotates mode patterns, modulates beating rate), water_level (adding water shifts frequency and damping — $f$ drops by up to 5% when filled), mode_split_scale (controls beating depth), bowl_selection (which bowls are active).
+
+**Cells (MusicUnit).** Each cell receives note-on events (finger contact) from the concrete layer. The friction model runs continuously during the note, self-sustaining oscillation as long as finger velocity > 0. Multiple simultaneous bowls accumulate in the output buffer. Buffer length = section length in ticks (zero-drift). The attack portion uses a friction buildup model: the stick-slip oscillation takes ~50–200 ms to reach full amplitude, producing the characteristic ethereal onset.
+
+#### Pitfalls
+
+1. **Self-oscillation threshold.** The friction model must have sufficient normal force $F_N$ and finger velocity $v_{\text{finger}}$ to cross the self-oscillation threshold. Below threshold, the bowl rings only briefly (tapped, not rubbed). The Stribeck curve parameters ($\mu_s$, $\mu_k$, $v_s$) must be carefully tuned — too low $\mu_s$ gives no sustain, too high gives screeching.
+
+2. **Mode splitting calibration.** The beating frequency ($\Delta f$ for the split doublet, typically 4–8 Hz) is critical for realism. No splitting = sterile, synthetic tone. Too much splitting = warbling, out-of-tune sound. Real bowls have asymmetry-dependent splitting that varies between instruments.
+
+3. **Finger noise.** Real glass harmonicas have audible finger friction noise (a soft squeak) that accompanies the tone. Purely tonal synthesis without this noise layer sounds artificial. A filtered noise component (bandpass at 2–5 kHz, amplitude proportional to $|v_r|$) is essential.
+
+4. **DC offset from friction.** The stick-slip friction model can produce a DC offset in the modal displacement if the friction force is unbalanced. A DC-blocking filter (first-order highpass at 20 Hz) after the modal summation prevents this.
+
+5. **Computational cost.** The per-sample integration of the friction-coupled modal ODE is $O(N_{\text{modes}})$ per sample, typically 3–6 modes per bowl. For a full harmonica with 37 bowls (C3–C7), parallel rendering is needed. Mode pre-computation (wavetable approach) for each bowl reduces runtime cost.
+
+6. **Numerical stability of modal ODE integration.** Semi-implicit Euler can become unstable for very high $Q$ modes ($Q > 5000$) at low sample rates. Use trapezoidal or RK4 integration for stiff systems, or limit $Q$ to realistic values (1000–3000 for glass bowls).
+
+7. **Water/fill effects.** Adding water to a bowl shifts its frequency (lowers by up to 5%) and increases damping. This is a common performance technique (glass harp players tune with water). Model as an effective added mass $m_{\text{water}}$ coupling to the bowl modes.
+
+8. **Distinction from SP-003/SP-040/SP-042.** GH-FDB is a specific friction-driven bowl instrument model, not a general-purpose plate/shell modal framework. The stick-slip friction driving mechanism and mode-splitting beating are unique to this method. The nearly pure-tone (2,0)-dominant spectrum is distinct from the richer harmonic/modal content of other idiophones.

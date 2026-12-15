@@ -3346,3 +3346,27 @@ first novel-invention instrument — a timbre that does not exist in General MID
 created entirely through synthesis (no SoundFont patch at program 97 produces
 this sound). Inharmonic quirk: write single-note lines and sparse intervals;
 dense chords clash due to the coupled-resonator partial structure.
+
+**BBD Glass added** (2026-12-15): GM98, **Synth-family fifteenth entry** — a
+bucket-brigade-device (BBD) analog resonator voice. The FIRST instrument in the
+KB powered by `BBDResonatorVoice` (clocked delay-line resonator with charge-transfer
+loss, clock jitter, and sample-and-hold grain). Files:
+`Synth/bbd_glass/instrument.md` + `bbd_glass.py`. Verified through BBD synthesis
+engine (no FluidSynth — GM98 is an FX slot stand-in): `render_note()` produces
+−7.8 dBFS peak (consistent across C3–C6), pitch accurate within ±7.7 cents
+(autocorrelation verified), spectral centroid 5451–8107 Hz (BBD charge-transfer
+characteristic), sustain ratio 0.173–0.709 (longer ring at low end, shorter at
+high end — authentic BBD per-cycle charge loss). Fundamental energy 1.9%–28.6%
+(low→high increasing as charge loss per cycle accumulates). Eight articulations:
+strike, glassy (default), warm, muffled, bright, bell, pluck, pad. Ten-note C4–C6
+arpeggio motif WAV rendered (485 KB) — placed in instrument folder. Range 36–96
+(C2–C7), sweet spot 64–80 (E4–G5). Registration proof: `by_name('bbd_glass')` →
+BBD Glass ✓, `by_program(98)` → BBD Glass ✓, `registry_table()` row
+"| Synth | BBD Glass | 98 | 36–96 | lead, harmony, accent |", convenience
+constant `BBD_GLASS`. No program collision (1 instrument at 98). Second
+novel-invention instrument (after Heliotrope) — a timbre that does not exist in
+General MIDI, created entirely through BBD delay-line synthesis (no SoundFont
+patch at program 98 produces this sound). BBD quirk: per-cycle charge loss makes
+higher notes sustain less; composition should use overlapping tails or reverb for
+sustained passages. Noise floor from BBD clock jitter and sample-and-hold grain
+contributes 3–12% of total energy (authentic analog character).

@@ -1,0 +1,69 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-15",
+  "seed": 20261215,
+  "method": "SP-111",
+  "method_module": "sound.synthesis.odd1_engine",
+  "method_desc": "Multi-Playhead Microsonic Granular Engine - 2 layers x 4 playheads with TIME PATH (forward), independent pitch/speed, grain spacing/size, per-grain filter (Oddment ODD-1-style)",
+  "layer": "ABSOLUTE - entire dry stereo mix through one granular engine (per-channel instances, harmonic shimmer playheads)",
+  "params": {
+    "grain_size_ms": 60.0,
+    "grain_spacing_ms": 60.0,
+    "time_path": "forward",
+    "pitch_st_layer0": [
+      0.0,
+      12.0,
+      -12.0,
+      7.0
+    ],
+    "pitch_st_layer1": [
+      0.0,
+      0.0,
+      12.0,
+      -7.0
+    ],
+    "dry_mix": 0.3,
+    "wet_mix": 0.85,
+    "sample_rate": 44100
+  },
+  "target_lufs": -18.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Classical/344-classical-pcfsc-fourier/MIDI/344-classical-pcfsc-fourier-perfect.mid",
+  "phase1_midi": "/opt/data/repos/musicom/projects/Styles/Classical/344-classical-pcfsc-fourier/MIDI/344-classical-pcfsc-fourier-phase1.mid",
+  "source_key": "F natural minor",
+  "source_pitch_classes": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    8,
+    10
+  ],
+  "source_bpm": 90.0,
+  "ppqn": 480,
+  "bars": 24,
+  "source_form": "Classical Pitch-Class Fourier Spectrum (PCFSC), method 113: through-composed S1..S6 (4 bars each), F aeolian/pentatonic/dorian/harmonic-minor pools; violin/string-ensemble/cello/harp/drums",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP111-odd1-granular-344-classical-pcfsc-fourier/SP111-odd1-granular-344-classical-pcfsc-fourier.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP111-odd1-granular-344-classical-pcfsc-fourier/SP111-odd1-granular-344-classical-pcfsc-fourier.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP111-odd1-granular-344-classical-pcfsc-fourier/dry_full_mix_sp001_reference.wav",
+  "lufs": -18.0,
+  "peak": 0.5735099880187777,
+  "silence_pct": 1.183227625935258,
+  "rms": 0.06989022295785534,
+  "stereo_width_ratio": 0.847340490435762,
+  "spectral_corr_dry_wet": 0.7066866296534979,
+  "mean_dominant_freq_shift_hz": 57.45038167938932,
+  "granular_verdict": "PASS",
+  "preflight": {
+    "n_note_tracks": 5,
+    "track_end": 46080,
+    "zero_drift": true,
+    "distinct_lengths": 1,
+    "pitched_onsets": 2507,
+    "drum_onsets": 48,
+    "off_grid": 0,
+    "out_scale": 0,
+    "out_chord": 0
+  }
+}
