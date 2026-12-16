@@ -1,0 +1,20 @@
+{
+  "chosen": "/opt/data/projects/Styles/Pop/pop-5part-methods",
+  "genre": "Pop",
+  "name": "pop-5part-methods",
+  "primary_midi": "/opt/data/projects/Styles/Pop/pop-5part-methods/MIDI/pop_5part_methods.mid",
+  "audit_date": "2026-12-16",
+  "standard_failures": [
+    "two-phase artifacts (phase1 missing)",
+    "index.html missing"
+  ],
+  "redesign_required": true,
+  "source_identity": {
+    "key": "C major",
+    "bpm": 120,
+    "progression": "I-V-vi-IV (C-G-Am-F)",
+    "voices": ["Melody", "Pad", "Bass", "Arp", "Drums"],
+    "form": "Intro-Verse-Chorus-Bridge-Outro (28 bars)",
+    "method_family": "skeleton-first + per-section method variation (markov 002, tendency 023, euclidean 011, dpsm 026, isorhythm 032, schillinger 018)"
+  }
+}

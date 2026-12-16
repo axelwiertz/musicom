@@ -1,0 +1,279 @@
+{
+  "project": "347-pop-5part-rework",
+  "style": "pop",
+  "method_id": "002",
+  "method": "Markov degree walk",
+  "layer": "concrete",
+  "key": "C major",
+  "bpm": 120,
+  "form": "through-composed",
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 20261216,
+  "hz_seed": 20261216,
+  "source": "pop-5part-methods",
+  "bars": 32,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Verse",
+      4
+    ],
+    [
+      "Chorus",
+      4
+    ],
+    [
+      "Bridge",
+      4
+    ],
+    [
+      "Verse2",
+      4
+    ],
+    [
+      "Chorus2",
+      8
+    ],
+    [
+      "Outro",
+      4
+    ]
+  ],
+  "scale_pcs": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
+  ],
+  "root_pc": 0,
+  "voices": [
+    "Lead",
+    "Counter",
+    "Pad",
+    "Bass",
+    "Arp",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 779
+  },
+  "grid_humanized": {
+    "off_16": 699,
+    "total": 779
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "track1": {
+      "audible": 65,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track2": {
+      "audible": 42,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track3": {
+      "audible": 96,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track4": {
+      "audible": 64,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track5": {
+      "audible": 512,
+      "passes": true,
+      "channel": 4,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track6": {
+      "audible": 0,
+      "passes": true
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 2046382816,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 65,
+      "mean_abs_shift_ticks": 3.031,
+      "max_abs_shift_ticks": 9,
+      "mean_abs_vel_delta": 6.2,
+      "timing_sigma_ticks": 3.84
+    },
+    "Counter": {
+      "seed": 2046382817,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 42,
+      "mean_abs_shift_ticks": 3.262,
+      "max_abs_shift_ticks": 9,
+      "mean_abs_vel_delta": 3.762,
+      "timing_sigma_ticks": 3.84
+    },
+    "Pad": {
+      "seed": 2046382818,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 2.99,
+      "max_abs_shift_ticks": 12,
+      "mean_abs_vel_delta": 5.479,
+      "timing_sigma_ticks": 3.84
+    },
+    "Bass": {
+      "seed": 2046382819,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 64,
+      "mean_abs_shift_ticks": 7.25,
+      "max_abs_shift_ticks": 16,
+      "mean_abs_vel_delta": 2.937,
+      "timing_sigma_ticks": 4.8
+    },
+    "Arp": {
+      "seed": 2046382820,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 512,
+      "mean_abs_shift_ticks": 2.895,
+      "max_abs_shift_ticks": 13,
+      "mean_abs_vel_delta": 3.242,
+      "timing_sigma_ticks": 3.84
+    },
+    "Drums": {
+      "seed": 2046382821,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 364,
+      "mean_abs_shift_ticks": 1.379,
+      "max_abs_shift_ticks": 6,
+      "mean_abs_vel_delta": 3.107,
+      "timing_sigma_ticks": 1.92
+    }
+  },
+  "renders": {
+    "347-pop-5part-rework-phase1": {
+      "wav_bytes": 11667244,
+      "ogg_bytes": 417223,
+      "lufs": -10.97,
+      "dbtp": -1.0,
+      "silence_ratio": 0.6207875068568294,
+      "target_lufs": -9.0,
+      "duration": 66.140589569161
+    },
+    "347-pop-5part-rework-perfect": {
+      "wav_bytes": 12693804,
+      "ogg_bytes": 488506,
+      "lufs": -9.73,
+      "dbtp": -1.0,
+      "silence_ratio": 0.09239752445295957,
+      "target_lufs": -9.0,
+      "duration": 71.96009070294785
+    },
+    "347-pop-5part-rework-humanized": {
+      "wav_bytes": 12694060,
+      "ogg_bytes": 490502,
+      "lufs": -9.71,
+      "dbtp": -1.0,
+      "silence_ratio": 0.08982783699027952,
+      "target_lufs": -9.0,
+      "duration": 71.96154195011339
+    }
+  }
+}

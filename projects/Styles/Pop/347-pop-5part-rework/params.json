@@ -1,0 +1,70 @@
+{
+  "project": "347-pop-5part-rework",
+  "proj_num": 347,
+  "style": "pop",
+  "method_id": "002",
+  "layer": "concrete",
+  "form": "through-composed",
+  "key": "C major",
+  "bpm": 120,
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 20261216,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Verse",
+      4
+    ],
+    [
+      "Chorus",
+      4
+    ],
+    [
+      "Bridge",
+      4
+    ],
+    [
+      "Verse2",
+      4
+    ],
+    [
+      "Chorus2",
+      8
+    ],
+    [
+      "Outro",
+      4
+    ]
+  ],
+  "voices": [
+    [
+      "Lead",
+      "flute"
+    ],
+    [
+      "Counter",
+      "electric_piano_2"
+    ],
+    [
+      "Pad",
+      "string_ensemble"
+    ],
+    [
+      "Bass",
+      "acoustic_bass"
+    ],
+    [
+      "Arp",
+      "synth_pad"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "source": "pop-5part-methods"
+}

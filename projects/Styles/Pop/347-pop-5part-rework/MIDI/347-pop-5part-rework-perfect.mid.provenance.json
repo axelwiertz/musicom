@@ -1,0 +1,29 @@
+{
+  "artifact": "347-pop-5part-rework-perfect.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Markov degree walk (method 002)",
+  "sources": [
+    "methods_db:002",
+    "style_registry:pop"
+  ],
+  "parameters": {
+    "style": "pop",
+    "method_id": "002",
+    "method": "Markov degree walk",
+    "layer": "concrete",
+    "paradigm": "Stochastic",
+    "key": "C major",
+    "bpm": 120,
+    "form": "through-composed",
+    "harmonizer": "functional",
+    "compose_order": "harmony-first",
+    "seed": 20261216,
+    "hz_seed": 20261216,
+    "source": "pop-5part-methods"
+  },
+  "notes": "",
+  "sha256": "7364c4fd892906633ea206d0967ff48aad115395ff0aa1db1deed49e24a29704",
+  "bytes": 9439,
+  "created_utc": "2026-12-16T01:14:23.190060+00:00",
+  "provenance_version": "1.0"
+}
