@@ -1,0 +1,7 @@
+# Grid visualization — 348 blues Euclidean Groove Locking
+A major, 120 BPM, 3 x 12-bar blues (I-IV-V), Euclidean onset grids.
+Euclidean(k,16) lead density per chorus; shuffle backbeat.
+
+Chorus   E( 6,16) reg=64-79  16th: ██████░░░░░░░░░░
+Chorus   E( 9,16) reg=67-84  16th: █████████░░░░░░░
+Chorus   E(11,16) reg=69-88  16th: ███████████░░░░░

@@ -1,0 +1,50 @@
+{
+  "project": "348-blues-euclidean-groove",
+  "proj_num": 348,
+  "style": "blues",
+  "method_id": "012",
+  "layer": "concrete",
+  "form": "blues-12",
+  "key": "A major",
+  "bpm": 120,
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 2026121623,
+  "sections": [
+    [
+      "Chorus",
+      12
+    ],
+    [
+      "Chorus",
+      12
+    ],
+    [
+      "Chorus",
+      12
+    ]
+  ],
+  "voices": [
+    [
+      "Lead",
+      "harmonica"
+    ],
+    [
+      "Pad",
+      "piano"
+    ],
+    [
+      "Bass",
+      "double_bass"
+    ],
+    [
+      "Arp",
+      "clean_electric"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "Euclidean (Bjorklund) onset grid + chord-cycle pitch (shuffle/backbeat groove)"
+}

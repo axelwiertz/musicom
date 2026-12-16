@@ -1,0 +1,416 @@
+{
+  "project": "348-blues-euclidean-groove",
+  "style": "blues",
+  "method_id": "012",
+  "method": "Euclidean Groove Locking",
+  "layer": "concrete",
+  "paradigm": "Rules-Based",
+  "signature": "Euclidean (Bjorklund) onset grid + chord-cycle pitch (shuffle/backbeat groove)",
+  "key": "A major",
+  "bpm": 120,
+  "form": "blues-12",
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 2026121623,
+  "hz_seed": 2026121623,
+  "bars": 36,
+  "sections": [
+    [
+      "Chorus",
+      12
+    ],
+    [
+      "Chorus",
+      12
+    ],
+    [
+      "Chorus",
+      12
+    ]
+  ],
+  "scale_pcs": [
+    9,
+    11,
+    1,
+    2,
+    4,
+    6,
+    8
+  ],
+  "root_pc": 9,
+  "chord_progression_pcs": [
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ]
+  ],
+  "voices": [
+    "Lead",
+    "Pad",
+    "Bass",
+    "Arp",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 2733
+  },
+  "grid_humanized": {
+    "off_16": 2574,
+    "total": 2733
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      69120,
+      69120,
+      69120,
+      69120,
+      69120
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "track1": {
+      "audible": 245,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track2": {
+      "audible": 1614,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track3": {
+      "audible": 144,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track4": {
+      "audible": 286,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track5": {
+      "audible": 0,
+      "passes": true
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 204638283923,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 3.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 245,
+      "mean_abs_shift_ticks": 6.433,
+      "max_abs_shift_ticks": 31,
+      "mean_abs_vel_delta": 5.673,
+      "timing_sigma_ticks": 9.6
+    },
+    "Pad": {
+      "seed": 204638283924,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 3.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 1614,
+      "mean_abs_shift_ticks": 10.31,
+      "max_abs_shift_ticks": 30,
+      "mean_abs_vel_delta": 3.934,
+      "timing_sigma_ticks": 9.6
+    },
+    "Bass": {
+      "seed": 204638283925,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 144,
+      "mean_abs_shift_ticks": 8.861,
+      "max_abs_shift_ticks": 26,
+      "mean_abs_vel_delta": 4.097,
+      "timing_sigma_ticks": 9.6
+    },
+    "Arp": {
+      "seed": 204638283926,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 3.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 286,
+      "mean_abs_shift_ticks": 7.003,
+      "max_abs_shift_ticks": 27,
+      "mean_abs_vel_delta": 4.944,
+      "timing_sigma_ticks": 9.6
+    },
+    "Drums": {
+      "seed": 204638283927,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 444,
+      "mean_abs_shift_ticks": 1.311,
+      "max_abs_shift_ticks": 5,
+      "mean_abs_vel_delta": 3.227,
+      "timing_sigma_ticks": 1.92
+    }
+  },
+  "renders": {
+    "348-blues-euclidean-groove-phase1": {
+      "wav_bytes": 13062444,
+      "ogg_bytes": 742231,
+      "lufs": -14.0,
+      "dbtp": -1.75,
+      "silence_ratio": 0.09333813081822635,
+      "target_lufs": -14.0,
+      "duration": 74.0498866213152
+    },
+    "348-blues-euclidean-groove-perfect": {
+      "wav_bytes": 13157932,
+      "ogg_bytes": 559055,
+      "lufs": -14.01,
+      "dbtp": -1.0,
+      "silence_ratio": 0.03552941019105802,
+      "target_lufs": -14.0,
+      "duration": 74.59120181405896
+    },
+    "348-blues-euclidean-groove-humanized": {
+      "wav_bytes": 13158188,
+      "ogg_bytes": 559321,
+      "lufs": -14.02,
+      "dbtp": -1.0,
+      "silence_ratio": 0.03584912887410261,
+      "target_lufs": -14.0,
+      "duration": 74.5926530612245
+    }
+  }
+}

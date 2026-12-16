@@ -1,0 +1,29 @@
+{
+  "artifact": "348-blues-euclidean-groove-phase1.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Euclidean Groove Locking (method 012)",
+  "sources": [
+    "methods_db:012",
+    "style_registry:blues"
+  ],
+  "parameters": {
+    "style": "blues",
+    "method_id": "012",
+    "method": "Euclidean Groove Locking",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "A major",
+    "bpm": 120,
+    "form": "blues-12",
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "seed": 2026121623,
+    "hz_seed": 2026121623,
+    "signature": "Euclidean (Bjorklund) onset grid + chord-cycle pitch (shuffle/backbeat groove)"
+  },
+  "notes": "",
+  "sha256": "62f0f015b8ebc5df7f0cab6992c465e7668f2cdefaf2f66f7d2a91fb1fdf55a4",
+  "bytes": 2409,
+  "created_utc": "2026-12-16T23:25:27.540804+00:00",
+  "provenance_version": "1.0"
+}
