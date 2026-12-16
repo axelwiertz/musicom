@@ -1,0 +1,100 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-16",
+  "seed": 20261216,
+  "method": "SP-090",
+  "method_module": "sound.effects.orbit_sculptor",
+  "method_desc": "3-Band Orbital Stereo Sculptor / AutoPanner (SoundGhost Orbit-style)",
+  "layer": "ABSOLUTE - whole dry mix split Low/Mid/High (LR4), per-band pan/width/gain + tempo-synced LFO autopan",
+  "params": {
+    "sample_rate": 44100,
+    "bpm": 70.0,
+    "low_mid_cross": 250.0,
+    "mid_high_cross": 3500.0,
+    "low": {
+      "pan": 0.0,
+      "width": 0.0,
+      "gain_db": 0.0
+    },
+    "mid": {
+      "pan": 0.0,
+      "width": 1.2,
+      "gain_db": 0.0,
+      "pan_mod": {
+        "shape": "sine",
+        "division": "1/1",
+        "depth": 0.4,
+        "saturated": true
+      }
+    },
+    "high": {
+      "pan": 0.0,
+      "width": 1.55,
+      "gain_db": 0.0,
+      "pan_mod": {
+        "shape": "sine",
+        "division": "1/2",
+        "depth": 0.35,
+        "saturated": false
+      }
+    },
+    "target_lufs": -18.0,
+    "ceiling_db": -1.0
+  },
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Japanese/250-hirajoshi-ma-rework/MIDI/250-hirajoshi-ma-rework-perfect.mid",
+  "humanized_midi": "/opt/data/repos/musicom/projects/Styles/Japanese/250-hirajoshi-ma-rework/MIDI/250-hirajoshi-ma-rework-humanized.mid",
+  "phase1_midi": "/opt/data/repos/musicom/projects/Styles/Japanese/250-hirajoshi-ma-rework/MIDI/250-hirajoshi-ma-rework-phase1.mid",
+  "source_key": "D hirajoshi",
+  "source_pitch_classes": [
+    0,
+    2,
+    3,
+    7,
+    8
+  ],
+  "source_bpm": 70.0,
+  "ppqn": 480,
+  "bars": 32,
+  "source_voices": [
+    "Koto (107)",
+    "Shakuhachi (77)",
+    "Shamisen (106)",
+    "Taiko (ch9)"
+  ],
+  "source_form": "8 sections x 4 bars: Jo|Ha|Ha2|Kyu|Bridge|Kyu2|Develop|Jo2 (sparse ma)",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP090-orbit-sculptor-250-hirajoshi-ma-rework/SP090-orbit-sculptor-250-hirajoshi-ma-rework.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP090-orbit-sculptor-250-hirajoshi-ma-rework/SP090-orbit-sculptor-250-hirajoshi-ma-rework.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP090-orbit-sculptor-250-hirajoshi-ma-rework/dry_full_mix_sp001_reference.wav",
+  "stems_dry": [
+    "/opt/data/repos/musicom/projects/Styles/Production/SP090-orbit-sculptor-250-hirajoshi-ma-rework/Audio/stems_dry/track00_Koto.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP090-orbit-sculptor-250-hirajoshi-ma-rework/Audio/stems_dry/track01_Shakuhachi.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP090-orbit-sculptor-250-hirajoshi-ma-rework/Audio/stems_dry/track02_Shamisen.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP090-orbit-sculptor-250-hirajoshi-ma-rework/Audio/stems_dry/track03_Drums.wav"
+  ],
+  "lufs": -18.0,
+  "peak": 0.8461561691488902,
+  "silence_pct": 4.24565611616272,
+  "rms": 0.10146008483712098,
+  "mono_corr_dry": 0.9985638720790596,
+  "mono_corr_wet": 0.8752646489245549,
+  "width_ratio_dry": 0.02739571839603272,
+  "width_ratio_wet": 0.2590789375145117,
+  "pitch_verdict": "PASS",
+  "hit_rate": 0.9318181818181818,
+  "he_mean": 0.631989069376347,
+  "dry_he_mean": 0.6126551316206067,
+  "he_retention": 1.031557619871065,
+  "dry_hit_rate": 0.8772727272727273,
+  "width_verdict": "PASS",
+  "preflight": {
+    "n_tracks": 4,
+    "pitched": 440,
+    "off_grid": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "zero_drift": true,
+    "track_lens": [
+      61440
+    ]
+  }
+}

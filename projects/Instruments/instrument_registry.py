@@ -141,6 +141,7 @@ _INSTRUMENT_MODULES = {
     "Percussion.reverse_cymbal.reverse_cymbal": "reverse_cymbal",
     "Synth.heliotrope.heliotrope": "heliotrope",
     "Synth.bbd_glass.bbd_glass": "bbd_glass",
+    "Percussion.chladni_plate.chladni_plate": "chladni_plate",
 }
 
 _FIELDS = (

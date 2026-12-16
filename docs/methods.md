@@ -174,6 +174,7 @@ Classification of active Musicom composition methods categorized by their primar
 || **164** | concrete | Maximum Caliber Composition (MCC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Path-ensemble: HOME = stationary flow, LIFT = flux divergence, TENSE = high-path-entropy burst, TURN = return flux) | Continuous / Fluid (continuous-time path ensemble; grid quantization optional) | Macro / Path Ensemble (full-trajectory partition function) | $\mathcal{O}(|S|^N)$ exact (#P-hard), $\mathcal{O}(|S|^2)$ effective-Markov, $\mathcal{O}(K \cdot I \cdot |S|^2)$ Sinkhorn | Path-space generalization of 097 MaxEnt (Jaynes 1980, Pressé et al. 2013): maximizes Shannon entropy over TRAJECTORIES (paths), not states, constrained on DYNAMICAL averages — transition counts, fluxes, first-passage times, n-step correlations. Lagrange multipliers = creative dials: flux controls irreversibility/TENSION direction, first-passage sets phrase length, n-step correlation enforces periodic returns. Effective-Markov closed form gives tractable generative dynamics. Path-integral Monte Carlo for high-D state spaces. Feeds generators/maximum_caliber.py. |
 || **165** | concrete | Riemann Zeta Zero Composition (RZFC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Zero-density guided: HOME = low-index zero / Gram-point EDO anchor, LIFT = climbing zero index / harmonic-sum peak, TENSE = closely spaced zero pair / large $|\zeta(1/2+it)|$ valley, TURN = zero-index reprise or explicit-formula prime power echo) | Continuous / Fluid (zero heights $t_n$ are real numbers; quantized to tick grid) | Macro / Zero-Index Horizon (the full sequence of zeros; section = zero-index band) | $\mathcal{O}(N)$ precomputed lookup | Generates pitch, rhythm, harmony, structure, and texture from the non-trivial zeros $\rho_n = 1/2 + i t_n$ of the Riemann zeta function $\zeta(s)=\sum_{n=1}^{\infty} n^{-s}$ and its magnitude on the critical line. The Gram-point law $g_n$ provides EDO-quality peaks; the explicit formula couples zero positions to prime-number power spectra for harmonic development. GUE random-matrix spacing statistics (Montgomery–Odlyzko law) give level repulsion. Zeta-peak EDOs (5, 12, 19, 22, 31, 41, 53, 72, 99, 171…) provide built-in tuning anchors. Feeds `generators/riemann_zeta_zeros.py`. |
 || **166** | concrete | Frieze-Wallpaper Symmetry Composition (FWSC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Motif-determined: HOME = untransformed motif statement, LIFT = transposition/vertical translation, TENSE = inversion or retrograde transformation, TURN = return to original orientation) | Grid-Locked (translation vectors quantize to tick grid; motif duration sets the period) | Local / Motif Duration (the motif is the fundamental cell; group operations extend it to the full section) | $\mathcal{O}(G \cdot V \cdot T)$ where $G$ = number of group generators, $V$ = voices, $T$ = repeats | Generates polyphonic musical textures by applying the 7 frieze groups and 14 musical wallpaper groups to a motif in the pitch×time plane. Each section is assigned a symmetry group whose operations (translation, reflection, rotation, glide reflection) generate transformed copies of the motif across voices and time slices. The 8 musical isometries (horizontal/vertical translation, horizontal/vertical reflection, 180° rotation, horizontal/vertical glide reflection, combined translation) exhaust all possible motif transformations. Conway footprint groups (Hop, Step, Jump, Sidle, Spinning Hop, Spinning Jump, Spinning Sidle) give 7 canonical frieze textures; the 14 wallpaper groups tile the full voice×section grid. Feeds `generators/frieze_wallpaper_symmetry.py`. |
+|| **167** | concrete | Reed-Solomon Code Composition (RSCC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Polynomial-anchored: HOME = message polynomial at tonic anchors; LIFT = polynomial degree increase; TENSE = error burst beyond correction radius $t$; TURN = return to original evaluation points) | Grid-Locked / Continuous (finite field GF($q$) arithmetic; event slots quantize to tick grid) | Macro / Code Block (RS($n,k$) block spans whole piece; section = evaluation point set) | $\mathcal{O}(n \log n)$ encoding, $\mathcal{O}(n)$ evaluation, $\mathcal{O}(n \log n)$ decoding | Generates multi-voice music from Reed–Solomon error-correcting codes RS($n,k$) over GF($q$). Message polynomial encodes composition skeleton; codeword symbols = voice parts. MDS property: any $k$ voices reconstruct the skeleton. Errors within $t=\lfloor (n-k)/2\rfloor$ = ornamentation; erasures = voice dropouts. Feeds `generators/reed_solomon_code.py`. |
 |||
 |### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
@@ -394,12 +395,13 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 | **SP-158** | Multiband Crossover Dynamics Processor (MBCD) | **Post-Processing / DSP** | Crossover-Based Multiband Dynamics / Per-Band Compression, Expansion, Gating | Splits audio into N frequency bands via Linkwitz-Riley 4th-order crossover filters (flat summed response), applies independent dynamics processing per band (compressor/expander/limiter/gate with per-band threshold, ratio, attack, release, knee, makeup gain), then recombines. Zero-latency transient-preserving counterpart to STFT-domain spectral dynamics (SP-114). $O(N)$ per sample per band. Candidate: `sound/effects/multiband_dynamics.py`. |
 || **SP-159** | Automatic Pitch Correction Synthesis (APCS) | **Post-Processing / DSP** | Real-Time Pitch Quantization / Vocal Tuning & Autotune Effect | Detects the fundamental frequency of a monophonic audio buffer via autocorrelation/YIN, quantizes pitch to the nearest allowed scale degree (key/scale mask), and resynthesizes via TD-PSOLA or phase vocoder with controllable retune speed (0 ms = instant snap / Cher effect, 20–50 ms = transparent). Optional LPC formant correction preserves original vocal character. $O(N)$ per sample TD-PSOLA, $O(N\log N)$ phase vocoder. Per-voice monophonic, zero-drift safe. Candidate: `sound/effects/pitch_correction.py`. |
 || **SP-160** | LPC Residual-Excited Cross-Synthesis (LPC-RX) | **Post-Processing / DSP** | Source-Filter Timbre Morphing / Hybrid Timbres | Decomposes two audio signals into source (residual) and filter (LPC all-pole coefficients) via autocorrelation LPC analysis (Levinson-Durbin), then swaps the residual of the carrier signal into the modulator's all-pole filter. The carrier's pitch/rhythm/transients drive the modulator's spectral envelope (formants/resonances), producing "speech through wind" or "violin through bell" hybrid timbres. Frame-by-frame IIR synthesis with overlap-add. $O(Np + p^2)$ analysis, $O(N)$ synthesis per frame. Candidate: `sound/effects/lpc_cross_synthesis.py`. |
-|||| **SP-161** | Vector Synthesis (VS) | **Synthesis Engines** | Four-Source Crossfade / Animated Timbre Morphing | Bilinear interpolation of four independent oscillators (wavetable/saw/pulse/sine/noise/PCM) arranged at the corners of a 2D vector plane, controlled by joystick/LFO/envelope/automation trajectory. Equal-power crossfade $g_i=\sqrt{L_i}$ ensures constant perceived loudness during morphs. Per-oscillator independent pitch, waveform, and detune; post-mix resonant filter. $O(N)$ per sample ($N=4$ oscillators). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/vector_synthesis.py`. |
+||| **SP-161** | Vector Synthesis (VS) | **Synthesis Engines** | Four-Source Crossfade / Animated Timbre Morphing | Bilinear interpolation of four independent oscillators (wavetable/saw/pulse/sine/noise/PCM) arranged at the corners of a 2D vector plane, controlled by joystick/LFO/envelope/automation trajectory. Equal-power crossfade $g_i=\sqrt{L_i}$ ensures constant perceived loudness during morphs. Per-oscillator independent pitch, waveform, and detune; post-mix resonant filter. $O(N)$ per sample ($N=4$ oscillators). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/vector_synthesis.py`. |
 || **SP-162** | Haas Effect / Precedence Effect Panning (HEPP) | **Post-Processing / DSP** | Stereo Widening / Psychoacoustic Spatialization | Exploits the precedence effect (Haas 1951) to widen mono signals: delaying one channel by 1–40 ms tricks the ear into perceiving a single fused sound whose apparent width and spaciousness increase. $O(1)$ per sample, zero-drift safe. Mid-side variant preserves mono compatibility. Candidate: `sound/effects/haas_effect.py`. |
 || **SP-163** | Automatic Double Tracking / ADT Vocal Doubler Synthesis (ADT-VDS) | **Post-Processing / DSP** | Vocal Doubling / Stereo Widening / Texture Enhancement | Uses a modulated delay line (center 15–30 ms, LFO/noise-modulated read pointer to induce ±3–12¢ pitch drift) to simulate the sound of a second performer. The delayed, pitch-warped copy is mixed with the original and panned opposite for width without discrete echo. $O(1)$ per sample, zero-drift safe, mono-compatible mid-side variant available. Candidate: `sound/effects/adt_doubler.py`. |
-|| **SP-164** | Handpan Modal Synthesis (HPM) | **Synthesis Engines** | Physical Handpan / Struck Elliptical-Plate Modal Timbre | Models a handpan (hang drum) via modal synthesis: each note-field is a bank of 3 parallel biquad resonators tuned to $f_0, 2f_0, 3f_0$ (1:2:3 harmonic ratio) with frequency-dependent damping, plus a Helmholtz cavity resonance at ~82 Hz and cross-note sympathetic coupling. Strike-position controls per-mode amplitude (center = fundamental, node lines = octave/twelfth). $\mathcal{O}(N_{\text{notes}} \cdot M)$ per sample. Candidate: `sound/synthesis/handpan_modal.py`. |
-|| **SP-165** | Glass Harmonica / Friction-Driven Bowl Physical Modeling (GH-FDB) | **Synthesis Engines** | Friction-Driven Bowl Timbre / Stick-Slip Sustained Tones | Models a glass harmonica (Franklin's armonica, 1761) as a friction idiophone: each bowl is a thin spherical-shell modal resonator whose (2,0) azimuthal mode is self-excited by a Stribeck stick-slip friction model. Asymmetry-induced mode splitting (Δf ≈ 4–8 Hz) produces the characteristic beating. Nearly pure-tone spectrum (few overtones) with ethereal, flute-like sustain. $\mathcal{O}(N_{\text{modes}})$ per sample. Candidate: `sound/synthesis/glass_harmonica.py`. |
-||
+||| **SP-164** | Handpan Modal Synthesis (HPM) | **Synthesis Engines** | Physical Handpan / Struck Elliptical-Plate Modal Timbre | Models a handpan (hang drum) via modal synthesis: each note-field is a bank of 3 parallel biquad resonators tuned to $f_0, 2f_0, 3f_0$ (1:2:3 harmonic ratio) with frequency-dependent damping, plus a Helmholtz cavity resonance at ~82 Hz and cross-note sympathetic coupling. Strike-position controls per-mode amplitude (center = fundamental, node lines = octave/twelfth). $\mathcal{O}(N_{\text{notes}} \cdot M)$ per sample. Candidate: `sound/synthesis/handpan_modal.py`. |
+||| **SP-165** | Glass Harmonica / Friction-Driven Bowl Physical Modeling (GH-FDB) | **Synthesis Engines** | Friction-Driven Bowl Timbre / Stick-Slip Sustained Tones | Models a glass harmonica (Franklin's armonica, 1761) as a friction idiophone: each bowl is a thin spherical-shell modal resonator whose (2,0) azimuthal mode is self-excited by a Stribeck stick-slip friction model. Asymmetry-induced mode splitting (Δf ≈ 4–8 Hz) produces the characteristic beating. Nearly pure-tone spectrum (few overtones) with ethereal, flute-like sustain. $\mathcal{O}(N_{\text{modes}})$ per sample. Candidate: `sound/synthesis/glass_harmonica.py`. |
+||| **SP-166** | Optimal Transport Spectral Morphing (OTSM) | **Post-Processing / DSP** | Spectral Morph / Timbre Interpolation | Morphs between two audio spectra via Wasserstein-2 optimal transport, producing smooth timbral interpolation without crossfade artifacts. NMF decomposition extracts spectral bases; optimal transport (Sinkhorn algorithm) pairs them; displacement interpolation (McCann 1997) slides spectral mass from source to target frequencies along the Wasserstein geodesic. HPSS pre-processing splits harmonic/percussive components for independent morph control. Phase reconstructed via PGHI or Griffin-Lim. $\mathcal{O}(I \cdot K \cdot F \cdot T)$ NMF + $\mathcal{O}(K^2)$ Sinkhorn per sound pair. Candidate: `sound/effects/spectral_morph.py`. |
+|||
 
 # Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
@@ -21344,7 +21346,7 @@ if __name__ == "__main__":
 ---
 
 *Appended 2026-09-27 by sound-production research cron job. Layer tag: absolute. Paradigm: Sound Production / Synthesis Engines. ID SP-097 confirmed free at append time (max SP ID was SP-096; no `sound_method_SP-097*` or `report_SP-097*` existed).*
-### **099** | Self-Similarity Matrix Composition (SSMC) | **Rules-Based** | Structure, Texture, Pitch, Rhythm | Weak (Template-guided) | Grid-Locked / Continuous | Macro / Form | $\\mathcal{O}(N^2 \\cdot M)$ target matching; $\\mathcal{O}(N^2)$ SSM construction
+### **099** | Self-Similarity Matrix Composition (SSMC) | **Rules-Based** | Structure, Texture, Pitch, Rhythm | Weak (Template-guided) | Grid-Locked / Continuous | Macro / Form | $\mathcal{O}(N^2 \cdot M)$ target matching; $\mathcal{O}(N^2)$ SSM construction
 
 ### Source
 Foote, J. (1999). "Visualizing music and audio using self-similarity." *Proc. of ACM Multimedia* 1999, pp. 77–80. — Jhamtani, H. & Berg-Kirkpatrick, T. (2019). "Modeling Self-Repetition in Music Generation using Generative Adversarial Networks." *Proc. 36th ICML*, PMLR 97. — Hager, S., Hablutzel, K. & Kinnaird, K. (2024). "Generating Music with Structure Using Self-Similarity as Attention." arXiv:2406.15647. — Lattner, S., Grachten, M. & Widmer, G. (2016). "Imposing higher-level structure in polyphonic music generation using convolutional restricted Boltzmann machines and constraints." CoRR abs/1612.04742. — Müller, M. (2015). *Fundamentals of Music Processing*. Springer, Ch. 4: Music Structure Analysis. — Pareyon, G. (2011). *On Musical Self-Similarity: Intersemiosis as Synecdoche and Analogy*.
@@ -21358,7 +21360,7 @@ Foote, J. (1999). "Visualizing music and audio using self-similarity." *Proc. of
 ### Description
 **Self-Similarity Matrix Composition (SSMC)** uses the self-similarity matrix (SSM, Foote 1999) — a standard tool from music information retrieval — as a generative structural blueprint. The SSM $S$ of a sequence of $N$ time positions (measures, beats, or fixed-duration segments) is an $N \\times N$ matrix where entry $S_{ij}$ encodes the similarity between position $i$ and position $j$. For symbolic MIDI data, similarity is typically cosine similarity over feature vectors (pitch-class distributions, melodic contour, onset density), or the normalized cross-correlation of chroma vectors:
 
-$$S_{ij} = \\frac{\\mathbf{f}_i \\cdot \\mathbf{f}_j}{\\|\\mathbf{f}_i\\|\\|\\mathbf{f}_j\\|}$$
+$$S_{ij} = \\frac{\\mathbf{f}_i \cdot \\mathbf{f}_j}{\\|\\mathbf{f}_i\\|\\|\\mathbf{f}_j\\|}$$
 
 where $\\mathbf{f}_i \\in \\mathbb{R}^d$ is the feature vector at position $i$.
 
@@ -21368,7 +21370,7 @@ where $\\mathbf{f}_i \\in \\mathbb{R}^d$ is the feature vector at position $i$.
 2. **Off-diagonal stripes** ($S_{[a:b],[c:d]} \\gg 0$ for disjoint $[a:b],[c:d]$) = structural repetition — two different sections that share material (e.g., chorus and refrain).
 3. **Checkerboard patterns** (alternating high/low along the diagonal) = periodic phrase/period structure (e.g., $A_1B_1A_2B_2$ with A–B contrast).
 4. **Novelty boundaries** (sharp diagonal transitions where $S$ drops from high to low across the diagonal) = section boundaries detected by Foote's checkerboard kernel correlation:
-   $$n(t) = \\sum_{i,j} S_{ij} \\cdot K_{ij}^{(t)}$$
+   $$n(t) = \\sum_{i,j} S_{ij} \cdot K_{ij}^{(t)}$$
    where $K^{(t)}$ is a Gaussian-tapered $2\\times 2$ checkerboard kernel centered at diagonal position $t$.
 
 **Generative workflow (inverse SSM problem)**:
@@ -21434,7 +21436,7 @@ The decoder distributes the optimized feature vectors across voices, assigning $
 
 3. **Section boundary precision**: SSM-based novelty detection works poorly for gradual transitions (cross-fades, dissolves) — the checkerboard kernel assumes sharp boundaries. For gradual formal evolution, use a blurred kernel or multi-scale kernel approach (Kaiser & Peeters 2013).
 
-4. **Optimization cost for long pieces**: The SSM is $N \\times N$, and gradient descent over $N \\cdot d$ features has cost $\\mathcal{O}(N^2 \\cdot M)$ per iteration (where $M$ = optimizer steps). For a 64-bar piece at 16th-note resolution ($N = 256$ beats), this is $256^2 \\times$ optimizer steps ≈ 65K per iteration — tractable. For a 512-bar sonata-form movement ($N = 2048$ at beat resolution), the $2048^2 \\times$ iterations becomes expensive ($4.2 \\times 10^6$ per step). Use hierarchical SSM (coarse-to-fine: section-level SSM, then within-section SSM) to scale.
+4. **Optimization cost for long pieces**: The SSM is $N \\times N$, and gradient descent over $N \cdot d$ features has cost $\mathcal{O}(N^2 \cdot M)$ per iteration (where $M$ = optimizer steps). For a 64-bar piece at 16th-note resolution ($N = 256$ beats), this is $256^2 \\times$ optimizer steps ≈ 65K per iteration — tractable. For a 512-bar sonata-form movement ($N = 2048$ at beat resolution), the $2048^2 \\times$ iterations becomes expensive ($4.2 \\times 10^6$ per step). Use hierarchical SSM (coarse-to-fine: section-level SSM, then within-section SSM) to scale.
 
 5. **Note-level vs. bar-level granularity**: SSMC typically operates at the bar/beat level, not the note level. Notes are generated by a downstream concrete method. This separation of concerns (abstract structure + concrete realization) is the method's strength for the abstract layer but means SSMC alone cannot produce a playable composition — it must feed a concrete layer method.
 
@@ -21739,7 +21741,7 @@ The method is pedagogically important because it is the simplest pitched sound s
 
 The feedback comb filter is defined by the difference equation:
 
-$$y[n] = x[n] + g \\cdot y[n - K]$$
+$$y[n] = x[n] + g \cdot y[n - K]$$
 
 where:
 - $x[n]$ = input sample (excitation)
@@ -21757,13 +21759,13 @@ $$|H(e^{j\\omega})| = \\frac{1}{\\sqrt{1 + g^2 - 2g \\cos(\\omega K)}}$$
 
 Peaks occur at frequencies:
 
-$$f_k = \\frac{k}{K} \\cdot f_s / 2, \\quad k = 0,1,2,\\dots \\lfloor K/2 \\rfloor$$
+$$f_k = \\frac{k}{K} \cdot f_s / 2, \\quad k = 0,1,2,\\dots \\lfloor K/2 \\rfloor$$
 
 i.e., $f_0 = f_s / K$, $f_1 = 2f_0$, $f_2 = 3f_0$, etc. — a perfectly harmonic series.
 
 The -3 dB bandwidth of each peak (resonance bandwidth) is:
 
-$$\\Delta f = \\frac{f_s}{\\pi K} \\cdot (1 - g)$$
+$$\\Delta f = \\frac{f_s}{\\pi K} \cdot (1 - g)$$
 
 As $g \\to 1$ (high feedback), the peaks become infinitely sharp (the resonator rings indefinitely). As $g \\to 0$, the comb becomes a single echo at delay $K$ (no resonance).
 
@@ -21773,13 +21775,13 @@ $$h[n] = \\sum_{m=0}^{\\infty} g^m \\, \\delta[n - mK]$$
 
 For musical use, $g$ is set between 0.9 and 0.999 depending on the desired decay time. The $T_{60}$ (time for -60 dB decay) is:
 
-$$T_{60} = \\frac{-3K \\cdot \\log 10}{f_s \\cdot \\log g} \\approx \\frac{-6.908 \\cdot K}{f_s \\cdot \\log g}$$
+$$T_{60} = \\frac{-3K \cdot \\log 10}{f_s \cdot \\log g} \\approx \\frac{-6.908 \cdot K}{f_s \cdot \\log g}$$
 
 #### 2. Fractional Delay for Exact Pitch
 
 When $K = f_s / f_0$ is not an integer (most real-world pitches), fractional delay interpolation must be used to avoid pitch quantization. The simplest method is first-order linear interpolation:
 
-$$y[n] = x[n] + g \\cdot ((1 - \\alpha) \\cdot y[n - \\lfloor K \\rfloor] + \\alpha \\cdot y[n - \\lceil K \\rceil])$$
+$$y[n] = x[n] + g \cdot ((1 - \\alpha) \cdot y[n - \\lfloor K \\rfloor] + \\alpha \cdot y[n - \\lceil K \\rceil])$$
 
 Better fidelity (lower dispersion error, flatter passband) is achieved with a first-order allpass interpolation:
 
@@ -21789,7 +21791,7 @@ where $\\alpha = K - \\lfloor K \\rfloor$ is the fractional part. The allpass pr
 
 For highest quality, use a Lagrange interpolator (N-point, N=4 or 6) which is flat in magnitude and has well-controlled group-delay deviation. A 4-point Lagrange fractional delay is:
 
-$$y[n] = g \\cdot \\sum_{i=0}^{3} \\ell_i(\\alpha) \\, y[n - \\lfloor K \\rfloor - i]$$
+$$y[n] = g \cdot \\sum_{i=0}^{3} \\ell_i(\\alpha) \\, y[n - \\lfloor K \\rfloor - i]$$
 
 with Lagrange coefficients $\\ell_i(\\alpha)$.
 
@@ -21801,13 +21803,13 @@ CFRS generates sounds through four excitation types:
 
 **a. Impulse (Dirac) Excitation:**
 
-$$x[n] = A \\cdot \\delta[n] = \\begin{cases} A & n = 0 \ 0 & n > 0 \\end{cases}$$
+$$x[n] = A \cdot \\delta[n] = \\begin{cases} A & n = 0 \ 0 & n > 0 \\end{cases}$$
 
 The output $y[n] = A g^{\\lfloor n/K \\rfloor}$ (decaying impulse train at pitch $f_0$). This is the classic "impulse → comb filter = pitched tone" model. Use for plucked strings, struck bars, woodblock/marimba-like percussion.
 
 **b. Noise Burst Excitation:**
 
-$$x[n] = A \\cdot u[n] \\cdot e^{-n / \\tau_{\\text{burst}}} \\cdot w[n]$$
+$$x[n] = A \cdot u[n] \cdot e^{-n / \\tau_{\\text{burst}}} \cdot w[n]$$
 
 where $w[n] \\sim \\mathcal{U}(-0.5, 0.5)$ is white noise and $\\tau_{\\text{burst}}$ controls the burst duration (typically 1–10 ms for percussive, 10–100 ms for sustained textures). The noise burst broadband content excites all comb resonances uniformly; the burst's spectral envelope imparts a spectral tilt. Use for noise-based metallic percussion, snare-like pitched noise, or body-resonator effects.
 
@@ -21819,7 +21821,7 @@ Bandpass filtering the noise before the comb concentrates excitation energy near
 
 **d. Oscillator Ping Excitation:**
 
-$$x[n] = A \\cdot \\sin(2\\pi f_{\\text{exc}} n / f_s) \\cdot e^{-n / \\tau_{\\text{ping}}}$$
+$$x[n] = A \cdot \\sin(2\\pi f_{\\text{exc}} n / f_s) \cdot e^{-n / \\tau_{\\text{ping}}}$$
 
 A sinusoidal ping at frequency $f_{\\text{exc}}$ excites the comb. When $f_{\\text{exc}}$ is an integer multiple of $f_0$, the comb rings strongly at that harmonic; when $f_{\\text{exc}}$ is non-harmonic, the comb rings at its own resonances while the ping's spectral content acts as a partial selector. This models the "tuning fork in a resonant cavity" effect: the comb acts as the cavity, the oscillator ping as the fork.
 
@@ -21827,17 +21829,17 @@ A sinusoidal ping at frequency $f_{\\text{exc}}$ excites the comb. When $f_{\\te
 
 Multiple comb filters $c = 1, \\dots, C$ run in parallel with coprime delay lengths $K_1, K_2, \\dots, K_C$ and independent feedback gains $g_c$:
 
-$$y[n] = \\sum_{c=1}^{C} y_c[n], \\quad y_c[n] = x[n] + g_c \\cdot y_c[n - K_c]$$
+$$y[n] = \\sum_{c=1}^{C} y_c[n], \\quad y_c[n] = x[n] + g_c \cdot y_c[n - K_c]$$
 
 The coprime delays ensure no common (harmonic) frequency alignment — the combined output produces a dense, inharmonic texture like a bell cluster or gamelan gong. Each comb's $g_c$ sets its individual decay time, creating evolving spectral complexity as faster-decaying combs fade first.
 
-The PCB is the delay-line equivalent of a modal resonator bank (SP-042): where modal synthesis banks $N$ second-order biquads (one per mode), PCB banks $C$ comb filters (each carrying many modes at harmonic multiples). The PCB is computationally cheaper ($\\mathcal{O}(C)$ vs $\\mathcal{O}(N)$ for $N$ biquads) but coarser (harmonic combs vs per-mode tuning).
+The PCB is the delay-line equivalent of a modal resonator bank (SP-042): where modal synthesis banks $N$ second-order biquads (one per mode), PCB banks $C$ comb filters (each carrying many modes at harmonic multiples). The PCB is computationally cheaper ($\mathcal{O}(C)$ vs $\mathcal{O}(N)$ for $N$ biquads) but coarser (harmonic combs vs per-mode tuning).
 
 #### 5. Dispersion via Allpass Chain
 
 To model stiff bars and metallic objects (where higher partials are sharpened — inharmonicity), place a chain of $M$ first-order allpass filters inside the feedback loop:
 
-$$y[n] = x[n] + g \\cdot \\underbrace{H_{\\text{ap},1} \\circ H_{\\text{ap},2} \\circ \\cdots \\circ H_{\\text{ap},M}}_{\\text{dispersion chain}} \\{ y[n - K] \\}$$
+$$y[n] = x[n] + g \cdot \\underbrace{H_{\\text{ap},1} \\circ H_{\\text{ap},2} \\circ \\cdots \\circ H_{\\text{ap},M}}_{\\text{dispersion chain}} \\{ y[n - K] \\}$$
 
 Each allpass $H_{\\text{ap},i}(z) = (c_i + z^{-1})/(1 + c_i z^{-1})$ with coefficient $c_i$ introduces frequency-dependent phase shift. The effective delay becomes $K_{\\text{eff}}(\\omega) = K + \\sum_i \\tau_{\\text{ap},i}(\\omega)$ where $\\tau_{\\text{ap},i}$ is the group delay of the $i$th allpass. Correctly tuned, this produces the sharpened partials characteristic of metal bars, vibraphone keys, and bell metal.
 
@@ -21999,7 +22001,7 @@ class CombFilterResonance:
 
 ### Musical Elements Framework
 
-**PITCH**: The pitch of a CFRS tone is set by the delay length $K = f_s / f_0$. This is a direct mapping from MIDI pitch: $K = \\lfloor f_s / (440 \\cdot 2^{(p-69)/12}) \\rfloor$. Fractional delay interpolation gives exact equal-temperament tuning with < 1 cent error. The harmonic spectrum is always integer multiples of $f_0$, giving a bell-like or organ-like harmonicity. Dispersion (allpass chain) sharpens upper partials for metallic inharmonicity. In a parallel comb bank, each comb has independent pitch — the combined output can produce any chord or cluster.
+**PITCH**: The pitch of a CFRS tone is set by the delay length $K = f_s / f_0$. This is a direct mapping from MIDI pitch: $K = \\lfloor f_s / (440 \cdot 2^{(p-69)/12}) \\rfloor$. Fractional delay interpolation gives exact equal-temperament tuning with < 1 cent error. The harmonic spectrum is always integer multiples of $f_0$, giving a bell-like or organ-like harmonicity. Dispersion (allpass chain) sharpens upper partials for metallic inharmonicity. In a parallel comb bank, each comb has independent pitch — the combined output can produce any chord or cluster.
 
 **RHYTHM**: CFRS generates sound from note-on to note-off (gated by the UnitMatrix cell duration). The comb's decay envelope $g^{n/K}$ provides internal rhythmic shaping: short decays ($g \\approx 0.5$) give staccato percussive bursts; long decays ($g > 0.99$) give sustained ringing that can overlap multiple cells. The noise burst duration parameter creates micro-rhythmic structure within a single note (burst length → attack graininess). In PCB mode, different combs with different decays create a staggered rhythm of partials fading out at different rates.
 
@@ -22382,7 +22384,7 @@ The algorithm proceeds in four steps per iteration $t$:
 1. **Sample**: Draw $N$ candidate sequences $X_1, \\ldots, X_N$ i.i.d. from $f(\\cdot; \\theta_{t-1})$. Each sequence is a complete filling of the UnitMatrix: for $V$ voices and $S$ sections, the sequence concatenates per-cell token arrays (pitch-class, duration, velocity, chord-role) into a flat vector of length $L = V \\times S \\times K$ where $K$ = tokens per cell.
 
 2. **Evaluate**: Compute the musical fitness $S(X_i)$ for each candidate. The fitness function is a weighted sum of component scores:
-   $$S(X) = w_{\\text{tonal}} \\cdot S_{\\text{tonal}} + w_{\\text{rhythm}} \\cdot S_{\\text{rhythm}} + w_{\\text{harmony}} \\cdot S_{\\text{harmony}} + w_{\\text{voice}} \\cdot S_{\\text{voice}} + w_{\\text{texture}} \\cdot S_{\\text{texture}} + w_{\\text{structure}} \\cdot S_{\\text{structure}}$$
+   $$S(X) = w_{\\text{tonal}} \cdot S_{\\text{tonal}} + w_{\\text{rhythm}} \cdot S_{\\text{rhythm}} + w_{\\text{harmony}} \cdot S_{\\text{harmony}} + w_{\\text{voice}} \cdot S_{\\text{voice}} + w_{\\text{texture}} \cdot S_{\\text{texture}} + w_{\\text{structure}} \cdot S_{\\text{structure}}$$
    where:
    - $S_{\\text{tonal}}$ rewards proximity to a target scale/key (HOME/LIFT/TENSE/TURN per section)
    - $S_{\\text{rhythm}}$ rewards metric coherence (downbeat alignment, groove stability, syncopation balance)
@@ -22391,13 +22393,13 @@ The algorithm proceeds in four steps per iteration $t$:
    - $S_{\\text{texture}}$ rewards target density and independence (bounded event count per window, voice separation)
    - $S_{\\text{structure}}$ rewards section-contrast and form adherence (repetition index vs. novelty)
 
-3. **Select**: Sort candidates by $S(X)$ descending. Keep the top $N_{\\text{elite}} = \\lceil \\rho N \\rceil$ samples (elite set $\\mathcal{E}$), where $\\rho \\in (0,1)$ is the elite ratio (typically $\\rho = 0.05$-$0.2$). Optionally, also keep the $\\gamma_t = \\min_{i \\in \\mathcal{E}} S(X_i)$ as the threshold parameter.
+3. **Select**: Sort candidates by $S(X)$ descending. Keep the top $N_{\text{elite}} = \\lceil \\rho N \\rceil$ samples (elite set $\\mathcal{E}$), where $\\rho \\in (0,1)$ is the elite ratio (typically $\\rho = 0.05$-$0.2$). Optionally, also keep the $\\gamma_t = \\min_{i \\in \\mathcal{E}} S(X_i)$ as the threshold parameter.
 
 4. **Update**: Find new parameters $\\theta_t$ that minimize the Kullback–Leibler divergence $D_{\\text{KL}}(\\mathbb{I}_{\\{S(X) \\geq \\gamma_t\\}} \\, \\| \\, f(\\cdot; \\theta))$ between the optimal importance sampling distribution and the parametric family. When $f$ belongs to the natural exponential family (e.g., multivariate Gaussian for continuous tokens, categorical/product distribution for discrete tokens), this reduces to maximum likelihood estimation on the elite set:
    $$\\theta_t = \\arg\\max_\\theta \\sum_{i \\in \\mathcal{E}} \\log f(X_i; \\theta)$$
 
    To prevent premature convergence (mode collapse), a smoothing factor $\\alpha \\in (0,1)$ damps the update:
-   $$\\theta_t = \\alpha \\cdot \\theta^{\\text{MLE}} + (1-\\alpha) \\cdot \\theta_{t-1}$$
+   $$\\theta_t = \\alpha \cdot \\theta^{\\text{MLE}} + (1-\\alpha) \cdot \\theta_{t-1}$$
 
    For discrete token distributions (categorical over $q$ symbols), the MLE update for a given position's categorical parameter $p_j$ (probability of symbol $j$) is:
    $$p_j^{(t)} = \\frac{\\sum_{i \\in \\mathcal{E}} \\mathbb{I}\\{X_i = j\\} + \\lambda}{|\\mathcal{E}| + q \\lambda}$$
@@ -22412,7 +22414,7 @@ The algorithm iterates until one of: (a) maximum iterations $T_{\\max}$ reached,
 **Key insight**: CEM bridges stochastic search and parametric optimization. Unlike genetic algorithms (003) which use mutation/crossover operators on a fixed-size population, CEM maintains an explicit probability distribution and updates it analytically via CE minimization. Unlike simulated annealing (055) which accepts/rejects single moves via a temperature schedule, CEM evaluates a full batch of parallel candidates and refits the distribution. Unlike reinforcement learning (062) which trains a policy via rollouts and value functions, CEM has no value network, no bootstrapping, and no temporal-difference learning — it is a pure black-box optimization with a probability-model twist.
 
 **Multi-voice extension**: For $V$ voices, the distribution factorizes as:
-$$f(X; \\theta) = \\prod_{v=1}^{V} f_v(X^{(v)}; \\theta_v) \\cdot \\prod_{v<w} \\psi_{vw}(X^{(v)}, X^{(w)})$$
+$$f(X; \\theta) = \\prod_{v=1}^{V} f_v(X^{(v)}; \\theta_v) \cdot \\prod_{v<w} \\psi_{vw}(X^{(v)}, X^{(w)})$$
 where $f_v$ are per-voice marginals and $\\psi_{vw}$ are pairwise voice-coupling factors (consonance rewards, parallel-motion penalties, voice-crossing constraints). The elite selection operates on the joint sequence, so the cross-voice couplings emerge naturally from the global fitness evaluation.
 
 **Section-level non-stationarity**: Each section $m$ has its own parameter vector $\\theta^{(m)}$, with a transition prior that biases adjacent sections toward smooth parameter evolution:
@@ -22435,7 +22437,7 @@ where $\\beta$ controls section-boundary smoothing. This lets CEMC handle contra
 
 **Voices**: Each voice $v$ corresponds to an independent categorical/product distribution $f_v$ over the token sequence for that voice's cells. The full sequence for voice $v$ is the concatenation of its tokens across all sections. Voice independence is enforced by the factorization; voice coupling is enforced through the joint fitness evaluation $S(X)$, which penalizes parallel forbidden intervals, voice crossings, and extreme register gaps. Percussion voice uses a 2-state rhythm-only alphabet $\\{\\text{onset}, \\text{rest}\\}$ with a separate categorical distribution. The number of voices $V$ determines the dimension of the joint sample space.
 
-**Sections**: Each section $m$ defines a block of $K_m$ token positions per voice (section length in tokens). The total sequence length is $L = V \\cdot \\sum_m K_m$. Each section has its own parameter subvector $\\theta^{(m)}$, updated independently through the CE process except for the boundary-smoothing prior. Section boundaries are encoded as index ranges in the flat token array; the fitness function accesses them via these ranges, allowing section-specific reward weights ($w_{\\text{tonal}}$, etc.) and target profiles.
+**Sections**: Each section $m$ defines a block of $K_m$ token positions per voice (section length in tokens). The total sequence length is $L = V \cdot \\sum_m K_m$. Each section has its own parameter subvector $\\theta^{(m)}$, updated independently through the CE process except for the boundary-smoothing prior. Section boundaries are encoded as index ranges in the flat token array; the fitness function accesses them via these ranges, allowing section-specific reward weights ($w_{\\text{tonal}}$, etc.) and target profiles.
 
 **Cell filling**: A cell (voice $v$, section $m$) is decoded from the optimized token sequence at the corresponding index range. The categorical distribution's mode (most probable token) or a sample from it is converted to $MusicUnit$ events: pitch class → scale degree → MIDI pitch (via register assignment), duration token → tick count (via tempo map), velocity token → MIDI velocity. The zero-drift invariant is maintained by padding cells to the section length in ticks during the token-to-event decoder step. The elite sample with the highest fitness at convergence is returned as the final composition.
 
@@ -22445,9 +22447,9 @@ where $\\beta$ controls section-boundary smoothing. This lets CEMC handle contra
 
 2. **Fitness function design**: CEMC is only as good as its fitness function $S(X)$. Poorly weighted components lead to degenerate solutions (e.g., $w_{\\text{tonal}}$ too high → monotonous tonic repetition; $w_{\\text{texture}}$ too high → all notes at every beat). The weights must be tuned, and each component must be normalized to a comparable scale (e.g., $[0,1]$). Multi-objective variants (dominance-based elite selection) mitigate weight-sensitivity but add complexity.
 
-3. **Computational cost**: Each iteration evaluates $N$ candidate sequences, each requiring full decoding and fitness computation. For $N = 1000$, $T_{\\max} = 100$, $V = 4$, $S = 8$, $K = 16$, this is $100 \\cdot 1000 \\cdot 4 \\cdot 8 \\cdot 16 = 51.2$ million token-evaluations. Gradient-based optimization is infeasible (the token space is discrete), but the embarrassingly parallel sampling and evaluation step maps trivially to multi-core or distributed computation.
+3. **Computational cost**: Each iteration evaluates $N$ candidate sequences, each requiring full decoding and fitness computation. For $N = 1000$, $T_{\\max} = 100$, $V = 4$, $S = 8$, $K = 16$, this is $100 \cdot 1000 \cdot 4 \cdot 8 \cdot 16 = 51.2$ million token-evaluations. Gradient-based optimization is infeasible (the token space is discrete), but the embarrassingly parallel sampling and evaluation step maps trivially to multi-core or distributed computation.
 
-4. **Sequence length scaling**: The categorical distribution dimension grows linearly with sequence length $L = V \\cdot \\sum K_m$. For $V=8$, $S=16$, $K=48$ (a full pop song in 16th-note resolution), $L \\approx 6144$ tokens per sequence. Each categorical has $q \\approx 12$ (pitch) or $q_{\\text{rhythm}} \\approx 8$ classes, so the joint distribution has $\\sum q$ = $L \\cdot q \\approx 120K$ parameters. This is manageable but requires careful memory management and vectorized operations.
+4. **Sequence length scaling**: The categorical distribution dimension grows linearly with sequence length $L = V \cdot \\sum K_m$. For $V=8$, $S=16$, $K=48$ (a full pop song in 16th-note resolution), $L \\approx 6144$ tokens per sequence. Each categorical has $q \\approx 12$ (pitch) or $q_{\\text{rhythm}} \\approx 8$ classes, so the joint distribution has $\\sum q$ = $L \cdot q \\approx 120K$ parameters. This is manageable but requires careful memory management and vectorized operations.
 
 5. **Elite ratio sensitivity**: Too small $\\rho$ (e.g., $\\rho < 0.01$) → elite set too small → high-variance parameter updates → unstable convergence. Too large $\\rho$ (e.g., $\\rho > 0.5$) → elite set includes low-fitness candidates → distribution shifts too slowly. A common heuristic: start with $\\rho = 0.1$, decrease adaptively when elite variance drops below a threshold, or use a rank-based elite scheme (top $k$ regardless of absolute fitness).
 
@@ -22501,8 +22503,8 @@ $$y(p,n) = y^+[n-p] + y^-[n+p]$$
 
 For a plucked string excitation at position $q$, the initial waves are set as:
 
-$$y^+[0..K] = -(q/K) \\cdot \\text{triangle}(0..K) \\quad \\text{(left-going segment)}$$
-$$y^-[0..K] = (1 - q/K) \\cdot \\text{triangle}(0..K) \\quad \\text{(right-going segment)}$$
+$$y^+[0..K] = -(q/K) \cdot \\text{triangle}(0..K) \\quad \\text{(left-going segment)}$$
+$$y^-[0..K] = (1 - q/K) \cdot \\text{triangle}(0..K) \\quad \\text{(right-going segment)}$$
 
 where triangle$(k)$ is the initial pluck shape (ramp up to peak, linear decay — a broken line shape). This is equivalent to setting the initial state of the two delay lines.
 
@@ -22519,19 +22521,19 @@ where:
 
 With the loop filter, the string recursion becomes:
 
-$$y^+[n] = H_L(z) \\cdot (-y^-[n-K]) = -H_L(z) \\cdot (-H_L(z) \\cdot y^+[n-2K])$$
+$$y^+[n] = H_L(z) \cdot (-y^-[n-K]) = -H_L(z) \cdot (-H_L(z) \cdot y^+[n-2K])$$
 
-$$y^+[n] = H_L^2(z) \\cdot y^+[n-2K]$$
+$$y^+[n] = H_L^2(z) \cdot y^+[n-2K]$$
 
-Every round trip through the loop (every $2K$ samples) applies the filter twice, so the decay spectrum is: $\\hat{H}_L(f) = g^2 \\cdot |H_L(e^{j\\pi f/f_s})|^2$ per cycle. The $T_{60}(f)$ at frequency $f$ is:
+Every round trip through the loop (every $2K$ samples) applies the filter twice, so the decay spectrum is: $\\hat{H}_L(f) = g^2 \cdot |H_L(e^{j\\pi f/f_s})|^2$ per cycle. The $T_{60}(f)$ at frequency $f$ is:
 
-$$T_{60}(f) = \\frac{-3K}{f_s \\cdot \\log_{10} g \\cdot \\frac{1}{2} \\log_{10}|H_L(e^{j\\pi f/f_s})|^2}$$
+$$T_{60}(f) = \\frac{-3K}{f_s \cdot \\log_{10} g \cdot \\frac{1}{2} \\log_{10}|H_L(e^{j\\pi f/f_s})|^2}$$
 
 #### 3. Fractional Delay for Exact Pitch Tuning
 
 The loop delay $D = 2K$ samples gives integer-delay resolution of $\\Delta f = f_s / (2K+1) - f_s / (2K)$ — often too coarse for equal-temperament tuning. A **fractional delay filter** $F(z)$ (typically a first-order allpass or Lagrange interpolator) is inserted into the loop:
 
-$$H_{\\text{loop}}(z) = z^{-K} \\cdot F(z) \\cdot z^{-K} = z^{-2K} \\cdot F(z)$$
+$$H_{\\text{loop}}(z) = z^{-K} \cdot F(z) \cdot z^{-K} = z^{-2K} \cdot F(z)$$
 
 where $F(z) = z^{-\\delta}$ for fractional delay $\\delta \\in [0,1)$. Implemented as:
 
@@ -22541,8 +22543,8 @@ with coefficient $a_\\delta = (1-\\delta)/(1+\\delta)$ (Thiran allpass). This sh
 
 The complete string loop with loss and fractional delay:
 
-$$y^+[n] = H_L(z) \\cdot \\left(-F(z) \\cdot y^-[n-K]\\right)$$
-$$y^-[n] = H_L(z) \\cdot \\left(-F(z) \\cdot y^+[n-K]\\right)$$
+$$y^+[n] = H_L(z) \cdot \\left(-F(z) \cdot y^-[n-K]\\right)$$
+$$y^-[n] = H_L(z) \cdot \\left(-F(z) \cdot y^+[n-K]\\right)$$
 
 #### 4. Stiffness Dispersion via Allpass Chain
 
@@ -22580,26 +22582,26 @@ The junction conserves both volume velocity and pressure, enforcing Newton's thi
 | Excitation | Implementation | SP Parallels |
 |---|---|---|
 | **Pluck** (string) | Initial displacement shape loaded into delay lines; released at $t=0$ | SP-011 (KS basic), SP-048 (reflected BM) |
-| **Bow** (violin) | Nonlinear friction model: $f_{\\text{friction}} = \\text{sgn}(\\Delta v) \\cdot \\mu(v_\\text{bow} - v_\\text{string})$ with memory (Stribeck curve) | SP-024 (bowed-string PF) |
-| **Blow** (reed) | Single-reed nonlinearity: $u = \\xi \\cdot |p_m - p|^{+} \\cdot \\text{sgn}(p_m - p)$ (Bernoulli flow through varying aperture) | SP-023 (reed PF), SP-065 (lip-reed) |
-| **Air-jet** (flute) | Jet-drive: $Q_\\text{acoustic} = b \\cdot v_\\text{jet} \\cdot \\text{clip}(|\\eta_s|/\\eta_\\text{max})$ where $\\eta_s$ is the labium displacement | SP-066 (flue PF) |
-| **Strike** (piano) | Hertz-contact hammer force: $F_h(t) = K_c \\cdot y(t)^{1.5}$ with felt hysteresis | SP-074 (struck-string PF) |
+| **Bow** (violin) | Nonlinear friction model: $f_{\\text{friction}} = \\text{sgn}(\\Delta v) \cdot \\mu(v_\\text{bow} - v_\\text{string})$ with memory (Stribeck curve) | SP-024 (bowed-string PF) |
+| **Blow** (reed) | Single-reed nonlinearity: $u = \\xi \cdot |p_m - p|^{+} \cdot \\text{sgn}(p_m - p)$ (Bernoulli flow through varying aperture) | SP-023 (reed PF), SP-065 (lip-reed) |
+| **Air-jet** (flute) | Jet-drive: $Q_\\text{acoustic} = b \cdot v_\\text{jet} \cdot \\text{clip}(|\\eta_s|/\\eta_\\text{max})$ where $\\eta_s$ is the labium displacement | SP-066 (flue PF) |
+| **Strike** (piano) | Hertz-contact hammer force: $F_h(t) = K_c \cdot y(t)^{1.5}$ with felt hysteresis | SP-074 (struck-string PF) |
 | **Commuted synthesis** (general) | Pre-convolve excitation with body IR, inject the result at a reference point; the waveguide provides the string/bore response without explicit body filters | Smith 1990 |
 
 #### 7. Computational Complexity
 
 | Component | Cost per sample |
 |---|---|
-| Bi-directional delay read/write (2 reads, 2 writes) | $\\mathcal{O}(1)$ |
-| Loop filter $H_L(z)$ (one-pole) | $\\mathcal{O}(1)$ |
-| Fractional-delay allpass | $\\mathcal{O}(1)$ |
-| Stiffness dispersion allpass chain ($R$ sections) | $\\mathcal{O}(R)$ |
-| Scattering junction | $\\mathcal{O}(N_\\text{ports})$ |
-| Excitation nonlinearity (bow/reed/blow) | $\\mathcal{O}(1)$ |
-| Pickup readout (interpolated tap at $p$) | $\\mathcal{O}(1)$ |
-| **Total per voice** | $\\mathcal{O}(1)$ to $\\mathcal{O}(R+J)$ |
+| Bi-directional delay read/write (2 reads, 2 writes) | $\mathcal{O}(1)$ |
+| Loop filter $H_L(z)$ (one-pole) | $\mathcal{O}(1)$ |
+| Fractional-delay allpass | $\mathcal{O}(1)$ |
+| Stiffness dispersion allpass chain ($R$ sections) | $\mathcal{O}(R)$ |
+| Scattering junction | $\mathcal{O}(N_\\text{ports})$ |
+| Excitation nonlinearity (bow/reed/blow) | $\mathcal{O}(1)$ |
+| Pickup readout (interpolated tap at $p$) | $\mathcal{O}(1)$ |
+| **Total per voice** | $\mathcal{O}(1)$ to $\mathcal{O}(R+J)$ |
 
-The total cost per voice is $\\mathcal{O}(1)$ for a basic string or $\\mathcal{O}(R+J)$ for a stiff string with scattering junctions. A note-on creates a new waveguide instance that rings until it decays below a noise floor. The number of simultaneous voices is bounded only by CPU — on modern hardware, 16–64 polyphonic strings are feasible in real time.
+The total cost per voice is $\mathcal{O}(1)$ for a basic string or $\mathcal{O}(R+J)$ for a stiff string with scattering junctions. A note-on creates a new waveguide instance that rings until it decays below a noise floor. The number of simultaneous voices is bounded only by CPU — on modern hardware, 16–64 polyphonic strings are feasible in real time.
 
 ### Musical Elements Framework
 
@@ -22661,15 +22663,15 @@ DWS replaces the entire sample-level audio generation, bypassing FluidSynth and 
 
 2. **Loop filter design for accurate decay**: The single-pole loop filter $H_L(z)$ models frequency-independent damping only approximately. Real strings have frequency-dependent loss (higher modes decay faster). For accurate timbre over the full note duration, replace the one-pole with a measured or optimized multi-pole filter that matches $T_{60}(f)$ across the audible spectrum. Välimäki & Takala (1996) fit a 4th-order IIR to measured guitar string decay data. For creative use (non-emulation), the one-pole is fine — it sounds like a synthesizer string (the "digital waveguide" sound itself), which is musically legitimate.
 
-3. **Scattering junction stability**: The scattering junction equations are lossless and unconditionally stable when $k \\in (-1, 1)$. However, when the junction is inside a feedback loop containing filters (loop filter, fractional delay), the combined system may oscillate. Always verify that $|H_L(e^{j\\omega}) \\cdot H_F(e^{j\\omega})| \\leq 1$ at all frequencies in any closed loop containing the junction. For non-uniform bores, the scattering junction cascade satisfies the lossless condition automatically as long as all $k_i$ are real and $|k_i| < 1$.
+3. **Scattering junction stability**: The scattering junction equations are lossless and unconditionally stable when $k \\in (-1, 1)$. However, when the junction is inside a feedback loop containing filters (loop filter, fractional delay), the combined system may oscillate. Always verify that $|H_L(e^{j\\omega}) \cdot H_F(e^{j\\omega})| \\leq 1$ at all frequencies in any closed loop containing the junction. For non-uniform bores, the scattering junction cascade satisfies the lossless condition automatically as long as all $k_i$ are real and $|k_i| < 1$.
 
-4. **Bow-string sticking artifacts**: The bow friction model is a stiff ODE (Stribeck curve: $\\mu(\\Delta v) = \\mu_k + (\\mu_s - \\mu_k) e^{-|\\Delta v|/v_s}$) with a near-discontinuity at $\\Delta v = 0$ (the stick-slip transition). Numerically integrating this at audio rate is expensive. Approximate with a sigmoid: $f_{\\text{friction}} = F_{\\text{bow}} \\cdot \\tanh(\\alpha \\cdot (v_{\\text{bow}} - v_{\\text{string}}))$ plus additive noise at the slip peak. This gives a convincing string-cello timbre at $\\mathcal{O}(1)$ per sample.
+4. **Bow-string sticking artifacts**: The bow friction model is a stiff ODE (Stribeck curve: $\\mu(\\Delta v) = \\mu_k + (\\mu_s - \\mu_k) e^{-|\\Delta v|/v_s}$) with a near-discontinuity at $\\Delta v = 0$ (the stick-slip transition). Numerically integrating this at audio rate is expensive. Approximate with a sigmoid: $f_{\\text{friction}} = F_{\\text{bow}} \cdot \\tanh(\\alpha \cdot (v_{\\text{bow}} - v_{\\text{string}}))$ plus additive noise at the slip peak. This gives a convincing string-cello timbre at $\mathcal{O}(1)$ per sample.
 
 5. **State migration across sections**: Because the waveguide is a true physical state (the delay line contents), changing parameters between sections must respect the ringing state. A hard parameter change (e.g., jumping $K$ from 50 to 100) will reset the pitch and likely produce an audible click. Use crossfade: run the old waveguide with old params and a new waveguide with new params simultaneously, crossfading over a short window (5–20 ms). The old waveguide's delay contents decay naturally as $g^t$; zeroing the delay lines is a hard reset that loses the continuous physical simulation — use only for section breaks with silence.
 
 6. **Fractional-delay allpass warble**: When the fractional delay $\\delta$ sweeps continuously (portamento), the Thiran allpass coefficient $a_\\delta$ changes every sample. This transient can add an audible amplitude modulation (Chamberlin 1980). Mitigate by limiting the rate of change: $|\\Delta a_\\delta / \\Delta n| < 0.01$ per sample, or use Lagrange interpolation (FIR) instead of allpass for the time-varying case — Lagrange has no state to modulate, at the cost of smaller delay range and amplitude ripple at high frequencies.
 
-7. **Percussion beyond basic Karplus-Strong**: The basic KS drum (SP-098 kick, SP-087 snare) uses a short noise-filled delay line with loss. DWS percussion extends this with (a) dual-waveguide coupling (two different delay lengths summed → two-pitch drum), (b) scattering junction coupling to a resonant body waveguide (drum head + shell), and (c) nonlinear excitation (stick impact with contact time from Hertz model). These extensions produce far richer percussion than basic KS but increase computational cost by $\\mathcal{O}(N_\\text{ports})$ per coupling junction.
+7. **Percussion beyond basic Karplus-Strong**: The basic KS drum (SP-098 kick, SP-087 snare) uses a short noise-filled delay line with loss. DWS percussion extends this with (a) dual-waveguide coupling (two different delay lengths summed → two-pitch drum), (b) scattering junction coupling to a resonant body waveguide (drum head + shell), and (c) nonlinear excitation (stick impact with contact time from Hertz model). These extensions produce far richer percussion than basic KS but increase computational cost by $\mathcal{O}(N_\\text{ports})$ per coupling junction.
 
 8. **No built-in effects**: DWS produces the raw acoustic model output — no reverb, no EQ, no spatialization. The waveguide sound is typically dry and direct. To integrate into a full mix, route the DWS output through the post-processing pipeline: SP-071 (reverb), SP-072 (EQ/HPSS), and SP-075 (spatialization). This is expected and mirrors real acoustic recording where room acoustics are essential.
 
@@ -22693,7 +22695,7 @@ The method decomposes into four phases:
 - **Edges** $e \\in \\mathcal{E}$ are typed: `TEMPORAL` (note $\\to$ next note in the same voice), `HARMONIC` (note $\\to$ chord it belongs to), `METRIC` (note/bar $\\to$ containing bar/section), `SIMULTANEITY` (notes with overlapping time, same section), `VOICE` (all notes in a voice chain), and `ATTENTIONAL` (long-range similarity edges between motifs).
 
 **Phase 2 — Message passing**: For $T$ rounds (typically 4–12), each node aggregates messages from its neighbors via a type-specific message function and updates its hidden state:
-$$h_v^{(t+1)} = \\text{GRU}\\left( h_v^{(t)}, \\sum_{r \\in \\mathcal{R}} \\sum_{u \\in \\mathcal{N}_r(v)} W_r \\cdot h_u^{(t)} \\right)$$
+$$h_v^{(t+1)} = \\text{GRU}\\left( h_v^{(t)}, \\sum_{r \\in \\mathcal{R}} \\sum_{u \\in \\mathcal{N}_r(v)} W_r \cdot h_u^{(t)} \\right)$$
 where $\\mathcal{R}$ is the set of edge types, $\\mathcal{N}_r(v)$ are neighbors of $v$ via relation $r$, and $W_r$ is a learned transformation matrix per relation type. After $T$ rounds, every node's representation encodes information from its $T$-hop relational neighborhood — temporal, harmonic, metric, and timbral context all mutually inform each other.
 
 **Phase 3 — Decoding**: The final node embeddings are passed through per-attribute decoders (MLPs or linear projections):
@@ -22739,7 +22741,7 @@ where $\\mathcal{L}_{\\text{edge}}$ is a link-prediction loss ensuring the gener
 
 1. **Graph construction is costly**: Building the heterogeneous graph for a full piece (hundreds of bars, thousands of notes) requires careful batched encoding to avoid excessive memory. For training, pieces are often chunked into 8–32 bar segments.
 
-2. **Edge type explosion**: With 6+ edge types, the message-passing step has $O(|\\mathcal{E}| \\cdot d)$ complexity, and the attention/aggregation step per type requires storing $|\\mathcal{R}|$ adjacency matrices. Type-agnostic or relation-bundling (keeping only TEMPORAL + HARMONIC + VOICE) is a practical simplification.
+2. **Edge type explosion**: With 6+ edge types, the message-passing step has $O(|\\mathcal{E}| \cdot d)$ complexity, and the attention/aggregation step per type requires storing $|\\mathcal{R}|$ adjacency matrices. Type-agnostic or relation-bundling (keeping only TEMPORAL + HARMONIC + VOICE) is a practical simplification.
 
 3. **Training data needs graph annotations**: Edge labels (e.g., chord-tone membership) require symbolic MIDI with chord annotations or inferred harmony, which limits available training data. Synthetic data augmentation using chord syntax grammar can help.
 
@@ -23381,7 +23383,7 @@ This is the **Mask-Predict** algorithm (Ghazvininejad et al. 2019), adapted from
 
 **The un-masking schedule.** The count of tokens to un-mask per iteration follows a **cosine schedule** or **linear decay**:
 
-$$K_t = \\left\\lceil N \\cdot \\frac{\\cos\\left(\\frac{\\pi t}{2R}\\right)}{\\cos\\left(\\frac{\\pi (t-1)}{2R}\\right)} \\right\\rceil$$
+$$K_t = \\left\\lceil N \cdot \\frac{\\cos\\left(\\frac{\\pi t}{2R}\\right)}{\\cos\\left(\\frac{\\pi (t-1)}{2R}\\right)} \\right\\rceil$$
 
 where $N$ = total token count per refinement step (sum of all tokens in all voices), $t$ = current refinement iteration, $R$ = total iterations. In practice, a simple **linear** schedule also works well:
 
@@ -23418,7 +23420,7 @@ The probability distribution at each position is over $q$ tokens (e.g., 128 MIDI
 **STRUCTURE**: NAPC's parallel generation produces **all sections simultaneously**:
 - **Macro-form tokens**: special `[SECTION]` tokens or section embeddings define the form (intro, verse, chorus, bridge, outro). These are either provided as conditioning (unmasked throughout) or predicted like any other token.
 - **Repetition via shared embeddings**: the model learns to produce the same material for repeated sections (e.g., two verses with the same chords) through the attention mechanism's capacity to copy from unmasked position embeddings.
-- **Self-attention span**: the full sequence length $N = V \\cdot T$ (voices × time steps) fits within the transformer's maximum context (e.g., 2048 tokens). For longer pieces, a sliding-window refinement or hierarchical chunking (generate structure tokens coarse, then fill detailed tokens fine) extends scope.
+- **Self-attention span**: the full sequence length $N = V \cdot T$ (voices × time steps) fits within the transformer's maximum context (e.g., 2048 tokens). For longer pieces, a sliding-window refinement or hierarchical chunking (generate structure tokens coarse, then fill detailed tokens fine) extends scope.
 
 **TEXTURE**: Texture is controlled by the **confidence threshold schedule** and **unmasking ratio**:
 - **Dense texture (homophony)**: all voices unmask at a similar rate; the joint distribution converges to a coherent harmonic block.
@@ -23441,7 +23443,7 @@ The probability distribution at each position is over $q$ tokens (e.g., 128 MIDI
 
 3. **Repetition mode collapse**: Because every position has full context of every other position (bidirectional attention), the model can easily fall into a "copy-paste" mode where all sections sound identical — the extreme form of autoregressive repetition. Fix: force different section embeddings to be far apart in the embedding space; use a diversity-promoting regularization during training (contrastive loss between sections); or schedule the unmasking so that different voices unmask at different rates per section.
 
-4. **Computational cost of full attention**: The full self-attention over $V \\cdot T$ tokens has $O((VT)^2)$ complexity. For $V=8$ voices, $T=256$ time steps (4 bars at 16th-note resolution), we have 2048 tokens — near the limit of typical transformers. Longer pieces require chunked refinement (generate in overlapping windows) or linear-complexity attention (Linformer/Performer/Mamba). Fix: use a sliding-window local attention + global token approach, or adopt a structured state-space layer (060 S4SC) as the bidirectional encoder.
+4. **Computational cost of full attention**: The full self-attention over $V \cdot T$ tokens has $O((VT)^2)$ complexity. For $V=8$ voices, $T=256$ time steps (4 bars at 16th-note resolution), we have 2048 tokens — near the limit of typical transformers. Longer pieces require chunked refinement (generate in overlapping windows) or linear-complexity attention (Linformer/Performer/Mamba). Fix: use a sliding-window local attention + global token approach, or adopt a structured state-space layer (060 S4SC) as the bidirectional encoder.
 
 5. **No incremental generation**: Unlike 054 ATS which can stop at any point, NAPC requires all positions to be generated — you cannot "hear as you go." The piece emerges only after all $R$ refinement steps complete. Fix: for interactive use, replace the full refinement with a **progressive decoding** where visible tokens are played as they are unmasked (though this changes the generative dynamics).
 
@@ -23880,7 +23882,7 @@ where $T_{\\text{dB}} = 20\\log_{10} T$.
 
 If $|x[n]| \\leq T$, $g_{\\max} = 1$ (no reduction); if $|x[n]| > T$, $g_{\\max} < 1$.
 
-**Peak-Hold (Moving Minimum).** A peak-hold buffer of length $H = \\tau_{\\text{hold}} \\cdot f_s$ samples holds the minimum of $g_{\\max}$ over the look-ahead window. This prevents the gain envelope from recovering prematurely between closely spaced transients:
+**Peak-Hold (Moving Minimum).** A peak-hold buffer of length $H = \\tau_{\\text{hold}} \cdot f_s$ samples holds the minimum of $g_{\\max}$ over the look-ahead window. This prevents the gain envelope from recovering prematurely between closely spaced transients:
 
 $$g_{\\text{PH}}[n] = -\\text{peakHold}\\left(-g_{\\max}[n]\\right)$$
 
@@ -23888,11 +23890,11 @@ Implemented as a circular buffer of $H$ samples: each sample writes $g_{\\max}[n
 
 **Exponential Release.** After the peak-hold window, the gain recovers toward 1 (no reduction) with an exponential time constant $\\tau_{\\text{release}}$:
 
-$$g_{\\text{rel}}[n] = g_{\\text{rel}}[n-1] + \\alpha \\cdot \\left(g_{\\text{PH}}[n] - g_{\\text{rel}}[n-1]\\right)$$
+$$g_{\\text{rel}}[n] = g_{\\text{rel}}[n-1] + \\alpha \cdot \\left(g_{\\text{PH}}[n] - g_{\\text{rel}}[n-1]\\right)$$
 
 where the release slew factor $\\alpha$ relates to $\\tau_{\\text{release}}$ by:
 
-$$\\alpha = 1 - \\exp\\left(-\\frac{1}{\\tau_{\\text{release}} \\cdot f_s}\\right)$$
+$$\\alpha = 1 - \\exp\\left(-\\frac{1}{\\tau_{\\text{release}} \cdot f_s}\\right)$$
 
 The release ensures that:
 
@@ -23900,27 +23902,27 @@ $$g_{\\text{rel}}[n] \\leq g_{\\text{PH}}[n] \\quad \\text{(envelope never excee
 
 Typical release times: 20–200 ms. Shorter release = faster recovery (more pumping), longer = smoother (less modulation distortion).
 
-**FIR Smoothing (Attack Shaping).** The attack phase of the gain curve is smoothed by a cascade of $K$ box-averaging filters (moving average, implemented as CIC/boxstack) of length $L_a = \\tau_{\\text{attack}} \\cdot f_s$:
+**FIR Smoothing (Attack Shaping).** The attack phase of the gain curve is smoothed by a cascade of $K$ box-averaging filters (moving average, implemented as CIC/boxstack) of length $L_a = \\tau_{\\text{attack}} \cdot f_s$:
 
 $$g_{\\text{smooth}}[n] = \\text{boxStack}_K\\left(g_{\\text{rel}}[n]\\right)$$
 
 $K=3$ or $4$ stages gives a Gaussian-like smoothing kernel with zero overshoot and fast spectral roll-off. The smoothing guarantees that the gain curve changes continuously (no step discontinuities), eliminating the high-frequency distortion that instantaneous gain changes would produce. The effective attack time $\\tau_{\\text{attack}}$ (1–15 ms) determines how far ahead the limiter begins reducing gain before a transient — longer attack = more transparent limiting but more latency.
 
-**Look-Ahead Delay.** The input signal is delayed by $D = \\tau_{\\text{attack}} \\cdot f_s$ samples (the same length as the FIR smoothing filter). The delayed signal is multiplied by the smoothed gain curve:
+**Look-Ahead Delay.** The input signal is delayed by $D = \\tau_{\\text{attack}} \cdot f_s$ samples (the same length as the FIR smoothing filter). The delayed signal is multiplied by the smoothed gain curve:
 
-$$y[n] = x[n - D] \\cdot g_{\\text{smooth}}[n]$$
+$$y[n] = x[n - D] \cdot g_{\\text{smooth}}[n]$$
 
 The look-ahead ensures that the gain reduction begins $\\tau_{\\text{attack}}$ milliseconds *before* the transient reaches the gain multiplier at the output, eliminating the "blunt attack" that zero-latency limiters produce.
 
 **Make-Up Gain.** After limiting, a fixed makeup gain $G_{\\text{MU}}$ (linear gain, typically 0–6 dB) is applied to restore the perceived loudness lost to gain reduction:
 
-$$y_{\\text{out}}[n] = G_{\\text{MU}} \\cdot y[n]$$
+$$y_{\\text{out}}[n] = G_{\\text{MU}} \cdot y[n]$$
 
 **True-Peak (Inter-Sample Peak) Detection.** An optional true-peak mode oversamples the signal by 2× or 4× (or uses analytic peak estimation via the Hilbert transform) to detect samples that would exceed the threshold after reconstruction (ITU-R BS.1770). The gain reduction is computed on the true-peak estimate rather than the sampled envelope, preventing inter-sample overshoot:
 
 $$|x|_{\\text{true}}[n] = \\max\\left(|x[n]|,\\, |x[n-1]|,\\, |x[n]| + 0.5|x[n] - x[n-1]|\\right)$$
 
-**Complexity.** Each sample requires: peak-hold insert/query $\\mathcal{O}(\\log H)$ (or $\\mathcal{O}(1)$ with min-queue), release $\\mathcal{O}(1)$, box-stack $\\mathcal{O}(K)$ (usually 3–4 taps at a lower sub-rate, or a single cumulative-sum update), delay buffer write/read $\\mathcal{O}(1)$. Total: $\\mathcal{O}(1)$ per sample in practice. Total latency: $\\tau_{\\text{attack}}$ (typically 1.5–10 ms).
+**Complexity.** Each sample requires: peak-hold insert/query $\mathcal{O}(\\log H)$ (or $\mathcal{O}(1)$ with min-queue), release $\mathcal{O}(1)$, box-stack $\mathcal{O}(K)$ (usually 3–4 taps at a lower sub-rate, or a single cumulative-sum update), delay buffer write/read $\mathcal{O}(1)$. Total: $\mathcal{O}(1)$ per sample in practice. Total latency: $\\tau_{\\text{attack}}$ (typically 1.5–10 ms).
 
 ### Musical Elements Framework
 
@@ -25987,7 +25989,7 @@ This sum has the exact closed form (Jolley 1961, Moorer 1976):
 
 $$x[n] = \\frac{\\sin\\theta - a\\sin(\\theta-\\beta) - a^{N+1}[\\sin(\\theta+(N+1)\\beta) - a\\sin(\\theta+N\\beta)]}{1 + a^2 - 2a\\cos\\beta}$$
 
-Complexity: $\\mathcal{O}(1)$ per sample — 5 trig calls + ~10 arithmetic operations (or fewer with phasor recurrence).
+Complexity: $\mathcal{O}(1)$ per sample — 5 trig calls + ~10 arithmetic operations (or fewer with phasor recurrence).
 
 #### Infinite-Sum Form (a < 1)
 
@@ -26021,7 +26023,7 @@ The spectral character is determined by the ratio $f_c : f_m$:
 
 The complex phasor formulation simultaneously generates a cosine (real) and sine (imag) signal:
 
-$$c[n] = [\\cos u,\\; \\sin u] \\cdot \\frac{1 - [w\\cos v,\\; w\\sin v]^{N+1}}{1 - [w\\cos v,\\; w\\sin v]}$$
+$$c[n] = [\\cos u,\\; \\sin u] \cdot \\frac{1 - [w\\cos v,\\; w\\sin v]^{N+1}}{1 - [w\\cos v,\\; w\\sin v]}$$
 
 where $u = 2\\pi f_c n / f_s$, $v = 2\\pi f_m n / f_s$, and $w = a$. The real part is a cosine sum, the imaginary part the sine sum. Outputting $\\Re(c)$ and $\\Im(c)$ to left and right channels yields a quadrature stereo signal whose partials are pairwise 90° out of phase — a spacious, constantly rotating stereo field derived from a single computation.
 
@@ -26038,7 +26040,7 @@ Divide each sample by $A_{\\max}$ to normalize to unit amplitude. For the infini
 The classic DSF formula requires evaluating $\\sin$ and $\\cos$ of $\\theta$ and $\\beta$ every sample. For real-time use, the complex phasor method eliminates per-sample trig calls:
 
 1. Initialize $z_c = e^{j\\theta_0}$ and $z_m = e^{j\\beta_0}$ as complex phasors.
-2. Per sample: multiply $z_c \\leftarrow z_c \\cdot e^{j\\Delta_c}$, $z_m \\leftarrow z_m \\cdot e^{j\\Delta_m}$ (two complex multiplications).
+2. Per sample: multiply $z_c \\leftarrow z_c \cdot e^{j\\Delta_c}$, $z_m \\leftarrow z_m \cdot e^{j\\Delta_m}$ (two complex multiplications).
 3. Evaluate the DSF closed form using $\\cos\\theta = \\Re(z_c)$, $\\sin\\theta = \\Im(z_c)$, $\\cos\\beta = \\Re(z_m)$, $\\sin\\beta = \\Im(z_m)$.
 4. Occasional phasor renormalization (every ~1000 samples) prevents magnitude drift from FP rounding.
 
@@ -26161,10 +26163,10 @@ def dsf_complex_stereo(fc, fm, a, N, duration, sr=44100):
 ```
 
 #### Complexity
-- **Infinite DSF**: $\\mathcal{O}(1)$ per sample: 3 trig calls + 8 arithmetic ops (or 0 trig with phasor recurrence).
-- **Finite DSF**: $\\mathcal{O}(1)$ per sample: 5 trig calls + ~12 arithmetic ops.
-- **Two-sided DSF**: $\\mathcal{O}(1)$ per sample: 5 trig calls + ~10 arithmetic ops.
-- **Complex stereo DSF**: $\\mathcal{O}(1)$ per sample: 2 complex multiplies + 1 complex division (~10 arithmetic ops) + occasional renormalization.
+- **Infinite DSF**: $\mathcal{O}(1)$ per sample: 3 trig calls + 8 arithmetic ops (or 0 trig with phasor recurrence).
+- **Finite DSF**: $\mathcal{O}(1)$ per sample: 5 trig calls + ~12 arithmetic ops.
+- **Two-sided DSF**: $\mathcal{O}(1)$ per sample: 5 trig calls + ~10 arithmetic ops.
+- **Complex stereo DSF**: $\mathcal{O}(1)$ per sample: 2 complex multiplies + 1 complex division (~10 arithmetic ops) + occasional renormalization.
 
 All forms are sample-rate independent and require zero oversampling, zero FFT, zero wavetable memory.
 
@@ -26194,13 +26196,13 @@ The produce workflow (`workflows.musicom_workflow.produce(method="SP-116")`) pro
 
 $$p(t) = \\begin{cases}
 p_{m} & \\text{static per section} \\\\
-p_{m-1} + (p_m - p_{m-1}) \\cdot (t - t_{m-1})/(t_m - t_{m-1}) & \\text{linear morph}
+p_{m-1} + (p_m - p_{m-1}) \cdot (t - t_{m-1})/(t_m - t_{m-1}) & \\text{linear morph}
 \\end{cases}$$
 
 where $p \\in \\{f_c, f_m, a, N\\}$. Morphing $N$ requires care — fractional $N$ is not meaningful; instead morph between two DSF oscillators at different $N$ (crossfade).
 
 **Cell filling**: Each cell (voice $v$, section $m$) contains a MusicUnit with 0..K note events. Each note event $(pitch, onset, duration, velocity)$ is rendered by:
-1. Converting pitch (MIDI) to $f_c = 440 \\cdot 2^{(p-69)/12}$.
+1. Converting pitch (MIDI) to $f_c = 440 \cdot 2^{(p-69)/12}$.
 2. Setting $f_m$ either equal to $f_c$ (harmonic) or to a section-specified ratio $f_m = f_c / r_m$.
 3. Looking up $(a, N)$ from a timbre map keyed by voice+section.
 4. Generating the DSF buffer for `duration` samples with these parameters.
@@ -26211,11 +26213,11 @@ Zero-drift is guaranteed because each note's buffer length equals its MIDI durat
 
 ### Pitfalls
 
-1. **Denominator singularity**: The DSF denominator $1 + a^2 - 2a\\cos\\beta$ approaches zero when $a \\to 1$ and $\\beta \\to 0$ (i.e., $f_m \\to 0$). At $\\beta = 0$, the denominator is exactly $(1-a)^2$ and the numerator is also zero — the expression is indeterminate 0/0. Implementation must detect $|\\beta| < \\epsilon$ and fall back to the limiting case $x[n] = \\sin(\\theta) \\cdot (N+1)$ (for finite sum) or $x[n] = \\sin(\\theta) / (1-a)$ (infinite sum), both derived via L'Hôpital's rule. Similarly, guard against $a = 0$ (degenerates to pure sine) and $a \\geq 1$ with finite $N$ (OK only for finite $N$; diverges for infinite sum).
+1. **Denominator singularity**: The DSF denominator $1 + a^2 - 2a\\cos\\beta$ approaches zero when $a \\to 1$ and $\\beta \\to 0$ (i.e., $f_m \\to 0$). At $\\beta = 0$, the denominator is exactly $(1-a)^2$ and the numerator is also zero — the expression is indeterminate 0/0. Implementation must detect $|\\beta| < \\epsilon$ and fall back to the limiting case $x[n] = \\sin(\\theta) \cdot (N+1)$ (for finite sum) or $x[n] = \\sin(\\theta) / (1-a)$ (infinite sum), both derived via L'Hôpital's rule. Similarly, guard against $a = 0$ (degenerates to pure sine) and $a \\geq 1$ with finite $N$ (OK only for finite $N$; diverges for infinite sum).
 
 2. **Numerical instability at high $N$**: $a^{N+1}$ underflows to zero for large $N$ and moderate $a$ (e.g., $a=0.5, N=1075$ in double precision). This effectively truncates the spectrum earlier than $N$ specifies. Mitigation: detect when $a^{N+1} < 10^{-15}$ and clip $N$ to the effective range, or switch to the infinite-sum form (which assumes $N = \\infty$ and is correct in this regime).
 
-3. **Bandlimit vs. aliasing**: DSFS is alias-free *only if* $f_c + N f_m < f_s/2$. For high pitches (e.g., MIDI note 100 ~ 2637 Hz) with a bright setting ($N=20$, $f_m = f_c$), $21 \\cdot 2637 = 55.4$ kHz exceeds 24 kHz (half of 48 kHz). Reduce $N$ adaptively: $N_{\\max} = \\lfloor (f_s/2 - f_c) / f_m \\rfloor$. Unlike FM, DSFS knows exactly where the cutoff is and truncates cleanly.
+3. **Bandlimit vs. aliasing**: DSFS is alias-free *only if* $f_c + N f_m < f_s/2$. For high pitches (e.g., MIDI note 100 ~ 2637 Hz) with a bright setting ($N=20$, $f_m = f_c$), $21 \cdot 2637 = 55.4$ kHz exceeds 24 kHz (half of 48 kHz). Reduce $N$ adaptively: $N_{\\max} = \\lfloor (f_s/2 - f_c) / f_m \\rfloor$. Unlike FM, DSFS knows exactly where the cutoff is and truncates cleanly.
 
 4. **Clicks at note boundaries**: Abrupt onset/offset of the DSF waveform causes clicks unless ramp envelopes are applied. The attack ramp should be 1–5 ms (linear or cosine), the release ramp 1–10 ms. Parameter changes ($f_c$ glide, $a$ sweep) should be interpolated over a few samples to avoid zipper noise. The phasor-recurrence variant must reset phasor state at each new note to prevent phase discontinuity clicks.
 
@@ -26684,13 +26686,13 @@ TES operates sample-by-sample with zero latency, making it suitable for real-tim
 Let the input signal be $x[n]$. Two first-order peak envelope followers run in parallel:
 
 **Fast envelope** (attack time constant $\\tau_f \\approx 1$ ms):
-$$e_f[n] = \\alpha_f \\cdot e_f[n-1] + (1 - \\alpha_f) \\cdot |x[n]|$$
+$$e_f[n] = \\alpha_f \cdot e_f[n-1] + (1 - \\alpha_f) \cdot |x[n]|$$
 
 **Slow envelope** (attack time constant $\\tau_s \\approx 15$–$20$ ms):
-$$e_s[n] = \\alpha_s \\cdot e_s[n-1] + (1 - \\alpha_s) \\cdot |x[n]|$$
+$$e_s[n] = \\alpha_s \cdot e_s[n-1] + (1 - \\alpha_s) \cdot |x[n]|$$
 
 where the one-pole coefficients are derived from the time constants:
-$$\\alpha_f = e^{-1/(\\tau_f \\cdot f_s)}, \\qquad \\alpha_s = e^{-1/(\\tau_s \\cdot f_s)}$$
+$$\\alpha_f = e^{-1/(\\tau_f \cdot f_s)}, \\qquad \\alpha_s = e^{-1/(\\tau_s \cdot f_s)}$$
 
 **Attack control signal**: the difference between the fast and slow envelopes captures the transient onset:
 $$d_a[n] = \\max(e_f[n] - e_s[n], \\, 0)$$
@@ -26708,23 +26710,23 @@ The difference signals are normalized to $[0, 1]$ using a peak-tracking normaliz
 $$\\hat{d}_a[n] = \\frac{d_a[n]}{\\max(\\bar{d}_a, \\, \\varepsilon)}, \\qquad \\bar{d}_a = \\max_k d_a[k] \\text{ over a sliding window}$$
 
 In practice, exponential moving-average normalization avoids gain pumping:
-$$\\bar{d}_a[n] = \\max(\\beta \\cdot \\bar{d}_a[n-1] + (1-\\beta) \\cdot d_a[n], \\, \\varepsilon)$$
+$$\\bar{d}_a[n] = \\max(\\beta \cdot \\bar{d}_a[n-1] + (1-\\beta) \cdot d_a[n], \\, \\varepsilon)$$
 
 **Attack gain shaping**:
-$$g_a[n] = 1 + A \\cdot \\hat{d}_a[n]$$
+$$g_a[n] = 1 + A \cdot \\hat{d}_a[n]$$
 
 where $A \\in [-1, 1]$ is the attack parameter (negative = attenuate attack, positive = boost attack).
 
 **Sustain gain shaping**:
-$$g_s[n] = 1 + S \\cdot \\hat{d}_s[n]$$
+$$g_s[n] = 1 + S \cdot \\hat{d}_s[n]$$
 
 where $S \\in [-1, 1]$ is the sustain parameter.
 
 #### Combined Output
 
 The total gain is the product of attack and sustain gains, blended smoothly:
-$$g[n] = g_a[n] \\cdot g_s[n]$$
-$$y[n] = x[n] \\cdot g[n]$$
+$$g[n] = g_a[n] \cdot g_s[n]$$
+$$y[n] = x[n] \cdot g[n]$$
 
 This yields four quadrants of operation:
 | Attack $A$ | Sustain $S$ | Effect | Typical Use |
@@ -26741,20 +26743,20 @@ $< 0$ | $> 0$ | Soft attack + lush sustain | Pads/legato strings |
 To prevent discontinuities when the gain switches between attack and sustain regions, the gain envelope is smoothed with a one-pole lowpass filter:
 $$g_{\text{smooth}}[n] = \gamma \cdot g_{\text{smooth}}[n-1] + (1-\gamma) \cdot g[n]$$
 
-with release time constant $\\tau_r \\approx 1$ ms, $\\gamma = e^{-1/(\\tau_r \\cdot f_s)}$.
+with release time constant $\\tau_r \\approx 1$ ms, $\\gamma = e^{-1/(\\tau_r \cdot f_s)}$.
 
 #### Complexity
 
-All operations are $\\mathcal{O}(1)$ per sample:
+All operations are $\mathcal{O}(1)$ per sample:
 | Stage | Operations | Notes |
 |:---|:---|:---|
 | Rectification | $1$ abs/sample | $|x[n]|$ |
 | Fast env follower | $2$ mult + $1$ add/sample | One-pole IIR |
 | Slow env follower | $2$ mult + $1$ add/sample | One-pole IIR |
 | Difference + rectification | $2$ sub + $2$ max/sample | $d_a$, $d_s$ |
-| Gain compute | $2$ mult + $2$ add/sample | $A \\cdot \\hat{d}_a$, $S \\cdot \\hat{d}_s$ |
+| Gain compute | $2$ mult + $2$ add/sample | $A \cdot \\hat{d}_a$, $S \cdot \\hat{d}_s$ |
 | Gain smoothing | $2$ mult + $1$ add/sample | One-pole LPF |
-| Output | $1$ mult/sample | $y = x \\cdot g$ |
+| Output | $1$ mult/sample | $y = x \cdot g$ |
 | **Total** | **$\\sim 12$ mult + $\\sim 6$ add/sample** | No FFT, no filter banks in single-band mode |
 
 #### Multiband Extension (Bark-Scale)
@@ -26763,10 +26765,10 @@ For frequency-selective transient shaping, the signal is split into $B = 24$ Bar
 
 1. Filter $x[n]$ into $B$ band signals $x_b[n]$ via Gammatone or biquad bandpass filters centered at Bark-scale frequencies $f_b$ (20 Hz – 20 kHz, 24 bands).
 2. For each band $b$, compute $d_{a,b}[n]$, $d_{s,b}[n]$, $g_{a,b}[n]$, $g_{s,b}[n]$ independently using the same DET core.
-3. Apply per-band gain: $y_b[n] = x_b[n] \\cdot g_b[n]$.
+3. Apply per-band gain: $y_b[n] = x_b[n] \cdot g_b[n]$.
 4. Sum all bands: $y[n] = \\sum_{b=1}^{B} y_b[n]$.
 
-Multiband TES enables sculpting attack/sustain independently per frequency region: e.g., boost attack of high-frequencies (snare crack) while shortening sustain of low-frequencies (kick rumble). Cost scales as $\\mathcal{O}(B)$ per sample (~$24\\times$ single-band cost).
+Multiband TES enables sculpting attack/sustain independently per frequency region: e.g., boost attack of high-frequencies (snare crack) while shortening sustain of low-frequencies (kick rumble). Cost scales as $\mathcal{O}(B)$ per sample (~$24\\times$ single-band cost).
 
 #### Python/NumPy Implementation Sketch
 
@@ -34409,19 +34411,19 @@ $$e[n] = |h_{\text{sc}} * x[n]|$$  (sidechain envelope after rectification)
 
 **Envelope follower** (one-pole smoothing):
 
-$$e_{\text{env}}[n] = \\alpha \\cdot |x_{\text{sc}}[n]| + (1-\\alpha) \\cdot e_{\text{env}}[n-1]$$
+$$e_{\text{env}}[n] = \\alpha \cdot |x_{\text{sc}}[n]| + (1-\\alpha) \cdot e_{\text{env}}[n-1]$$
 
-$$\\alpha = 1 - \\exp(-1 / (f_s \\cdot \\tau_{\text{attack}}))$$  (for attack), $$\\alpha = 1 - \\exp(-1 / (f_s \\cdot \\tau_{\text{release}}))$$ (for release). Attack time $\\tau_a \\approx 0.1$–1 ms (fast for sibilant onsets), release $\\tau_r \\approx 10$–100 ms.
+$$\\alpha = 1 - \\exp(-1 / (f_s \cdot \\tau_{\text{attack}}))$$  (for attack), $$\\alpha = 1 - \\exp(-1 / (f_s \cdot \\tau_{\text{release}}))$$ (for release). Attack time $\\tau_a \\approx 0.1$–1 ms (fast for sibilant onsets), release $\\tau_r \\approx 10$–100 ms.
 
 **Gain computer** (log-domain, soft knee):
 
-$$G_{\text{dB}}[n] = \\begin{cases} 0 & e_{\text{env, dB}} < T - K/2 \\\\ -\\frac{R}{2}\\left(\\frac{e_{\text{env, dB}} - T + K/2}{K}\\right)^2 & |e_{\text{env, dB}} - T| \\leq K/2 \\\\ -R \\cdot (e_{\text{env, dB}} - T) & e_{\text{env, dB}} > T + K/2 \\end{cases}$$
+$$G_{\text{dB}}[n] = \\begin{cases} 0 & e_{\text{env, dB}} < T - K/2 \\\\ -\\frac{R}{2}\\left(\\frac{e_{\text{env, dB}} - T + K/2}{K}\\right)^2 & |e_{\text{env, dB}} - T| \\leq K/2 \\\\ -R \cdot (e_{\text{env, dB}} - T) & e_{\text{env, dB}} > T + K/2 \\end{cases}$$
 
 $T$ = threshold (dB), $R$ = ratio (dB gain reduction per dB over), $K$ = knee width (dB).
 
 **VCA multiply**:
 
-$$y[n] = x[n - D] \\cdot 10^{G_{\text{dB}}[n]/20}$$
+$$y[n] = x[n - D] \cdot 10^{G_{\text{dB}}[n]/20}$$
 
 $D$ = lookahead delay (samples, typically 0.5–2 ms) to catch sibilant onset before the transient.
 
@@ -34435,11 +34437,11 @@ $$x_{\text{low}}[n] = h_{\text{LP}} * x[n], \\quad x_{\text{high}}[n] = h_{\text
 
 **Compress high band only**:
 
-$$e_{\text{high}}[n] = \\alpha \\cdot |x_{\text{high}}[n]| + (1-\\alpha) \\cdot e_{\text{high}}[n-1]$$
+$$e_{\text{high}}[n] = \\alpha \cdot |x_{\text{high}}[n]| + (1-\\alpha) \cdot e_{\text{high}}[n-1]$$
 
 $$G_{\text{high,dB}}[n] = \\text{gain_computer}(e_{\text{high}}[n], T, R, K)$$
 
-$$y_{\text{high}}[n] = x_{\text{high}}[n - D] \\cdot 10^{G_{\text{high,dB}}[n]/20}$$
+$$y_{\text{high}}[n] = x_{\text{high}}[n - D] \cdot 10^{G_{\text{high,dB}}[n]/20}$$
 
 **Recombine**:
 
@@ -34801,7 +34803,7 @@ where $c_{ij}$ and $d_{ij}$ are coupling coefficients (diffusive coupling betwee
 
 **Sections (columns)**: Each section $s$ gets a parameter vector $(\\alpha_s, \\beta_s, \\gamma_s, \\delta_s)$ and initial conditions $(x_0^{(s)}, y_0^{(s)})$. The LV system is integrated for the section's duration (in ticks) using 4th-order Runge-Kutta. At each beat boundary, the current $(x(t), y(t))$ values are decoded into concrete events:
 
-1. **Event count**: $\\lfloor x(t) \\cdot \\text{max\_events}\\rfloor$ events placed in the beat
+1. **Event count**: $\\lfloor x(t) \cdot \\text{max\_events}\\rfloor$ events placed in the beat
 2. **Pitch class**: drawn from a scale-weighted pool; predator $y(t)$ adds chromatic deviation (higher $y$ → more non-diatonic pitches)
 3. **Velocity**: proportional to $y(t)$ (predator = intensity)
 4. **Duration**: inversely proportional to $x(t)$ (more activity → shorter notes)
@@ -35522,11 +35524,11 @@ The first lag $k$ where $d'[k]$ falls below a threshold (typically $\\tau = 0.1$
 
 The detected frequency $f_0$ is converted to cents relative to MIDI note 69 (A4 = 440 Hz):
 
-$$c = 1200 \\cdot \\log_2\\left(\\frac{f_0}{440}\\right)$$
+$$c = 1200 \cdot \\log_2\\left(\\frac{f_0}{440}\\right)$$
 
 The raw MIDI note number: $m = 69 + c/100$. The target note $m_t$ is the nearest allowed scale degree (filtered through the key/scale mask). Correction amount in cents:
 
-$$\\Delta c = \\text{round}(c / 100) \\cdot 100 - c$$
+$$\\Delta c = \\text{round}(c / 100) \cdot 100 - c$$
 
 The **retune speed** $\\tau_r$ (ms) controls the transition: the effective correction $\\Delta c(t)$ follows a smoothed (leaky integrator or cubic spline) trajectory from the pre-correction cent deviation toward zero:
 
@@ -35542,7 +35544,7 @@ At $\\tau_r = 0$ ms, correction applies instantly — each new frame jumps direc
 
 **Grain extraction:** Around each mark $t_a^i$, a Hann-windowed grain of length $2T_0$ samples is cut:
 
-$$g_i[n] = w[n] \\cdot x[t_a^i - T_0 + n], \\quad n = 0,\\ldots,2T_0-1$$
+$$g_i[n] = w[n] \cdot x[t_a^i - T_0 + n], \\quad n = 0,\\ldots,2T_0-1$$
 
 where $w[n] = \\frac{1}{2}\\left(1 - \\cos\\frac{\\pi n}{T_0}\\right)$ is the Hann window.
 
@@ -35578,10 +35580,10 @@ $$\\begin{bmatrix} R[0] & R[1] & \\ldots & R[p-1] \\\\ R[1] & R[0] & \\ldots & R
 
 #### Complexity
 
-- **Autocorrelation/YIN:** $\\mathcal{O}(N \\log N)$ per frame (FFT-based autocorrelation) or $\\mathcal{O}(N \\cdot K)$ direct evaluation.
-- **TD-PSOLA:** $\\mathcal{O}(N)$ per sample — the dominating cost is grain windowing and overlap-add.
-- **Phase vocoder:** $\\mathcal{O}(N \\log N)$ per frame (FFT + phase propagation).
-- **LPC formant correction:** $\\mathcal{O}(pN)$ per frame, $p \\approx 10{-}20$.
+- **Autocorrelation/YIN:** $\mathcal{O}(N \\log N)$ per frame (FFT-based autocorrelation) or $\mathcal{O}(N \cdot K)$ direct evaluation.
+- **TD-PSOLA:** $\mathcal{O}(N)$ per sample — the dominating cost is grain windowing and overlap-add.
+- **Phase vocoder:** $\mathcal{O}(N \\log N)$ per frame (FFT + phase propagation).
+- **LPC formant correction:** $\mathcal{O}(pN)$ per frame, $p \\approx 10{-}20$.
 
 Real-time operation at 48 kHz on modern hardware is standard for all configurations.
 
@@ -35976,7 +35978,7 @@ These satisfy $\\sum_i L_i = 1$ for any $(x, y) \\in [-1, 1]^2$, so total energy
 
 For constant perceived loudness during crossfades (especially useful for uncorrelated sources like noise vs saw), apply square-root normalization:
 
-$$g_i = \\sqrt{L_i}, \\quad y[n] = \\sum_{i=1}^{4} g_i \\cdot s_i[n]$$
+$$g_i = \\sqrt{L_i}, \\quad y[n] = \\sum_{i=1}^{4} g_i \cdot s_i[n]$$
 
 This ensures $\\sum g_i^2 = 1$ (power conservation) rather than $\\sum g_i = 1$ (amplitude conservation). The difference is most audible when crossfading between two sources: linear crossfade has a $-3$ dB dip at the midpoint; equal-power crossfade is flat.
 
@@ -36111,7 +36113,7 @@ The **mode amplitude** $b_k$ determines the initial strength of each pattern. To
    - Zero out modes (remove harmonic components)
    - Phase-shift modes to create canons
 
-4. **Amplitude modulation**: Scale $b_k$ per section to create dynamic arcs. Section $s$ uses $b_k^{(s)} = b_k \\cdot w_k(s)$ where $w_k(s)$ is a per-mode weight schedule — macro-form emerges from the weight trajectory.
+4. **Amplitude modulation**: Scale $b_k$ per section to create dynamic arcs. Section $s$ uses $b_k^{(s)} = b_k \cdot w_k(s)$ where $w_k(s)$ is a per-mode weight schedule — macro-form emerges from the weight trajectory.
 
 5. **Mode mixing**: Take modes from two different pieces and cross-mix: $\\mathbf{x}(t) = \\mathbf{\\Phi}^{(1)} \\mathrm{diag}(e^{\\boldsymbol{\\omega}^{(2)} t}) \\mathbf{b}^{(2)}$ — the spatial patterns of piece 1 evolve at the temporal rates of piece 2.
 
@@ -36162,7 +36164,7 @@ The zero-drift invariant is maintained by ensuring each cell's total event durat
 
 5. **Phase wrapping and aliasing**: DMD eigenvalues have frequencies modulo the Nyquist limit $f_s/2$ where $f_s = 1/\\Delta t$ (the snapshot sampling rate). If the snapshot rate is too low relative to the musical events, high-frequency oscillations (fast ornaments, rapid arpeggios) alias to lower frequencies. Mitigation: set $\\Delta t$ to the shortest note value (e.g., 16th note = 480 ticks at 120 BPM), or use multi-rate DMD with different $\\Delta t$ per voice.
 
-6. **Computational cost**: Full SVD of $\\mathbf{X} \\in \\mathbb{R}^{M \\times (N-1)}$ is $\\mathcal{O}(M N^2)$; eigendecomposition of $\\tilde{\\mathbf{A}} \\in \\mathbb{C}^{r \\times r}$ is $\\mathcal{O}(r^3)$. For a typical piece with $M = 128$ (MIDI pitch range) and $N = 1000$ (snapshots), the SVD is $\\mathcal{O}(10^8)$ — fast on modern hardware (< 1 second). For real-time use, use streaming/online DMD (bagging, incremental SVD) that updates modes incrementally without full recomputation.
+6. **Computational cost**: Full SVD of $\\mathbf{X} \\in \\mathbb{R}^{M \\times (N-1)}$ is $\mathcal{O}(M N^2)$; eigendecomposition of $\\tilde{\\mathbf{A}} \\in \\mathbb{C}^{r \\times r}$ is $\mathcal{O}(r^3)$. For a typical piece with $M = 128$ (MIDI pitch range) and $N = 1000$ (snapshots), the SVD is $\mathcal{O}(10^8)$ — fast on modern hardware (< 1 second). For real-time use, use streaming/online DMD (bagging, incremental SVD) that updates modes incrementally without full recomputation.
 
 7. **Snapshot construction matters**: The snapshot matrix encoding determines what DMD learns. Options: (a) binary piano roll (note on/off per pitch per time step) — learns onset patterns; (b) velocity-weighted piano roll — learns dynamics; (c) chromagram (12 pitch classes) — learns harmonic progression; (d) multi-channel (pitch + velocity + duration stacked) — learns all parameters jointly. The choice should match the compositional goal.
 
@@ -36513,7 +36515,7 @@ Independent per-voice parameter sets allow, e.g., lead vocal doubled but backing
 
 5. **Distinction from chorus.** ADT is a single modulated voice; chorus uses 2–4+ voices. Do not label a multi-voice chorus as ADT. The effect character is distinctly different: ADT is subtle/natural; chorus is obviously artificial.
 
-6. **Overuse.** Multiple voices with ADT stacked can sound muddy, phasey, and indistinct. ADT is most effective on a single lead vocal or solo instrument. Use sparingly on backing vocals — genuine double tracking (two takes) sounds much better.### **165** | concrete | Riemann Zeta Zero Composition (RZFC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Zero-density guided: HOME = low-index zero / Gram-point EDO anchor, LIFT = climbing zero index / harmonic-sum peak, TENSE = closely spaced zero pair / large $|\\zeta(1/2+it)|$ valley, TURN = zero-index reprise or explicit-formula prime power echo) | Continuous / Fluid (zero heights $t_n$ are real numbers; quantized to tick grid) | Macro / Zero-Index Horizon (the full sequence of zeros; section = zero-index band) | $\\mathcal{O}(N)$ precomputed lookup (Odlyzko–Schönhage algorithm $\\mathcal{O}(t^{\\varepsilon})$ per block) | Generates pitch, rhythm, harmony, structure, and texture from the non-trivial zeros $\\rho_n = 1/2 + i t_n$ of the Riemann zeta function $\\zeta(s)=\\sum_{n=1}^{\\infty} n^{-s}$ and its magnitude on the critical line. The Gram-point law $g_n$ provides EDO-quality peaks; the explicit formula $\\sum_{\\rho} e^{i\\rho t} \\sim -\\sum_p \\Lambda(p) \\delta(t-\\log p)$ couples zero positions to prime-number power spectra for harmonic development. GUE random-matrix spacing statistics (Montgomery–Odlyzko law) give level repulsion absent in Poisson-distributed generators. Zeta-peak EDOs (5, 12, 19, 22, 31, 41, 53, 72, 99, 171…) provide built-in tuning and scale-structure anchors. Feeds `generators/riemann_zeta_zeros.py`.
+6. **Overuse.** Multiple voices with ADT stacked can sound muddy, phasey, and indistinct. ADT is most effective on a single lead vocal or solo instrument. Use sparingly on backing vocals — genuine double tracking (two takes) sounds much better.### **165** | concrete | Riemann Zeta Zero Composition (RZFC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Zero-density guided: HOME = low-index zero / Gram-point EDO anchor, LIFT = climbing zero index / harmonic-sum peak, TENSE = closely spaced zero pair / large $|\\zeta(1/2+it)|$ valley, TURN = zero-index reprise or explicit-formula prime power echo) | Continuous / Fluid (zero heights $t_n$ are real numbers; quantized to tick grid) | Macro / Zero-Index Horizon (the full sequence of zeros; section = zero-index band) | $\mathcal{O}(N)$ precomputed lookup (Odlyzko–Schönhage algorithm $\mathcal{O}(t^{\\varepsilon})$ per block) | Generates pitch, rhythm, harmony, structure, and texture from the non-trivial zeros $\\rho_n = 1/2 + i t_n$ of the Riemann zeta function $\\zeta(s)=\\sum_{n=1}^{\\infty} n^{-s}$ and its magnitude on the critical line. The Gram-point law $g_n$ provides EDO-quality peaks; the explicit formula $\\sum_{\\rho} e^{i\\rho t} \\sim -\\sum_p \\Lambda(p) \\delta(t-\\log p)$ couples zero positions to prime-number power spectra for harmonic development. GUE random-matrix spacing statistics (Montgomery–Odlyzko law) give level repulsion absent in Poisson-distributed generators. Zeta-peak EDOs (5, 12, 19, 22, 31, 41, 53, 72, 99, 171…) provide built-in tuning and scale-structure anchors. Feeds `generators/riemann_zeta_zeros.py`.
 
 ### Source
 
@@ -36521,7 +36523,7 @@ Independent per-voice parameter sets allow, e.g., lead vocal doubled but backing
 - Edwards, H. M. (1974). *Riemann's Zeta Function*. Academic Press. — The canonical monograph: functional equation, critical line, Riemann–Siegel formula, explicit formula linking zeros to primes.
 - Odlyzko, A. M. (1987). "On the distribution of spacings between zeros of the zeta function." *Mathematics of Computation* 48(177), 273–308. — Numerical verification of GUE statistics; the Montgomery–Odlyzko law $P(s) \\approx (\\pi^2 s/6)e^{-\\pi s^2/16}$ for normalized zero spacings; the $10^{22}$-nd zero computation (2001).
 - Berry, M. V. & Shukla, P. (2013). "Hearing random matrices and random waves." *New Journal of Physics* 15, 013026. — Audio sonification of GUE eigenangles; the Berry–Keating semiclassical interpretation of the zeros as eigenvalues of a quantum chaotic system.
-- Buch, P. (2005). "Favored Cardinalities of Scales." Unpublished. — The zeta function as an equal-temperament quality metric: $|\\zeta(1/2 + 2\\pi i / \\log 2 \\cdot t)|$ peaks at EDO sizes 5, 12, 19, 22, 31, 41, 53, 72, 99, 171…
+- Buch, P. (2005). "Favored Cardinalities of Scales." Unpublished. — The zeta function as an equal-temperament quality metric: $|\\zeta(1/2 + 2\\pi i / \\log 2 \cdot t)|$ peaks at EDO sizes 5, 12, 19, 22, 31, 41, 53, 72, 99, 171…
 - Stopple, J. (2001). "Explicit Formula Sonification." http://web.math.ucsb.edu/~stopple/explicit.html — Interactive sonification of the explicit formula: the sum over zeros yields spikes at prime powers.
 - Xenharmonic Wiki. "Riemann zeta function." https://en.xen.wiki/w/Riemann_zeta_function — EDO quality metric, zeta peak edos, zeta zero edos, Gram points.
 
@@ -36550,7 +36552,7 @@ where $\\psi(x) = \\sum_{p^k \\le x} \\log p$ is the Chebyshev function. In its 
 $$\\sum_{\\rho} e^{i\\rho t} \\sim -\\sum_{p} \\frac{\\log p}{p^{1/2}} \\left(e^{it\\log p} + e^{-it\\log p}\\right)$$
 A sum over zeros yields spectral peaks at $\\log p$ — the logarithms of prime numbers. This provides a built-in harmonic vocabulary: the prime-power spectrum defines chord families (period-2 = octave, period-3 = twelfth, period-5 = 5-limit, period-7 = 7-limit). Per-section prime-limit selection drives harmonic complexity (HOME = 5-limit consonance, TENSE = high-limit primes).
 
-**4. Zero-Spacing Rhythm Generation.** Normalized zero spacings $\\delta_n = (t_{n+1} - t_n) \\cdot \\frac{\\log(t_n/2\\pi)}{2\\pi}$ follow the GUE Gaudin distribution:
+**4. Zero-Spacing Rhythm Generation.** Normalized zero spacings $\\delta_n = (t_{n+1} - t_n) \cdot \\frac{\\log(t_n/2\\pi)}{2\\pi}$ follow the GUE Gaudin distribution:
 $$P(s) \\approx \\frac{32}{\\pi^2} s^2 e^{-4s^2/\\pi} \\quad (\\text{conjectured exact Wigner surmise for GUE})$$
 The distribution has mean 1 and variance $\\approx 0.088$. Mapping $\\delta_n$ to inter-onset intervals (IOIs) produces rhythms that are neither Poisson (too irregular) nor periodic (too regular) but "just right" — the same spacing distribution found in the energy levels of chaotic quantum systems (Bohigas–Giannoni–Schmit conjecture). This gives organic rhythmic flow with built-in long-range rigidity.
 
@@ -36558,8 +36560,8 @@ The distribution has mean 1 and variance $\\approx 0.088$. Mapping $\\delta_n$ t
 
 ### Musical Elements Framework
 
-- **PITCH**: Zero height $t_n$ after normalisation $\\{t_n\\} \\cdot E$ modulo EDO size $E$ yields pitch class; register from $\\lfloor t_n/12 \\rfloor$. The GUE level repulsion enforces balanced interval distribution (few semitones, many major/minor thirds and fourths).
-- **RHYTHM**: Normalised zero spacings $\\delta_n$ map to IOIs via $\\text{IOI} = \\tau \\cdot \\delta_n$ where $\\tau$ is the per-section tempo scaling. Zero-density increase with $n$ creates natural accelerando across long time scales.
+- **PITCH**: Zero height $t_n$ after normalisation $\\{t_n\\} \cdot E$ modulo EDO size $E$ yields pitch class; register from $\\lfloor t_n/12 \\rfloor$. The GUE level repulsion enforces balanced interval distribution (few semitones, many major/minor thirds and fourths).
+- **RHYTHM**: Normalised zero spacings $\\delta_n$ map to IOIs via $\\text{IOI} = \\tau \cdot \\delta_n$ where $\\tau$ is the per-section tempo scaling. Zero-density increase with $n$ creates natural accelerando across long time scales.
 - **HARMONY**: The explicit formula's prime-power spectrum provides chord families keyed to prime limits. Per-section prime limit $L$ selects the harmonic vocabulary: $L=5$ gives 5-limit triads, $L=7$ adds septimal chords, $L=11$ adds undecimal chords. The Gram-point EDO anchor determines the tuning system (12-ET, 19-ET, 31-ET, 53-ET, etc.).
 - **STRUCTURE**: Zero-index bands define sections. The Gram law (rough period ~4.53 in zero count) provides natural reprise points. The prime-limit schedule $(L_1, L_2, \\ldots, L_S)$ and EDO schedule $(E_1, E_2, \\ldots, E_S)$ jointly define macro-form.
 - **TEXTURE**: Voice density per zero-index band. Multi-voice parallel streams can be generated by interleaving zeros (voice $v$ takes $t_{v + kV}$) or by independent zero-index offsets. The GUE eigenvalue repulsion applies per-stream, maintaining diversity.
@@ -36572,7 +36574,7 @@ The distribution has mean 1 and variance $\\approx 0.088$. Mapping $\\delta_n$ t
 
 ### Pitfalls
 
-1. **Zero computation cost**: The $n$-th zero height $t_n$ for large $n$ requires the Odlyzko–Schönhage algorithm ($\\mathcal{O}(t_n^\\varepsilon)$ per block) or Riemann–Siegel formula for moderate $n$. For compositional purposes, precompute the first $10^5$ zeros from public tables (Odlyzko's tables, LMFDB). Avoid computing zeros on the fly for real-time applications.
+1. **Zero computation cost**: The $n$-th zero height $t_n$ for large $n$ requires the Odlyzko–Schönhage algorithm ($\mathcal{O}(t_n^\\varepsilon)$ per block) or Riemann–Siegel formula for moderate $n$. For compositional purposes, precompute the first $10^5$ zeros from public tables (Odlyzko's tables, LMFDB). Avoid computing zeros on the fly for real-time applications.
 2. **RH dependence**: The method assumes all zeros are on the critical line. If a counterexample to the Riemann Hypothesis were found, the off-line zero would produce a discontinuity. In practice, the first $10^{13}$ zeros are verified on the line (Platt & Trudgian 2021), sufficient for any composition.
 3. **Microtonal complexity**: Zeta-peak EDOs like 53-ET and 171-ET are far from 12-ET. Realisation requires a sound production method capable of microtonal rendering (beyond standard MIDI). Use pitch-bend-per-note or a microtonal-capable synth.
 4. **Not a generative RNG**: The zeros are a fixed deterministic sequence. Every piece seeded with the same zero range produces identical output. Use per-section zero-index offsets or prime-limit schedules as the creative dials, not the zeros themselves.
@@ -37142,3 +37144,289 @@ class GlassHarmonicaModel:
 7. **Water/fill effects.** Adding water to a bowl shifts its frequency (lowers by up to 5%) and increases damping. This is a common performance technique (glass harp players tune with water). Model as an effective added mass $m_{\text{water}}$ coupling to the bowl modes.
 
 8. **Distinction from SP-003/SP-040/SP-042.** GH-FDB is a specific friction-driven bowl instrument model, not a general-purpose plate/shell modal framework. The stick-slip friction driving mechanism and mode-splitting beating are unique to this method. The nearly pure-tone (2,0)-dominant spectrum is distinct from the richer harmonic/modal content of other idiophones.
+
+### SP-166: Optimal Transport Spectral Morphing (OTSM)
+
+#### Source
+
+- Roma, G., Green, O., & Tremblay, P. A. (2020). "Audio morphing using matrix decomposition and optimal transport." *Proc. DAFx-20*, Vienna, Austria.
+- Bonneel, N., Van De Panne, M., Paris, S., & Heidrich, W. (2011). "Displacement interpolation using Lagrangian mass transport." *ACM Transactions on Graphics* 30(4), 1–12.
+- Peyré, G., & Cuturi, M. (2019). "Computational optimal transport: With applications to data science." *Foundations and Trends in Machine Learning* 11(5–6), 355–607.
+- McCann, R. J. (1997). "A convexity principle for interacting gases." *Advances in Mathematics* 128(1), 153–179.
+- Kazazis, S., Depalle, P., & McAdams, S. (2016). "Sound morphing by audio descriptors and parameter interpolation." *Proc. DAFx-16*, Brno, Czech Republic.
+- Slaney, M., Covell, M., & Lassiter, B. (1996). "Automatic Audio Morphing." *Proc. ICASSP*, Atlanta, GA.
+- Villani, C. (2009). *Optimal Transport: Old and New*. Grundlehren der mathematischen Wissenschaften, Vol. 338. Springer.
+- Flamary, R., & Courty, N. (2017). "POT: Python Optimal Transport library." *Journal of Machine Learning Research* 18, 1–5.
+
+#### Layer
+
+**absolute** — sound production (Post-Processing / DSP). Operates on rendered or STFT-analyzed audio buffers. Candidate code path: `sound/effects/spectral_morph.py`.
+
+#### Description
+
+Optimal Transport Spectral Morphing (OTSM) generates a continuous, perceptually smooth timbral interpolation between two audio signals — a **source** sound and a **target** sound — by treating their spectral energy distributions as probability measures and computing the minimal-cost transport plan (Wasserstein distance / Earth Mover's Distance) that warps one spectrum into the other. The morph parameter $\alpha \in [0,1]$ controls the interpolation: $\alpha = 0$ yields the source, $\alpha = 1$ yields the target, and intermediate values produce hybrid timbres that smoothly blend spectral features without the phase cancellation, spectral hole-punching, or "flanging" artifacts of direct crossfading or linear STFT magnitude interpolation.
+
+OTSM operates in two primary architectures:
+
+1. **NMF-Component Morphing** (Roma et al. 2020): Both source and target magnitude spectrograms are decomposed via Non-Negative Matrix Factorization (NMF) into spectral basis matrices $W^s, W^t$ and activation matrices $H^s, H^t$. The spectral bases are then paired via optimal transport: a cost matrix $C_{ij} = d(w_i^s, w_j^t)$ is computed (e.g., Euclidean distance or symmetrized KL divergence between basis vectors), and the Wasserstein-2 transport plan $\Gamma^*$ is found. Interpolated bases $\tilde{W}(\lambda) = (1-\lambda)W^s + \lambda\Gamma^*(W^t)$ drive the source activations $H^s$, producing the morphed spectrogram $\tilde{V} = \tilde{W}(\lambda) H^s$. Phase is reconstructed via PGHI (Phase Gradient Heap Integration) or Griffin-Lim.
+
+2. **Frame-Level Wasserstein Barycenter** (Bonneel et al. 2011): Each STFT frame's magnitude spectrum is normalized to a probability distribution. The 2-Wasserstein barycenter between the source and target frame distributions is computed for each time step, yielding displacement-interpolated spectra. Phase is propagated via instantaneous frequency (IF) from the source or via an optimal-transport guided phase reconstruction. This architecture handles arbitrary sound pairs without NMF pre-processing but requires frame-level alignment (DTW pre-warping for sounds of different durations).
+
+The key mathematical insight is that **Wasserstein distance provides a geodesic in the space of probability measures** — linear interpolation in the Wasserstein space (McCann's displacement interpolation) corresponds to a physically meaningful "sliding" of spectral mass from source frequencies to target frequencies, rather than the "fading" of direct magnitude interpolation.
+
+#### Technical Mechanics
+
+**Wasserstein-2 distance** between two probability measures $\mu, \nu$ on $\mathbb{R}^d$:
+
+$$W_2(\mu, \nu) = \left( \inf_{\pi \in \Pi(\mu,\nu)} \int_{\mathbb{R}^d \times \mathbb{R}^d} \|x - y\|^2 \, d\pi(x,y) \right)^{1/2}$$
+
+where $\Pi(\mu,\nu)$ is the set of joint distributions with marginals $\mu$ and $\nu$. The optimal transport plan $\pi^*$ specifies how much probability mass at each source location $x$ moves to each target location $y$.
+
+**Discrete optimal transport (Kantorovich problem)** for spectral histograms with $n$ frequency bins:
+
+$$W_2(\mu, \nu)^2 = \min_{\Gamma \in \mathbb{R}_+^{n \times n}} \sum_{i=1}^n \sum_{j=1}^n C_{ij} \Gamma_{ij}$$
+
+subject to $\sum_j \Gamma_{ij} = \mu_i$, $\sum_i \Gamma_{ij} = \nu_j$, and $\Gamma_{ij} \ge 0$, where $C_{ij} = \|f_i - f_j\|^2$ is the squared-Euclidean cost between frequency bins $f_i$ and $f_j$. The optimal $\Gamma^*$ is the transport plan.
+
+**Displacement interpolation (McCann 1997)** for morph factor $\lambda \in [0,1]$:
+
+$$\mu_\lambda = \left( \sum_i \sum_j \Gamma_{ij}^* \, \delta_{(1-\lambda)x_i + \lambda y_j} \right) / Z$$
+
+where $\delta$ is the Dirac measure, and $Z$ normalizes. This gives the **Wasserstein geodesic** — a path of minimal "length" in probability space connecting source and target spectra. For 1D distributions (e.g., a single spectral frame), the Wasserstein-2 geodesic reduces to **quantile interpolation**: $\mu_\lambda = ((1-\lambda)F_\mu^{-1} + \lambda F_\nu^{-1})\# \mathcal{U}[0,1]$, where $F_\mu^{-1}, F_\nu^{-1}$ are the quantile functions and $\#$ denotes pushforward — computable in $\mathcal{O}(n \log n)$ by sorting.
+
+**NMF cross-synthesis with optimal transport** (Roma et al. 2020):
+
+1. Decompose source: $V^s \approx W^s H^s$ (NMF with KL divergence, rank $K$)
+2. Decompose target: $V^t \approx W^t H^t$ (NMF with KL divergence, rank $K$)
+3. Compute cost matrix: $C_{ij} = \|w_i^s - w_j^t\|_2^2$ (spectral basis distance)
+4. Solve OT: $\Gamma^* = \text{Sinkhorn}(C, \mathbf{1}/K, \mathbf{1}/K, \varepsilon)$ (entropic regularization, $\varepsilon$ small)
+5. Interpolate bases: $\tilde{w}_i(\lambda) = (1-\lambda) w_i^s + \lambda \sum_j \Gamma_{ij}^* w_j^t$ (for each $i$)
+6. Reconstruct: $\tilde{V}(\lambda) = \tilde{W}(\lambda) H^s$
+7. Synthesize audio: $y = \text{PGHI}(\tilde{V}(\lambda), \text{source phase})$ or Griffin-Lim iteration
+
+**Phase reconstruction**: The morphed magnitude spectrogram $\tilde{V}(\lambda)$ has no phase. Two approaches:
+- **PGHI** (Průša & Søndergaard 2016): Phase gradient heap integration — real-time, non-iterative, propagates phase from the STFT's phase gradient field. Preferred for real-time use.
+- **Griffin-Lim** (Griffin & Lim 1984): Iterative STFT→waveform→STFT projection. Higher quality, slower, 50–100 iterations typical.
+
+**HPSS pre-processing** (optional, Roma et al. 2020): Decompose both sounds into harmonic + percussive components via median-filtering, then morph harmonic components independently from percussive components. This yields two morph knobs: $\lambda_h$ (harmonic morph) and $\lambda_p$ (percussive morph), enabling independent control of timbre and attack texture.
+
+#### Musical Elements Framework
+
+**PITCH**: In the NMF architecture, pitch is encoded in the spectral basis vectors $W$ — each basis column represents a spectral prototype (a chord, a pitched partial stack, or a noise texture). The OT pairing $w_i^s \leftrightarrow w_j^t$ maps source pitch structures to target pitch structures. For frame-level morphing, pitch interpolation is implicit: spectral mass moves from source formant/partial frequencies to target frequencies along the Wasserstein geodesic. A vocal source morphing to a violin target will smoothly slide formants from speech frequencies to string-resonance frequencies.
+
+**RHYTHM**: Rhythm is carried by the activation matrix $H^s$ (NMF architecture) — the source sound's temporal structure (onsets, accents, decay envelopes) is preserved in the morph. Only the timbral content (spectral bases) is interpolated toward the target. In frame-level morphing, DTW pre-warping aligns source and target temporal structures before frame-wise Wasserstein interpolation.
+
+**HARMONY**: Harmonic content is naturally handled by the spectral distributions. The OT displacement interpolation preserves the **spectral envelope shape** while smoothly shifting formant/partial energies. Inharmonicity ratio, chord voicing spectra, and harmonic-to-noise ratio all morph continuously. The HPSS pre-processing allows independent harmonic-content and percussive-content morphing.
+
+**STRUCTURE**: Macro-form is a trajectory $\lambda(t)$ in morph space across sections. Common patterns:
+- **Linear morph**: $\lambda(t) = t/T$ — gradual transformation from source to target over the piece
+- **Cyclic morph**: $\lambda(t) = 0.5 + 0.5\sin(2\pi t / P)$ — periodic timbral oscillation between two sounds
+- **Multi-target morph**: $\lambda(t)$ visits a sequence of target sounds (A→B→C→D), creating a timbral journey
+- **Reverse morph**: $\lambda(t) = 1 - t/T$ — start as target, return to source (temporal symmetry)
+
+**TEXTURE**: The rank $K$ of the NMF decomposition controls texture granularity:
+- Low $K$ (2–4): coarse spectral decomposition — only the gross spectral shape morphs; fine texture detail is lost
+- Medium $K$ (8–16): good balance — individual partial groups and noise bands morph independently
+- High $K$ (32–64): fine-grained — every spectral detail is tracked and morphed, but phase reconstruction artifacts may increase
+
+HPSS pre-processing splits texture into harmonic (sustained/pitched) and percussive (transient/impact) layers, each with independent $\lambda$ control. This enables morphing the "body" of a sound without affecting its attack, or vice versa.
+
+#### UnitMatrix Integration
+
+**Voices (rows)**. Each UnitMatrix voice can be a separate OTSM channel, morphing between its own source-target pair. A typical setup:
+- **Voice 1 (Lead)**: morphs between two vocal or lead-instrument timbres (e.g., voice → flute)
+- **Voice 2 (Pad)**: morphs between two pad/sustained timbres (e.g., strings → choir)
+- **Voice 3 (Bass)**: morphs between two bass timbres (e.g., acoustic bass → synth bass)
+- **Voice 4 (Percussion)**: morphs between two percussive timbres (e.g., snare → clap)
+Each voice's NMF decomposition and OT plan is computed independently, but a shared $\lambda(t)$ trajectory can coordinate the morph across all voices.
+
+**Sections (columns)**. Each section defines a morph parameter $\lambda_s$ and optionally a target sound index $t_s$ (for multi-target morphs). Section boundaries align with changes in $\lambda$:
+- **Section A** (exposition): $\lambda = 0$ (source timbre)
+- **Section B** (development): $\lambda = 0.3$ (hybrid, slightly toward target)
+- **Section C** (climax): $\lambda = 0.7$ (strongly toward target)
+- **Section D** (resolution): $\lambda = 0$ (return to source)
+The HPSS morph split allows independent $\lambda_h$ and $\lambda_p$ per section for fine-grained control.
+
+**Cells (MusicUnit)**. Each cell (voice $v$, section $s$) contains:
+- Rendered audio from the OTSM engine at morph parameter $\lambda_s$
+- Pre-computed via offline NMF analysis + OT interpolation + phase reconstruction
+- Cell duration matches the section length (zero-drift safe — output is sample-count exact)
+- Cells may be pre-rendered to WAV segments and assembled by the UnitMatrix renderer
+
+#### Pitfalls
+
+1. **Computational cost of NMF + OT**: NMF decomposition (multiplicative updates, KL divergence) is $\mathcal{O}(I \cdot K \cdot F \cdot T)$ per sound, where $I$ = iterations, $K$ = rank, $F$ = frequency bins, $T$ = time frames. Optimal transport via Sinkhorn is $\mathcal{O}(K^2)$ per iteration. For long sounds at high rank, pre-processing is non-real-time. Mitigation: pre-compute offline, cache $W$ and $H$ matrices per instrument/sound.
+
+2. **Phase reconstruction quality**: Morphed magnitude spectrograms have no natural phase. PGHI is fast but can produce pre-echo artifacts on transient-heavy material. Griffin-Lim is higher quality but 50–100× slower and may converge to a local minimum. For percussive material, the HPSS split + Griffin-Lim on the harmonic part + original phase on the percussive part is recommended.
+
+3. **NMF rank sensitivity**: Too low $K$ loses timbral detail (morph sounds like "generic filtered noise"); too high $K$ overfits (morph reconstructs source/target perfectly but intermediate $\lambda$ values are noisy or phase-incoherent). Rule of thumb: $K = 8$ for simple monophonic, $K = 16$ for polyphonic/rich timbres, $K = 32$ for complex textures.
+
+4. **NMF initialization dependence**: Random initialization of $W$ and $H$ can produce different morph results for the same input. Solution: use deterministic initialization (SVD-based, Qiao 2015) or fixed random seeds, and document the seed in provenance metadata.
+
+5. **Source/target duration mismatch**: If source and target sounds have different durations, the NMF activation matrices $H^s$ and $H^t$ have different time dimensions. Roma et al. (2020) use the source activations $H^s$ exclusively, discarding $H^t$ — this preserves source rhythm but loses target temporal structure. For true temporal morphing, DTW pre-warping or frame-level Wasserstein barycenter with time alignment is needed.
+
+6. **Spectral basis pairing ambiguity**: The OT assignment $\Gamma_{ij}$ pairs source basis $i$ to target basis $j$. If the two sounds have very different spectral structures (e.g., a pure sine wave vs. a noise burst), the OT cost matrix may be nearly uniform, and the transport plan becomes diffuse — the morph sounds like a gradual crossfade rather than a true spectral displacement. Mitigation: use symmetrized KL divergence as the cost metric instead of Euclidean distance, which better captures spectral shape differences.
+
+7. **Distinction from SP-026 (Phase Vocoder)**: SP-026 uses STFT analysis-modification-resynthesis with phase unwrapping and IF propagation for time-stretch/pitch-shift/freeze/morph. OTSM specifically uses optimal transport (Wasserstein distance) for the spectral interpolation step, which provides a geodesic path in probability space rather than a linear magnitude fade. OT-based morphing preserves spectral "valleys" (quiet frequency regions) as well as "peaks," whereas linear magnitude interpolation can create spectral holes.
+
+8. **Distinction from SP-031 (Spectral Cross-Synthesis)**: SP-031 applies the spectral envelope of one sound to the source excitation of another. OTSM interpolates between full spectral distributions via optimal transport, not envelope imposition. SP-031 produces "X sounding like Y" (envelope transfer), while OTSM produces a smooth morph that passes through intermediate hybrid timbres.
+
+9. **Distinction from SP-123 (Dynamic Convolution)**: SP-123 convolves with a time-varying impulse response. OTSM operates in the spectral domain via transport of probability mass. Dynamic convolution morphs *spaces* (IRs); OTSM morphs *sounds* (spectra).
+
+10. **Distinction from SP-151 (SVD Subspace)**: SP-151 uses SVD to decompose a single spectrogram into spectral eigenmodes for adaptive filtering and cross-source transfer. OTSM uses optimal transport between two separate sounds' spectral representations, focusing on the interpolation path rather than component editing.### Method 167 — Reed-Solomon Code Composition (RSCC)
+
+| Method ID | Layer | Method Name | Paradigm | Primary Elements | Tonal Gravity | Metric Binding | Memory Depth | Time Complexity | Description / UnitMatrix Integration |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **167** | concrete | Reed-Solomon Code Composition (RSCC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Polynomial-anchored: HOME = message polynomial at tonic anchors; LIFT = polynomial degree increase / more complex skeleton; TENSE = error burst beyond correction radius $t$; TURN = return to original evaluation points) | Grid-Locked / Continuous (finite field GF(q) arithmetic; event slots quantize to tick grid; evaluation points may be continuous indices) | Macro / Code Block (RS$(n,k)$ block spans the whole piece; section = one evaluation point set; multiple blocks chain = macro-form) | $\mathcal{O}(n \log n)$ encoding (Lagrange interpolation + FFT-based multipoint evaluation); $\mathcal{O}(n)$ direct evaluation; $\mathcal{O}(n \log n)$ decoding (Berlekamp–Massey + Chien search); $\mathcal{O}(n^2)$ Gao decoder | Generates multi-voice music from Reed–Solomon error-correcting codes RS$(n,k)$ over a finite field $\mathrm{GF}(q)$. A message polynomial $p(x)$ of degree $<k$ encodes the composition skeleton ($k$ pitch/duration anchor events). Evaluating $p$ at $n$ distinct field elements $\alpha_1,\ldots,\alpha_n$ yields $n$ codeword symbols — one per UnitMatrix voice. The MDS property ($d=n-k+1$) guarantees any $k$ voices suffice to reconstruct the skeleton: every voice carries the "whole" piece in encoded form. Up to $t=\lfloor (n-k)/2\rfloor$ symbol errors per block are correctable (controlled ornamentation/deviations); up to $n-k$ erasures (silent voices) are tolerable. Systematic form embeds the $k$ skeleton anchors directly in the first $k$ voices. Section-by-section polynomial updates (new $p_s(x)$ per section) with controlled evaluation-point permutations = macro-form. Feeds `generators/reed_solomon_code.py`. |
+
+### Source
+
+- Reed, I. S. & Solomon, G. (1960). "Polynomial Codes over Certain Finite Fields." *Journal of the Society for Industrial and Applied Mathematics* 8(2): 300–304. doi:10.1137/0108018. — The original RS code construction: message as coefficients of $p(x)$, codeword as $n$ evaluation points.
+- Berlekamp, E. R. (1968). *Algebraic Coding Theory.* McGraw-Hill. — Berlekamp–Massey algorithm for decoding RS codes; key equation solver via linear feedback shift registers.
+- Massey, J. L. (1969). "Shift-register synthesis and BCH decoding." *IEEE Transactions on Information Theory* 15(1): 122–127. doi:10.1109/TIT.1969.1054260. — Efficient syndrome-based decoding.
+- Gao, S. (2003). "A New Algorithm for Decoding Reed–Solomon Codes." In: *Communications, Information and Network Security*, pp. 55–68. Springer. doi:10.1007/978-1-4757-3789-9_4. — Extended Euclidean algorithm decoder; simpler than Berlekamp–Massey.
+- Sudan, M. (1997). "Decoding of Reed–Solomon codes beyond the error-correction bound." *Journal of Complexity* 13(1): 180–193. doi:10.1006/jcom.1997.0439. — List decoding: corrects $t > (n-k)/2$ errors at the cost of a list of candidate codewords (useful for musical variation generation).
+- Guruswami, V. & Sudan, M. (1999). "Improved decoding of Reed–Solomon and algebraic-geometry codes." *IEEE Transactions on Information Theory* 45(6): 1757–1767. doi:10.1109/18.782097. — Efficient list decoding up to the Johnson bound $t = n - \sqrt{nk}$.
+- Wicker, S. B. & Bhargava, V. K. (eds.) (1994). *Reed–Solomon Codes and Their Applications.* Wiley–IEEE Press. ISBN 978-0-7803-1025-4. — Comprehensive reference on RS code applications from deep-space to CD/DVD.
+
+### Layer
+
+**concrete** — the RS encoding/decoding operates on concrete finite-field symbols that map directly to pitch classes, scale degrees, durations, or velocity levels. Each codeword symbol = a musical parameter value assigned to a specific voice at a specific section. The polynomial structure generates concrete per-voice pitch/duration assignments that fill UnitMatrix cells. NOT abstract (does not design pc-subset sequences or tension curves for `rules/subset_network.py`) and NOT absolute (no sound production). Feeds `generators/reed_solomon_code.py`.
+
+### Paradigm
+
+**Rules-Based** — the encoding is deterministic: given the message polynomial (composition skeleton) and the evaluation points (voice assignments), the codeword (voices' parts) is uniquely determined by Lagrange interpolation and polynomial evaluation. There is no stochastic sampling, no nature-inspired dynamics, and no learned neural parameters. Decoding (ornamentation tolerance) is also deterministic via the Berlekamp–Massey or Gao algorithm. The only source of variation is the controlled introduction of symbol errors within the correction radius (deterministic or pseudo-random, within the bound $t$).
+
+### Description
+
+**Reed–Solomon Code Composition (RSCC)** applies the theory of Reed–Solomon error-correcting codes (Reed & Solomon 1960) — a class of maximum-distance separable (MDS) linear block codes — to generate multi-voice music where every voice carries the compositional skeleton in algebraically encoded form, and the code's redundancy provides built-in coherence, voice-leading constraints, and error tolerance.
+
+#### Mathematical Foundation
+
+Let $\mathrm{GF}(q)$ be a finite field with $q$ elements (typically $q = 2^m$, e.g., $q = 16, 64, 256$). An $\mathrm{RS}(n,k)$ code over $\mathrm{GF}(q)$ with $n \le q-1$ is defined as:
+
+$$\mathrm{RS}(n,k) = \left\{ \big(p(\alpha_1), p(\alpha_2), \ldots, p(\alpha_n)\big) \;\big|\; p(x) \in \mathrm{GF}(q)[x],\; \deg p < k \right\}$$
+
+where $\alpha_1, \ldots, \alpha_n$ are $n$ distinct elements of $\mathrm{GF}(q)$ (the evaluation points), and $p(x) = m_0 + m_1 x + \cdots + m_{k-1} x^{k-1}$ is the message polynomial whose $k$ coefficients $(m_0,\ldots,m_{k-1})$ form the message vector.
+
+Key properties:
+- **Dimension**: $k$ (the message length in symbols)
+- **Block length**: $n$ (the codeword length)
+- **Minimum distance**: $d = n - k + 1$ (MDS: Singleton bound achieved with equality)
+- **Error correction capability**: $t = \lfloor (n-k)/2 \rfloor$ symbol errors per block
+- **Erasure correction capability**: $\rho = n - k$ symbol erasures per block
+
+**Systematic encoding** (preferred for music): the first $k$ symbols of the codeword are the message symbols themselves, and the remaining $n-k$ symbols are parity checks computed from the message. This is achieved by defining $p(x)$ as the unique polynomial of degree $<k$ that interpolates the $k$ message values at the first $k$ evaluation points, then evaluating $p$ at all $n$ points.
+
+#### Musical Mapping
+
+The composition proceeds in **blocks**, where each block corresponds to one $\mathrm{RS}(n,k)$ code:
+
+| RS Parameter | Musical Interpretation |
+|---|---|
+| $n$ = number of codeword symbols | Number of UnitMatrix voices |
+| $k$ = message length | Skeleton complexity (number of anchor pitch/duration events) |
+| Message polynomial $p(x)$ | Composition skeleton: $k$ structural pitches (or chord roots, scale degrees) |
+| Evaluation points $\alpha_i$ | Voice identity markers (distinct field elements assigned to each voice) |
+| Codeword symbol $c_i = p(\alpha_i)$ | Voice $i$'s assigned pitch/parameter for this block |
+| Error-correction radius $t$ | Ornamentation budget: up to $t$ voices may deviate from the polynomial |
+| Parity symbols $c_{k+1},\ldots,c_n$ | Extra voices that provide harmonic filling and redundancy |
+| Erasure tolerance $\rho = n-k$ | Up to $n-k$ voices may be silent while the piece remains reconstructible |
+
+**Multi-parameter encoding**: A single RS code encodes one musical parameter (e.g., pitch class). To encode multiple parameters (pitch, duration, velocity), use **parallel RS codes** — one code per parameter, all sharing the same $n$ and evaluation points but with independent message polynomials. This is equivalent to encoding a vector-valued polynomial $P(x) = (p_{\text{pitch}}(x), p_{\text{dur}}(x), p_{\text{vel}}(x))$.
+
+**Macro-form (multiple blocks)**: A piece with $M$ sections uses $M$ RS blocks. Section $s$ has its own message polynomial $p_s(x)$ and its own set of evaluation points (or a permutation of a fixed set). The transition between sections is governed by:
+- **Polynomial evolution**: $p_s$ coefficients change smoothly (controlled by a higher-level form plan)
+- **Evaluation point permutation**: the $\alpha_i$ for voice $i$ are permuted across sections, effecting voice exchange (Stimmtausch)
+- **Parameter schedule**: $(n_s, k_s, t_s)$ per section — e.g., intro uses high redundancy $(n, k=n/2)$, climax uses low redundancy $(n, k=n-1)$ for maximum independence
+
+#### Generation Algorithm
+
+```
+Input:  k skeleton pitch values m_0,...,m_{k-1} (in GF(q))
+        n voice count (n ≤ q-1)
+        Evaluation points α_1,...,α_n ∈ GF(q)
+        Error vector e_1,...,e_n (ornamentation, |{i: e_i ≠ 0}| ≤ t)
+
+1. Interpolate: find p(x) of degree < k s.t. p(α_i) = m_i for i=0,...,k-1
+   (Lagrange interpolation: p(x) = Σ m_i · L_i(x) where L_i(α_j) = δ_ij)
+
+2. Evaluate: c_i = p(α_i) for i=1,...,n
+
+3. Apply ornamentation: c'_i = c_i + e_i  (additive in GF(q), |e_i| bounded)
+
+4. Decode for verification (optional): run Berlekamp-Massey on (c'_i, α_i)
+   to recover the original p(x) — succeeds iff |{i: e_i ≠ 0}| ≤ t
+
+5. Map c'_i to pitch: pitch_i = base_pitch + c'_i mod 12 (for chromatic)
+   or map through scale lookup table (for diatonic)
+```
+
+#### Voice Assignment
+
+In the UnitMatrix, voice $i$ receives its part by evaluating the polynomial at $\alpha_i$. For a block with $n$ voices and $k$ skeleton anchors:
+
+- **Voices 1..k** (systematic part): directly carry the skeleton anchors. These are the "lead" voices.
+- **Voices k+1..n** (parity part): carry linear combinations of the skeleton. These are the "accompaniment" voices whose parts are algebraically determined by the lead voices.
+- **Voice permutations**: re-assigning evaluation points to different voices across sections effects voice exchange.
+
+The MDS property means that if the composer wants to re-orchestrate — e.g., swap the lead from voice 1 to voice 3 — they simply re-assign the evaluation points, and the polynomial (the skeleton) stays invariant. This is a theorem-guaranteed re-voicing: no recalculation needed.
+
+### Musical Elements Framework
+
+**PITCH**: The primary encoded parameter. Symbols in GF(q) map to pitch classes (mod 12 for chromatic, or through a scale-degree lookup for diatonic). The message polynomial $p(x)$ evaluated at $\alpha_i$ gives voice $i$'s pitch for the block. The polynomial degree $k-1$ controls the pitch complexity: linear ($k=2$) gives simple stepwise motion; cubic ($k=4$) gives more varied contours with inflection points. The finite field arithmetic ensures that all pitch relationships are algebraic — transposition corresponds to adding a constant field element to all message coefficients (multiplying $p(x)$ by $\gamma$), and inversion corresponds to field negation.
+
+**RHYTHM**: Encoded either (a) as a parallel RS code over a duration symbol alphabet, or (b) via the **evaluation point spacing** — the points $\alpha_i$ are ordered by increasing field element (under some order), and the spacing between consecutive $\alpha_i$ maps to inter-onset intervals. Method (b) creates a natural link: closer evaluation points = shorter inter-onset intervals (denser rhythm). The RS block length $n$ determines the number of events per block, so the code rate $k/n$ controls rhythmic density: low rate = many parity events = denser texture.
+
+**HARMONY**: Arises from the **simultaneous evaluation** of the polynomial at multiple points: the vertical slice $(c_1,\ldots,c_n)$ at time $t$ is the set of all codeword symbols, which forms a chord whose pitch classes are $p(\alpha_1),\ldots,p(\alpha_n)$. Because all $c_i$ come from the same polynomial, the chord is not arbitrary — it is constrained by the polynomial's algebraic structure. The MDS property means the chord has maximum combinatorial variety: any $k$ of its $n$ pitches uniquely determine the chord. Transposition of the entire chord = adding a constant to all message coefficients; inversion = negating the polynomial argument.
+
+**STRUCTURE**: Macro-form is a sequence of RS blocks with evolving parameters $(n_s, k_s, t_s)$ and polynomial coefficients. A typical form:
+- **Exposition**: high redundancy $(n, k \approx n/2)$, all voices tightly coupled by the polynomial
+- **Development**: lower redundancy $(n, k \approx 3n/4)$, more independence among voices; errors introduced near the correction bound $t$ for "tension"
+- **Climax**: low redundancy $(n, k \approx n-1)$, maximum voice independence, error budget nearly exhausted
+- **Recapitulation**: return to high redundancy with a transposed polynomial (tonic return)
+The Singleton bound $d = n-k+1$ provides a formal measure of "harmonic distance" between sections: sections with different polynomials have codewords differing in at least $d$ positions.
+
+**TEXTURE**: Controlled by the **error pattern** $e_i$ and the **erasure pattern** $\epsilon_i$ (silent voices). With $t = \lfloor (n-k)/2 \rfloor$:
+- **Homophony** ($e_i = 0$ for all $i$): all voices strictly follow the polynomial — maximum coherence
+- **Polyphony with ornamentation** ($0 < |\{i: e_i \neq 0\}| \le t$): some voices deviate within the correction radius, creating controlled variety
+- **Pointillism** ($|\{i: e_i \neq 0\}| \approx t$): many voices at the edge of the error budget, creating tension
+- **Voice dropout** ($|\{i: \epsilon_i = 1\}| \le n-k$): some voices go silent; the piece remains coherent (the decoder ignores erasures)
+Texture density = number of active voices $n - |\{\epsilon_i\}|$ divided by the block length.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices (rows)**. Each UnitMatrix voice $v$ is assigned a distinct evaluation point $\alpha_v \in \mathrm{GF}(q)$. For a piece with $V$ voices, $n = V$ (or $n \ge V$, with unused parity symbols discarded). The voice's part for block $s$ is the codeword symbol $c_{s,v} = p_s(\alpha_v)$, possibly with ornamentation $e_{s,v}$ added. Voice roles:
+- **Lead voices** ($v = 1..k_s$): carry the skeleton anchors directly (systematic encoding)
+- **Harmonic voices** ($v = k_s+1..n$): carry parity-check combinations, providing harmonic filling
+- **Percussion** (channel 9): a separate RS code over a 2-element alphabet $\{0,1\}$ (silent / strike) with $n = V_{\text{perc}}$, $k = 1$ (single density parameter)
+
+Evaluation points may be permuted across sections to effect **voice exchange** (Stimmtausch): voice $v$ takes $\alpha_{\pi(v)}$ in section $s$, where $\pi$ is a permutation. This re-assigns melodic material among voices without changing the polynomial skeleton.
+
+**Sections (columns)**. Each section $s$ defines an RS block with parameters $(n_s, k_s, t_s)$, a message polynomial $p_s(x)$, an evaluation-point permutation $\pi_s$, and an error vector $e_{s,1..n}$. Section boundaries align with RS block boundaries. The transition $p_s \to p_{s+1}$ is governed by a higher-level form plan (e.g., linear interpolation of polynomial coefficients in the field).
+
+**Cells (MusicUnit)**. Each cell (voice $v$, section $s$) receives:
+- Pitch from $c_{s,v} = p_s(\alpha_{\pi_s(v)}) + e_{s,v}$ (mapped through scale/register lookup)
+- Duration from the parallel RS code or from the evaluation-point spacing
+- Velocity from a third parallel RS code or from a fixed profile
+The cell's events are packed into the section's tick budget, respecting the zero-drift invariant. The systematic first $k_s$ voices provide the skeleton — if any voice's cell is empty (erasure), the decoder reconstructs its content from the other voices.
+
+### Pitfalls
+
+1. **Finite field size limitation**: $\mathrm{RS}(n,k)$ requires $n \le q-1$ where $q$ is the field size. For $q = 16$ (4-bit symbols), at most 15 voices are possible. For $q = 256$ (byte symbols), up to 255 voices are possible, which is ample. However, the symbol alphabet size $q$ limits the pitch resolution: $q = 16$ gives only 16 distinct pitch values per block. Recommendation: use $q = 256$ (byte-level) and map through a 12-tone or scale-degree lookup for pitch, or use $q = 64$ for a balance of voice count and resolution.
+
+2. **Ornamentation bound $t$**: The error-correction radius $t = \lfloor (n-k)/2\rfloor$ limits the number of voices that can deviate from the polynomial. If more than $t$ voices deviate, the decoder cannot recover the original skeleton — the piece becomes incoherent. Solution: stay within the bound, or use Sudan/Guruswami–Sudan list decoding (which corrects beyond $t$ at the cost of multiple candidate skeletons).
+
+3. **Polynomial degree vs. musical interest**: A linear polynomial ($k=2$) produces voices that are linear functions of the evaluation points — the voice parts are all transpositions of each other (parallel motion), which is musically monotonous. Higher-degree polynomials ($k \ge 4$) are needed for varied, crossing voice parts. The degree $k-1$ should be at least 3 for interesting polyphony.
+
+4. **Field arithmetic abstraction**: Musicians do not think in $\mathrm{GF}(q)$ arithmetic. The mapping from field elements to musical parameters must be transparent and musically meaningful. Recommendation: use a simple mapping table (field element → scale degree → MIDI pitch) and let the composer work with familiar pitch names, not field arithmetic.
+
+5. **Block boundary artifacts**: Abrupt transitions between RS blocks (changing $p_s(x)$) can cause discontinuities. Mitigation: (a) overlap-add — the last $k$ symbols of block $s$ are the first $k$ message symbols of block $s+1$ (a sliding window); (b) smooth coefficient interpolation using a continuous-time polynomial $p(x, t)$ where $t$ is the block index.
+
+6. **Computational cost of decoding**: While encoding is $\mathcal{O}(n \log n)$ (FFT-based multipoint evaluation), decoding via Berlekamp–Massey is $\mathcal{O}(n^2)$ for the naive implementation. For real-time or interactive composition, the Gao decoder (extended Euclidean) at $\mathcal{O}(n^2)$ is preferred for its simplicity. For large $n$, use FFT-based decoding at $\mathcal{O}(n \log n)$.
+
+7. **Distinction from 050 OTVL (Optimal Transport Voice Leading)**: OTVL uses optimal transport to find minimum-cost pitch assignments between successive chords. RSCC uses algebraic coding to generate voice parts from a shared polynomial skeleton. OTVL is variational (solves a transport problem); RSCC is algebraic (evaluates a polynomial). RSCC guarantees MDS reconstruction; OTVL guarantees minimum Wasserstein distance.
+
+8. **Distinction from 065 TTSMC (Twelve-Tone Serial)**: TTSMC uses the 48-form set-complex of a 12-tone row to ensure aggregate equality. RSCC uses polynomial evaluation over a finite field. TTSMC is atonal (all 12 pcs equal); RSCC can be tonal (the polynomial coefficients can encode tonal hierarchy). TTSMC's rows are permutations; RSCC's codewords are field-element vectors constrained by polynomial structure.
+
+9. **Distinction from 091 CCFPC (Coxeter–Conway Frieze Patterns)**: CCFPC uses $SL_2(\mathbb{Z})$ unimodular lattice constraints to enforce polyphonic coherence. RSCC uses RS code MDS constraints. CCFPC's constraints are quadratic (determinant = 1); RSCC's constraints are linear (codewords in a $k$-dimensional subspace). RSCC provides explicit error correction; CCFPC provides glide-reflection symmetry.

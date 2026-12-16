@@ -3369,4 +3369,6 @@ General MIDI, created entirely through BBD delay-line synthesis (no SoundFont
 patch at program 98 produces this sound). BBD quirk: per-cycle charge loss makes
 higher notes sustain less; composition should use overlapping tails or reverb for
 sustained passages. Noise floor from BBD clock jitter and sample-and-hold grain
-contributes 3–12% of total energy (authentic analog character).
+contributors 3–12% of total energy (authentic analog character).
+
+**Chladni Plate added** (2026-12-16): GM 99 (stand-in; real audio = modal engine), Percussion family, struck/bowed metal plate modal resonator. Engine: `modal.ResonatorBank` with custom square-plate mode ratios (1.0, 1.593, 2.135, 2.295, 2.917, 3.598, 4.059, ...). Range C3–C7 (48–96), sweet spot E4–G5 (64–79). Role: pad, accent, texture, ethereal lead. 7 articulations (struck/bowed/harmonic/glassy/muffled/roar/ping). Verified: peak -0.9 dBFS across 5 tested pitches (C3, C4, E4, G5, C6), all ≥ 3 FFT peaks with correct plate-mode partial ratios confirmed (mode 0 at 1.000, mode 1 at 1.593–1.597). Motif WAV rendered. Quirk: bowed (noise) excitation produces richer but less deterministic partial structure than struck (impulse).
