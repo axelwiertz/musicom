@@ -1,0 +1,7 @@
+# Grid visualization — 346 ragtime SAWC
+C major, 120 BPM, Self-Avoiding Walk, 4 x Verse (8 bars).
+
+Verse    dens=0.45 reg=60-84  16th: ███████░░░░░░░░░
+Verse    dens=0.60 reg=62-88  16th: █████████░░░░░░░
+Verse    dens=0.72 reg=64-90  16th: ███████████░░░░░
+Verse    dens=0.45 reg=60-84  16th: ███████░░░░░░░░░

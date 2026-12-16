@@ -1,0 +1,29 @@
+{
+  "artifact": "346-ragtime-sawc-perfect.mid",
+  "classification": "ai-generated",
+  "generator": "musicom SAWC (method 160)",
+  "sources": [
+    "methods_db:160",
+    "style_registry:ragtime"
+  ],
+  "parameters": {
+    "style": "ragtime",
+    "method_id": "160",
+    "method": "Self-Avoiding Walk Composition (SAWC)",
+    "layer": "concrete",
+    "paradigm": "Stochastic",
+    "key": "C major",
+    "bpm": 120,
+    "form": "strophic",
+    "harmonizer": "abstract",
+    "compose_order": "harmony-first",
+    "seed": 2026121523,
+    "hz_seed": 2026121523,
+    "signature": "self-avoiding lattice walk @ 8th/16th (syncopated, non-retracing pitch contour, pivot-on-trap)"
+  },
+  "notes": "",
+  "sha256": "7f8b0d1f947ea2032fc033f1ee695e9ea1df379391467ea8c95dc9a7138dfb6a",
+  "bytes": 6714,
+  "created_utc": "2026-12-16T00:03:11.901541+00:00",
+  "provenance_version": "1.0"
+}

@@ -1,0 +1,430 @@
+{
+  "project": "346-ragtime-sawc",
+  "style": "ragtime",
+  "method_id": "160",
+  "method": "Self-Avoiding Walk Composition (SAWC)",
+  "layer": "concrete",
+  "paradigm": "Stochastic",
+  "signature": "self-avoiding lattice walk @ 8th/16th (syncopated, non-retracing pitch contour, pivot-on-trap)",
+  "key": "C major",
+  "bpm": 120,
+  "form": "strophic",
+  "harmonizer": "abstract",
+  "compose_order": "harmony-first",
+  "seed": 2026121523,
+  "hz_seed": 2026121523,
+  "bars": 32,
+  "sections": [
+    [
+      "Verse",
+      8
+    ],
+    [
+      "Verse",
+      8
+    ],
+    [
+      "Verse",
+      8
+    ],
+    [
+      "Verse",
+      8
+    ]
+  ],
+  "scale_pcs": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
+  ],
+  "root_pc": 0,
+  "chord_progression_pcs": [
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ]
+  ],
+  "voices": [
+    "Lead",
+    "Counter",
+    "Pad",
+    "Bass",
+    "Arp",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 771
+  },
+  "grid_humanized": {
+    "off_16": 667,
+    "total": 771
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "track1": {
+      "audible": 146,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track2": {
+      "audible": 73,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track3": {
+      "audible": 96,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track4": {
+      "audible": 128,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track5": {
+      "audible": 64,
+      "passes": true,
+      "channel": 4,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "track6": {
+      "audible": 0,
+      "passes": true
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 204638273823,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 146,
+      "mean_abs_shift_ticks": 4.329,
+      "max_abs_shift_ticks": 20,
+      "mean_abs_vel_delta": 4.164,
+      "timing_sigma_ticks": 6.72
+    },
+    "Counter": {
+      "seed": 204638273824,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 73,
+      "mean_abs_shift_ticks": 4.52,
+      "max_abs_shift_ticks": 12,
+      "mean_abs_vel_delta": 5.411,
+      "timing_sigma_ticks": 6.72
+    },
+    "Pad": {
+      "seed": 204638273825,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 4.479,
+      "max_abs_shift_ticks": 17,
+      "mean_abs_vel_delta": 4.396,
+      "timing_sigma_ticks": 6.72
+    },
+    "Bass": {
+      "seed": 204638273826,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 128,
+      "mean_abs_shift_ticks": 7.711,
+      "max_abs_shift_ticks": 19,
+      "mean_abs_vel_delta": 3.0,
+      "timing_sigma_ticks": 4.8
+    },
+    "Arp": {
+      "seed": 204638273827,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 64,
+      "mean_abs_shift_ticks": 5.297,
+      "max_abs_shift_ticks": 15,
+      "mean_abs_vel_delta": 4.734,
+      "timing_sigma_ticks": 6.72
+    },
+    "Drums": {
+      "seed": 204638273828,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 264,
+      "mean_abs_shift_ticks": 1.205,
+      "max_abs_shift_ticks": 5,
+      "mean_abs_vel_delta": 3.087,
+      "timing_sigma_ticks": 1.92
+    }
+  },
+  "renders": {
+    "346-ragtime-sawc-phase1": {
+      "wav_bytes": 11668012,
+      "ogg_bytes": 510174,
+      "lufs": -15.08,
+      "dbtp": -1.0,
+      "silence_ratio": 0.38853860415112557,
+      "target_lufs": -14.0,
+      "duration": 66.1449433106576
+    },
+    "346-ragtime-sawc-perfect": {
+      "wav_bytes": 13323308,
+      "ogg_bytes": 550250,
+      "lufs": -14.0,
+      "dbtp": -1.0,
+      "silence_ratio": 0.15672045528783338,
+      "target_lufs": -14.0,
+      "duration": 75.5287074829932
+    },
+    "346-ragtime-sawc-humanized": {
+      "wav_bytes": 13323052,
+      "ogg_bytes": 554746,
+      "lufs": -14.02,
+      "dbtp": -1.0,
+      "silence_ratio": 0.15559038919739446,
+      "target_lufs": -14.0,
+      "duration": 75.52725623582766
+    }
+  }
+}

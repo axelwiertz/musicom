@@ -1,0 +1,58 @@
+{
+  "project": "346-ragtime-sawc",
+  "proj_num": 346,
+  "style": "ragtime",
+  "method_id": "160",
+  "layer": "concrete",
+  "form": "strophic",
+  "key": "C major",
+  "bpm": 120,
+  "harmonizer": "abstract",
+  "compose_order": "harmony-first",
+  "seed": 2026121523,
+  "sections": [
+    [
+      "Verse",
+      8
+    ],
+    [
+      "Verse",
+      8
+    ],
+    [
+      "Verse",
+      8
+    ],
+    [
+      "Verse",
+      8
+    ]
+  ],
+  "voices": [
+    [
+      "Lead",
+      "honky_tonk"
+    ],
+    [
+      "Counter",
+      "clarinet"
+    ],
+    [
+      "Pad",
+      "piano"
+    ],
+    [
+      "Bass",
+      "acoustic_bass"
+    ],
+    [
+      "Arp",
+      "banjo"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "self-avoiding lattice walk @ 8th/16th (syncopated, non-retracing pitch contour, pivot-on-trap)"
+}
