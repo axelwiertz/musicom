@@ -1,0 +1,46 @@
+{
+  "project": "349-funk-contour-rework",
+  "proj_num": 349,
+  "style": "funk",
+  "method_id": "095",
+  "layer": "abstract",
+  "form": "contour-8",
+  "key": "Em",
+  "bpm": 100,
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 2026121743,
+  "segments": [
+    "Intro",
+    "Theme",
+    "Variation",
+    "Development",
+    "Bridge",
+    "Climax",
+    "Coda",
+    "Outro"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "trumpet"
+    ],
+    [
+      "Counter",
+      "tenor_sax"
+    ],
+    [
+      "Pad",
+      "clavi"
+    ],
+    [
+      "Bass",
+      "double_bass"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "Contour Segments (CSeg rank series) + Contour Adjacency Series (+/-/0 direction string), transformed under the dihedral group {I,R,RI}; E-minor-pentatonic realization"
+}

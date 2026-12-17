@@ -1,0 +1,12 @@
+# Grid visualization — 349 Funk Contour rework
+E minor pentatonic contour DNA, 100 BPM, 8 x 4-bar sections.
+CSeg rank series; funk 16th syncopation (full-bar vs half-bar).
+
+Intro        template=oscillate   CAS=+-+ motifs=1 16th:[█░░░░░█░░░█░░░█░]
+Theme        template=arch        CAS=++- motifs=2 16th:[█░░░░░█░░░█░░░█░]
+Variation    template=valley      CAS=--+ motifs=2 16th:[█░░░░░█░░░█░░░█░]
+Development  template=chaos       CAS=+-+ motifs=2 16th:[█░░░░░█░░░█░░░█░]
+Bridge       template=wave        CAS=+-- motifs=2 16th:[█░░░░░█░░░█░░░█░]
+Climax       template=rising      CAS=+++ motifs=2 16th:[█░░░░░█░░░█░░░█░]
+Coda         template=falling     CAS=--- motifs=1 16th:[█░░░░░█░░░█░░░█░]
+Outro        template=archvalley  CAS=+-+ motifs=1 16th:[█░░░░░█░░░█░░░█░]

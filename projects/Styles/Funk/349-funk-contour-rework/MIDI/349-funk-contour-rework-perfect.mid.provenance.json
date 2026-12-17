@@ -1,0 +1,30 @@
+{
+  "artifact": "349-funk-contour-rework-perfect.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Contour Theory Composition (method 095)",
+  "sources": [
+    "methods_db:095",
+    "style_registry:funk"
+  ],
+  "parameters": {
+    "style": "funk",
+    "method_id": "095",
+    "method": "Contour Theory Composition (CTC)",
+    "layer": "abstract",
+    "paradigm": "Contour/Shape-based",
+    "key": "Em",
+    "bpm": 100,
+    "form": "contour-8",
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "seed": 2026121743,
+    "hz_seed": 2026121743,
+    "signature": "Contour Segments (CSeg rank series) + Contour Adjacency Series (+/-/0 direction string), transformed under the dihedral group {I,R,RI}; E-minor-pentatonic realization",
+    "source_project": "220-funk-contour-groove"
+  },
+  "notes": "",
+  "sha256": "6e13237e5006bbe165ea8f878c06979a7b3bc1ebae8f4ec12fbc2f2009bbbb10",
+  "bytes": 17984,
+  "created_utc": "2026-12-17T01:16:29.772583+00:00",
+  "provenance_version": "1.0"
+}

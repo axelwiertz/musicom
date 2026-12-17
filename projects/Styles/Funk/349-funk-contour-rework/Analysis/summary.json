@@ -1,0 +1,445 @@
+{
+  "project": "349-funk-contour-rework",
+  "style": "funk",
+  "method_id": "095",
+  "method": "Contour Theory Composition (CTC)",
+  "layer": "abstract",
+  "paradigm": "Contour/Shape-based",
+  "signature": "Contour Segments (CSeg rank series) + Contour Adjacency Series (+/-/0 direction string), transformed under the dihedral group {I,R,RI}; E-minor-pentatonic realization",
+  "key": "Em",
+  "bpm": 100,
+  "form": "contour-8",
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 2026121743,
+  "hz_seed": 2026121743,
+  "bars": 32,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Theme",
+      4
+    ],
+    [
+      "Variation",
+      4
+    ],
+    [
+      "Development",
+      4
+    ],
+    [
+      "Bridge",
+      4
+    ],
+    [
+      "Climax",
+      4
+    ],
+    [
+      "Coda",
+      4
+    ],
+    [
+      "Outro",
+      4
+    ]
+  ],
+  "pentatonic_pcs": [
+    4,
+    7,
+    9,
+    11,
+    2
+  ],
+  "aeolian_pcs": [
+    4,
+    6,
+    7,
+    9,
+    11,
+    0,
+    2
+  ],
+  "contour_templates": {
+    "Intro": "oscillate",
+    "Theme": "arch",
+    "Variation": "valley",
+    "Development": "chaos",
+    "Bridge": "wave",
+    "Climax": "rising",
+    "Coda": "falling",
+    "Outro": "archvalley"
+  },
+  "contour_cas": {
+    "oscillate": "+-+",
+    "arch": "++-",
+    "valley": "--+",
+    "chaos": "+-+",
+    "wave": "+--",
+    "rising": "+++",
+    "falling": "---",
+    "archvalley": "+-+"
+  },
+  "chord_progression_pcs": [
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ]
+  ],
+  "voices": [
+    "Lead",
+    "Counter",
+    "Pad",
+    "Bass",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 2518
+  },
+  "grid_humanized": {
+    "off_16": 2205,
+    "total": 2518
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 193,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Counter": {
+      "audible": 122,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Pad": {
+      "audible": 1307,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 160,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Drums": {
+      "audible": 0,
+      "passes": true,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 204638296043,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 8.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 193,
+      "mean_abs_shift_ticks": 2.611,
+      "max_abs_shift_ticks": 9,
+      "mean_abs_vel_delta": 6.663,
+      "timing_sigma_ticks": 3.2
+    },
+    "Counter": {
+      "seed": 204638296044,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 122,
+      "mean_abs_shift_ticks": 2.721,
+      "max_abs_shift_ticks": 9,
+      "mean_abs_vel_delta": 5.934,
+      "timing_sigma_ticks": 3.2
+    },
+    "Pad": {
+      "seed": 204638296045,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 1307,
+      "mean_abs_shift_ticks": 4.25,
+      "max_abs_shift_ticks": 9,
+      "mean_abs_vel_delta": 3.967,
+      "timing_sigma_ticks": 3.2
+    },
+    "Bass": {
+      "seed": 204638296046,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 160,
+      "mean_abs_shift_ticks": 7.562,
+      "max_abs_shift_ticks": 23,
+      "mean_abs_vel_delta": 5.05,
+      "timing_sigma_ticks": 8.0
+    },
+    "Drums": {
+      "seed": 204638296047,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 736,
+      "mean_abs_shift_ticks": 1.011,
+      "max_abs_shift_ticks": 5,
+      "mean_abs_vel_delta": 3.12,
+      "timing_sigma_ticks": 1.6
+    }
+  },
+  "renders": {
+    "349-funk-contour-rework-phase1": {
+      "wav_bytes": 13937452,
+      "ogg_bytes": 683794,
+      "lufs": -14.03,
+      "dbtp": -1.0,
+      "silence_ratio": 0.14619475873849713,
+      "target_lufs": -13.0,
+      "duration": 79.01024943310658
+    },
+    "349-funk-contour-rework-perfect": {
+      "wav_bytes": 14000172,
+      "ogg_bytes": 608166,
+      "lufs": -13.63,
+      "dbtp": -1.0,
+      "silence_ratio": 0.03752165694485079,
+      "target_lufs": -13.0,
+      "duration": 79.36580498866213
+    },
+    "349-funk-contour-rework-humanized": {
+      "wav_bytes": 14000172,
+      "ogg_bytes": 559504,
+      "lufs": -14.09,
+      "dbtp": -1.0,
+      "silence_ratio": 0.04353731623025161,
+      "target_lufs": -13.0,
+      "duration": 79.36580498866213
+    }
+  }
+}
