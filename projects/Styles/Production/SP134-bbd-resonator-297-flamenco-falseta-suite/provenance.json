@@ -1,0 +1,155 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-17",
+  "seed": 20261217,
+  "method": "SP-134",
+  "method_module": "sound.synthesis.bbd_resonator",
+  "method_desc": "BBD Resonator Voice (Morphor ECHON 6-style)",
+  "layer": "ABSOLUTE - every voice re-synthesised through a tuned clocked BBD resonator line",
+  "params": {
+    "sample_rate": 44100,
+    "bpm": 130.0,
+    "stages": 1024,
+    "clock_target": 96000,
+    "stage_alpha": 0.16,
+    "clock_jitter": 0.008,
+    "pre_emphasis": 0.0,
+    "note_on_pre_emphasis_fix": "pre_emphasis=0.0 (module normalises loop input by 1+2k, collapsing ring to ~90ms)",
+    "voices": [
+      {
+        "program": 73,
+        "name": "Flute",
+        "decay": 0.9,
+        "tone": 0.72,
+        "excite": "impulse",
+        "gain": 1.0,
+        "pan": -0.25
+      },
+      {
+        "program": 25,
+        "name": "Guitar",
+        "decay": 0.85,
+        "tone": 0.55,
+        "excite": "impulse",
+        "gain": 0.85,
+        "pan": 0.25
+      },
+      {
+        "program": 43,
+        "name": "Bass",
+        "decay": 0.9,
+        "tone": 0.4,
+        "excite": "impulse",
+        "gain": 0.95,
+        "pan": 0.0
+      },
+      {
+        "program": 40,
+        "name": "Violin",
+        "decay": 0.97,
+        "tone": 0.75,
+        "excite": "impulse",
+        "gain": 0.9,
+        "pan": 0.35
+      },
+      {
+        "program": -1,
+        "name": "Drums",
+        "decay": 0.2,
+        "tone": 0.6,
+        "excite": "click",
+        "gain": 0.7,
+        "pan": 0.0
+      }
+    ],
+    "target_lufs": -14.0,
+    "ceiling_db": -1.0
+  },
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Flamenco/297-flamenco-falseta-suite/MIDI/297-flamenco-falseta-suite-perfect.mid",
+  "humanized_midi": "/opt/data/repos/musicom/projects/Styles/Flamenco/297-flamenco-falseta-suite/MIDI/297-flamenco-falseta-suite-humanized.mid",
+  "phase1_midi": "/opt/data/repos/musicom/projects/Styles/Flamenco/297-flamenco-falseta-suite/MIDI/297-flamenco-falseta-suite-phase1.mid",
+  "source_key": "A major",
+  "source_pitch_classes": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    9,
+    11
+  ],
+  "source_bpm": 130.0,
+  "ppqn": 480,
+  "bars": 32,
+  "source_voices": [
+    "Flute (73)",
+    "Guitar (25)",
+    "Bass (43)",
+    "Violin (40)",
+    "Drums (ch9)"
+  ],
+  "source_form": "Intro|Falseta I|Letra I|Falseta II|Letra II|Falseta III|Cierre (32 bars)",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP134-bbd-resonator-297-flamenco-falseta-suite/SP134-bbd-resonator-297-flamenco-falseta-suite.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP134-bbd-resonator-297-flamenco-falseta-suite/SP134-bbd-resonator-297-flamenco-falseta-suite.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP134-bbd-resonator-297-flamenco-falseta-suite/dry_full_mix_sp001_reference.wav",
+  "stems_dry": [
+    "/opt/data/repos/musicom/projects/Styles/Production/SP134-bbd-resonator-297-flamenco-falseta-suite/Audio/stems_dry/track00_Flute.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP134-bbd-resonator-297-flamenco-falseta-suite/Audio/stems_dry/track01_Acoustic_Guitar_steel.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP134-bbd-resonator-297-flamenco-falseta-suite/Audio/stems_dry/track02_Contrabass.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP134-bbd-resonator-297-flamenco-falseta-suite/Audio/stems_dry/track03_Violin.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP134-bbd-resonator-297-flamenco-falseta-suite/Audio/stems_dry/track04_Drums.wav"
+  ],
+  "lufs": -19.178265878390942,
+  "peak": 0.8912509381337457,
+  "silence_pct": 18.468589781570078,
+  "rms": 0.08254299312829971,
+  "pitch_verdict": "PASS",
+  "tuning_median_cents": 0.9596545810297683,
+  "tuning_max_cents": 25.239643804346326,
+  "unpitched_pct": 0.0,
+  "fft_hit_rate": 0.8717948717948718,
+  "he_mean": 0.1815688164230775,
+  "per_voice": {
+    "Flute": {
+      "n_notes": 108,
+      "peak": 0.4382764995098114,
+      "rms": 0.01498277299106121,
+      "render_s": 3.64
+    },
+    "Guitar": {
+      "n_notes": 288,
+      "peak": 0.451704740524292,
+      "rms": 0.012053263373672962,
+      "render_s": 3.73
+    },
+    "Bass": {
+      "n_notes": 64,
+      "peak": 0.32113030552864075,
+      "rms": 0.008850476704537868,
+      "render_s": 2.39
+    },
+    "Violin": {
+      "n_notes": 20,
+      "peak": 0.27834418416023254,
+      "rms": 0.005764962173998356,
+      "render_s": 1.67
+    },
+    "Drums": {
+      "n_notes": 324,
+      "peak": 0.40914100408554077,
+      "rms": 0.01963835023343563,
+      "render_s": 3.94
+    }
+  },
+  "preflight": {
+    "n_tracks": 5,
+    "pitched": 480,
+    "off_grid": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "zero_drift": true,
+    "track_lens": [
+      61440
+    ]
+  }
+}
