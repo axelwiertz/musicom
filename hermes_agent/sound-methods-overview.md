@@ -176,7 +176,10 @@ comparable to, and how do I use it in a workflow?*
 || `sound/render/vst.py` | VSTRenderer | render | DAW VST3 | MIDI → VST audio |
 || `sound/render/pipeline.py` | RenderPipeline | render | export chain | MIDI → WAV/OGG/stems |
 || `sound/synthesis/image_sounder.py` | ImageSounder | synthesis (additive/image sonification) | MeldaProduction MSoundFactory ImageSounder | image path → spectral frames → additive WAV (pixel rows = harmonic amplitudes, columns = time frames; RGB → stereo L/R/C) |
-|| `sound/generators/sq1_seq.py` | SQ1Sequencer, SQ1Channel, SQ1Step | sequencing (step sequencer) | Korg SQ-1 mkII | 2×8 steps + scale quantise + transpose + active step + step jump + slide → CV/gate events; 8 playback modes (parallel/chain/random/pingpong) |
+||| `sound/generators/sq1_seq.py` | SQ1Sequencer, SQ1Channel, SQ1Step, ScalePreset | sequencing (step sequencer) | Korg SQ-1 mkII | 2×8 steps + scale quantise + transpose + active step + step jump + slide → CV/gate events; 8 playback modes (parallel/chain/random/pingpong) |
+||| `sound/effects/spectral_unmasking.py` | SpectralUnmaskingDelay | effects (spectral delay) | PhotonDSP 3D GammaDelay | audio + delay_ms/feedback/amount/threshold/selectivity/wet/dry → spectrally-unmasked delay (N-band STFT overlap analysis, per-band repeat attenuation) |
+||| `sound/generators/auto_articulations.py` | AutoArticulator, Articulation, NoteContext | orchestration (articulation suggestion) | Orchestral Tools Eclectic | note context (pitch/vel/duration/interval/phrase position) → articulation name (15 built-in, rule-based scoring) |
+||| `sound/effects/pitch_to_midi.py` | PitchTracker, audio_to_midi, NoteEvent | pitch detection | Akai MPC OS 3.11 | mono audio → MIDI NoteEvent list (YIN autocorrelation, onset/offset segmentation, velocity estimation) |
 
 ## 2. Categories at a glance
 

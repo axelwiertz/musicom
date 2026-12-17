@@ -207,7 +207,10 @@ Status: `implemented` = in sound/ package · `partial` = some pieces exist · `r
 ||||| SP-179 | Event Modulator — per-note/audio-event modulation curves that move with the event; per-voice spread, breakpoint interpolation, multi-target (Bitwig Studio 6.2 Event Modulators-style) | implemented | sound/modular/event_modulator.py |
 |||||| SP-180 | Reverb Designer — draw-in reverb with procedural IR generation from Level/Density/Width/Randomness/Noise/Filtering curves; presets (Plate/Hall/Room); convolution processing (MeldaProduction MReverbDesigner-style) | implemented | sound/effects/reverb_designer.py |
 |||||| SP-181 | Image-to-Additive-Synthesis — image pixel columns as harmonic amplitude spectra for additive oscillator banks, frame interpolation, RGB→stereo mapping (MeldaProduction MSoundFactory ImageSounder-style) | implemented | sound/synthesis/image_sounder.py |
-|||||| SP-182 | 2×8 Step Sequencer — transpose, custom scales (4 user), active step skip, step jump, slide/glide, MIDI clock sync, CV/Gate (V/Oct + Hz/V), 8 playback modes (Korg SQ-1 mkII-style) | implemented | sound/generators/sq1_seq.py |
+||||||| SP-182 | 2×8 Step Sequencer — transpose, custom scales (4 user), active step skip, step jump, slide/glide, MIDI clock sync, CV/Gate (V/Oct + Hz/V), 8 playback modes (Korg SQ-1 mkII-style) | implemented | sound/generators/sq1_seq.py |
+||||||| SP-183 | Spectral Unmasking Delay — 32-band STFT overlap analysis between dry signal and delayed repeats, per-band attenuation of competing frequencies (PhotonDSP 3D GammaDelay-style) | implemented | sound/effects/spectral_unmasking.py |
+||||||| SP-184 | Auto Articulations — rule-based articulation suggestion from note context, 15 built-in orchestral articulations (Orchestral Tools Eclectic-style) | implemented | sound/generators/auto_articulations.py |
+||||||| SP-185 | Pitch-to-MIDI — monophonic YIN autocorrelation pitch detection, onset/offset segmentation, MIDI note events (Akai MPC OS 3.11-style) | implemented | sound/effects/pitch_to_midi.py |
 |
 ## Mastering (from MusicTech workflow)
 

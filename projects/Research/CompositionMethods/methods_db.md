@@ -175,7 +175,8 @@ Classification of active Musicom composition methods categorized by their primar
 || **165** | concrete | Riemann Zeta Zero Composition (RZFC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Zero-density guided: HOME = low-index zero / Gram-point EDO anchor, LIFT = climbing zero index / harmonic-sum peak, TENSE = closely spaced zero pair / large $|\zeta(1/2+it)|$ valley, TURN = zero-index reprise or explicit-formula prime power echo) | Continuous / Fluid (zero heights $t_n$ are real numbers; quantized to tick grid) | Macro / Zero-Index Horizon (the full sequence of zeros; section = zero-index band) | $\mathcal{O}(N)$ precomputed lookup | Generates pitch, rhythm, harmony, structure, and texture from the non-trivial zeros $\rho_n = 1/2 + i t_n$ of the Riemann zeta function $\zeta(s)=\sum_{n=1}^{\infty} n^{-s}$ and its magnitude on the critical line. The Gram-point law $g_n$ provides EDO-quality peaks; the explicit formula couples zero positions to prime-number power spectra for harmonic development. GUE random-matrix spacing statistics (Montgomery–Odlyzko law) give level repulsion. Zeta-peak EDOs (5, 12, 19, 22, 31, 41, 53, 72, 99, 171…) provide built-in tuning anchors. Feeds `generators/riemann_zeta_zeros.py`. |
 || **166** | concrete | Frieze-Wallpaper Symmetry Composition (FWSC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Motif-determined: HOME = untransformed motif statement, LIFT = transposition/vertical translation, TENSE = inversion or retrograde transformation, TURN = return to original orientation) | Grid-Locked (translation vectors quantize to tick grid; motif duration sets the period) | Local / Motif Duration (the motif is the fundamental cell; group operations extend it to the full section) | $\mathcal{O}(G \cdot V \cdot T)$ where $G$ = number of group generators, $V$ = voices, $T$ = repeats | Generates polyphonic musical textures by applying the 7 frieze groups and 14 musical wallpaper groups to a motif in the pitch×time plane. Each section is assigned a symmetry group whose operations (translation, reflection, rotation, glide reflection) generate transformed copies of the motif across voices and time slices. The 8 musical isometries (horizontal/vertical translation, horizontal/vertical reflection, 180° rotation, horizontal/vertical glide reflection, combined translation) exhaust all possible motif transformations. Conway footprint groups (Hop, Step, Jump, Sidle, Spinning Hop, Spinning Jump, Spinning Sidle) give 7 canonical frieze textures; the 14 wallpaper groups tile the full voice×section grid. Feeds `generators/frieze_wallpaper_symmetry.py`. |
 || **167** | concrete | Reed-Solomon Code Composition (RSCC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Polynomial-anchored: HOME = message polynomial at tonic anchors; LIFT = polynomial degree increase; TENSE = error burst beyond correction radius $t$; TURN = return to original evaluation points) | Grid-Locked / Continuous (finite field GF($q$) arithmetic; event slots quantize to tick grid) | Macro / Code Block (RS($n,k$) block spans whole piece; section = evaluation point set) | $\mathcal{O}(n \log n)$ encoding, $\mathcal{O}(n)$ evaluation, $\mathcal{O}(n \log n)$ decoding | Generates multi-voice music from Reed–Solomon error-correcting codes RS($n,k$) over GF($q$). Message polynomial encodes composition skeleton; codeword symbols = voice parts. MDS property: any $k$ voices reconstruct the skeleton. Errors within $t=\lfloor (n-k)/2\rfloor$ = ornamentation; erasures = voice dropouts. Feeds `generators/reed_solomon_code.py`. |
-|||
+|| **168** | abstract | Morse Theory Composition (MTC) | **Rules-Based** | Structure, Pitch, Harmony, Texture | Strict (Morse-function-defined: HOME = global minimum / index-0 critical point at tonic; LIFT = ascending gradient flow / crossing index-1 saddles; TENSE = high-index critical points / gradient bifurcations / index-2 saddles; TURN = descending gradient flow back to minimum) | Grid-Agnostic (abstract, tick-free; the gradient-flow topology is continuous; concrete instantiation is Grid-Locked) | Macro / Morse Complex (handlebody decomposition = form; gradient flow lines between critical points = voice-leading paths) | $\\mathcal{O}(N \\log N)$ (Morse-Smale complex computation via discrete Morse theory on a cubical complex); $O(N^2)$ worst-case for persistence pairing | Composes from Morse theory (Milnor 1963): a smooth tension function $f$ on a 2D manifold (pitch $\\times$ time) has critical points (minima, saddles, maxima) whose indices and gradient flow define structural boundaries, cadences, climaxes, and voice-leading topology. The Morse complex (chain complex of critical points connected by gradient flow lines) replaces functional harmony with a topological hierarchy. Sublevel-set filtration gives hierarchical form decomposition. Discrete Morse theory (Forman 1998) on the UnitMatrix cubical complex makes computation tractable. Feeds `rules/subset_network.py`. |
+||||
 |### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
@@ -37430,3 +37431,207 @@ The cell's events are packed into the section's tick budget, respecting the zero
 8. **Distinction from 065 TTSMC (Twelve-Tone Serial)**: TTSMC uses the 48-form set-complex of a 12-tone row to ensure aggregate equality. RSCC uses polynomial evaluation over a finite field. TTSMC is atonal (all 12 pcs equal); RSCC can be tonal (the polynomial coefficients can encode tonal hierarchy). TTSMC's rows are permutations; RSCC's codewords are field-element vectors constrained by polynomial structure.
 
 9. **Distinction from 091 CCFPC (Coxeter–Conway Frieze Patterns)**: CCFPC uses $SL_2(\mathbb{Z})$ unimodular lattice constraints to enforce polyphonic coherence. RSCC uses RS code MDS constraints. CCFPC's constraints are quadratic (determinant = 1); RSCC's constraints are linear (codewords in a $k$-dimensional subspace). RSCC provides explicit error correction; CCFPC provides glide-reflection symmetry.
+### Method 168 — Morse Theory Composition (MTC)
+
+| Method ID | Layer | Method Name | Paradigm | Primary Elements | Tonal Gravity | Metric Binding | Memory Depth | Time Complexity | Description / UnitMatrix Integration |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **168** | abstract | Morse Theory Composition (MTC) | **Rules-Based** | Structure, Pitch, Harmony, Texture | Strict (Morse-function-defined: HOME = global minimum / index-0 critical point at tonic; LIFT = ascending gradient flow / crossing index-1 saddles; TENSE = high-index critical points / gradient bifurcations / index-2 saddles; TURN = descending gradient flow back to minimum) | Grid-Agnostic (abstract, tick-free; the gradient-flow topology is continuous; concrete instantiation is Grid-Locked) | Macro / Morse Complex (handlebody decomposition = form; gradient flow lines between critical points = voice-leading paths) | $\mathcal{O}(N \log N)$ (Morse-Smale complex computation via discrete Morse theory on a cubical complex); $O(N^2)$ worst-case for persistence pairing | Composes from Morse theory (Milnor 1963): a smooth tension function $f$ on a 2D manifold (pitch $\times$ time) has critical points (minima, saddles, maxima) whose indices and gradient flow define structural boundaries, cadences, climaxes, and voice-leading topology. The Morse complex (chain complex of critical points connected by gradient flow lines) replaces functional harmony with a topological hierarchy. Sublevel-set filtration gives hierarchical form decomposition. Discrete Morse theory (Forman 1998) on the UnitMatrix cubical complex makes computation tractable: cells = critical simplices, V-paths = voice-leading, discrete gradient = tension descent. Feeds `rules/subset_network.py` (abstract layer: provides a Morse complex as a `PatternNetwork` of critical-point-linked subsets, ready for concrete generators). |
+
+### Source
+
+- Milnor, J. (1963). *Morse Theory*. Annals of Mathematics Studies 51. Princeton University Press. — The foundational text: critical points of smooth functions on manifolds, handlebody decomposition, Morse inequalities. ISBN 978-0-691-08008-6.
+- Forman, R. (1998). "Morse Theory for Cell Complexes." *Advances in Mathematics* 134(1): 90–145. doi:10.1006/aima.1997.1650. — Discrete Morse theory: defines critical cells, discrete gradient vector fields, and V-paths on CW/cubical complexes, making Morse theory computable on finite grids.
+- Forman, R. (2002). "A User's Guide to Discrete Morse Theory." *Séminaire Lotharingien de Combinatoire* 48, B48c. — Accessible tutorial with examples; the go-to reference for implementing discrete Morse theory on regular grids.
+- Edelsbrunner, H. & Harer, J. (2010). *Computational Topology: An Introduction*. American Mathematical Society. ISBN 978-0-8218-4925-5. — Persistence homology and Morse-Smale complexes; sublevel-set filtration and the Elder rule for pairing critical points.
+- Bergomi, M. G. (2015). "Dynamical and Topological Tools for (Modern) Music Analysis." PhD thesis, Università degli Studi di Milano. doi:10.13130/BERGOMI-MATTIA-GIUSEPPE_PHD2015-12-10. — Applies Morse theory and persistent homology to music analysis: Tonnetz deformation, voice-leading braids, topological fingerprinting.
+- Smale, S. (1961). "On gradient dynamical systems." *Annals of Mathematics* 74(1): 199–206. doi:10.2307/1970311. — Morse-Smale dynamical systems: transversality of stable/unstable manifolds guarantees a well-defined Morse-Smale complex.
+- Mischaikow, K. & Nanda, V. (2013). "Morse Theory for Filtrations and Efficient Computation of Persistent Homology." *Discrete & Computational Geometry* 50(2): 330–353. doi:10.1007/s00454-013-9529-6. — Efficient algorithms for discrete Morse theory on filtered complexes; the theoretical basis for the $O(N \log N)$ complexity bound.
+
+### Layer
+
+**abstract** — Morse Theory Composition operates at the composition-plan layer: it designs a tension function $f$ on the pitch $\times$ time manifold, identifies its critical points (structural landmarks: cadences = minima, climaxes = maxima, transitional pivots = saddles), and computes the Morse-Smale complex (gradient flow between critical points) which defines a topological hierarchy of structural regions and voice-leading paths. It does NOT generate concrete pitch/rhythm events — those are filled by a downstream concrete generator (e.g., 066 GTTM-HC for hierarchical elaboration, or 050 OTVL for optimal-transport voice leading along the flow lines). It feeds `rules/subset_network.py` (the abstract-layer PatternNetwork that chains into concrete generators).
+
+### Description
+
+**Morse Theory Composition (MTC)** applies the mathematics of Morse theory (Milnor 1963) — the study of the relationship between the topology of a smooth manifold and the critical points of a smooth real-valued function defined on it — to generate compositional structure. A carefully designed tension/energy function $f$ on the musical manifold (pitch space $\times$ time) acts as the composition's "master controller": its critical points (where $\nabla f = 0$) define every structural landmark, and the gradient flow between them traces the voice-leading, harmonic motion, and formal trajectory of the piece.
+
+#### Mathematical Foundation
+
+Let $M$ be a smooth $n$-dimensional manifold (for music: a 2D manifold parameterized by pitch and time, or a higher-dimensional voice $\times$ pitch $\times$ time space). A smooth function $f: M \to \mathbb{R}$ is a **Morse function** if:
+
+1. All critical points $p \in \text{Crit}(f)$ are **non-degenerate**: the Hessian matrix $H_f(p)$ is invertible (has full rank $n$).
+2. No two critical points share the same critical value (though this can be relaxed via small perturbations).
+
+The **index** $\lambda(p)$ of a critical point is the number of negative eigenvalues of $H_f(p)$ — equivalently, the dimension of the unstable manifold $W^u(p)$ (the set of points that flow away from $p$ under the gradient flow $\dot{x} = -\nabla f(x)$).
+
+| Index $\lambda$ | Geometric type | Musical role |
+|:---:|---|---|
+| 0 | Minimum (basin) | **HOME** — tonic resolution, cadence arrival, structural downbeat |
+| 1 | Saddle (pass) | **LIFT** — phrase boundary, transitional pivot, modulation gateway; the gradient flow converges in one direction and diverges in another |
+| 2 (on 2D $M$) | Maximum (peak) | **TENSE** — climax, structural apex, harmonic tension peak |
+| Higher indices | Higher saddles | Complex multi-voice tension interactions in higher-dimensional $M$ |
+
+**Morse Lemma**: Near a critical point $p$ of index $\lambda$, there exist local coordinates $(x_1, \ldots, x_n)$ such that:
+
+$$f(x) = f(p) - x_1^2 - \cdots - x_\lambda^2 + x_{\lambda+1}^2 + \cdots + x_n^2$$
+
+This is the canonical form: index-0 looks like $f(p) + \sum x_i^2$ (a local minimum), index-2 looks like $f(p) - x_1^2 - x_2^2$ (a local maximum on a 2D surface).
+
+**Handlebody decomposition**: As $c$ increases through a critical value $c = f(p)$, the sublevel set $M_c = f^{-1}(-\infty, c]$ changes by attaching a $\lambda$-handle $D^\lambda \times D^{n-\lambda}$:
+
+$$M_{c+\varepsilon} \simeq M_{c-\varepsilon} \cup_{\partial} (D^\lambda \times D^{n-\lambda})$$
+
+Each handle attachment corresponds to a musical formal event: a 0-handle = opening tonic region, a 1-handle = new phrase/voice enters, a 2-handle = climax/resolution.
+
+**Morse inequalities**: For a compact manifold $M$:
+
+$$C_\lambda \ge \beta_\lambda(M) \quad \text{and} \quad \sum_{\lambda=0}^n (-1)^\lambda C_\lambda = \chi(M)$$
+
+where $C_\lambda$ = number of critical points of index $\lambda$, $\beta_\lambda$ = the $\lambda$-th Betti number, and $\chi(M)$ = Euler characteristic. This provides a formal lower bound on structural complexity: a piece must have at least as many tension events as the topology of its musical space demands.
+
+**Morse-Smale complex**: Under the **Smale condition** (stable and unstable manifolds intersect transversely), the Morse-Smale complex is a chain complex whose generators are the critical points and whose boundary operator counts gradient flow lines between critical points of adjacent index. In music:
+
+$$\partial [p] = \sum_{q: \lambda(q) = \lambda(p)-1} n(p,q) \cdot [q]$$
+
+where $n(p,q)$ is the (signed) number of gradient flow lines from $p$ to $q$. This defines the voice-leading structure: flow lines from a maximum (TENSE) down to saddles (LIFT) and then to minima (HOME) trace the voice-leading paths of the piece.
+
+#### Discrete Morse Theory (Forman 1998)
+
+For computational implementation on a finite UnitMatrix grid, **discrete Morse theory** is essential. Let $K$ be a regular CW complex (the UnitMatrix cells form a cubical complex). A **discrete Morse function** $f: K \to \mathbb{R}$ assigns a value to each cell such that:
+
+- For each cell $\sigma$, at most one **coface** (a cell containing $\sigma$) has a lower or equal value.
+- For each cell $\sigma$, at most one **face** (a cell contained in $\sigma$) has a higher or equal value.
+
+Cells that violate both conditions are **critical**; all others are paired into **V-paths** (discrete gradient flow lines). A V-path is a sequence of cells $\sigma_1, \tau_1, \sigma_2, \tau_2, \ldots, \sigma_k$ where each $\sigma_i$ is paired with coface $\tau_i$ (the gradient direction), and $\tau_i$ shares a face $\sigma_{i+1}$ with lower $f$ value.
+
+In the musical setting:
+- **0-cells** (vertices) = onset ticks × pitch classes
+- **1-cells** (edges) = melodic intervals (horizontal) and harmonic dyads (vertical)
+- **2-cells** (faces) = 2×2 blocks (adjacent notes in adjacent voices)
+
+A critical 0-cell = a tonic/pitch anchor (HOME). A critical 1-cell = a phrase boundary or harmonic shift (LIFT). A critical 2-cell = a tension cluster (TENSE). V-paths = voice-leading trajectories: the discrete gradient flows that connect critical cells, tracing how tension propagates through the texture.
+
+#### Musical Mapping
+
+| Morse concept | Musical interpretation |
+|---|---|
+| Manifold $M$ | Pitch $\times$ Time space (or Voice $\times$ Pitch $\times$ Time) |
+| Tension function $f(p,t)$ | Musical energy/gravity: $f(\text{pitch}, t) = d(\text{pitch}, \text{tonic}) \cdot w(t)$ where $d$ is pitch-class distance and $w(t)$ is a temporal weighting |
+| Critical point index-0 (minimum) | Cadence / tonic arrival / structural downbeat |
+| Critical point index-1 (saddle) | Phrase boundary / modulation pivot / development entry |
+| Critical point index-2 (maximum) | Climax / tension peak / harmonic crunch |
+| Gradient flow $\dot{x} = -\nabla f$ | Voice-leading descent toward resolution |
+| Sublevel set $M_c$ | Cumulative musical material up to tension level $c$ |
+| Handlebody decomposition | Formal section structure: intro → development → climax → resolution |
+| Morse-Smale complex | Voice-leading graph: vertices = critical points, edges = flow lines (voice assignments) |
+| V-path (discrete) | Voice-leading trajectory between adjacent critical cells |
+| Persistence pairing | Birth-death of musical events: persistence = structural importance |
+
+#### Generation Algorithm
+
+```
+Input:  Section count S, voice count V
+        Tension function f(pitch, time) parameters:
+          - Tonic pitch p0
+          - Temporal envelope w(t) (e.g., arch shape for sonata form)
+          - Pitch-weighting kernel K(p) (e.g., K(p)=|p-p0| mod 12 for chromatic tension)
+
+1. DISCRETIZE: Build a cubical complex K from the V × T grid
+   (T = total ticks; each cell = a pitch-time coordinate square)
+
+2. DEFINE TENSION: Assign f(σ) for each cell σ ∈ K:
+   f(p,t) = |p - p0|_chromatic · w(t) + ε(p,t)
+   where ε is a small random perturbation to break degeneracies
+   (ensures f is a discrete Morse function)
+
+3. COMPUTE DISCRETE GRADIENT: For each non-critical pair (σ < τ)
+   where f(σ) ≥ f(τ), pair σ ← τ as the gradient direction
+   (Forman's algorithm: greedily pair cells in increasing f order)
+
+4. EXTRACT CRITICAL CELLS: The unpaired cells are critical.
+   - 0-cells (vertices) with no gradient pairing = HOME anchors
+   - 1-cells (edges) with no gradient pairing = LIFT transitions
+   - 2-cells (faces) with no gradient pairing = TENSE tension events
+
+5. BUILD MORSE-SMALE COMPLEX: Compute V-paths between critical cells
+   by following the discrete gradient. The boundary operator ∂ maps
+   each critical k-cell to its (k-1)-cell V-path connections.
+
+6. DECOMPOSE FORM: The handlebody decomposition (by increasing
+   critical value f(p)) gives the section structure:
+   - Each handle attachment = a new section or structural event
+   - The sublevel set M_c at each critical value = the piece so far
+
+7. OUTPUT: A Morse Complex M = (CriticalCells, V-paths, Handlebody)
+   as an abstract PatternNetwork for the concrete generator.
+   Critical cells → structural landmarks (cadences, climaxes)
+   V-paths → voice-leading trajectories
+   Handlebody decomposition → section boundaries and formal labels
+```
+
+### Musical Elements Framework
+
+**PITCH**: The tension function $f(p,t)$ directly governs pitch behavior. The distance from each pitch to the tonic $p_0$ (chromatic or diatonic) determines the pitch's "potential energy." Critical points of $f$ identify pitches that are structurally significant: minima are tonic/anchor pitches, saddles are leading tones/transitional pitches, maxima are chromatic tension pitches. The gradient flow $\nabla f$ defines voice-leading direction: pitches flow "downhill" toward resolution. In discrete Morse theory, each critical cell's pitch is fixed; non-critical cells are gradient-paired into V-paths that trace stepwise motion.
+
+**RHYTHM**: Rhythm enters through the temporal dimension of the manifold. The temporal weighting $w(t)$ controls the "speed" of the tension evolution: steep $w(t)$ = fast harmonic rhythm, shallow $w(t)$ = slow harmonic rhythm. Critical points occur at specific time coordinates; the spacing between successive critical values $f(p_i)$ determines the duration of each structural phase. In the discrete setting, the grid resolution (ticks per beat) sets the temporal granularity, and V-path lengths (in time) determine phrase durations.
+
+**HARMONY**: Harmony arises from the **simultaneous critical-point structure across voices**. On a $V$-voice manifold $M = V \times P \times T$ (voice $\times$ pitch $\times$ time), the critical points of $f$ at a given time $t$ form a chord: the vertical slice of the Morse complex at $t$ consists of one critical cell per voice, whose pitches define the harmony. The gradient flow between voices (cross-voice V-paths) defines voice-leading: each voice's pitch moves along its own gradient descent, and the boundary operator $\partial$ tracks which voice-to-voice connections are allowed (the Smale transversality condition = no parallel voice-leading, i.e., no crossing of stable/unstable manifolds). The Morse inequalities provide a formal lower bound on chord complexity: at least $C_\lambda \ge \beta_\lambda$ chord tones per section.
+
+**STRUCTURE**: Macro-form is the **handlebody decomposition** of $M$ defined by the critical values of $f$:
+
+$$M_{\text{intro}} = \text{handle}_0 \cup \text{handle}_1 \subset M_{\text{verse}} \subset M_{\text{chorus}} \subset \cdots \subset M_{\text{outro}} = M$$
+
+Each handle attachment corresponds to a formal section boundary. The **persistence pairing** (Edelsbrunner–Harer 2010) of critical points — pairing each birth critical point with the death critical point that kills it — gives the hierarchical structure: long-persistent pairs = global form (sonata, rondo), short-persistent pairs = local ornamentation. The **Elder rule** (the older of two merging components survives) defines the grouping structure: older structural regions subsume newer ones, mirroring phrase hierarchy (GTTM grouping structure). A typical sonata-form tension function has:
+- **Exposition**: two index-0 minima (primary and secondary key areas) separated by an index-1 saddle (transition)
+- **Development**: multiple index-1 and index-2 critical points (modulatory saddles, tension maxima)
+- **Recapitulation**: a single index-0 minimum (tonic return) with a persistent pairing to the exposition's first minimum (structural return)
+
+**TEXTURE**: Texture is controlled by the **critical cell density** and **V-path complexity**:
+- **Monophony** (sparse): few critical cells, long V-paths connecting them — simple gradient flow
+- **Homophony** (medium): moderate critical cell count, mostly parallel V-paths across voices
+- **Polyphony** (dense): many critical cells, cross-voice V-paths (the boundary operator $\partial$ connects cells of different voices), complex Morse-Smale complex with non-trivial homology
+- **Pointillism** (maximal): near-maximal critical cell density, short fragmented V-paths, high Betti numbers $\beta_0, \beta_1$ (many connected components and loops)
+
+The Morse complex's Betti numbers directly quantify texture: $\beta_0$ = number of independent voices/streams, $\beta_1$ = number of harmonic "loops" (prolongations/neighbor motions), $\beta_2$ = number of textural voids (silences/rests).
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices (rows)**. Each voice $v$ corresponds to a **slice** of the manifold $M_v = \{v\} \times P \times T \subset M$. The restriction $f|_M_v$ is a Morse function on the voice's own pitch-time plane, whose critical points define that voice's structural events. However, the **global** Morse complex (over the full $V \times P \times T$ space) couples voices through cross-voice V-paths: a critical 1-cell in voice $v_1$ may flow to a critical 0-cell in voice $v_2$ (voice exchange). The **Smale transversality** condition ensures that stable and unstable manifolds of different critical points intersect in a controlled way, which in musical terms means voice crossing is prohibited unless the gradient flow explicitly allows it.
+
+Voice roles in the Morse complex:
+- **Soprano/alto/tenor/bass**: assigned distinct pitch regions (submanifolds with boundaries). The tension function $f$ has different minima per region: the bass's minima = root motion, soprano's minima = melodic cadence.
+- **Percussion**: a separate 1D Morse function on time only (no pitch dimension), whose critical points = accent/downbeat locations.
+
+**Sections (columns)**. Each section $s$ corresponds to a **handle** in the handlebody decomposition of $M$. The section boundaries are the critical values of $f$: section $s$ begins at critical value $c_{s-1}$ and ends at $c_s$. The section's character is determined by the index of the critical point at its boundary:
+
+- **Section opened by a 0-handle** (index-0 critical point): stable, tonic-centered, "home" section (verse, refrain)
+- **Section opened by a 1-handle** (index-1 saddle): transitional, modulatory, developmental (bridge, transition)
+- **Section opened by a 2-handle** (index-2 maximum): tense, climactic (climax, tension peak)
+
+**Cells (MusicUnit)**. Each cell (voice $v$, section $s$) receives:
+- **Pitch range**: from the sublevel-set $M_{c_s} \cap M_v$ (the set of pitches in voice $v$ up to the section's tension threshold)
+- **Gradient direction**: the V-path through the cell's interior, defining the melodic contour (ascending/descending/static)
+- **Critical cell membership**: if the cell contains a critical point, it is a structural landmark; otherwise it is a gradient cell (non-structural filler)
+- **Persistence**: the pair (birth critical point, death critical point) containing this cell determines its structural importance
+
+The abstract output is a **Morse Complex** data structure: a set of critical cells with indices, V-paths connecting them, and a handlebody decomposition defining section boundaries. This is passed to a concrete generator (e.g., 066 GTTM-HC for hierarchical elaboration, or 050 OTVL for optimal-transport voice leading along the V-paths) which fills in the concrete pitch/rhythm events.
+
+### Pitfalls
+
+1. **Degenerate tension functions**: If $f$ is not a Morse function (e.g., flat regions, degenerate critical points), the gradient flow is ill-defined and the handlebody decomposition collapses. Fix: add a small random perturbation $\varepsilon(p,t)$ to break degeneracies. Forman's discrete Morse theory automatically handles this on finite grids by requiring strict inequalities.
+
+2. **Grid resolution vs. musical expressivity**: A coarse grid (few pitch classes × few time slots) yields too few critical cells for interesting structure. A fine grid yields many critical cells but may over-complicate the form. Fix: choose grid resolution proportional to the desired structural complexity (at least 12 pitch slots × 16 time slots per section for recognizable tonal structure).
+
+3. **Persistence thresholding**: Short-lived critical pairs (low persistence) are noise, not structure. A persistence threshold $\tau$ must be set: only pairs with $|\text{birth} - \text{death}| > \tau$ are structurally significant. The Elder rule determines which of two merging components survives — this is deterministic but may produce counterintuitive grouping (e.g., an early subsection absorbing a later one that feels like the main arrival). Fix: manually override the Elder rule at key formal boundaries.
+
+4. **Distinction from 044 PHTDA (Persistent Homology)**: PHTDA uses persistent homology (Betti numbers, persistence diagrams) to *analyze* the shape of musical data. MTC uses Morse theory to *generate* compositional structure: the Morse function $f$ is designed (not observed), its critical points are the composition's landmarks, and the gradient flow defines voice-leading. PHTDA is analytic (topology of existing music); MTC is generative (topology as composition engine). The persistence pairing appears in both but serves different roles: PHTDA measures existing structure, MTC generates structure via handlebody attachment order.
+
+5. **Distinction from 044 PHTDA (continued)**: MTC's Morse complex is a *chain complex with a boundary operator* (algebraic structure for voice-leading), while PHTDA's persistence diagram is a *multiset of birth-death pairs* (summary statistic). MTC outputs a directed graph of structural events; PHTDA outputs a set of topological features. They are complementary: PHTDA can analyze an MTC-generated piece, and MTC's Morse function can be derived from PHTDA's persistence diagram of a reference piece (style transfer via topology).
+
+6. **Distinction from 066 GTTM-HC (Generative Theory of Tonal Music)**: GTTM-HC inverts Lerdahl & Jackendoff's GTTM from analysis into generation using prolongational trees and well-formedness rules. MTC uses the Morse-Smale complex and handlebody decomposition — a topological rather than linguistic/syntactic formalism. GTTM-HC's tree is hierarchical in a linguistic sense (recursive rewrite rules); MTC's complex is topological (gradient flow, homology). They can be chained: MTC provides the topological tension landscape, GTTM-HC provides the tree-based elaboration rules that fill in the details.
+
+7. **Distinction from 130 SFT-C (Subshift of Finite Type)**: SFT-C uses symbolic dynamics and forbidden-word constraints on a de Bruijn graph. MTC uses continuous/differential topology. SFT-C's topological entropy is a measure of word variety; MTC's Morse inequalities are a measure of critical-point complexity. Both have "topology" but at different levels: SFT-C is discrete symbolic dynamics, MTC is smooth manifold topology.
+
+8. **Computational cost of persistence pairing**: Computing the full persistence pairing on a fine grid is $O(N^2)$ in the worst case (where $N$ = number of cells). For a large UnitMatrix ($V=16$, $T=1000$, $N=16000$ cells), this is tractable ($\approx 256$M operations). For real-time use, the discrete Morse gradient (Forman 1998) is $O(N \log N)$ and produces the Morse complex without full persistence computation.
+
+9. **Abstract layer chaining**: MTC outputs an abstract PatternNetwork (critical cells + V-paths), NOT concrete MIDI events. It MUST be chained with a concrete generator. The downstream generator must respect the Morse complex's topological constraints: the handlebody decomposition determines section boundaries, critical cells determine structural pitches, and V-paths determine voice-leading trajectories. If the concrete generator violates these constraints, the topological coherence of the piece is lost.

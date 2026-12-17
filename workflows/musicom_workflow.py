@@ -375,6 +375,10 @@ SP_METHODS = {
     # 2026-12-14 surveillance scan
     "SP-181": ("sound.synthesis.image_sounder", "Image-to-Additive-Synthesis — image pixel columns as harmonic amplitude spectra for additive oscillator banks, frame interpolation, RGB→stereo mapping (MeldaProduction MSoundFactory ImageSounder-style)"),
     "SP-182": ("sound.generators.sq1_seq", "2×8 Step Sequencer — transpose, custom scales (4 user), active step skip, step jump, slide/glide, MIDI clock sync, CV/Gate (V/Oct + Hz/V), 8 playback modes (Korg SQ-1 mkII-style)"),
+    # 2026-12-17 surveillance scan
+    "SP-183": ("sound.effects.spectral_unmasking", "Spectral Unmasking Delay — 32-band STFT overlap analysis between dry signal and delayed repeats, per-band attenuation of competing frequencies in repeats only (PhotonDSP 3D GammaDelay-style)"),
+    "SP-184": ("sound.generators.auto_articulations", "Auto Articulations — rule-based articulation suggestion from note context (length/velocity/interval/phrase position), 15 built-in orchestral articulations (Orchestral Tools Eclectic-style)"),
+    "SP-185": ("sound.effects.pitch_to_midi", "Pitch-to-MIDI — monophonic YIN autocorrelation pitch detection, adaptive onset/offset segmentation, MIDI note event output (Akai MPC OS 3.11 Pitch-to-MIDI-style)"),
 }
 
 
