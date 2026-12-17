@@ -142,6 +142,7 @@ _INSTRUMENT_MODULES = {
     "Synth.heliotrope.heliotrope": "heliotrope",
     "Synth.bbd_glass.bbd_glass": "bbd_glass",
     "Percussion.chladni_plate.chladni_plate": "chladni_plate",
+    "Synth.volt.volt": "volt",
 }
 
 _FIELDS = (
@@ -149,7 +150,7 @@ _FIELDS = (
     "solo_range", "sweet_spot", "zones", "articulations",
     "synthesis", "modal_preset", "karplus_defaults", "fm_defaults",
     "polysynth_defaults",
-    "bowed_defaults", "drum606_defaults", "synthesis_defaults",
+    "bowed_defaults", "drum606_defaults", "tzfm_defaults", "synthesis_defaults",
     "motor_defaults", "string_ensemble_defaults",
     "xylophone_modes", "celesta_modes",
     "agogo_modes",
@@ -426,6 +427,7 @@ SYNTH_DRUM = ALL_INSTRUMENTS["synth_drum"]
 REVERSE_CYMBAL = ALL_INSTRUMENTS["reverse_cymbal"]
 HELIOTROPE = ALL_INSTRUMENTS["heliotrope"]
 BBD_GLASS = ALL_INSTRUMENTS["bbd_glass"]
+VOLT = ALL_INSTRUMENTS["volt"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
 # key is the umbrella (vox humana); each member is also addressable directly.
 VOICE_LIKE = ALL_INSTRUMENTS["voice_like"]
