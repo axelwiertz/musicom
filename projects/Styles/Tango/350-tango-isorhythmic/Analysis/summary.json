@@ -1,0 +1,371 @@
+{
+  "project": "350-tango-isorhythmic",
+  "style": "tango",
+  "method_id": "032",
+  "method": "Isorhythmic Talea-Color Mapping",
+  "layer": "concrete",
+  "paradigm": "Rules-Based",
+  "signature": "Talea (5-onset rhythm cycle) x Color (7-height pitch cycle), gcd=1 -> 35-event shifting-dot montage @ 16th; D-minor realization",
+  "key": "Dm",
+  "bpm": 105,
+  "form": "aba",
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 2026121723,
+  "hz_seed": 2026121723,
+  "bars": 24,
+  "sections": [
+    [
+      "A1",
+      8
+    ],
+    [
+      "B",
+      8
+    ],
+    [
+      "A2",
+      8
+    ]
+  ],
+  "scale_pcs": [
+    2,
+    4,
+    5,
+    7,
+    9,
+    10,
+    0
+  ],
+  "talea": [
+    0,
+    3,
+    6,
+    10,
+    13
+  ],
+  "color": [
+    0.22,
+    0.44,
+    0.66,
+    0.88,
+    0.66,
+    0.44,
+    0.3
+  ],
+  "chord_progression_pcs": [
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      5,
+      9
+    ]
+  ],
+  "voices": [
+    "Lead",
+    "Counter",
+    "Pad",
+    "Bass",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 764
+  },
+  "grid_humanized": {
+    "off_16": 643,
+    "total": 764
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      46080,
+      46080,
+      46080,
+      46080,
+      46080
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 107,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Counter": {
+      "audible": 105,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Pad": {
+      "audible": 72,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 192,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Drums": {
+      "audible": 0,
+      "passes": true
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 204638294023,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 107,
+      "mean_abs_shift_ticks": 3.71,
+      "max_abs_shift_ticks": 11,
+      "mean_abs_vel_delta": 3.869,
+      "timing_sigma_ticks": 5.88
+    },
+    "Counter": {
+      "seed": 204638294024,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 105,
+      "mean_abs_shift_ticks": 3.371,
+      "max_abs_shift_ticks": 15,
+      "mean_abs_vel_delta": 4.867,
+      "timing_sigma_ticks": 5.88
+    },
+    "Pad": {
+      "seed": 204638294025,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 72,
+      "mean_abs_shift_ticks": 3.5,
+      "max_abs_shift_ticks": 9,
+      "mean_abs_vel_delta": 4.139,
+      "timing_sigma_ticks": 5.88
+    },
+    "Bass": {
+      "seed": 204638294026,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 192,
+      "mean_abs_shift_ticks": 6.984,
+      "max_abs_shift_ticks": 22,
+      "mean_abs_vel_delta": 4.776,
+      "timing_sigma_ticks": 8.4
+    },
+    "Drums": {
+      "seed": 204638294027,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 288,
+      "mean_abs_shift_ticks": 1.077,
+      "max_abs_shift_ticks": 4,
+      "mean_abs_vel_delta": 3.219,
+      "timing_sigma_ticks": 1.68
+    }
+  },
+  "renders": {
+    "350-tango-isorhythmic-phase1": {
+      "wav_bytes": 10070828,
+      "ogg_bytes": 492006,
+      "lufs": -14.07,
+      "dbtp": -1.0,
+      "silence_ratio": 0.37636513701415897,
+      "target_lufs": -14.0,
+      "duration": 57.09061224489796
+    },
+    "350-tango-isorhythmic-perfect": {
+      "wav_bytes": 10185772,
+      "ogg_bytes": 403984,
+      "lufs": -14.08,
+      "dbtp": -1.0,
+      "silence_ratio": 0.0613862848094903,
+      "target_lufs": -14.0,
+      "duration": 57.742222222222225
+    },
+    "350-tango-isorhythmic-humanized": {
+      "wav_bytes": 10186028,
+      "ogg_bytes": 403502,
+      "lufs": -14.09,
+      "dbtp": -1.0,
+      "silence_ratio": 0.06100382643444168,
+      "target_lufs": -14.0,
+      "duration": 57.74367346938776
+    }
+  }
+}

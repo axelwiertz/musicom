@@ -1,0 +1,62 @@
+{
+  "chosen": "/opt/data/projects/Styles/Trap/242-trap-phase",
+  "primary_midi": "MIDI/242-trap-phase.mid",
+  "genre": "Trap",
+  "audit_date": "2026-12-18",
+  "standard_failures": [],
+  "redesign_required": false,
+  "decision": "extension",
+  "rework_project": "351-trap-schillinger-rework",
+  "method": "018 Schillinger Resultants",
+  "standards": {
+    "1_engine_not_handrolled": {
+      "pass": true,
+      "evidence": "compose.py imports UnitMatrixComposer"
+    },
+    "2_zero_drift": {
+      "pass": true,
+      "evidence": "7 tracks dist_len=1 [61440, 61440]"
+    },
+    "3_rhythm_grid_sync": {
+      "pass": true,
+      "evidence": "off-grid 0/868 pitched onsets"
+    },
+    "4_track_setup": {
+      "pass": true,
+      "evidence": "7 voice tracks"
+    },
+    "5_two_phase": {
+      "pass": true,
+      "evidence": "phase1.mid present"
+    },
+    "6_provenance_index": {
+      "pass": true,
+      "evidence": "prov=True index=True"
+    }
+  },
+  "source_identity": {
+    "genre": "Trap",
+    "key": "D natural minor (aeolian on D) = pc {2,4,5,7,9,10,0}",
+    "bpm": 140,
+    "meter": "4/4 \u00b7 480 TPB \u00b7 BAR=1920",
+    "method": "026 Deconstructive Phase-Shift Minimalism (DPSM)",
+    "form": "cinematic-build: Intro4/Build8/Rise8/Peak8/Resolve4 = 32 bars",
+    "voices": [
+      "Rhodes (4 phase-shifted loops)",
+      "Electric Bass (33)",
+      "Synth Pad (88)",
+      "Drum Kit (ch9)"
+    ],
+    "chord_vocabulary": "Dm7 (i), Bbmaj7 (VI), Fmaj7 (III), C7 (VII)",
+    "contour": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      1,
+      3,
+      0
+    ]
+  }
+}

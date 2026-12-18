@@ -1,0 +1,492 @@
+{
+  "project": "351-trap-schillinger-rework",
+  "style": "trap",
+  "method_id": "018",
+  "method": "Schillinger Resultants",
+  "layer": "concrete",
+  "paradigm": "Rules-Based",
+  "signature": "Schillinger resultant of interference: union of two periodic onset streams (periods a x b) per bar -> syncopated 16th grid; chord-cycle pitch (cyclic arpeggio contour) snapped to D-minor 7th chords",
+  "key": "Dm",
+  "bpm": 140,
+  "form": "cinematic-build-extended",
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 2026121841,
+  "hz_seed": 2026121841,
+  "bars": 40,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Build",
+      8
+    ],
+    [
+      "Rise",
+      8
+    ],
+    [
+      "Peak",
+      8
+    ],
+    [
+      "Breakdown",
+      4
+    ],
+    [
+      "Rebuild",
+      4
+    ],
+    [
+      "Resolve",
+      4
+    ]
+  ],
+  "scale_pcs": [
+    2,
+    4,
+    5,
+    7,
+    9,
+    10,
+    0
+  ],
+  "resultants": [
+    [
+      4,
+      4
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "chord_cycle": [
+    0.0,
+    0.3,
+    0.55,
+    0.85,
+    0.7,
+    0.4,
+    0.22,
+    0.08
+  ],
+  "source": "242-trap-phase",
+  "chord_progression_pcs": [
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ]
+  ],
+  "voices": [
+    "Lead",
+    "Counter",
+    "Pad",
+    "Bass",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 823
+  },
+  "grid_humanized": {
+    "off_16": 808,
+    "total": 823
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      76800,
+      76800,
+      76800,
+      76800,
+      76800
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 288,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Counter": {
+      "audible": 295,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Pad": {
+      "audible": 120,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 120,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Drums": {
+      "audible": 0,
+      "passes": true
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 204638305941,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 288,
+      "mean_abs_shift_ticks": 7.056,
+      "max_abs_shift_ticks": 19,
+      "mean_abs_vel_delta": 4.295,
+      "timing_sigma_ticks": 4.48
+    },
+    "Counter": {
+      "seed": 204638305942,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 295,
+      "mean_abs_shift_ticks": 6.732,
+      "max_abs_shift_ticks": 16,
+      "mean_abs_vel_delta": 4.78,
+      "timing_sigma_ticks": 4.48
+    },
+    "Pad": {
+      "seed": 204638305943,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 120,
+      "mean_abs_shift_ticks": 8.717,
+      "max_abs_shift_ticks": 15,
+      "mean_abs_vel_delta": 3.167,
+      "timing_sigma_ticks": 4.48
+    },
+    "Bass": {
+      "seed": 204638305944,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 120,
+      "mean_abs_shift_ticks": 8.884,
+      "max_abs_shift_ticks": 24,
+      "mean_abs_vel_delta": 3.233,
+      "timing_sigma_ticks": 5.6
+    },
+    "Drums": {
+      "seed": 204638305945,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.25,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 576,
+      "mean_abs_shift_ticks": 1.437,
+      "max_abs_shift_ticks": 6,
+      "mean_abs_vel_delta": 3.177,
+      "timing_sigma_ticks": 2.24
+    }
+  },
+  "renders": {
+    "351-trap-schillinger-rework-phase1": {
+      "wav_bytes": 12449068,
+      "ogg_bytes": 636753,
+      "lufs": -8.48,
+      "dbtp": -1.0,
+      "silence_ratio": 0.07136559460404286,
+      "target_lufs": -8.0,
+      "duration": 70.57269841269841
+    },
+    "351-trap-schillinger-rework-perfect": {
+      "wav_bytes": 13392428,
+      "ogg_bytes": 543733,
+      "lufs": -9.62,
+      "dbtp": -1.0,
+      "silence_ratio": 0.09037464875559124,
+      "target_lufs": -8.0,
+      "duration": 75.92054421768708
+    },
+    "351-trap-schillinger-rework-humanized": {
+      "wav_bytes": 13393196,
+      "ogg_bytes": 543800,
+      "lufs": -9.63,
+      "dbtp": -1.0,
+      "silence_ratio": 0.0901974382132003,
+      "target_lufs": -8.0,
+      "duration": 75.92489795918367
+    }
+  }
+}

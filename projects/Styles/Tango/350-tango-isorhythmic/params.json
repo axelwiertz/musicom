@@ -1,0 +1,57 @@
+{
+  "project": "350-tango-isorhythmic",
+  "proj_num": 350,
+  "style": "tango",
+  "method_id": "032",
+  "layer": "concrete",
+  "form": "aba",
+  "key": "Dm",
+  "bpm": 105,
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 2026121723,
+  "sections": [
+    "A1",
+    "B",
+    "A2"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "tango_accordion"
+    ],
+    [
+      "Counter",
+      "violin"
+    ],
+    [
+      "Pad",
+      "piano"
+    ],
+    [
+      "Bass",
+      "double_bass"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "talea": [
+    0,
+    3,
+    6,
+    10,
+    13
+  ],
+  "color": [
+    0.22,
+    0.44,
+    0.66,
+    0.88,
+    0.66,
+    0.44,
+    0.3
+  ],
+  "signature": "Talea (5-onset rhythm cycle) x Color (7-height pitch cycle), gcd=1 -> 35-event shifting-dot montage @ 16th; D-minor realization"
+}

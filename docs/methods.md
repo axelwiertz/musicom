@@ -176,6 +176,7 @@ Classification of active Musicom composition methods categorized by their primar
 || **166** | concrete | Frieze-Wallpaper Symmetry Composition (FWSC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Motif-determined: HOME = untransformed motif statement, LIFT = transposition/vertical translation, TENSE = inversion or retrograde transformation, TURN = return to original orientation) | Grid-Locked (translation vectors quantize to tick grid; motif duration sets the period) | Local / Motif Duration (the motif is the fundamental cell; group operations extend it to the full section) | $\mathcal{O}(G \cdot V \cdot T)$ where $G$ = number of group generators, $V$ = voices, $T$ = repeats | Generates polyphonic musical textures by applying the 7 frieze groups and 14 musical wallpaper groups to a motif in the pitch×time plane. Each section is assigned a symmetry group whose operations (translation, reflection, rotation, glide reflection) generate transformed copies of the motif across voices and time slices. The 8 musical isometries (horizontal/vertical translation, horizontal/vertical reflection, 180° rotation, horizontal/vertical glide reflection, combined translation) exhaust all possible motif transformations. Conway footprint groups (Hop, Step, Jump, Sidle, Spinning Hop, Spinning Jump, Spinning Sidle) give 7 canonical frieze textures; the 14 wallpaper groups tile the full voice×section grid. Feeds `generators/frieze_wallpaper_symmetry.py`. |
 || **167** | concrete | Reed-Solomon Code Composition (RSCC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Polynomial-anchored: HOME = message polynomial at tonic anchors; LIFT = polynomial degree increase; TENSE = error burst beyond correction radius $t$; TURN = return to original evaluation points) | Grid-Locked / Continuous (finite field GF($q$) arithmetic; event slots quantize to tick grid) | Macro / Code Block (RS($n,k$) block spans whole piece; section = evaluation point set) | $\mathcal{O}(n \log n)$ encoding, $\mathcal{O}(n)$ evaluation, $\mathcal{O}(n \log n)$ decoding | Generates multi-voice music from Reed–Solomon error-correcting codes RS($n,k$) over GF($q$). Message polynomial encodes composition skeleton; codeword symbols = voice parts. MDS property: any $k$ voices reconstruct the skeleton. Errors within $t=\lfloor (n-k)/2\rfloor$ = ornamentation; erasures = voice dropouts. Feeds `generators/reed_solomon_code.py`. |
 || **168** | abstract | Morse Theory Composition (MTC) | **Rules-Based** | Structure, Pitch, Harmony, Texture | Strict (Morse-function-defined: HOME = global minimum / index-0 critical point at tonic; LIFT = ascending gradient flow / crossing index-1 saddles; TENSE = high-index critical points / gradient bifurcations / index-2 saddles; TURN = descending gradient flow back to minimum) | Grid-Agnostic (abstract, tick-free; the gradient-flow topology is continuous; concrete instantiation is Grid-Locked) | Macro / Morse Complex (handlebody decomposition = form; gradient flow lines between critical points = voice-leading paths) | $\mathcal{O}(N \log N)$ (Morse-Smale complex computation via discrete Morse theory on a cubical complex); $O(N^2)$ worst-case for persistence pairing | Composes from Morse theory (Milnor 1963): a smooth tension function $f$ on a 2D manifold (pitch $\times$ time) has critical points (minima, saddles, maxima) whose indices and gradient flow define structural boundaries, cadences, climaxes, and voice-leading topology. The Morse complex (chain complex of critical points connected by gradient flow lines) replaces functional harmony with a topological hierarchy. Sublevel-set filtration gives hierarchical form decomposition. Discrete Morse theory (Forman 1998) on the UnitMatrix cubical complex makes computation tractable. Feeds `rules/subset_network.py`. |
+|| **169** | concrete | Musical Dice Game / Combinatorial Table Composition (MDGC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strict (Table-precomposed: HOME/LIFT/TENSE/TURN encoded in form template per position) | Grid-Locked (measure-length cells; concatenation preserves bar grid) | None / Local (each cell independent; no state between selections) | $\mathcal{O}(M)$ (one table lookup per position; pre-composition offline $\mathcal{O}(M \cdot N)$) | Earliest documented algorithmic method (Kirnberger 1757, Mozart K.516f 1792). Pre-composed constraint-validated measure-length cells indexed by form position $\times$ dice roll. Every selection guaranteed coherent — the "no wrong answers" property from front-loaded constraint engineering. Generalized table + selection pattern for any form. Feeds `generators/combinatorial_dice.py`. |
 ||||
 |### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
@@ -402,10 +403,11 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 ||| **SP-164** | Handpan Modal Synthesis (HPM) | **Synthesis Engines** | Physical Handpan / Struck Elliptical-Plate Modal Timbre | Models a handpan (hang drum) via modal synthesis: each note-field is a bank of 3 parallel biquad resonators tuned to $f_0, 2f_0, 3f_0$ (1:2:3 harmonic ratio) with frequency-dependent damping, plus a Helmholtz cavity resonance at ~82 Hz and cross-note sympathetic coupling. Strike-position controls per-mode amplitude (center = fundamental, node lines = octave/twelfth). $\mathcal{O}(N_{\text{notes}} \cdot M)$ per sample. Candidate: `sound/synthesis/handpan_modal.py`. |
 ||| **SP-165** | Glass Harmonica / Friction-Driven Bowl Physical Modeling (GH-FDB) | **Synthesis Engines** | Friction-Driven Bowl Timbre / Stick-Slip Sustained Tones | Models a glass harmonica (Franklin's armonica, 1761) as a friction idiophone: each bowl is a thin spherical-shell modal resonator whose (2,0) azimuthal mode is self-excited by a Stribeck stick-slip friction model. Asymmetry-induced mode splitting (Δf ≈ 4–8 Hz) produces the characteristic beating. Nearly pure-tone spectrum (few overtones) with ethereal, flute-like sustain. $\mathcal{O}(N_{\text{modes}})$ per sample. Candidate: `sound/synthesis/glass_harmonica.py`. |
 ||| **SP-166** | Optimal Transport Spectral Morphing (OTSM) | **Post-Processing / DSP** | Spectral Morph / Timbre Interpolation | Morphs between two audio spectra via Wasserstein-2 optimal transport, producing smooth timbral interpolation without crossfade artifacts. NMF decomposition extracts spectral bases; optimal transport (Sinkhorn algorithm) pairs them; displacement interpolation (McCann 1997) slides spectral mass from source to target frequencies along the Wasserstein geodesic. HPSS pre-processing splits harmonic/percussive components for independent morph control. Phase reconstructed via PGHI or Griffin-Lim. $\mathcal{O}(I \cdot K \cdot F \cdot T)$ NMF + $\mathcal{O}(K^2)$ Sinkhorn per sound pair. Candidate: `sound/effects/spectral_morph.py`. |
-|| **SP-167** | Residual Vector Quantization Neural Audio Codec Synthesis (RVQ-NACS) | **Synthesis Engines** | Neural Codec / Generative Audio Tokens | Generates audio via learned encoder→RVQ→decoder pipeline (SoundStream/EnCodec). Coarse RVQ layers encode pitch/harmony; fine layers encode texture/transients. Generative mode uses causal transformer over token sequence (MusicGen/AudioLM). Bitrate-scalable (1.5–24 kbps), parallel decode, text/chroma conditioning. $\mathcal{O}(N \cdot N_q \cdot H \cdot d)$ per token generation; $\mathcal{O}(L)$ decoder inference. Candidate: `sound/synthesis/rvq_codec.py`. |
-||||
-|
-|# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
+|||| **SP-167** | Residual Vector Quantization Neural Audio Codec Synthesis (RVQ-NACS) | **Synthesis Engines** | Neural Codec / Generative Audio Tokens | Generates audio via learned encoder→RVQ→decoder pipeline (SoundStream/EnCodec). Coarse RVQ layers encode pitch/harmony; fine layers encode texture/transients. Generative mode uses causal transformer over token sequence (MusicGen/AudioLM). Bitrate-scalable (1.5–24 kbps), parallel decode, text/chroma conditioning. $\mathcal{O}(N \cdot N_q \cdot H \cdot d)$ per token generation; $\mathcal{O}(L)$ decoder inference. Candidate: `sound/synthesis/rvq_codec.py`. |
+|||| **SP-168** | Shepard-Risset Glissando / Endless Tone Synthesis (SRG-ETS) | **Post-Processing / DSP** | Psychoacoustic Perpetual Motion Illusion / Endless Pitch Ascent/Descent | Stacks $K$ octave-spaced sine waves under a fixed bell-shaped loudness window (raised cosine or Gaussian, 4–8 octave span). All layers glide/step together logarithmically; each fades in at the window bottom and fades out at the top, creating the illusion of endless ascent/descent (Shepard 1964, Risset 1969). $\mathcal{O}(K)$ per sample per voice, deterministic per seed, zero-drift safe. Supports discrete Shepard scale (chromatic steps) and continuous Shepard-Risset glissando. Candidate: `sound/effects/shepard_glissando.py`. |
+|||||
+||
+||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
 
@@ -37715,4 +37717,181 @@ Candidate: `sound/synthesis/rvq_codec.py` — wrapper loading a pre-trained EnCo
 5. **Generative mode conditioning**: Text-prompt-to-audio generation (MusicGen) requires careful prompt engineering — vague prompts yield incoherent output. Chroma conditioning is more reliable for pitch-specific tasks.
 6. **Determinism**: The encoder + decoder path (reconstruction mode) is deterministic per input; the generative mode (token sampling) requires a seed for reproducibility. Without a seed, every generation is unique.
 7. **GPU requirement**: Transformer inference (MusicGen 1.5B) benefits significantly from GPU acceleration; CPU inference is possible but slow ($< 0.1$× real-time for the 300M model, $< 0.01$× for 1.5B).
-8. **Token sparsity**: At very low bitrates ($\le 1.5$ kbps), coarse tokens carry too little information to reconstruct fine timbral detail — the output sounds metallic or filtered.
+8. **Token sparsity**: At very low bitrates ($\le 1.5$ kbps), coarse tokens carry too little information to reconstruct fine timbral detail — the output sounds metallic or filtered.### Source
+Nierhaus, Gerhard (2009). *Algorithmic Composition: Paradigms of Automated Music Generation*. Springer, pp. 36–38, 262. — Kirnberger, J. P. (1757). *Der allezeit fertige Menuetten- und Polonaisencomponist*. Berlin: C. F. Winter. — Mozart, W. A. [attributed] (1792). *Anleitung zum Componieren von Walzern so viele man will vermittelst zweier Würfel, ohne etwas von der Musik oder Composition zu verstehen*. Berlin: N. Simrock. — Zbikowski, L. M. (2002). *Conceptualizing Music: Cognitive Structure, Theory, and Analysis*. Oxford UP, pp. 142–149. — Hedges, S. A. (1978). "Dice Music in the Eighteenth Century." *Music & Letters* 59, 180–187. — Ratner, L. G. (1979). "Ars combinatoria: Chance and Choice in Eighteenth-Century Music." *Studies in Eighteenth-Century Music*, 343–363. — Meyer, L. (1989). *Style and Music: Theory, History, and Ideology*. U. Chicago Press, p. 193. — Albini, G. & Antonini, S. (2018). "Combinatorics, Probability and Choice in Music Composition." *Bridges Conference Proceedings*, 395–398.
+
+### Layer
+**concrete** — generates concrete MIDI events (pre-composed measure-length cells) that fill UnitMatrix cells directly. The table of variants is composed offline by a human or a higher-level generator; the runtime method selects and concatenates cells. Feeds generators/combinatorial_dice.py.
+
+### Description
+**Musical Dice Game / Combinatorial Table Composition (MDGC)** is the earliest documented algorithmic composition paradigm (Kirnberger 1757), predating computer-based methods by two centuries. A pre-composed table of constraint-validated measure-length cells is indexed by form position (column) and dice-roll value (row); rolling dice for each position selects one cell, and concatenating the selected cells in order yields a complete, harmonically coherent piece.
+
+The method's core insight: **the creative work is front-loaded into composing the table** — each cell must function correctly in its position regardless of which variants are selected in neighboring positions. This constraint-engineering approach guarantees quality at generation time (the "closed-world" assumption: all combinations are valid by design), trading pre-composition effort for zero-cost generation.
+
+**Historical instances.** The best-known example is the Mozart-attributed K.516f (1792): a 16-bar waltz in F major, 3/8 time, generated from a 16-column × 11-row table of 176 pre-composed measures. Two dice are rolled per column; the sum (2–12) indexes the row. Measure 8 has only 1 variant (the dominant arrival before the mid-point repeat), measure 16 has 2 variants (the final cadence). The total distinct waltzes: $2 \times 11^{14} \approx 7.6 \times 10^{14}$. The measure-number table uses $\binom{176}{16}$ possible sets but is constrained by the 16-column grid and the non-uniform dice-sum distribution.
+
+The earliest printed example is **Johann Philipp Kirnberger**'s *Der allezeit fertige Menuetten- und Polonaisencomponist* (1757), offering pre-composed minuet and polonaise tables. **C. P. E. Bach** (1758) published *Einfall, einen doppelten Contrapunct in der Octave von sechs Tacten zu machen, ohne die Regeln davon zu wissen* — a method for generating six bars of double counterpoint at the octave by selecting from tables. **Maximilian Stadler** (1780) published *Table pour composer des minuets et des Trios à la infinie; avec deux dez à jouer* in French. A game attributed to **Joseph Haydn** (*Gioco filarmonico*) exists but is unauthenticated.
+
+**Generalized method.** For any musical form with $M$ positions (sections/measures) and $N$ variants per position:
+1. **Design the form template**: define $M$ positions, each with a harmonic function (HOME, LIFT, TENSE, TURN per the tonal gravity framework) and a slot in the form (e.g., mm. 1–4 = tonic statement, mm. 5–8 = dominant preparation, mm. 9–12 = development, mm. 13–16 = reprise + cadence).
+2. **Compose the variant table**: for each position $p \in \{1..M\}$, compose $N_p \ge 1$ distinct measure-length cells, each satisfying:
+   - The harmonic function of position $p$ (e.g., position 8 = dominant pedal)
+   - Voice-leading compatibility with the harmonic functions of positions $p-1$ and $p+1$ (at the boundaries)
+   - Internal coherence (consistent key, meter, style)
+   - All variants at position $p$ are *substitutable*: they share the same harmonic function, same length, and same opening/closing chord, differing only in figuration, register, ornamentation, or rhythmic detail.
+3. **Select**: for each position $p$, draw a uniform random integer $r_p \in \{1..N_p\}$ (dice roll or PRNG), and retrieve cell $T[p][r_p]$ from the table.
+4. **Assemble**: concatenate cells in order $p=1..M$ to form the complete piece.
+
+The constraint-engineering principle guarantees that **every possible selection produces a valid piece** — the "no wrong answers" property. This is the defining characteristic of the Würfelspiel paradigm and distinguishes it from purely random note generation (002 Markov), optimization (055 SAMC), or evolutionary methods (003 Genetic).
+
+### Musical Elements Framework
+
+| Element | Application |
+|---|---|
+| **PITCH** | Each variant cell has a fixed pitch set (chord tones + non-chord tones) appropriate to its position's harmonic function. The pre-composition process ensures all variants at a given position share the same chord tones, differing only in register, arpeggiation, or passing tones. |
+| **RHYTHM** | Each variant cell has a fixed rhythmic profile (meter, subdivision pattern) determined by the form template. Variants within a position differ in figuration (e.g., eighth-note vs triplet arpeggiation, dotted rhythms vs straight) while preserving the metrical framework. |
+| **HARMONY** | The harmonic plan is encoded in the form template: position $p$ is assigned a specific harmonic function (tonic, dominant, subdominant, cadential six-four, etc.). Every variant at that position respects that function. The result is a guaranteed functional progression regardless of selection. |
+| **STRUCTURE** | The form template $M$ defines macro-structure. In Mozart's waltz: 16 measures with a mid-point repeat (m. 8) and final cadence (m. 16). The binary-form template (A: mm. 1–8, B: mm. 9–16) is hard-coded in the table layout. Generalized forms (ternary, rondo, verse-chorus, through-composed) are supported by changing the template. |
+| **TEXTURE** | Texture is determined by the pre-composed cell content: solo melody, melody + accompaniment, polyphonic, chordal, etc. All variants at a given position share the same texture type, differing in surface detail. |
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices (rows)**. The original Würfelspiele output a single monophonic line (melody) with implied harmony (figured bass or chord symbols). In the UnitMatrix model, each pre-composed cell is a **multi-voice block**: the cell encodes all voices simultaneously. A table cell $T[p][r]$ is a complete $V$-voice unit (one `MusicUnit` per voice), pre-composed and pre-validated for zero-drift.
+
+The generalization supports two modes:
+- **Full ensemble mode**: each cell is a $V$-voice block; selection picks the whole block. All voices change together at cell boundaries.
+- **Per-voice mode**: each voice has its own independent table; selections per voice are independent, with vertical coherence enforced by shared harmonic templates.
+
+**Sections (columns)**. Each section $s$ corresponds to one form position $p$ in the template. Section length = 1 measure (or $k$ measures) of $B$ beats at $T$ ticks. The table maps section index $s \in \{1..M\}$ to a set of $N_s$ pre-composed `MusicUnit` arrays (one per voice). Selection fills section $s$ with the chosen variant.
+
+**Cells (MusicUnit)**. Each cell is pre-composed offline with:
+- Fixed pitch content (chord tones + figuration)
+- Fixed duration (exactly one section length in ticks — zero drift guaranteed by pre-composition)
+- Fixed velocity/articulation profile
+- Fixed harmonic function label (HOME/LIFT/TENSE/TURN)
+
+The pre-composition guarantee: **every cell in column $s$ has the exact same tick-length as every other cell in column $s$**, so concatenation produces zero track drift by construction — no padding, no validation gate needed at generation time.
+
+### Pitfalls
+
+1. **Pre-composition cost**: Composing $M \times \max(N_p)$ variants is labor-intensive. For $M=16$, $N=11$, that's 176 cells. For a full symphony (say $M=256$, $N=5$), that's 1280 cells — manageable for a human composer or a higher-level generator (e.g., 056 SCCC or 064 MRFCC can auto-generate the table).
+
+2. **Variant homogeneity**: If variants at a given position are too similar, the output lacks variety. If they are too different, substitutability breaks (harmonic clashes, voice-leading errors). The pre-composer must balance similarity (for substitutability) with diversity (for creative interest).
+
+3. **Non-uniform probability**: When using two dice (Mozart's method), the sums 2–12 follow a triangular distribution: 7 is six times more likely than 2 or 12. The middle rows (roll 6–8) are overrepresented. This can be corrected by using a single die per position (uniform 1–6) or a PRNG with uniform output.
+
+4. **Edge-position constraints**: Boundary positions (first measure, cadence measures, mid-point arrival) have tighter constraints and fewer viable variants. In Mozart's game, measure 8 has only 1 variant and measure 16 has 2 — these are the structural pivots.
+
+5. **No intra-position development**: Because cells are selected independently per position, there is no guarantee of motivic development across the piece. Each selection is independent; a motif introduced in position 3 may or may not reappear in position 10. Solution: compose cells in families (e.g., variant family A with motif $a$, family B with motif $b$) and assign families to position ranges.
+
+6. **Distinction from 002 Markov (Markov Probabilistic Transitions)**: Markov generates note-by-note from transition probabilities; MDGC selects pre-composed blocks. Markov has no pre-composition cost but no quality guarantee; MDGC has high pre-composition cost but guarantees quality for every selection. They are complementary: Markov = cheap online, MDGC = expensive offline.
+
+7. **Distinction from 055 SAMC (Simulated Annealing Metropolis Composition)**: SAMC optimizes an energy functional over the entire piece; MDGC selects from pre-validated blocks. SAMC can repair broken harmony; MDGC never breaks it. SAMC explores the full space; MDGC stays within the table's combinatorial closure.
+
+8. **Distinction from 139 LSAC (Latin Square)**: LSAC generates from combinatorial design constraints (each voice/section gets each pitch class once). MDGC generates from a pre-composed table. LSAC guarantees aggregate completeness; MDGC guarantees harmonic coherence. LSAC is generative; MDGC is selective.
+
+9. **Modern revival**: The paradigm has been revived in video game music (dynamic music systems, e.g., *Spore*'s procedural soundtrack, *No Man's Sky*'s modular score), procedural audio middleware (Wwise's random container, FMOD's multi-instrument), and AI training data generation (using a higher-level generator to auto-fill the table). The "table + selection" pattern is the core of most practical procedural music systems.
+
+# Shepard-Risset Glissando / Endless Tone Synthesis (SRG-ETS) (Method SP-168)
+
+### Source
+Shepard, R. N. (1964). "Circularity in Judgments of Relative Pitch." *Journal of the Acoustical Society of America* 36(12), 2346–2353. — Risset, J.-C. (1969). "An Introductory Catalogue of Computer-Synthesized Sounds." Bell Labs, Murray Hill, NJ. — Deutsch, D. (1986). "A musical paradox." *Music Perception* 3(3), 275–280. — Tenney, J. (1971). *For Ann (rising)* [composition, entire piece is a Shepard-Risset glissando]. — Patricio, P. (2012). "Perpetual melody — the auditory illusion of a continuously ascending scale." — Zumer, J. (2019). "Figuring out: Shepard Tone." — Vitric Audio (2026). "The Shepard Tone: how it works." — Brown, R. (2017). "The Shepard Tone" [PyWaveTools implementation, NumPy sine stacking with octave fades].
+
+### Layer
+**absolute** — Sound Production (Post-Processing / DSP — Psychoacoustic Perpetual Motion Illusion). Candidate code path: `sound/effects/shepard_glissando.py`.
+
+### Description
+The Shepard-Risset Glissando (SRG-ETS) is a psychoacoustic sound production method that generates the auditory illusion of a pitch that rises (or falls) endlessly without ever getting higher (or lower). It achieves this by stacking multiple sine waves an octave apart under a fixed, bell-shaped loudness window (the "spectral envelope") across the audible frequency range. All octave-spaced components glide (continuous glissando) or step (discrete Shepard scale) together in the same direction, but each component fades in at the bottom of the window and fades out at the top. As one component leaves the top of the audible range, another enters at the bottom an octave below, creating an endless perceptual loop — the auditory equivalent of a barber's pole or Penrose staircase.
+
+The method has three canonical forms:
+1. **Discrete Shepard scale** (Shepard 1964): semitone-stepped chromatic run, each step = a stack of octave-spaced sine waves with raised-cosine amplitude envelope across 3+ octaves.
+2. **Continuous Shepard-Risset glissando** (Risset 1969): smooth logarithmic frequency glide of octave-spaced components under the fixed window.
+3. **Perpetual melody** (Patricio 2012): the Shepard illusion applied to a melodic sequence rather than a single pitch, where each note of the melody is itself a Shepard-tone stack.
+
+### Technical Mechanics
+
+**Octave-stacked sine wave model.** A Shepard tone at time $t$ is a sum of $K$ sine waves at octave-spaced frequencies, each weighted by a spectral envelope $w(f)$:
+
+$$s(t) = \\sum_{k=0}^{K-1} w\\left(\\frac{f(t) \\cdot 2^k}{f_{\\text{ref}}}\\right) \\cdot \\sin\\left(2\\pi \\int_0^t f(\\tau) \\cdot 2^k\\, d\\tau\\right)$$
+
+where:
+- $f(t)$ is the instantaneous fundamental frequency (rising or falling over time)
+- $2^k$ produces octave doublings (each $k$ is one octave layer)
+- $f_{\\text{ref}}$ is the reference frequency at which the spectral envelope peaks
+- $w(x)$ is a smooth window function, typically a raised cosine (Shepard 1964) or Gaussian
+
+**Spectral envelope (loudness window).** Shepard's original raised-cosine window on a log-frequency scale:
+
+$$w(x) = \\begin{cases} \\frac{1}{2}\\left[1 + \\cos\\left(\\pi \\cdot \\frac{\\log_2 x}{R}\\right)\\right] & \\text{if } |\\log_2 x| \\le R \\\\ 0 & \\text{otherwise} \\end{cases}$$
+
+where $R$ is the half-width of the window in octaves (typically $R = 4$ octaves, so the window spans 8 octaves total, peaking at $f_{\\text{ref}}$ and reaching 0 at $f_{\\text{ref}} \\cdot 2^{\\pm R}$). A Gaussian alternative:
+
+$$w(x) = \\exp\\left(-\\frac{(\\log_2 x)^2}{2\\sigma^2}\\right), \\quad \\sigma = \\frac{R}{3}$$
+
+ensures smooth tapering with no hard cutoff.
+
+**Discrete Shepard scale.** For a chromatic scale ascending in $N$ semitone steps (typically $N=12$ for one octave), the $n$-th tone ($n=0,\\dots,N-1$) has fundamental $f_n = f_0 \\cdot 2^{n/N}$ and is built from $K$ octave layers:
+
+$$S_n(t) = \\sum_{k=0}^{K-1} A_{n,k} \\cdot \\sin\\left(2\\pi f_n 2^k t + \\phi_{n,k}\\right)$$
+
+where $A_{n,k} = w\\left(f_n 2^k / f_{\\text{ref}}\\right)$. The layers span from below audibility to above audibility; the envelope ensures that only ~3 octaves are audible at any time, and the illusion holds when the layers cycle around: $f_n 2^K \\approx f_{n+N}$.
+
+**Continuous Shepard-Risset glissando.** The instantaneous frequency glides logarithmically:
+
+$$f(t) = f_{\\text{start}} \\cdot \\left(\\frac{f_{\\text{end}}}{f_{\\text{start}}}\\right)^{t/T}$$
+
+where $T$ is the glide duration (typically 8–20 seconds per perceptual octave). The octave-stacked sum at time $t$ is:
+
+$$s(t) = \\sum_{k=-K_{\\text{low}}}^{K_{\\text{high}}} w\\left(\\frac{f(t) \\cdot 2^k}{f_{\\text{ref}}}\\right) \\cdot \\sin\\left(2\\pi \\frac{f(t) \\cdot 2^k \\cdot t}{\\ln(f_{\\text{end}}/f_{\\text{start}})/T + 1}\\right)$$
+
+In practice, a numerically simpler approach is to generate $K$ simultaneous logarithmic sweeps, each an octave apart, amplitude-modulated by the time-varying envelope:
+
+$$A_k(t) = w\\left(\\frac{f(t) \\cdot 2^k}{f_{\\text{ref}}}\\right)$$
+
+**Phase continuity.** To avoid clicks at layer boundaries, each sine component must maintain phase continuity across the envelope fade. This is naturally satisfied when all components are derived from a single phase accumulator per layer:
+
+$$\\phi_k(t) = 2\\pi \\int_0^t f(\\tau) \\cdot 2^k\\, d\\tau$$
+
+For a logarithmic glissando, $\\phi_k(t) = 2\\pi f_{\\text{start}} 2^k \\cdot \\frac{T}{\\ln(f_{\\text{end}}/f_{\\text{start}})} \\left(\\left(\\frac{f_{\\text{end}}}{f_{\\text{start}}}\\right)^{t/T} - 1\\right)$.
+
+**Layer count and window placement.** A typical setup: 7 octave layers ($K=7$) from $f_0/8$ to $f_0 \\cdot 8$, centered on a reference frequency $f_{\\text{ref}}$ (e.g., A4 = 440 Hz). The window spans 8 octaves (A0 = 27.5 Hz to A8 = 7040 Hz). The 7 layers A1 (55 Hz) through A7 (3520 Hz) sit under the window. At any moment, the loudest layer is at the window center (~440 Hz), and the outermost layers are 16.7 dB down. After one octave of glissando, the roles have shifted: what was A1 at −16.7 dB is now A2 at −6.0 dB, etc.
+
+**Computational complexity.** $\\mathcal{O}(K)$ per sample where $K$ = number of octave layers (typically 7–11). For $N$ simultaneous voices, $\\mathcal{O}(K \\cdot N)$ per sample. The method is deterministic per seed (random initial phases for sine components) and sample-count preserving.
+
+### Musical Elements Framework
+
+| Element | Application |
+|---|---|
+| **PITCH** | The illusion centers on pitch perception: the note name (chroma) appears to ascend/descend while the overall pitch height remains constant. The method separates chroma from height — each layer carries the same chroma at different octaves. |
+| **RHYTHM** | Rhythm is independent — the Shepard tone can be a sustained pad (continuous glissando) or a rhythmic sequence (discrete scale steps). The perpetual melody variant (Patricio) applies the Shepard illusion to each note of a melodic phrase, preserving the original rhythm. |
+| **HARMONY** | Harmony is absent in the pure form (sine wave stacks). For harmonic Shepard tones, the sine wave can be replaced with a complex tone (saw, square, or a chord), but the illusion weakens if the harmonic content is not octave-consistent across layers. The tritone paradox (Deutsch 1986) is a harmonic special case. |
+| **STRUCTURE** | Macro-form is governed by the glissando arc: a single continuous ascent (Tenney's *For Ann (rising)*), repeating cycles (each loop = one perceptual octave), or a section-by-section schedule of ascent/descent rates. The method naturally supports seamless looping (zero-drift reprise). |
+| **TEXTURE** | Texture is the spectral envelope: a narrow window (2 octaves) gives a more prominent, obvious illusion; a wide window (6+ octaves) creates a smoother, subtler effect. Multiple simultaneous Shepard streams at different rates create textural polyphony. The illusion can be layered onto other sound sources (pads, strings, engine noise) for textural depth. |
+
+### UnitMatrix Integration
+
+SRG-ETS operates at the **Absolute layer** (sound production), accepting:
+
+- A **continuous control signal** per Section column: `(direction, rate, duration, center_freq, window_width, waveform)` mapped to each Voice row for independent or coupled endless glissandi.
+- A **per-voice Shepard stream** where each UnitMatrix voice is a separate Shepard glissando with independent parameters, creating layered perpetual-motion polyphony.
+
+Integration points:
+1. **Per-voice independent glissandi**: Voice 1 rises at 4 s/oct, Voice 2 falls at 6 s/oct, Voice 3 holds a static Shepard chord — the mix produces a complex, irresolvable tension field.
+2. **Section-controlled macro-form**: Section columns define the glissando schedule — Section A (slow ascent, 8 s/oct, narrow window), Section B (fast ascent, 2 s/oct, wide window), Section C (descent, 6 s/oct). Each section transition is seamless.
+3. **Waveform substitution**: The sine wave can be replaced by any periodic waveform (saw, square, PWM, FM timbre) per voice, as long as the octave stacking is preserved. This gives "Shepard saw" or "Shepard FM" variants.
+4. **Window envelope morphing**: Per-section spectral window shape (raised cosine → Gaussian → exponential) controls the textural character — Gaussian gives the smoothest illusion, raised cosine the most classical.
+5. **Cross-voice coupling**: Shepard streams at different rates produce emergent polyrhythmic beating patterns (e.g., Voice A at 4 s/oct, Voice B at 6 s/oct → 12 s composite cycle).
+
+Candidate: `sound/effects/shepard_glissando.py`.
+
+### Pitfalls
+1. **Window too narrow**: A window spanning only 2 octaves makes the fades audible — the entering and exiting layers are perceptible as separate events, breaking the illusion. Minimum 3 octaves; 4–8 octaves recommended.
+2. **Linear (Hz) sweep instead of logarithmic**: A linear frequency sweep is not perceived as linear — it spends most time in the top octave, so octave-spaced copies a fixed time apart stop being octaves apart. Always use logarithmic (exponential) sweeps.
+3. **Equal layer levels**: Without the spectral envelope, the top octave jumps back to the bottom audibly on loop boundaries. The fades are essential — this is not a simple octave-stacked oscillator.
+4. **Phase discontinuities at layer edges**: When a layer fades out and reappears at the opposite end, a phase jump can produce a click. Pre-computed phase continuity across the window (continuous phase accumulation) eliminates this.
+5. **Limited pitch range**: The illusion works best in the 50 Hz–5 kHz range. Below 50 Hz, individual layers are distinguishable as separate tones; above 5 kHz, hearing acuity declines.
+6. **Staccato vs. legato**: The discrete Shepard scale works best with staccato/marcato articulation (short gaps between notes); legato/portamento blurs the step boundaries and weakens the illusion.
+7. **Auditory fatigue**: Prolonged exposure (>2–3 minutes) reduces the illusion's strength as the ear habituates. Best used in short sections or with dynamic parameter changes.
+8. **Noise floor**: Each sine layer needs sufficient bit depth (≥16-bit) to avoid quantization artifacts in the quiet fade regions, where layers are 30+ dB down.
+9. **Distinction from SP-055 (Frequency Shifting / FSHT)**: FSHT shifts the entire spectrum by a fixed additive offset (breaking harmonic ratios), while SRG-ETS shifts by multiplicative octaves (preserving harmonic ratios within each layer). FSHT produces metallic/inharmonic barberpole; SRG-ETS produces the pitch-height illusion.
+10. **Distinction from SP-157 (Through-Zero Flanging / TZFL)**: TZFL produces an endless spectral notch sweep via flanging — a comb-filter illusion, not a pitch illusion. SRG-ETS is additive synthesis of octave-stacked sine waves; TZFL is delay-based comb filtering.

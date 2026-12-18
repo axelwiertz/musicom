@@ -1,21 +1,21 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-17",
-  "seed": 20261217,
-  "method": "SP-134",
-  "method_module": "sound.synthesis.bbd_resonator",
-  "method_desc": "BBD Resonator Voice \u2014 tuned clocked bucket-brigade delay line: stages*f0 clock, per-tick charge-transfer lowpass, ZOH grain, clock jitter, pre-emphasis, impulse/click/noise exciter (Morphor ECHON 6-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/Flamenco/297-flamenco-falseta-suite/MIDI/297-flamenco-falseta-suite-perfect.mid",
-  "source_project": "Flamenco/297-flamenco-falseta-suite/MIDI/297-flamenco-falseta-suite-perfect.mid",
+  "date": "2026-12-18",
+  "seed": 20261218,
+  "method": "SP-083",
+  "method_module": "sound.modular.wandering",
+  "method_desc": "Non-LFO Wandering Engine + Portal + Drift Clouds Voice (Sound Dust-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Soul/311-knight-tour-soul/MIDI/311-knight-tour-soul-perfect.mid",
+  "source_project": "Soul/311-knight-tour-soul/MIDI/311-knight-tour-soul-perfect.mid",
   "registry_size": 122,
   "recent_excluded": [
     "SP-037",
     "SP-071",
     "SP-090",
     "SP-097",
-    "SP-106",
     "SP-111",
-    "SP-123"
+    "SP-123",
+    "SP-134"
   ],
   "already_on_source": [],
   "baseline_excluded": [
@@ -62,6 +62,7 @@
     "SP-103",
     "SP-104",
     "SP-105",
+    "SP-106",
     "SP-107",
     "SP-108",
     "SP-109",
@@ -85,7 +86,6 @@
     "SP-131",
     "SP-132",
     "SP-133",
-    "SP-134",
     "SP-135",
     "SP-136",
     "SP-137",
@@ -137,8 +137,8 @@
     "SP-184",
     "SP-185"
   ],
-  "n_candidates": 544,
-  "n_well_formed": 437,
-  "n_meaningful": 436,
+  "n_candidates": 548,
+  "n_well_formed": 441,
+  "n_meaningful": 440,
   "rejected_degenerate": []
 }

@@ -1,0 +1,12 @@
+# Grid visualization — 351 Trap Schillinger Resultants
+D natural minor, 140 BPM, 7 sections = 40 bars.
+Schillinger resultant of interference: union of two periodic
+onset streams (periods a x b) per bar.
+Pitch = chord-cycle arpeggio contour.
+Intro r(4,4) 16th:[█░░░█░░░█░░░█░░░]
+Build r(4,3) 16th:[█░░██░█░██░░█░░█]
+Rise r(3,5) 16th:[█░░█░██░░██░█░░█]
+Peak r(2,5) 16th:[█░█░███░█░█░█░██]
+Breakdown r(4,3) 16th:[█░░██░█░██░░█░░█]
+Rebuild r(2,3) 16th:[█░███░█░███░█░██]
+Resolve r(4,4) 16th:[█░░░█░░░█░░░█░░░]

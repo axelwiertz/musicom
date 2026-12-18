@@ -1,0 +1,107 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-18",
+  "seed": 20261218,
+  "method": "SP-083",
+  "method_module": "sound.modular.wandering",
+  "method_desc": "Non-LFO Wandering Engine + Portal + Drift Clouds Voice (Sound Dust-style)",
+  "layer": "ABSOLUTE - Cloud/Shadow split; wandering balance/tone/pan via WanderingEngine + Portal",
+  "params": {
+    "sample_rate": 44100,
+    "bpm": 96.0,
+    "wandering": {
+      "rate": 0.35,
+      "wobble": 0.5,
+      "roughness": 0.03,
+      "stall_probability": 0.3,
+      "stall_length": 0.8,
+      "slew": 0.5
+    },
+    "portal": {
+      "routes": [
+        "on     drift#3 -> layer_balance    depth=0.402 pol=+1",
+        "on      portal -> pan              depth=0.550 pol=+1",
+        "on     drift#0 -> grain_position   depth=0.642 pol=+1",
+        "on      portal -> volume           depth=0.120 pol=+1"
+      ],
+      "surprise": 0.5
+    },
+    "cloud_voices": [
+      "track00_Tenor_Sax",
+      "track01_Electric_Piano_1",
+      "track03_Choir_Aahs"
+    ],
+    "shadow_voices": [
+      "track02_Electric_Bass_finger",
+      "track04_Drums"
+    ],
+    "mod_wheel_balance": 0.62,
+    "block_size": 2048,
+    "target_lufs": -13.0,
+    "ceiling_db": -1.0
+  },
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Soul/311-knight-tour-soul/MIDI/311-knight-tour-soul-perfect.mid",
+  "humanized_midi": "/opt/data/repos/musicom/projects/Styles/Soul/311-knight-tour-soul/MIDI/311-knight-tour-soul-humanized.mid",
+  "phase1_midi": "/opt/data/repos/musicom/projects/Styles/Soul/311-knight-tour-soul/MIDI/311-knight-tour-soul-phase1.mid",
+  "source_key": "F major",
+  "source_pitch_classes": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10
+  ],
+  "source_bpm": 96.0,
+  "ppqn": 480,
+  "bars": 40,
+  "source_voices": [
+    "Tenor Sax (66)",
+    "Electric Piano 1 (4)",
+    "Electric Bass finger (33)",
+    "Choir Aahs (53)",
+    "Drums (ch9)"
+  ],
+  "source_form": "Intro4|Verse8|Chorus8|Verse2 8|Chorus2 8|Outro4 (40 bars)",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP083-wandering-311-knight-tour-soul/SP083-wandering-311-knight-tour-soul.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP083-wandering-311-knight-tour-soul/SP083-wandering-311-knight-tour-soul.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP083-wandering-311-knight-tour-soul/dry_full_mix_sp001_reference.wav",
+  "stems_dry": [
+    "/opt/data/repos/musicom/projects/Styles/Production/SP083-wandering-311-knight-tour-soul/Audio/stems_dry/track00_Tenor_Sax.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP083-wandering-311-knight-tour-soul/Audio/stems_dry/track01_Electric_Piano_1.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP083-wandering-311-knight-tour-soul/Audio/stems_dry/track02_Electric_Bass_finger.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP083-wandering-311-knight-tour-soul/Audio/stems_dry/track03_Choir_Aahs.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP083-wandering-311-knight-tour-soul/Audio/stems_dry/track04_Drums.wav"
+  ],
+  "lufs": -13.192510246040547,
+  "peak": 0.8912509381337457,
+  "silence_pct": 4.493741782575601,
+  "rms": 0.16444985840988097,
+  "pitch_verdict": "PASS",
+  "hit_rate": 1.0,
+  "he_mean": 0.433071200953674,
+  "dry_he_mean": 0.3450470780909009,
+  "he_retention": 1.25510757358039,
+  "mod_verdict": "PASS",
+  "width_verdict": "PASS",
+  "wander_ebb_fraction": 0.02277459664871736,
+  "modulation_diff_ratio": 0.36408358062375834,
+  "mono_corr_dry": 0.9234600575107268,
+  "mono_corr_wet": 0.9754734757598311,
+  "width_ratio_dry": 0.19984167843352055,
+  "width_ratio_wet": 0.25772223958068086,
+  "preflight": {
+    "n_tracks": 5,
+    "pitched": 694,
+    "off_grid": 0,
+    "out_scale": 0,
+    "strong_violations": 0,
+    "non_resolving": 0,
+    "collisions": 0,
+    "zero_drift": true,
+    "track_lens": [
+      76800
+    ]
+  }
+}

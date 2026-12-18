@@ -1,0 +1,86 @@
+{
+  "project": "351-trap-schillinger-rework",
+  "proj_num": 351,
+  "style": "trap",
+  "method_id": "018",
+  "layer": "concrete",
+  "form": "cinematic-build-extended",
+  "key": "Dm",
+  "bpm": 140,
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 2026121841,
+  "sections": [
+    "Intro",
+    "Build",
+    "Rise",
+    "Peak",
+    "Breakdown",
+    "Rebuild",
+    "Resolve"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "rhodes"
+    ],
+    [
+      "Counter",
+      "tinkle_bell"
+    ],
+    [
+      "Pad",
+      "synth_pad"
+    ],
+    [
+      "Bass",
+      "electric_bass"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "resultants": [
+    [
+      4,
+      4
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "chord_cycle": [
+    0.0,
+    0.3,
+    0.55,
+    0.85,
+    0.7,
+    0.4,
+    0.22,
+    0.08
+  ],
+  "signature": "Schillinger resultant of interference: union of two periodic onset streams (periods a x b) per bar -> syncopated 16th grid; chord-cycle pitch (cyclic arpeggio contour) snapped to D-minor 7th chords",
+  "source": "242-trap-phase"
+}

@@ -1,0 +1,45 @@
+{
+  "artifact": "350-tango-isorhythmic-humanized.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Isorhythmic Talea-Color Mapping (method 032)",
+  "sources": [
+    "methods_db:032",
+    "style_registry:tango"
+  ],
+  "parameters": {
+    "style": "tango",
+    "method_id": "032",
+    "method": "Isorhythmic Talea-Color Mapping",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "Dm",
+    "bpm": 105,
+    "form": "aba",
+    "harmonizer": "functional",
+    "compose_order": "harmony-first",
+    "seed": 2026121723,
+    "hz_seed": 2026121723,
+    "signature": "Talea (5-onset rhythm cycle) x Color (7-height pitch cycle), gcd=1 -> 35-event shifting-dot montage @ 16th; D-minor realization",
+    "talea": [
+      0,
+      3,
+      6,
+      10,
+      13
+    ],
+    "color": [
+      0.22,
+      0.44,
+      0.66,
+      0.88,
+      0.66,
+      0.44,
+      0.3
+    ]
+  },
+  "notes": "",
+  "sha256": "67e4fc68d206a74b8fbf34cefa765b0a7600034679a6ee352191cce30fefe8f5",
+  "bytes": 6436,
+  "created_utc": "2026-12-17T23:13:49.872843+00:00",
+  "provenance_version": "1.0"
+}

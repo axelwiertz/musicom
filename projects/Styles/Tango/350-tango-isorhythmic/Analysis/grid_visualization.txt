@@ -1,0 +1,8 @@
+# Grid visualization — 350 Tango Isorhythmic
+D natural minor, 105 BPM, 3 x 8-bar sections (ABA).
+Talea (5-onset rhythm cycle) x Color (7-height pitch cycle).
+gcd(5,7)=1 -> full permutation over 35 events.
+
+A1   talea 16th:[█░░█░░█░░░█░░█░░]  color=[0.22, 0.44, 0.66, 0.88, 0.66, 0.44, 0.3]
+B    talea 16th:[█░░█░░█░░░█░░█░░]  color=[0.22, 0.44, 0.66, 0.88, 0.66, 0.44, 0.3]
+A2   talea 16th:[█░░█░░█░░░█░░█░░]  color=[0.22, 0.44, 0.66, 0.88, 0.66, 0.44, 0.3]

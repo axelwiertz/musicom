@@ -1,0 +1,71 @@
+{
+  "artifact": "351-trap-schillinger-rework-humanized.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Schillinger Resultants (method 018)",
+  "sources": [
+    "methods_db:018",
+    "style_registry:trap",
+    "project:242-trap-phase"
+  ],
+  "parameters": {
+    "style": "trap",
+    "method_id": "018",
+    "method": "Schillinger Resultants",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "Dm",
+    "bpm": 140,
+    "form": "cinematic-build-extended",
+    "harmonizer": "functional",
+    "compose_order": "harmony-first",
+    "seed": 2026121841,
+    "hz_seed": 2026121841,
+    "signature": "Schillinger resultant of interference: union of two periodic onset streams (periods a x b) per bar -> syncopated 16th grid; chord-cycle pitch (cyclic arpeggio contour) snapped to D-minor 7th chords",
+    "resultants": [
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "chord_cycle": [
+      0.0,
+      0.3,
+      0.55,
+      0.85,
+      0.7,
+      0.4,
+      0.22,
+      0.08
+    ],
+    "source": "242-trap-phase"
+  },
+  "notes": "",
+  "sha256": "c596a24e1179aec2b09bc6515ed8672fe1dc95d4dde3e0130bb5dcf4782d2676",
+  "bytes": 11362,
+  "created_utc": "2026-12-18T01:15:50.525159+00:00",
+  "provenance_version": "1.0"
+}
