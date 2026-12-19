@@ -1,23 +1,25 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-18",
-  "seed": 20261218,
-  "method": "SP-083",
-  "method_module": "sound.modular.wandering",
-  "method_desc": "Non-LFO Wandering Engine + Portal + Drift Clouds Voice (Sound Dust-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/Soul/311-knight-tour-soul/MIDI/311-knight-tour-soul-perfect.mid",
-  "source_project": "Soul/311-knight-tour-soul/MIDI/311-knight-tour-soul-perfect.mid",
+  "date": "2026-12-19",
+  "seed": 20261219,
+  "method": "SP-162",
+  "method_module": "sound.generators.fm_groovebox",
+  "method_desc": "Four-Operator FM Groovebox \u2014 8 algorithm routings as data, per-step ratio/index/feedback/algorithm parameter locks, 4-track step sequencer with ratchet/probability/tie/swing, absolute-tick events + audio render (Pikoto-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Funk/271-funk-snn-spiking/MIDI/271-funk-snn-spiking-humanized.mid",
+  "source_project": "Funk/271-funk-snn-spiking/MIDI/271-funk-snn-spiking-humanized.mid",
   "registry_size": 122,
   "recent_excluded": [
     "SP-037",
     "SP-071",
+    "SP-083",
     "SP-090",
     "SP-097",
     "SP-111",
-    "SP-123",
     "SP-134"
   ],
-  "already_on_source": [],
+  "already_on_source": [
+    "SP-097"
+  ],
   "baseline_excluded": [
     "SP-001"
   ],
@@ -45,7 +47,6 @@
     "SP-080",
     "SP-081",
     "SP-082",
-    "SP-083",
     "SP-084",
     "SP-085",
     "SP-086",
@@ -76,6 +77,7 @@
     "SP-118",
     "SP-119",
     "SP-120",
+    "SP-123",
     "SP-124",
     "SP-125",
     "SP-126",
@@ -137,8 +139,6 @@
     "SP-184",
     "SP-185"
   ],
-  "n_candidates": 548,
-  "n_well_formed": 441,
-  "n_meaningful": 440,
-  "rejected_degenerate": []
+  "n_candidates": 559,
+  "n_well_formed": 445
 }

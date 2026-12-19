@@ -1,0 +1,153 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-19",
+  "seed": 20261219,
+  "method": "SP-162",
+  "method_module": "sound.generators.fm_groovebox",
+  "method_desc": "Four-Operator FM Groovebox \u2014 8 algorithm routings, parameter locks, 4-track step sequencer (ratchet/probability/tie/swing), absolute-tick events + FM audio render (Pikoto-style)",
+  "layer": "ABSOLUTE - generator re-composes the whole piece in the source's key/tempo/form/progression; FMVoice (4-op phase-mod) is both the production layer and the render carrier (no FluidSynth timbre).",
+  "engine_params": {
+    "tracks": {
+      "bass": {
+        "algorithm": 1,
+        "ratios": [
+          1,
+          2,
+          1,
+          3
+        ],
+        "index": 4.0,
+        "decay": 0.18,
+        "sustain": 0.2
+      },
+      "keys": {
+        "algorithm": 3,
+        "ratios": [
+          1,
+          3,
+          2,
+          1
+        ],
+        "index": 2.2
+      },
+      "lead": {
+        "algorithm": 2,
+        "ratios": [
+          1,
+          0.5,
+          2,
+          3
+        ],
+        "index": 2.8,
+        "bright": 1.05,
+        "ratchets": "B/C sections",
+        "prob": "A sections",
+        "param_lock": {
+          "index": 5.0,
+          "at": "B section, slot 8"
+        }
+      },
+      "arp": {
+        "algorithm": 5,
+        "ratios": [
+          1,
+          3.5,
+          7,
+          1
+        ],
+        "index": 2.0,
+        "decay": 0.8,
+        "sustain": 0.0
+      }
+    },
+    "steps_per_track": 320,
+    "division": 4,
+    "swing": 0.0,
+    "bars": 20
+  },
+  "target_lufs": -13.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Funk/271-funk-snn-spiking/MIDI/271-funk-snn-spiking-perfect.mid",
+  "source_humanized_midi": "/opt/data/repos/musicom/projects/Styles/Funk/271-funk-snn-spiking/MIDI/271-funk-snn-spiking-humanized.mid",
+  "source_bpm": 105,
+  "source_key": "F major",
+  "source_pitch_classes": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10
+  ],
+  "source_form": "20-bar rondo A B A C A",
+  "source_progression": [
+    "F",
+    "Bb",
+    "Dm",
+    "C",
+    "Dm",
+    "C",
+    "Bb",
+    "C",
+    "F",
+    "Bb",
+    "Dm",
+    "C",
+    "Dm",
+    "Gm",
+    "C",
+    "F",
+    "F",
+    "Bb",
+    "Dm",
+    "C"
+  ],
+  "output_midi": "/opt/data/repos/musicom/projects/Styles/Production/SP162-fm-groovebox-271-funk-snn-spiking/MIDI/271-funk-snn-spiking.mid",
+  "phase1_midi": "/opt/data/repos/musicom/projects/Styles/Production/SP162-fm-groovebox-271-funk-snn-spiking/MIDI/271-funk-snn-spiking-phase1.mid",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP162-fm-groovebox-271-funk-snn-spiking/SP162-fm-groovebox-271-funk-snn-spiking.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP162-fm-groovebox-271-funk-snn-spiking/SP162-fm-groovebox-271-funk-snn-spiking.ogg",
+  "stems_fm": [
+    "/opt/data/repos/musicom/projects/Styles/Production/SP162-fm-groovebox-271-funk-snn-spiking/Audio/stems_fm/track_arp.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP162-fm-groovebox-271-funk-snn-spiking/Audio/stems_fm/track_bass.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP162-fm-groovebox-271-funk-snn-spiking/Audio/stems_fm/track_keys.wav",
+    "/opt/data/repos/musicom/projects/Styles/Production/SP162-fm-groovebox-271-funk-snn-spiking/Audio/stems_fm/track_lead.wav"
+  ],
+  "lufs": -13.000462400332747,
+  "peak": 0.8912509381337456,
+  "silence_pct": 3.513688854288309,
+  "rms": 0.15972412352702353,
+  "stereo_width_ratio": 0.224433023385758,
+  "pitch_verdict": "PASS",
+  "final_hit_rate": 0.9347826086956522,
+  "final_he": 0.5184727299558641,
+  "dry_hit_rate": 0.9456521739130435,
+  "dry_he": 0.5219556350415394,
+  "he_retention": 0.9933272009116291,
+  "source_preflight": {
+    "grid_off": 0,
+    "out_scale": 4,
+    "out_chord": 127,
+    "total_notes": 1365,
+    "zero_drift": true,
+    "track_ends": [
+      38400
+    ]
+  },
+  "final_audit": {
+    "grid_off": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "total_notes": 668,
+    "zero_drift": true,
+    "track_ends": [
+      38400
+    ]
+  },
+  "gm_program_placeholders": {
+    "bass": 38,
+    "keys": 4,
+    "lead": 80,
+    "arp": 8
+  }
+}
