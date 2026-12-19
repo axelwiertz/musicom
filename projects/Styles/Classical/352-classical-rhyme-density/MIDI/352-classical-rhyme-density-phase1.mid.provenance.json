@@ -1,0 +1,46 @@
+{
+  "artifact": "352-classical-rhyme-density-phase1.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Rhyme Density Control (method 009)",
+  "sources": [
+    "methods_db:009",
+    "style_registry:classical"
+  ],
+  "parameters": {
+    "style": "classical",
+    "method_id": "009",
+    "method": "Rhyme Density Control",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "G",
+    "bpm": 120,
+    "form": "aba",
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "seed": 2026121823,
+    "hz_seed": 2026121823,
+    "signature": "Fixed 4-note 'rhyme' contour recurs at controlled density (A=0.80 / B=0.35 / A=0.75) interleaved with a developmental random walk; G-major classical realization @ 16th",
+    "rhyme": [
+      0.3,
+      0.55,
+      0.42,
+      0.28
+    ],
+    "rhyme_pos": [
+      0,
+      3,
+      6,
+      9
+    ],
+    "rhyme_density": [
+      0.8,
+      0.35,
+      0.75
+    ]
+  },
+  "notes": "",
+  "sha256": "6178eeb1c1b408de54dd2853c891b4ddd2f78bee8fd5ac5e4cf9ce6f4db15cb5",
+  "bytes": 1339,
+  "created_utc": "2026-12-18T23:14:15.583533+00:00",
+  "provenance_version": "1.0"
+}

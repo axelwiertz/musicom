@@ -1,0 +1,41 @@
+{
+  "artifact": "353-hiphop-ostinato-rework-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "Ostinato 015 + harmoniser(chordarp) + musicom rules (perfect)",
+  "sources": [],
+  "parameters": {
+    "phase": "2",
+    "layer": "perfect",
+    "style": "hiphop",
+    "key": "Am",
+    "bpm": 92,
+    "seed": 20261219,
+    "humanize_seed": 141828534,
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "generative_signature": "ostinato constraint: static 8th-note bass ostinato cell (root/fifth/octave) + SIX lead variation passes (theme/diminution/register-shift/retrograde/inversion/augmentation)",
+    "sections": 6,
+    "bars": 24,
+    "form": "aabbcc",
+    "variation_ops": [
+      "theme",
+      "diminution",
+      "register-shift",
+      "retrograde",
+      "inversion",
+      "augmentation"
+    ],
+    "voices": [
+      "Lead",
+      "Counter",
+      "Bass",
+      "Pad",
+      "Drums"
+    ]
+  },
+  "notes": "grid-locked concrete layer; static bass ostinato + SIX lead variation passes + trumpet counterline; harmony voiced by engine harmoniser (not hand-rolled pad).",
+  "sha256": "e60e9633b09d25ab45e5f61b5c078450e7656ec3ead5fbb9a9be70b4645b386c",
+  "bytes": 10735,
+  "created_utc": "2026-12-19T01:06:38.902242+00:00",
+  "provenance_version": "1.0"
+}

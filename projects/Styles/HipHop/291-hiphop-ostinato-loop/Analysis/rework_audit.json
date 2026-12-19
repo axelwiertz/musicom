@@ -1,0 +1,28 @@
+{
+  "chosen": "/opt/data/projects/Styles/HipHop/291-hiphop-ostinato-loop",
+  "genre": "HipHop",
+  "audit_date": "2026-12-19",
+  "primary_midi": "MIDI/291-hiphop-ostinato-loop-perfect.mid",
+  "standard_failures": [
+    "st6: index.html missing (provenance.json present, but no dashboard HTML); README.md also missing"
+  ],
+  "standards": {
+    "st1_engine_not_handrolled": "PASS (UnitMatrixComposer)",
+    "st2_zero_drift": "PASS (all 4 voice tracks len 30720)",
+    "st3_rhythm_grid_sync": "PASS (perfect: 0 off-16th-grid pitched onsets; 12 off-8th = legit 16th pickups)",
+    "st4_track_setup": "PASS (5 tracks = tempo + 4 voices)",
+    "st5_two_phase_artifacts": "PASS (phase1 + perfect + humanized all present)",
+    "st6_provenance_index": "FAIL (index.html missing)"
+  },
+  "redesign_required": false,
+  "reason": "Musical content fully engine-compliant; only a documentation sidecar (index.html dashboard + README) is missing. Extension selected, identity preserved as DNA seed.",
+  "source_identity": {
+    "genre": "HipHop",
+    "key": "A natural minor",
+    "bpm": 92,
+    "method": "015 Ostinato Constraint Writing",
+    "core_ostinato": "static 8th-note bass cell root/fifth/octave",
+    "instrumentation": ["Flute lead", "Synth Bass 1 ostinato", "Rhodes pad", "Boom-bap drums"],
+    "form": "aabb (16 bars)"
+  }
+}

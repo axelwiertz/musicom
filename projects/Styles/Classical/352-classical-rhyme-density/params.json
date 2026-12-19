@@ -1,0 +1,52 @@
+{
+  "project": "352-classical-rhyme-density",
+  "proj_num": 352,
+  "style": "classical",
+  "method_id": "009",
+  "layer": "concrete",
+  "form": "aba",
+  "key": "G",
+  "bpm": 120,
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 2026121823,
+  "sections": [
+    "A1",
+    "B",
+    "A2"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "violin"
+    ],
+    [
+      "Pad",
+      "string_ensemble"
+    ],
+    [
+      "Bass",
+      "cello"
+    ],
+    [
+      "Arp",
+      "harp"
+    ],
+    [
+      "Timpani",
+      "timpani"
+    ]
+  ],
+  "rhyme": [
+    0.3,
+    0.55,
+    0.42,
+    0.28
+  ],
+  "rhyme_density": [
+    0.8,
+    0.35,
+    0.75
+  ],
+  "signature": "Fixed 4-note 'rhyme' contour recurs at controlled density (A=0.80 / B=0.35 / A=0.75) interleaved with a developmental random walk; G-major classical realization @ 16th"
+}

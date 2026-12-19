@@ -1,0 +1,9 @@
+# Grid visualization — 352 Classical Rhyme Density
+G major, 120 BPM, 3 x 8-bar sections (ABA).
+Rhyme Density Control (method 009): fixed rubric contour +
+controlled recurrence density (A=0.80, B=0.35, A=0.75).
+█ = rhyme motif onset, . = free developmental slot
+
+A1   rhyme 16th:[█..█..█..█......]  contour=[0.3, 0.55, 0.42, 0.28]  density=0.8
+B    rhyme 16th:[█..█..█..█......]  contour=[0.3, 0.55, 0.42, 0.28]  density=0.35
+A2   rhyme 16th:[█..█..█..█......]  contour=[0.3, 0.55, 0.42, 0.28]  density=0.75

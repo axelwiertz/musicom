@@ -1,0 +1,197 @@
+{
+  "project": "353-hiphop-ostinato-rework",
+  "source": "291-hiphop-ostinato-loop",
+  "genre": "HipHop",
+  "method": "015 Ostinato Constraint Writing",
+  "layer": "concrete",
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "generative_signature": "ostinato constraint: static 8th-note bass ostinato cell (root/fifth/octave) + SIX lead variation passes (theme/diminution/register-shift/retrograde/inversion/augmentation)",
+  "form": "aabbcc",
+  "key": "Am",
+  "key_pcs": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
+  ],
+  "bpm": 92,
+  "bars": 24,
+  "sections": [
+    "A",
+    "A",
+    "B",
+    "B",
+    "C",
+    "C"
+  ],
+  "seed": 20261219,
+  "hz_seed": 141828534,
+  "variation_ops": [
+    "theme",
+    "diminution",
+    "register-shift",
+    "retrograde",
+    "inversion",
+    "augmentation"
+  ],
+  "phase1_midi": "/opt/data/projects/Styles/HipHop/353-hiphop-ostinato-rework/MIDI/353-hiphop-ostinato-rework-phase1.mid",
+  "perfect_midi": "/opt/data/projects/Styles/HipHop/353-hiphop-ostinato-rework/MIDI/353-hiphop-ostinato-rework-perfect.mid",
+  "humanized_midi": "/opt/data/projects/Styles/HipHop/353-hiphop-ostinato-rework/MIDI/353-hiphop-ostinato-rework-humanized.mid",
+  "grid_audit": {
+    "Lead:16th": "0/68",
+    "Lead:8th": "0/68",
+    "Counter:16th": "0/32",
+    "Counter:8th": "0/32",
+    "Bass:16th": "0/210",
+    "Bass:8th": "18/210",
+    "Pad:16th": "0/747",
+    "Pad:8th": "357/747"
+  },
+  "harmony_audit": {
+    "Lead": {
+      "passes": true,
+      "audible": 68,
+      "strong_ok": 44,
+      "weak_in_scale": 24,
+      "tagged": 0,
+      "non_resolving": 0,
+      "untagged_out_of_scale": 0,
+      "strong_violations": 0,
+      "collisions": 0
+    },
+    "Counter": {
+      "passes": true,
+      "audible": 32,
+      "strong_ok": 0,
+      "weak_in_scale": 32,
+      "tagged": 0,
+      "non_resolving": 0,
+      "untagged_out_of_scale": 0,
+      "strong_violations": 0,
+      "collisions": 0
+    },
+    "Bass": {
+      "passes": true,
+      "audible": 210,
+      "strong_ok": 48,
+      "weak_in_scale": 162,
+      "tagged": 0,
+      "non_resolving": 0,
+      "untagged_out_of_scale": 0,
+      "strong_violations": 0,
+      "collisions": 0
+    },
+    "Pad": {
+      "passes": true,
+      "audible": 747,
+      "strong_ok": 126,
+      "weak_in_scale": 621,
+      "tagged": 0,
+      "non_resolving": 0,
+      "untagged_out_of_scale": 0,
+      "strong_violations": 0,
+      "collisions": 0
+    }
+  },
+  "hz_summary": {
+    "Lead": {
+      "seed": 14324681934,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.3,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 68,
+      "mean_abs_shift_ticks": 3.956,
+      "max_abs_shift_ticks": 10,
+      "mean_abs_vel_delta": 6.28,
+      "timing_sigma_ticks": 2.944
+    },
+    "Counter": {
+      "seed": 14324681935,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 8.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.3,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 32,
+      "mean_abs_shift_ticks": 4.062,
+      "max_abs_shift_ticks": 9,
+      "mean_abs_vel_delta": 7.031,
+      "timing_sigma_ticks": 2.944
+    },
+    "Bass": {
+      "seed": 14324681936,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.3,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 210,
+      "mean_abs_shift_ticks": 6.295,
+      "max_abs_shift_ticks": 16,
+      "mean_abs_vel_delta": 3.076,
+      "timing_sigma_ticks": 3.68
+    },
+    "Pad": {
+      "seed": 14324681937,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.3,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 747,
+      "mean_abs_shift_ticks": 5.875,
+      "max_abs_shift_ticks": 11,
+      "mean_abs_vel_delta": 3.873,
+      "timing_sigma_ticks": 2.944
+    },
+    "Drums": {
+      "seed": 14324681938,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.3,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 376,
+      "mean_abs_shift_ticks": 0.931,
+      "max_abs_shift_ticks": 4,
+      "mean_abs_vel_delta": 3.043,
+      "timing_sigma_ticks": 1.472
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "artifact": "353-hiphop-ostinato-rework-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "Ostinato 015 (phase-1 raw draft)",
+  "sources": [],
+  "parameters": {
+    "phase": "1",
+    "layer": "raw",
+    "style": "hiphop",
+    "key": "Am",
+    "bpm": 92,
+    "seed": 20261219,
+    "sections": 6,
+    "bars": 24
+  },
+  "notes": "phase1 raw draft: single-voice 8th-note bass ostinato, OFF-GRID fractional onset jitter + unquantized pitch drift.",
+  "sha256": "ba757e10934e8e2d4d808f018028b9cc0c3736c7d382822edc40f8671ebbbe67",
+  "bytes": 1702,
+  "created_utc": "2026-12-19T01:06:38.901800+00:00",
+  "provenance_version": "1.0"
+}

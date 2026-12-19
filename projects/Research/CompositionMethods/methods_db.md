@@ -176,8 +176,8 @@ Classification of active Musicom composition methods categorized by their primar
 || **166** | concrete | Frieze-Wallpaper Symmetry Composition (FWSC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Motif-determined: HOME = untransformed motif statement, LIFT = transposition/vertical translation, TENSE = inversion or retrograde transformation, TURN = return to original orientation) | Grid-Locked (translation vectors quantize to tick grid; motif duration sets the period) | Local / Motif Duration (the motif is the fundamental cell; group operations extend it to the full section) | $\mathcal{O}(G \cdot V \cdot T)$ where $G$ = number of group generators, $V$ = voices, $T$ = repeats | Generates polyphonic musical textures by applying the 7 frieze groups and 14 musical wallpaper groups to a motif in the pitch×time plane. Each section is assigned a symmetry group whose operations (translation, reflection, rotation, glide reflection) generate transformed copies of the motif across voices and time slices. The 8 musical isometries (horizontal/vertical translation, horizontal/vertical reflection, 180° rotation, horizontal/vertical glide reflection, combined translation) exhaust all possible motif transformations. Conway footprint groups (Hop, Step, Jump, Sidle, Spinning Hop, Spinning Jump, Spinning Sidle) give 7 canonical frieze textures; the 14 wallpaper groups tile the full voice×section grid. Feeds `generators/frieze_wallpaper_symmetry.py`. |
 || **167** | concrete | Reed-Solomon Code Composition (RSCC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Polynomial-anchored: HOME = message polynomial at tonic anchors; LIFT = polynomial degree increase; TENSE = error burst beyond correction radius $t$; TURN = return to original evaluation points) | Grid-Locked / Continuous (finite field GF($q$) arithmetic; event slots quantize to tick grid) | Macro / Code Block (RS($n,k$) block spans whole piece; section = evaluation point set) | $\mathcal{O}(n \log n)$ encoding, $\mathcal{O}(n)$ evaluation, $\mathcal{O}(n \log n)$ decoding | Generates multi-voice music from Reed–Solomon error-correcting codes RS($n,k$) over GF($q$). Message polynomial encodes composition skeleton; codeword symbols = voice parts. MDS property: any $k$ voices reconstruct the skeleton. Errors within $t=\lfloor (n-k)/2\rfloor$ = ornamentation; erasures = voice dropouts. Feeds `generators/reed_solomon_code.py`. |
 || **168** | abstract | Morse Theory Composition (MTC) | **Rules-Based** | Structure, Pitch, Harmony, Texture | Strict (Morse-function-defined: HOME = global minimum / index-0 critical point at tonic; LIFT = ascending gradient flow / crossing index-1 saddles; TENSE = high-index critical points / gradient bifurcations / index-2 saddles; TURN = descending gradient flow back to minimum) | Grid-Agnostic (abstract, tick-free; the gradient-flow topology is continuous; concrete instantiation is Grid-Locked) | Macro / Morse Complex (handlebody decomposition = form; gradient flow lines between critical points = voice-leading paths) | $\mathcal{O}(N \log N)$ (Morse-Smale complex computation via discrete Morse theory on a cubical complex); $O(N^2)$ worst-case for persistence pairing | Composes from Morse theory (Milnor 1963): a smooth tension function $f$ on a 2D manifold (pitch $\times$ time) has critical points (minima, saddles, maxima) whose indices and gradient flow define structural boundaries, cadences, climaxes, and voice-leading topology. The Morse complex (chain complex of critical points connected by gradient flow lines) replaces functional harmony with a topological hierarchy. Sublevel-set filtration gives hierarchical form decomposition. Discrete Morse theory (Forman 1998) on the UnitMatrix cubical complex makes computation tractable. Feeds `rules/subset_network.py`. |
-|| **169** | concrete | Musical Dice Game / Combinatorial Table Composition (MDGC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strict (Table-precomposed: HOME/LIFT/TENSE/TURN encoded in form template per position) | Grid-Locked (measure-length cells; concatenation preserves bar grid) | None / Local (each cell independent; no state between selections) | $\mathcal{O}(M)$ (one table lookup per position; pre-composition offline $\mathcal{O}(M \cdot N)$) | Earliest documented algorithmic method (Kirnberger 1757, Mozart K.516f 1792). Pre-composed constraint-validated measure-length cells indexed by form position $\times$ dice roll. Every selection guaranteed coherent — the "no wrong answers" property from front-loaded constraint engineering. Generalized table + selection pattern for any form. Feeds `generators/combinatorial_dice.py`. |
-||||
+||| **169** | concrete | Musical Dice Game / Combinatorial Table Composition (MDGC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strict (Table-precomposed: HOME/LIFT/TENSE/TURN encoded in form template per position) | Grid-Locked (measure-length cells; concatenation preserves bar grid) | None / Local (each cell independent; no state between selections) | $\mathcal{O}(M)$ (one table lookup per position; pre-composition offline $\mathcal{O}(M \cdot N)$) | Earliest documented algorithmic method (Kirnberger 1757, Mozart K.516f 1792). Pre-composed constraint-validated measure-length cells indexed by form position $\times$ dice roll. Every selection guaranteed coherent — the "no wrong answers" property from front-loaded constraint engineering. Generalized table + selection pattern for any form. Feeds `generators/combinatorial_dice.py`. |
+||| **170** | concrete | Lempel-Ziv Composition (LZC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Corpus-learned: HOME = high-frequency LZ phrase (common motif/scale fragment); LIFT = tree branch extension (phrase continuation); TENSE = novel branch creation (new motif at low copy probability); TURN = phrase-boundary reset to root (return to corpus baseline)) | Grid-Locked / Continuous (generated durations quantized to tick grid; LZ reset points = continuous-time phrase boundaries) | Macro / LZ Tree (full dictionary of variable-length phrases; memory of ALL seen patterns, not fixed-order Markov) | $\mathcal{O}(N)$ tree building, $\mathcal{O}(G)$ generation ($N$ = training length, $G$ = generated symbols) | Applies LZ78 incremental parsing to music: builds a prefix tree of recurring interval/duration/chord patterns from a corpus, then generates by traversing the tree with controllable copy-vs-randomization balance. Copy probability $p_{\text{copy}}$ and max phrase depth $D_{\max}$ control the repetition-novelty trade-off. Feeds `generators/lempel_ziv.py`. |
 |### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
@@ -403,9 +403,9 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 ||| **SP-164** | Handpan Modal Synthesis (HPM) | **Synthesis Engines** | Physical Handpan / Struck Elliptical-Plate Modal Timbre | Models a handpan (hang drum) via modal synthesis: each note-field is a bank of 3 parallel biquad resonators tuned to $f_0, 2f_0, 3f_0$ (1:2:3 harmonic ratio) with frequency-dependent damping, plus a Helmholtz cavity resonance at ~82 Hz and cross-note sympathetic coupling. Strike-position controls per-mode amplitude (center = fundamental, node lines = octave/twelfth). $\mathcal{O}(N_{\text{notes}} \cdot M)$ per sample. Candidate: `sound/synthesis/handpan_modal.py`. |
 ||| **SP-165** | Glass Harmonica / Friction-Driven Bowl Physical Modeling (GH-FDB) | **Synthesis Engines** | Friction-Driven Bowl Timbre / Stick-Slip Sustained Tones | Models a glass harmonica (Franklin's armonica, 1761) as a friction idiophone: each bowl is a thin spherical-shell modal resonator whose (2,0) azimuthal mode is self-excited by a Stribeck stick-slip friction model. Asymmetry-induced mode splitting (Δf ≈ 4–8 Hz) produces the characteristic beating. Nearly pure-tone spectrum (few overtones) with ethereal, flute-like sustain. $\mathcal{O}(N_{\text{modes}})$ per sample. Candidate: `sound/synthesis/glass_harmonica.py`. |
 ||| **SP-166** | Optimal Transport Spectral Morphing (OTSM) | **Post-Processing / DSP** | Spectral Morph / Timbre Interpolation | Morphs between two audio spectra via Wasserstein-2 optimal transport, producing smooth timbral interpolation without crossfade artifacts. NMF decomposition extracts spectral bases; optimal transport (Sinkhorn algorithm) pairs them; displacement interpolation (McCann 1997) slides spectral mass from source to target frequencies along the Wasserstein geodesic. HPSS pre-processing splits harmonic/percussive components for independent morph control. Phase reconstructed via PGHI or Griffin-Lim. $\mathcal{O}(I \cdot K \cdot F \cdot T)$ NMF + $\mathcal{O}(K^2)$ Sinkhorn per sound pair. Candidate: `sound/effects/spectral_morph.py`. |
-|||| **SP-167** | Residual Vector Quantization Neural Audio Codec Synthesis (RVQ-NACS) | **Synthesis Engines** | Neural Codec / Generative Audio Tokens | Generates audio via learned encoder→RVQ→decoder pipeline (SoundStream/EnCodec). Coarse RVQ layers encode pitch/harmony; fine layers encode texture/transients. Generative mode uses causal transformer over token sequence (MusicGen/AudioLM). Bitrate-scalable (1.5–24 kbps), parallel decode, text/chroma conditioning. $\mathcal{O}(N \cdot N_q \cdot H \cdot d)$ per token generation; $\mathcal{O}(L)$ decoder inference. Candidate: `sound/synthesis/rvq_codec.py`. |
-|||| **SP-168** | Shepard-Risset Glissando / Endless Tone Synthesis (SRG-ETS) | **Post-Processing / DSP** | Psychoacoustic Perpetual Motion Illusion / Endless Pitch Ascent/Descent | Stacks $K$ octave-spaced sine waves under a fixed bell-shaped loudness window (raised cosine or Gaussian, 4–8 octave span). All layers glide/step together logarithmically; each fades in at the window bottom and fades out at the top, creating the illusion of endless ascent/descent (Shepard 1964, Risset 1969). $\mathcal{O}(K)$ per sample per voice, deterministic per seed, zero-drift safe. Supports discrete Shepard scale (chromatic steps) and continuous Shepard-Risset glissando. Candidate: `sound/effects/shepard_glissando.py`. |
-|||||
+|| **SP-167** | Residual Vector Quantization Neural Audio Codec Synthesis (RVQ-NACS) | **Synthesis Engines** | Neural Codec / Generative Audio Tokens | Generates audio via learned encoder→RVQ→decoder pipeline (SoundStream/EnCodec). Coarse RVQ layers encode pitch/harmony; fine layers encode texture/transients. Generative mode uses causal transformer over token sequence (MusicGen/AudioLM). Bitrate-scalable (1.5–24 kbps), parallel decode, text/chroma conditioning. $\mathcal{O}(N \cdot N_q \cdot H \cdot d)$ per token generation; $\mathcal{O}(L)$ decoder inference. Candidate: `sound/synthesis/rvq_codec.py`. |
+|| **SP-168** | Shepard-Risset Glissando / Endless Tone Synthesis (SRG-ETS) | **Post-Processing / DSP** | Psychoacoustic Perpetual Motion Illusion / Endless Pitch Ascent/Descent | Stacks $K$ octave-spaced sine waves under a fixed bell-shaped loudness window (raised cosine or Gaussian, 4–8 octave span). All layers glide/step together logarithmically; each fades in at the window bottom and fades out at the top, creating the illusion of endless ascent/descent (Shepard 1964, Risset 1969). $\mathcal{O}(K)$ per sample per voice, deterministic per seed, zero-drift safe. Supports discrete Shepard scale (chromatic steps) and continuous Shepard-Risset glissando. Candidate: `sound/effects/shepard_glissando.py`. |
+|| **SP-169** | Multiband Frequency-Dependent Stereo Width Processor (MFDSWP) | **Post-Processing / DSP** | Frequency-Dependent Stereo Spatialization / Bass-Mono Wide-Highs Enhancement | Splits stereo audio into $B$ frequency bands via Linkwitz-Riley 4th-order crossover filters, applies independent stereo width per band via Mid/Side gain scaling, and recombines. Canonical "bass mono, wide highs" spatial enhancement. Optional per-band Haas delay for depth layering, transient protection to prevent attack smearing. $\mathcal{O}(B \cdot N)$ per sample, zero-drift safe. Candidate: `sound/effects/stereo_width_processor.py`. |
 ||
 ||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
@@ -37895,3 +37895,613 @@ Candidate: `sound/effects/shepard_glissando.py`.
 8. **Noise floor**: Each sine layer needs sufficient bit depth (≥16-bit) to avoid quantization artifacts in the quiet fade regions, where layers are 30+ dB down.
 9. **Distinction from SP-055 (Frequency Shifting / FSHT)**: FSHT shifts the entire spectrum by a fixed additive offset (breaking harmonic ratios), while SRG-ETS shifts by multiplicative octaves (preserving harmonic ratios within each layer). FSHT produces metallic/inharmonic barberpole; SRG-ETS produces the pitch-height illusion.
 10. **Distinction from SP-157 (Through-Zero Flanging / TZFL)**: TZFL produces an endless spectral notch sweep via flanging — a comb-filter illusion, not a pitch illusion. SRG-ETS is additive synthesis of octave-stacked sine waves; TZFL is delay-based comb filtering.
+# Lempel-Ziv Composition (LZC) (Method 170)
+
+### Source
+- Ziv, J. & Lempel, A. (1978). "Compression of Individual Sequences via Variable-Rate Coding." *IEEE Transactions on Information Theory* 24(5): 530–536. doi:10.1109/TIT.1978.1055934. — Foundational LZ78 algorithm: incremental parsing of a sequence into distinct phrases, each being the longest previously seen phrase plus one new symbol. The LZ tree structure encodes repeating patterns as dictionary entries.
+- Lempel, A. & Ziv, J. (1976). "On the Complexity of Finite Sequences." *IEEE Transactions on Information Theory* 22(1): 75–81. doi:10.1109/TIT.1976.1055501. — Lempel-Ziv complexity: the number of distinct patterns in a sequence under LZ parsing, used as a measure of musical complexity/novelty.
+- Welch, T. A. (1984). "A Technique for High-Performance Data Compression." *IEEE Computer* 17(6): 8–19. doi:10.1109/MC.1984.1659158. — LZW variant: fixed-width dictionary with output codes for multi-character patterns, enabling efficient dictionary-based generation.
+- Dubnov, S. & Assayag, G. (2002). "Universal Prediction Applied to Stylistic Music Generation." In *Mathematics and Music*, Springer, pp. 147–158. — First application of LZ prediction to music generation: the LZ tree's conditional probabilities (frequency counts at each node) drive a predictive generative process that learns style from a corpus without explicit training.
+- Mishan, N. & Zamir, R. (2025). "Copying Versus Randomization in Lempel-Ziv Music Synthesis." arXiv:2609.11353. — Introduces the copy-randomize trade-off in LZ music generation: controlling average sequence length via tree depth limits and branch extension parameters to balance verbatim copying against novel variation.
+- Ding, C. et al. (2025). "LzMidi: Compression-Based Symbolic Music Generation." *2025 IEEE International Symposium on Information Theory (ISIT)*, pp. 1–6. doi:10.1109/ISIT63088.2025.11195229. — LzMidi: applies LZ78 to MIDI interval sequences with frequency-weighted sampling from the LZ tree for controllable generation.
+- Langdon, G. G. (1983). "A Note on the Ziv-Lempel Model for Compressing Individual Sequences." *IEEE Transactions on Information Theory* 29(2): 284–287. — Formal analysis of LZ as a universal source model: the LZ tree learns the source statistics asymptotically, providing a principled foundation for using LZ as a generative model.
+- Humphreys, D. et al. (2021). "An Investigation of Music Analysis by the Application of Grammar-Based Compressors." *Journal of New Music Research* 50(4): 345–362. doi:10.1080/09298215.2021.1978505. — Applies LZ and grammar-based compression to music analysis: pattern discovery, style classification, and complexity measurement using LZ parsing.
+
+### Layer
+**concrete** — generates concrete MIDI events (pitch intervals and durations) by traversing and extending an LZ78 dictionary tree built from a training corpus or hand-crafted motif set. The dictionary entries are sequences of musical symbols (intervals, duration classes, or combined pitch-duration tokens). Generation walks the tree: known sequences are reproduced (copying), and novel branches introduce variation (randomization). Feeds generators/lempel_ziv.py.
+
+### Description
+**Lempel-Ziv Composition (LZC)** applies the LZ78 incremental parsing algorithm (Ziv & Lempel 1978) to music generation. The core insight: the LZ dictionary — built by parsing a sequence into the shortest novel phrases — encodes the recurring patterns (motifs, figures, gestures) that define a musical style. Generation from the LZ tree is a natural compositional process: start with an existing phrase (a known path in the tree), then either continue along a known path (repetition/development) or branch to a new phrase (variation/innovation). The LZ tree's frequency statistics provide principled probabilities for each branching decision, balancing predictability (style coherence) with surprise (creative novelty).
+
+#### LZ78 Parsing
+
+Given an input sequence $X = x_1 x_2 \ldots x_N$ over an alphabet $\Sigma$ (e.g., MIDI interval classes $\{-12, \ldots, +12\}$, duration classes, or compound pitch-duration tokens), LZ78 parses $X$ into a sequence of phrases:
+
+1. Start with an empty dictionary $D = \{\epsilon\}$ containing only the empty string.
+2. Maintain a current match pointer $p$ at the root (empty string).
+3. For each symbol $x_t$:
+   - If the concatenation $p + x_t$ exists in $D$, extend the match: $p \leftarrow p + x_t$.
+   - Otherwise, add $p + x_t$ as a new dictionary entry with a new index, output the code $(index(p), x_t)$, and reset $p$ to the root.
+
+The result is a **prefix tree (trie)** where each node represents a phrase (a sequence of symbols that has been seen), and each node stores:
+- Its **depth** (phrase length in symbols)
+- The **frequency** (how many times this phrase was encountered)
+- A pointer to its **parent** node
+- A set of **children** (symbol → child node)
+
+The LZ78 tree has two key properties for music:
+1. **Asymptotic optimality**: As $N \to \infty$, the LZ tree learns the true source distribution — it captures the statistical regularities of the training music.
+2. **Incremental learning**: The tree grows with the data; every new phrase is a one-symbol extension of an existing phrase. This mirrors musical development: new motifs are variations of existing ones.
+
+#### Generation from the LZ Tree
+
+Given an LZ tree $T$ built from a training corpus (or from a hand-crafted motif library), generation proceeds as follows:
+
+1. **Seed**: Start at the root of $T$. Choose an initial symbol $x_0$ (uniformly random or weighted by frequency at root level).
+2. **Traverse**: Given current node $n$ (representing phrase $P_n$), choose the next symbol $x_{t+1}$:
+   - **Copy mode** (probability $p_{\text{copy}}$): Follow an existing child edge. The child is selected with probability proportional to its frequency in the training corpus: $P(x | n) = \text{freq}(n + x) / \sum_{c \in \text{children}(n)} \text{freq}(n + c)$. This reproduces known patterns.
+   - **Novel mode** (probability $1 - p_{\text{copy}}$): Create a new child edge with a novel symbol $x_{\text{new}}$. The novel symbol is sampled uniformly from $\Sigma$ or from a style-appropriate distribution (e.g., diatonic intervals for tonal music). This introduces variation.
+3. **Phrase termination**: A phrase ends when either:
+   - A maximum depth $D_{\max}$ is reached (preventing overly long verbatim copies).
+   - A branch node is reached where the copy probability falls below a threshold $p_{\min}$ (the pattern is too unique to continue).
+   - A random termination event occurs with probability $p_{\text{end}}$ (modeling phrase boundaries).
+4. **Reset**: After phrase termination, reset to the root and begin a new phrase. The concatenation of all generated phrases forms the output sequence.
+
+#### Copy-Randomization Balance
+
+The key creative dial is the **average phrase length** $\bar{L}$:
+
+$$\bar{L} = \sum_{d=1}^{D_{\max}} d \cdot P(\text{phrase length} = d)$$
+
+- **Short $\bar{L}$** (high randomization): Many short phrases, frequent resetting to root → high novelty, low style coherence. Each phrase is a fragment, and the composition jumps between ideas.
+- **Long $\bar{L}$** (high copying): Long verbatim excerpts from the corpus → high style fidelity, low novelty. The composition faithfully reproduces corpus patterns.
+- **Critical $\bar{L}$** (balanced): Phrases of moderate length with occasional variations → optimal creative balance.
+
+Mishan & Zamir (2025) control $\bar{L}$ via two mechanisms:
+1. **Tree depth limit $D_{\max}$**: Limits the maximum phrase length. Lower $D_{\max}$ forces more frequent resets → shorter phrases → more randomization.
+2. **Branch extension steps $S$**: After extending a branch with a new symbol, continue extending for $S$ additional steps before resetting (rather than resetting immediately as in standard LZ78). Higher $S$ → longer phrases → more copying.
+
+#### Lempel-Ziv Complexity as a Compositional Dial
+
+The **Lempel-Ziv complexity** $c(X)$ of a sequence $X$ is the number of distinct phrases in its LZ78 parsing. For music:
+- Low $c(X)$: Repetitive, minimalistic — few distinct motifs, high redundancy.
+- High $c(X)$: Diverse, through-composed — many distinct motifs, low redundancy.
+
+By controlling $c(X)$ during generation (via the copy probability $p_{\text{copy}}$ and the alphabet size $|\Sigma|$), the composer dials in the desired level of motivic diversity:
+
+$$c_{\text{target}} \approx \frac{N}{\log N} \cdot H(\text{generated})$$
+
+where $H(\text{generated})$ is the empirical entropy of the generated sequence. For a given length $N$, higher $c$ means more distinct phrases per unit time — the LZC equivalent of motivic density.
+
+#### Alphabet Design
+
+The choice of alphabet $\Sigma$ determines what the LZ tree learns:
+
+| Alphabet | Symbols | Musical meaning |
+|---|---|---|
+| **Interval class** | $\{-12, -11, \ldots, +12\}$ (25 symbols) | Melodic contour — the LZ tree learns interval patterns (e.g., ascending thirds, stepwise motion) |
+| **Duration class** | $\{1, 2, 4, 8, 16, 32\}$ (6 symbols) | Rhythmic patterns — the LZ tree learns duration sequences (e.g., dotted rhythms, syncopation) |
+| **Pitch-duration pair** | $25 \times 6 = 150$ symbols | Combined melodic-rhythmic motifs — the most expressive but sparsest representation |
+| **Scale degree** | $\{1, 2, 3, 4, 5, 6, 7\}$ (7 symbols) | Harmonic function patterns — the LZ tree learns scale-degree progressions (e.g., I–IV–V–I) |
+| **Chord quality** | $\{\text{M}, \text{m}, \text{dim}, \text{aug}, \text{sus4}, \dots\}$ | Harmonic progression patterns — the LZ tree learns chord sequence grammars |
+
+For multi-voice composition, each voice can have its own LZ tree (independent style learning) or a shared tree (unified style with voice-specific alphabets).
+
+#### Computational Complexity
+
+- **Tree building**: $O(N)$ for a sequence of length $N$ (one dictionary lookup per symbol, amortized $O(1)$ via hash table).
+- **Generation**: $O(G)$ for generating $G$ symbols (one tree traversal step per symbol, amortized $O(1)$ via child lookup).
+- **Memory**: $O(P)$ where $P$ is the number of distinct phrases in the corpus (at most $N$ for a sequence of length $N$). Each node stores: parent pointer, children hash map, frequency count, depth — approximately $O(P \cdot (|\Sigma| + 3))$ entries.
+- **Determinism**: Fully deterministic per seed (random choices use seeded PRNG). Without a seed, each generation is unique.
+
+### Musical Elements Framework
+
+| Element | Application |
+|---|---|
+| **PITCH** | The LZ tree is built from interval sequences (delta-MIDI). Generated intervals are accumulated to produce absolute pitch. The interval alphabet defines the pitch language: small alphabet (e.g., $\{-4,\dots,+4\}$) produces stepwise, conjunct melodies; large alphabet (e.g., $\{-12,\dots,+12\}$) produces leaping, disjunct melodies. The LZ tree's frequency distribution captures the training corpus's characteristic interval usage — e.g., tonal music favors seconds and thirds; atonal music favors sevenths and tritones. |
+| **RHYTHM** | The LZ tree can be built from duration sequences. Duration classes (whole, half, quarter, eighth, sixteenth, thirty-second) form the alphabet. The LZ tree captures rhythmic patterns: dotted rhythms, syncopation, triplet figures. Combined pitch-duration alphabets enable joint melodic-rhythmic motifs. Generated durations are quantized to a tick grid. |
+| **HARMONY** | For harmonic generation, the alphabet is scale-degree or chord-quality classes. The LZ tree learns chord progression patterns: cadences, turnarounds, modal interchange. Multi-voice harmony emerges from multiple simultaneous LZ generators (one per voice) with a shared root node encoding harmonic compatibility constraints (e.g., only certain chord combinations are allowed at each time step). |
+| **STRUCTURE** | Macro-form emerges from the LZ tree's hierarchical structure: the root node represents the empty phrase (global beginning), depth-1 nodes represent single-symbol motifs (cells), depth-2 nodes represent two-symbol phrases (sub-phrases), and deeper nodes represent longer passages. The LZ parsing naturally produces a hierarchical decomposition: the composition is a sequence of phrases, each phrase is a sequence of sub-phrases, etc. Section boundaries occur at LZ reset points (phrase boundaries). Section length = phrase length in ticks. |
+| **TEXTURE** | Multi-voice texture is governed by the number of simultaneous LZ generators and their coupling. Independent generators (one per voice) with different seeds produce independent textures (polyphonic independence). Coupled generators sharing the same random seed but different alphabets produce coordinated textures (homophonic). A single generator with multi-symbol output (e.g., a chord as a single compound symbol) produces block-chord texture. |
+
+### UnitMatrix Integration
+
+**Voices (rows).** Each voice $v$ has its own LZ tree $T_v$, built from a corpus of voice-appropriate training data (e.g., soprano melodies for the soprano voice, bass lines for the bass voice). The trees can share the same training corpus (unified style) or use different corpora (heterogeneous style, e.g., Bach chorale voices). Voice coupling is achieved by:
+- **Shared seed**: All voice generators use the same random seed but different alphabets, producing correlated but not identical outputs.
+- **Harmonic constraint layer**: After each generated symbol, a harmony checker (e.g., a rule-based chord validator) filters out combinations that violate harmonic rules (parallel fifths, voice-crossing, etc.).
+- **Synchronized phrase boundaries**: All voices reset their LZ trees at the same phrase boundaries (section boundaries in the UnitMatrix), ensuring structural alignment.
+
+**Sections (columns).** Each section $s$ corresponds to one or more LZ phrases. Section length in ticks = sum of generated durations in the section. A section ends when:
+1. A target number of phrases $P_s$ has been generated.
+2. A target duration $T_s$ (in ticks) has been exceeded.
+3. A structural LZ reset occurs (a high-probability phrase boundary in the training style).
+
+**Cells (MusicUnit).** Each cell is a sequence of MusicEvents generated by one LZ phrase traversal:
+- **Pitch**: accumulated delta-intervals from the LZ walk.
+- **Duration**: generated duration symbols scaled to ticks.
+- **Velocity**: can be constant (e.g., 100), or generated by a separate LZ tree trained on velocity sequences, or derived from the LZ frequency (high-frequency phrases = accented, low-frequency = soft).
+- **Onset**: cumulative tick offset within the section.
+
+### Algorithm
+
+```
+1. Choose alphabet Σ (intervals, durations, or compound tokens).
+2. Build LZ78 tree from training corpus (or hand-crafted motif set):
+   a. Initialize tree with root node (empty string).
+   b. For each symbol x_t in training sequence:
+      - Traverse from root following the current match.
+      - If path exists: extend match, increment frequency.
+      - If path doesn't exist: create new child node, reset to root.
+3. For each section s:
+   a. Set generation parameters: p_copy, D_max, p_end, Σ.
+   b. For each voice v:
+      - Initialize at root of T_v.
+      - While section not full:
+        * With probability p_copy:
+          - Choose child c with probability ∝ freq(c).
+          - Output child's symbol, move to child.
+        * With probability (1-p_copy):
+          - Sample novel symbol from Σ (uniform or style-weighted).
+          - Create new child (if not already present), output symbol.
+        * If depth > D_max or random termination (prob p_end):
+          - Reset to root (phrase boundary).
+   c. Convert accumulated delta-intervals and durations to MusicEvents.
+   d. Validate voice compatibility (harmonic rules).
+4. Fill UnitMatrix: section s, voice v gets MusicEvents.
+5. Validate zero-drift across all voices.
+```
+
+### Python Implementation Sketch
+
+```python
+"""
+lempel_ziv.py — Lempel-Ziv Composition (LZC)
+
+Builds an LZ78 dictionary tree from a training corpus of musical sequences,
+then generates new sequences by traversing and extending the tree with
+controllable copy-randomization balance.
+"""
+
+import random
+from typing import Dict, List, Tuple, Optional
+from structures import MusicUnit, MusicEvent
+from workflows.unitmatrix_composer import UnitMatrixComposer
+
+
+class LZNode:
+    """A node in the LZ78 prefix tree."""
+    
+    def __init__(self, symbol: int = None, parent: 'LZNode' = None):
+        self.symbol = symbol       # the symbol that leads to this node from parent
+        self.parent = parent       # parent node
+        self.children: Dict[int, 'LZNode'] = {}  # symbol → child node
+        self.frequency: int = 0    # how many times this phrase was seen
+        self.depth: int = parent.depth + 1 if parent else 0  # phrase length
+
+
+class LZTree:
+    """LZ78 prefix tree for music pattern learning and generation."""
+
+    def __init__(self, seed: int = 42):
+        self.root = LZNode()
+        self.rng = random.Random(seed)
+        self.seed = seed
+
+    def build(self, sequence: List[int]):
+        """Build LZ78 tree from a sequence of symbols."""
+        current = self.root
+        
+        for symbol in sequence:
+            if symbol in current.children:
+                # Extend existing phrase
+                current = current.children[symbol]
+                current.frequency += 1
+            else:
+                # Create new phrase (one-symbol extension)
+                new_node = LZNode(symbol=symbol, parent=current)
+                new_node.frequency = 1
+                current.children[symbol] = new_node
+                current = self.root  # reset to root
+
+    def generate(self, length: int, p_copy: float = 0.8,
+                 D_max: int = 8, p_end: float = 0.1,
+                 alphabet: List[int] = None,
+                 style_weights: Dict[int, float] = None
+                 ) -> List[int]:
+        """Generate a sequence of symbols from the LZ tree.
+        
+        Args:
+            length: Number of symbols to generate.
+            p_copy: Probability of copying an existing path vs. creating novel.
+            D_max: Maximum phrase depth before forced reset.
+            p_end: Probability of random phrase termination at each step.
+            alphabet: Available symbols for novel generation. If None,
+                      inferred from tree.
+            style_weights: Symbol weights for novel generation (e.g.,
+                          diatonic preference). If None, uniform.
+                          
+        Returns:
+            Generated symbol sequence.
+        """
+        if alphabet is None:
+            # Infer alphabet from tree
+            alphabet = sorted(self._collect_symbols(self.root))
+        
+        if style_weights is None:
+            style_weights = {s: 1.0 for s in alphabet}
+        
+        result = []
+        current = self.root
+        
+        while len(result) < length:
+            # Check phrase termination
+            if current.depth >= D_max:
+                current = self.root  # forced reset
+                continue
+            if self.rng.random() < p_end and current.depth > 0:
+                current = self.root  # voluntary reset (phrase boundary)
+                continue
+            
+            # Decide: copy or novel?
+            if self.rng.random() < p_copy and current.children:
+                # Copy: choose child weighted by frequency
+                children = list(current.children.items())
+                freqs = [c.frequency for _, c in children]
+                total = sum(freqs)
+                if total > 0:
+                    r = self.rng.randint(0, total - 1)
+                    cumulative = 0
+                    for (sym, child), freq in zip(children, freqs):
+                        cumulative += freq
+                        if r < cumulative:
+                            result.append(sym)
+                            current = child
+                            break
+                else:
+                    # Fallback to novel
+                    sym = self._choose_novel(alphabet, style_weights)
+                    result.append(sym)
+                    self._add_to_tree(current, sym)
+                    current = self.root
+            else:
+                # Novel: choose new symbol
+                sym = self._choose_novel(alphabet, style_weights)
+                result.append(sym)
+                self._add_to_tree(current, sym)
+                current = self.root
+        
+        return result[:length]
+    
+    def _choose_novel(self, alphabet: List[int],
+                      weights: Dict[int, float]) -> int:
+        """Choose a novel symbol weighted by style preference."""
+        items = [(s, weights.get(s, 1.0)) for s in alphabet]
+        total = sum(w for _, w in items)
+        r = self.rng.uniform(0, total)
+        cumulative = 0.0
+        for sym, w in items:
+            cumulative += w
+            if r <= cumulative:
+                return sym
+        return alphabet[0]
+    
+    def _add_to_tree(self, current: LZNode, symbol: int):
+        """Add a new symbol as a child of current node."""
+        if symbol not in current.children:
+            new_node = LZNode(symbol=symbol, parent=current)
+            new_node.frequency = 1
+            current.children[symbol] = new_node
+    
+    def _collect_symbols(self, node: LZNode) -> set:
+        """Collect all symbols in the tree."""
+        symbols = set()
+        for sym, child in node.children.items():
+            symbols.add(sym)
+            symbols |= self._collect_symbols(child)
+        return symbols
+
+
+class LZComposer:
+    """Lempel-Ziv Composition engine."""
+
+    def __init__(self, seed: int = 42, bpm: int = 120,
+                 ticks_per_beat: int = 480, beats_per_bar: int = 4):
+        self.rng = random.Random(seed)
+        self.seed = seed
+        self.bpm = bpm
+        self.tpb = ticks_per_beat
+        self.bpb = beats_per_bar
+        self.bar_ticks = ticks_per_beat * beats_per_bar
+
+    def train(self, corpus: List[List[int]], 
+              voice_idx: int = 0) -> LZTree:
+        """Train an LZ tree on a corpus of musical sequences.
+        
+        Args:
+            corpus: List of sequences (each sequence is a list of symbols).
+            voice_idx: Voice index for multi-voice training.
+            
+        Returns:
+            Trained LZTree.
+        """
+        tree = LZTree(seed=self.seed + voice_idx * 1000)
+        for sequence in corpus:
+            tree.build(sequence)
+        return tree
+
+    def intervals_to_pitches(self, intervals: List[int], 
+                             start_pitch: int = 60) -> List[int]:
+        """Convert delta intervals to absolute MIDI pitches."""
+        pitches = [start_pitch]
+        for interval in intervals:
+            pitches.append(pitches[-1] + interval)
+        # Clamp to MIDI range
+        pitches = [max(0, min(127, p)) for p in pitches]
+        return pitches
+
+    def compose_section(self, tree: LZTree, n_events: int,
+                        p_copy: float = 0.8, D_max: int = 8,
+                        p_end: float = 0.1,
+                        start_pitch: int = 60,
+                        mean_duration_ticks: int = 240,
+                        alphabet: List[int] = None,
+                        style_weights: Dict[int, float] = None
+                        ) -> List[dict]:
+        """Generate one section's worth of musical events from an LZ tree.
+        
+        Args:
+            tree: Trained LZ tree.
+            n_events: Number of events to generate.
+            p_copy: Copy probability.
+            D_max: Maximum phrase depth.
+            p_end: Phrase termination probability.
+            start_pitch: Starting MIDI pitch.
+            mean_duration_ticks: Mean event duration in ticks.
+            alphabet: Available interval symbols.
+            style_weights: Weights for novel symbol selection.
+            
+        Returns:
+            List of dicts with 'pitch', 'tick', 'duration', 'velocity' keys.
+        """
+        # Generate interval sequence
+        intervals = tree.generate(
+            length=n_events, p_copy=p_copy, D_max=D_max,
+            p_end=p_end, alphabet=alphabet,
+            style_weights=style_weights)
+        
+        # Convert intervals to absolute pitches
+        pitches = self.intervals_to_pitches(intervals, start_pitch)
+        
+        # Generate durations (or use mean duration with LZ-derived variation)
+        # For simplicity, use mean duration with some variation
+        durations = []
+        for i in range(n_events):
+            # Duration jitter proportional to interval size
+            jitter = 1.0 + 0.2 * (abs(intervals[i]) / 12.0) if intervals else 1.0
+            durations.append(int(mean_duration_ticks * jitter))
+        
+        # Build events
+        events = []
+        tick = 0
+        for i in range(n_events):
+            events.append({
+                'pitch': pitches[i],
+                'tick': tick,
+                'duration': max(1, durations[i]),
+                'velocity': 80 + self.rng.randint(-10, 10)
+            })
+            tick += max(1, durations[i])
+        
+        return events
+
+    def compose(self, trees: List[LZTree], voice_names: List[str],
+                section_params: List[dict]) -> UnitMatrixComposer:
+        """Generate a full composition from LZ trees.
+        
+        Args:
+            trees: List of LZTrees (one per voice).
+            voice_names: Voice names.
+            section_params: List of dicts with per-section parameters:
+                n_events, p_copy, D_max, p_end, start_pitch, mean_duration_ticks.
+                
+        Returns:
+            UnitMatrixComposer with filled matrix.
+        """
+        V = len(voice_names)
+        S = len(section_params)
+        
+        composer = UnitMatrixComposer(
+            bpm=self.bpm, ticks_per_beat=self.tpb, beats_per_bar=self.bpb)
+        composer.create_matrix(num_voices=V, num_sections=S)
+        
+        for v, name in enumerate(voice_names):
+            composer.add_voice(name, program=0, channel=v)
+        
+        # Infer alphabet and style weights from trees
+        alphabet = sorted(trees[0]._collect_symbols(trees[0].root))
+        # Default: diatonic preference (small intervals more likely)
+        style_weights = {s: 1.0 / (1.0 + abs(s)) for s in alphabet}
+        
+        for s_idx, params in enumerate(section_params):
+            section_name = f"S{s_idx+1:02d}"
+            composer.add_section(section_name, bars=1)
+            
+            for v in range(V):
+                events = self.compose_section(
+                    tree=trees[v],
+                    n_events=params.get('n_events', 16),
+                    p_copy=params.get('p_copy', 0.8),
+                    D_max=params.get('D_max', 8),
+                    p_end=params.get('p_end', 0.1),
+                    start_pitch=params.get('start_pitch', 60 + v * 12),
+                    mean_duration_ticks=params.get('mean_duration_ticks', 240),
+                    alphabet=alphabet,
+                    style_weights=style_weights
+                )
+                
+                section_ticks = sum(e['duration'] for e in events)
+                music_events = []
+                for e in events:
+                    music_events.append(MusicEvent(
+                        pitch=e['pitch'],
+                        volume=e['velocity'],
+                        start_tick=e['tick'],
+                        end_tick=e['tick'] + e['duration']
+                    ))
+                unit = MusicUnit(events=music_events)
+                composer.set_unit(v, s_idx, unit)
+        
+        ok, msg = composer.validate()
+        assert ok, f"Validation failed: {msg}"
+        return composer
+
+
+# Example usage
+if __name__ == "__main__":
+    # Training corpus: simple tonal motifs (as interval sequences)
+    corpus = [
+        [0, 2, 4, 5, 4, 2, 0],    # C major scale up and down
+        [0, 3, 7, 5, 3, 0],       # Arpeggio
+        [-2, 0, 2, 4, 2, 0, -2],  # Stepwise with neighbor tones
+        [0, 4, 7, 4, 0],          # Triad arpeggiation
+        [2, 2, 3, 2, 0, 2, 4, 5], # Folk-like motif
+    ]
+    
+    # Train one tree per voice (same corpus, different seeds)
+    composer = LZComposer(seed=42)
+    trees = [composer.train(corpus, v) for v in range(4)]
+    
+    # Section plan
+    params = [
+        {'n_events': 12, 'p_copy': 0.9, 'D_max': 6},   # Section A: high copy
+        {'n_events': 16, 'p_copy': 0.6, 'D_max': 4},   # Section B: more random
+        {'n_events': 8,  'p_copy': 0.9, 'D_max': 8},   # Section C: recapitulation
+    ]
+    
+    matrix = composer.compose(
+        trees, ["Soprano", "Alto", "Tenor", "Bass"], params)
+    matrix.to_midi("/opt/data/projects/Research/outputs/lz_composition.mid")
+    print("LZ composition saved.")
+```
+
+### Pitfalls
+1. **Over-copying**: With $p_{\text{copy}}$ close to 1.0 and large $D_{\max}$, the generator reproduces verbatim excerpts from the training corpus. This can be detected by the LZ-based plagiarism test (Sakellariou et al. 2017): if the generated sequence has a compression ratio close to 1 when compressed with the training corpus's LZ dictionary, it's plagiarizing. Keep $D_{\max} \le 8$ and $p_{\text{copy}} \le 0.85$ for safe generation.
+2. **Under-copying**: With $p_{\text{copy}}$ close to 0.0, the generator produces random sequences unrelated to the training style. The LZ tree learns nothing useful. Keep $p_{\text{copy}} \ge 0.5$ for style coherence.
+3. **Alphabet sparsity**: For compound alphabets (pitch-duration pairs), most symbol combinations are never seen in training → the LZ tree is very sparse. Use separate interval and duration trees for practical results.
+4. **Distinction from 002 Markov (Markov Probabilistic Transitions)**: Markov models learn transition probabilities between adjacent states (order-1 or order-n). LZ learns variable-length phrases — it can capture patterns of arbitrary length up to the training maximum. Markov has fixed memory depth; LZ has adaptive memory depth. Markov generates symbol-by-symbol; LZ generates phrase-by-phrase.
+5. **Distinction from 003 Genetic (Genetic Genome Selection)**: Genetic algorithms evolve a population of candidates through crossover and mutation. LZ builds a deterministic dictionary from training data. Genetic explores through random variation; LZ explores through tree traversal.
+6. **Distinction from 054 ATS (Autoregressive Transformer Sequencing)**: ATS uses a neural transformer with learned attention weights. LZ uses a deterministic dictionary with frequency counts. ATS requires GPU training; LZ requires no training beyond tree building (seconds on a CPU).
+7. **Distinction from 082 RBNCC (Random Boolean Network)**: RBNCC uses attractor cycles of random Boolean networks. LZ uses a deterministic LZ tree built from data. RBNCC's attractor is a property of the network dynamics; LZ's dictionary is a property of the training data.
+8. **Corpus dependency**: The LZ tree faithfully captures the training corpus's statistics — including its clichés and defects. A poorly chosen corpus produces poor output. For style-specific generation, use a curated corpus of the target style.
+9. **Interval drift**: Since generation uses delta intervals, accumulated pitch can drift outside the desired range over long sequences. Use periodic pitch correction: after each phrase boundary, bias the next start pitch toward the center of the range.
+10. **No explicit harmony**: LZ learns sequential patterns, not vertical harmony. For multi-voice composition, pair LZC with a harmonic constraint layer (e.g., a rule-based validator that filters out dissonant voice combinations).
+# Multiband Frequency-Dependent Stereo Width Processor (MFDSWP) (Method SP-169)
+
+### Source
+Das, O. (2024). "An Open-Source Stereo Widening Plugin." *Proceedings of the 27th International Conference on Digital Audio Effects (DAFx24)*, Guildford, UK. — Linkwitz, S. H. (1976). "Active Crossover Networks for Noncoincident Drivers." *Journal of the Audio Engineering Society* 24(1), 2–8. — Behrens, S. (2025). "Audio Signal Processing in Python: Panning and Stereo Width." sbehrens4d.com. — Griesinger, D. (2002). "Stereo and Surround Panning in Practice." *AES Convention 112*. — Pulkki, V. (2001). "Localization of Amplitude-Panned Virtual Sources II." *J. Audio Eng. Soc.* 49(9), 753–767. — Valimaki, V. et al. (2017). "Velvet-noise decorrelator." *DAFx 2017*. — Kermit-Canfield, E. & Abel, J. (2016). "Signal Decorrelation Using Perceptually Informed Allpass Filters." *DAFx 2016*.
+
+### Layer
+**absolute** — Sound Production (Post-Processing / DSP — Frequency-Dependent Stereo Spatialization). Candidate code path: `sound/effects/stereo_width_processor.py`.
+
+### Description
+The Multiband Frequency-Dependent Stereo Width Processor (MFDSWP) is a spatialization DSP method that applies independent stereo width control to different frequency regions of a stereo audio signal. It uses a bank of Linkwitz-Riley 4th-order crossover filters to split the signal into N frequency bands (typically 2–4: sub, low, mid, high), encodes each band into the Mid/Side (M/S) representation, applies a per-band width gain to the Side channel, decodes back to Left/Right, and recombines the bands into a single stereo output. This enables the canonical "bass mono, wide highs" mixing technique where low frequencies remain centered for mono compatibility and high frequencies are spread for spaciousness, without the phase artifacts and mono-incompatibility of allpass-based decorrelation.
+
+The method has three canonical configurations:
+1. **2-band (bass/sub vs. rest)**: Crossover at 120–250 Hz. Bass band: width=0 (mono). Rest: width=1.0–1.5 (original or widened). Standard "bass mono" processing.
+2. **3-band (sub, mid, high)**: Crossovers at 250 Hz and 5 kHz. Sub: width=0 (mono). Mid: width=0.8–1.2. High: width=1.2–2.0. "Spatial enhancement" preset.
+3. **4-band with Haas delay**: Crossovers at 120 Hz, 2 kHz, 8 kHz. Per-band width + per-band inter-channel delay (0–20 ms on Side channel) for Haas-effect depth layering. "Deep spatial" preset.
+
+### Technical Mechanics
+
+**Mid/Side encoding/decoding.** For a stereo signal $x = [x_L, x_R]^T$, the M/S transform is:
+
+$$x_M = \frac{x_L + x_R}{\sqrt{2}}, \quad x_S = \frac{x_L - x_R}{\sqrt{2}}$$
+
+with inverse:
+
+$$x_L = \frac{x_M + x_S}{\sqrt{2}}, \quad x_R = \frac{x_M - x_S}{\sqrt{2}}$$
+
+The $\sqrt{2}$ normalization preserves signal power (equal-power transform).
+
+**Width control.** Per-band width $w_b \in [0, 2]$ scales the side channel:
+
+$$x_{L,b}' = \frac{x_{M,b} + w_b \cdot x_{S,b}}{\sqrt{2}}, \quad x_{R,b}' = \frac{x_{M,b} - w_b \cdot x_{S,b}}{\sqrt{2}}$$
+
+- $w_b = 0$: mono collapse (side channel suppressed entirely)
+- $w_b = 1$: original stereo width preserved
+- $w_b > 1$: stereo expansion (side channel boosted; values above ~1.5 risk mono compatibility)
+- $w_b < 0$: channel inversion (side channel flipped, producing "outside-the-speakers" effect)
+
+**Linkwitz-Riley crossover filters.** A 4th-order (24 dB/oct) Linkwitz-Riley crossover splits the signal into adjacent bands with a flat summed magnitude response and zero phase difference at the crossover frequency. Each band is formed by cascading two 2nd-order Butterworth filters:
+
+Lowpass: $H_{LP}(z) = H_{B2}(z) \cdot H_{B2}(z)$
+Highpass: $H_{HP}(z) = H_{B2}(z) \cdot H_{B2}(z)$ with $Q = 1/\sqrt{2}$
+
+For a crossover at $f_c$, the LR4 transfer functions are:
+
+$$H_{LP}(f) = \left(\frac{1}{1 + j(f/f_c)}\right)^2, \quad H_{HP}(f) = \left(\frac{j(f/f_c)}{1 + j(f/f_c)}\right)^2$$
+
+The LR4 sum is: $|H_{LP}(f)|^2 + |H_{HP}(f)|^2 = 1$ for all $f$ (power complementarity).
+
+For multi-band splitting, a binary crossover tree is used: the full-range signal is lowpass/highpass split at $f_{c1}$, then the low band is split again at $f_{c2}$ (< $f_{c1}$) and the high band at $f_{c3}$ (> $f_{c1}$), etc.
+
+**Per-band optional delay (Haas widening).** An optional inter-channel delay $\Delta_b$ (0–20 ms) can be applied to the side channel of band $b$ before M/S decoding:
+
+$$x_{S,b}^{\text{delayed}}[n] = x_{S,b}[n - \lfloor \Delta_b \cdot f_s \rfloor]$$
+
+This exploits the precedence effect (Haas 1951) to add spatial depth in the band without changing its perceived direction. Delay values above ~35 ms produce a discrete echo rather than width.
+
+**Transient protection.** To prevent transient smearing from crossover filter ringing and decorrelation, a transient detector (per-band envelope follower with fast attack ~5 ms, slow release ~50 ms) can bypass width processing for transient-heavy content. On transient onset, the band's width is momentarily forced to $w_b=1$ (original signal) and crossfaded back to the target width over 10–50 ms.
+
+**Computational complexity.** $\mathcal{O}(B \cdot N)$ per sample for $B$ bands and $N$ taps per biquad filter chain (each LR4 band requires 2 cascaded biquads = 4 second-order sections). For the 3-band case with 2 crossover filters (LR4 each = 4 biquads total), the cost is $\mathcal{O}(8 \cdot N)$ per sample, well within real-time budgets on modern hardware. The M/S encoding/decoding adds 4 multiply-adds per sample per band. Sample-count preserving, zero-drift safe.
+
+### Musical Elements Framework
+
+| Element | Application |
+|---|---|
+| **PITCH** | Pitch is unaffected — the method preserves the full frequency content of all voices. Per-band width can be frequency-dependent but not pitch-dependent. |
+| **RHYTHM** | Rhythm is preserved sample-exactly. Transient protection ensures percussive attacks are not smeared by crossover ringing or decorrelation. |
+| **HARMONY** | Harmony is unaffected in the mid channel; the side channel carries the spatial/harmonic difference. Boosting the side channel emphasizes out-of-phase harmonic content (stereo synth pads, doubled parts). |
+| **STRUCTURE** | Macro-form via per-section width automation: verse = narrow (w=0.5), chorus = wide (w=1.3), bridge = mono-to-wide sweep, outro = narrow-to-center fade. Width schedules across sections define the spatial arc of the piece. |
+| **TEXTURE** | Texture is the primary axis: narrow bands (sub/lows) define the solid, centered foundation; wide bands (highs) define air, sparkle, and ethereal texture. The width-per-band vector $(w_{\text{sub}}, w_{\text{low}}, w_{\text{mid}}, w_{\text{high}})$ is a 4-dimensional texture knob. |
+
+### UnitMatrix Integration
+
+MFDSWP operates at the **Absolute layer** (sound production), accepting stereo audio buffers rendered from preceding synthesis/effects stages:
+
+- **Voices (rows)**: Each voice can be processed independently with its own per-band width profile. A lead vocal might have moderate width (w=0.8 mid, w=1.0 high) while a pad voice has extreme width (w=1.5 mid, w=2.0 high). A bass voice has all bands at w=0 (mono).
+- **Sections (columns)**: Each section defines a width vector $(w_{\text{sub}}, w_{\text{low}}, w_{\text{mid}}, w_{\text{high}})$ plus optional per-band delays. Section transitions can be instantaneous (hard cut) or crossfaded over 10–100 ms (avoid zipper noise from sudden width changes).
+- **Cells (MusicUnit)**: Cells are untouched — MFDSWP operates on the rendered stereo buffer per voice per section, not on individual events.
+
+**Stage placement in the render chain:**
+
+`per-row source (SP-001/SP-029/SP-141/...) → per-row EQ (SP-007) → MFDSWP (per-row stereo width) → spatialize (SP-021/SP-053 VBAP) → room tail (SP-009/SP-032/SP-140/SP-148) → bus dynamics (SP-008/SP-107) → loudness (SP-126) → dither (SP-122)`
+
+MFDSWP sits **before** spatialization (VBAP/binaural) so that width processing applies to the raw voice signal, and spatialization places the already-wide signal in the 3D field. If placed after spatialization, MFDSWP would widen the already-spatialized signal, potentially causing phase cancellation.
+
+**Produce dispatch:**
+```python
+produce(midi_path, method="SP-169", params={
+    "rows": {
+        "lead": {"bands": [{"freq": 250, "width": 0.9}, {"freq": 5000, "width": 1.2}], "transient_protect": True},
+        "pad": {"bands": [{"freq": 250, "width": 0.5}, {"freq": 5000, "width": 1.8}], "transient_protect": False},
+        "bass": {"bands": [{"freq": 250, "width": 0.0}], "transient_protect": False},
+        "drums": {"bypass": True}
+    },
+    "columns": {
+        "verse": {"width_scale": 0.6, "haas_delay_ms": 0},
+        "chorus": {"width_scale": 1.3, "haas_delay_ms": 8},
+        "bridge": {"width_scale": 1.0, "haas_delay_ms": 5},
+        "outro": {"width_scale": 0.3, "haas_delay_ms": 0}
+    }
+})
+```
+
+### Pitfalls
+
+1. **Mono compatibility**: Width values above 1.0 boost the side channel, which cancels in mono sum (L+R). For broadcast/streaming delivery, ensure mono fold-down does not exceed -3 dB level drop. Mitigation: a mono compatibility meter showing the level difference between stereo and mono sum; per-band width limiter that prevents the side channel from exceeding the mid channel level.
+2. **Crossover phase artifacts**: While LR4 has a flat summed magnitude response, the phase response is not flat — there is a 180° phase shift at each crossover frequency. This is inaudible on typical program material but can cause cancellation in specific multi-mic recordings. Mitigation: use linear-phase (FIR) crossover implementation for critical material.
+3. **Transient smearing**: The crossover filters introduce group delay (~2 ms per LR4 section at 100 Hz). On transient-heavy material (drums, percussion), this can smear attacks. Mitigation: transient protection mode (bypass width processing on transient onsets) or use of linear-phase crossovers.
+4. **Haas delay comb filtering**: Per-band inter-channel delay introduces comb filtering in the summed signal. Delay values below 5 ms are most audible as coloration. Mitigation: keep Haas delays in the 5–20 ms range and apply only to high bands (>2 kHz) where comb filtering is less audible.
+5. **Over-widening artifacts**: Width > 1.5 on broadband material can cause "hole in the middle" effect where the phantom center weakens. Mitigation: keep low/mid bands at width ≤ 1.0; apply extreme width only to high bands.
+6. **Crossover frequency choice**: Fixed crossover frequencies may not align with the spectral content of the voice. A lead vocal centered at 1 kHz might sound thin if the crossover at 250 Hz splits its fundamental from its formants. Mitigation: voice-adaptive crossover frequencies based on spectral centroid analysis, or at minimum, per-voice crossover presets.

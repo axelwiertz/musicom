@@ -1,0 +1,103 @@
+{
+  "perfect": {
+    "tracks": {
+      "1": {
+        "n": 68,
+        "off16": 0,
+        "max_tick": 44160,
+        "channel": 0
+      },
+      "2": {
+        "n": 32,
+        "off16": 0,
+        "max_tick": 45360,
+        "channel": 1
+      },
+      "3": {
+        "n": 210,
+        "off16": 0,
+        "max_tick": 45840,
+        "channel": 2
+      },
+      "4": {
+        "n": 747,
+        "off16": 0,
+        "max_tick": 45960,
+        "channel": 3
+      },
+      "5": {
+        "n": 376,
+        "off16": 0,
+        "max_tick": 45840,
+        "channel": 9
+      }
+    },
+    "voice_full_lengths": [
+      46080,
+      46080,
+      46080,
+      46080,
+      46080
+    ],
+    "zero_drift": true,
+    "off16_total": 0
+  },
+  "humanized": {
+    "tracks": {
+      "1": {
+        "n": 68,
+        "off16": 60,
+        "max_tick": 44165,
+        "channel": 0
+      },
+      "2": {
+        "n": 32,
+        "off16": 30,
+        "max_tick": 45367,
+        "channel": 1
+      },
+      "3": {
+        "n": 210,
+        "off16": 206,
+        "max_tick": 45842,
+        "channel": 2
+      },
+      "4": {
+        "n": 747,
+        "off16": 736,
+        "max_tick": 45967,
+        "channel": 3
+      },
+      "5": {
+        "n": 376,
+        "off16": 255,
+        "max_tick": 45839,
+        "channel": 9
+      }
+    },
+    "voice_full_lengths": [
+      46080,
+      46080,
+      46080,
+      46080,
+      46080
+    ],
+    "zero_drift": true,
+    "off16_total": 1287
+  },
+  "phase1": {
+    "tracks": {
+      "1": {
+        "n": 191,
+        "off16": 189,
+        "max_tick": 45828,
+        "channel": 0
+      }
+    },
+    "voice_full_lengths": [
+      46080
+    ],
+    "zero_drift": true,
+    "off16_total": 189
+  }
+}

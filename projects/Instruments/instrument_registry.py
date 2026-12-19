@@ -144,6 +144,7 @@ _INSTRUMENT_MODULES = {
     "Percussion.chladni_plate.chladni_plate": "chladni_plate",
     "Synth.volt.volt": "volt",
     "Synth.aeolian.aeolian": "aeolian",
+    "Synth.cymatic.cymatic": "cymatic",
 }
 
 _FIELDS = (
@@ -430,6 +431,7 @@ HELIOTROPE = ALL_INSTRUMENTS["heliotrope"]
 BBD_GLASS = ALL_INSTRUMENTS["bbd_glass"]
 VOLT = ALL_INSTRUMENTS["volt"]
 AEOLIAN = ALL_INSTRUMENTS["aeolian"]
+CYMATIC = ALL_INSTRUMENTS["cymatic"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
 # key is the umbrella (vox humana); each member is also addressable directly.
 VOICE_LIKE = ALL_INSTRUMENTS["voice_like"]

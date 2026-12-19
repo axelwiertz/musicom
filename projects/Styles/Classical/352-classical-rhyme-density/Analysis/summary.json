@@ -1,0 +1,371 @@
+{
+  "project": "352-classical-rhyme-density",
+  "style": "classical",
+  "method_id": "009",
+  "method": "Rhyme Density Control",
+  "layer": "concrete",
+  "paradigm": "Rules-Based",
+  "signature": "Fixed 4-note 'rhyme' contour recurs at controlled density (A=0.80 / B=0.35 / A=0.75) interleaved with a developmental random walk; G-major classical realization @ 16th",
+  "key": "G",
+  "bpm": 120,
+  "form": "aba",
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 2026121823,
+  "hz_seed": 2026121823,
+  "bars": 24,
+  "sections": [
+    [
+      "A1",
+      8
+    ],
+    [
+      "B",
+      8
+    ],
+    [
+      "A2",
+      8
+    ]
+  ],
+  "scale_pcs": [
+    7,
+    9,
+    11,
+    0,
+    2,
+    4,
+    6
+  ],
+  "rhyme": [
+    0.3,
+    0.55,
+    0.42,
+    0.28
+  ],
+  "rhyme_density": [
+    0.8,
+    0.35,
+    0.75
+  ],
+  "chord_progression_pcs": [
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ]
+  ],
+  "voices": [
+    "Lead",
+    "Pad",
+    "Bass",
+    "Arp",
+    "Timpani"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 1123
+  },
+  "grid_humanized": {
+    "off_16": 1049,
+    "total": 1123
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      46080,
+      46080,
+      46080,
+      46080,
+      46080
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 150,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Pad": {
+      "audible": 530,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 198,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Arp": {
+      "audible": 197,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Timpani": {
+      "audible": 48,
+      "passes": true,
+      "channel": 4,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 204638304123,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 150,
+      "mean_abs_shift_ticks": 4.76,
+      "max_abs_shift_ticks": 16,
+      "mean_abs_vel_delta": 5.24,
+      "timing_sigma_ticks": 6.72
+    },
+    "Pad": {
+      "seed": 204638304124,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 530,
+      "mean_abs_shift_ticks": 6.243,
+      "max_abs_shift_ticks": 22,
+      "mean_abs_vel_delta": 4.819,
+      "timing_sigma_ticks": 6.72
+    },
+    "Bass": {
+      "seed": 204638304125,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 198,
+      "mean_abs_shift_ticks": 4.853,
+      "max_abs_shift_ticks": 19,
+      "mean_abs_vel_delta": 5.131,
+      "timing_sigma_ticks": 6.72
+    },
+    "Arp": {
+      "seed": 204638304126,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 197,
+      "mean_abs_shift_ticks": 4.563,
+      "max_abs_shift_ticks": 23,
+      "mean_abs_vel_delta": 4.437,
+      "timing_sigma_ticks": 6.72
+    },
+    "Timpani": {
+      "seed": 204638304127,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 48,
+      "mean_abs_shift_ticks": 4.354,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 4.458,
+      "timing_sigma_ticks": 6.72
+    }
+  },
+  "renders": {
+    "352-classical-rhyme-density-phase1": {
+      "wav_bytes": 8916012,
+      "ogg_bytes": 389524,
+      "lufs": -18.0,
+      "dbtp": -1.4,
+      "silence_ratio": 0.17092614060526012,
+      "target_lufs": -18.0,
+      "duration": 50.54403628117914
+    },
+    "352-classical-rhyme-density-perfect": {
+      "wav_bytes": 10374444,
+      "ogg_bytes": 413394,
+      "lufs": -18.0,
+      "dbtp": -3.85,
+      "silence_ratio": 0.162907156076496,
+      "target_lufs": -18.0,
+      "duration": 58.811791383219955
+    },
+    "352-classical-rhyme-density-humanized": {
+      "wav_bytes": 10373164,
+      "ogg_bytes": 391755,
+      "lufs": -18.0,
+      "dbtp": -3.62,
+      "silence_ratio": 0.16485956009378086,
+      "target_lufs": -18.0,
+      "duration": 58.80453514739229
+    }
+  }
+}
