@@ -1,0 +1,233 @@
+{
+  "project": "355-son-markov-guajira-rework",
+  "source": "086-son-markov-guajira",
+  "genre": "Cuban",
+  "method": "002 Markov Probabilistic Transitions",
+  "layer": "concrete",
+  "harmonizer": "method:002",
+  "compose_order": "harmony-first",
+  "generative_signature": "markov probabilistic degree walk @ 8th; tonic-biased transition matrix (i self-retains, v->i gravity) mapped per bar onto the son chord progression, chord-tone quantised + grid locked",
+  "form": "intro-SonA-montuno-SonA2-montuno2-mambo-SonA3-outro",
+  "key": "Am",
+  "key_pcs": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
+  ],
+  "bpm": 104,
+  "bars": 32,
+  "sections": [
+    "Intro",
+    "SonA",
+    "Montuno",
+    "SonA2",
+    "Montuno2",
+    "Mambo",
+    "SonA3",
+    "Outro"
+  ],
+  "seed": 20261218,
+  "hz_seed": 141828527,
+  "variation_ops": [
+    "sparse-theme",
+    "theme",
+    "diminution",
+    "retrograde",
+    "inversion",
+    "register-shift",
+    "augmentation",
+    "theme-reprise"
+  ],
+  "phase1_midi": "/opt/data/projects/Styles/Cuban/355-son-markov-guajira-rework/MIDI/355-son-markov-guajira-rework-phase1.mid",
+  "perfect_midi": "/opt/data/projects/Styles/Cuban/355-son-markov-guajira-rework/MIDI/355-son-markov-guajira-rework-perfect.mid",
+  "humanized_midi": "/opt/data/projects/Styles/Cuban/355-son-markov-guajira-rework/MIDI/355-son-markov-guajira-rework-humanized.mid",
+  "grid_audit": {
+    "Lead:16th": "0/80",
+    "Lead:8th": "0/80",
+    "Montuno:16th": "0/280",
+    "Montuno:8th": "24/280",
+    "Comp:16th": "0/96",
+    "Comp:8th": "0/96",
+    "Bass:16th": "0/160",
+    "Bass:8th": "0/160",
+    "Trumpet:16th": "0/24",
+    "Trumpet:8th": "0/24"
+  },
+  "harmony_audit": {
+    "Lead": {
+      "passes": true,
+      "audible": 80,
+      "strong_ok": 56,
+      "weak_in_scale": 24,
+      "tagged": 0,
+      "non_resolving": 0,
+      "untagged_out_of_scale": 0,
+      "strong_violations": 0,
+      "collisions": 0
+    },
+    "Montuno": {
+      "passes": true,
+      "audible": 280,
+      "strong_ok": 64,
+      "weak_in_scale": 216,
+      "tagged": 0,
+      "non_resolving": 0,
+      "untagged_out_of_scale": 0,
+      "strong_violations": 0,
+      "collisions": 0
+    },
+    "Comp": {
+      "passes": true,
+      "audible": 96,
+      "strong_ok": 96,
+      "weak_in_scale": 0,
+      "tagged": 0,
+      "non_resolving": 0,
+      "untagged_out_of_scale": 0,
+      "strong_violations": 0,
+      "collisions": 0
+    },
+    "Bass": {
+      "passes": true,
+      "audible": 160,
+      "strong_ok": 64,
+      "weak_in_scale": 96,
+      "tagged": 0,
+      "non_resolving": 0,
+      "untagged_out_of_scale": 0,
+      "strong_violations": 0,
+      "collisions": 0
+    },
+    "Trumpet": {
+      "passes": true,
+      "audible": 24,
+      "strong_ok": 0,
+      "weak_in_scale": 24,
+      "tagged": 0,
+      "non_resolving": 0,
+      "untagged_out_of_scale": 0,
+      "strong_violations": 0,
+      "collisions": 0
+    }
+  },
+  "hz_summary": {
+    "Lead": {
+      "seed": 14324681227,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 80,
+      "mean_abs_shift_ticks": 3.638,
+      "max_abs_shift_ticks": 15,
+      "mean_abs_vel_delta": 4.5,
+      "timing_sigma_ticks": 5.824
+    },
+    "Montuno": {
+      "seed": 14324681228,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 280,
+      "mean_abs_shift_ticks": 3.854,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 3.761,
+      "timing_sigma_ticks": 5.824
+    },
+    "Comp": {
+      "seed": 14324681229,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 3.76,
+      "max_abs_shift_ticks": 11,
+      "mean_abs_vel_delta": 4.74,
+      "timing_sigma_ticks": 5.824
+    },
+    "Bass": {
+      "seed": 14324681230,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 160,
+      "mean_abs_shift_ticks": 8.181,
+      "max_abs_shift_ticks": 23,
+      "mean_abs_vel_delta": 4.787,
+      "timing_sigma_ticks": 8.32
+    },
+    "Trumpet": {
+      "seed": 14324681231,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 8.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 24,
+      "mean_abs_shift_ticks": 3.542,
+      "max_abs_shift_ticks": 7,
+      "mean_abs_vel_delta": 7.833,
+      "timing_sigma_ticks": 5.824
+    },
+    "Drums": {
+      "seed": 14324681232,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 624,
+      "mean_abs_shift_ticks": 1.098,
+      "max_abs_shift_ticks": 4,
+      "mean_abs_vel_delta": 3.221,
+      "timing_sigma_ticks": 1.664
+    }
+  }
+}

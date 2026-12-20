@@ -1,0 +1,117 @@
+{
+  "perfect": {
+    "tracks": {
+      "1": {
+        "n_notes": 80,
+        "off16": 0,
+        "max_tick": 60480,
+        "channel": 0
+      },
+      "2": {
+        "n_notes": 280,
+        "off16": 0,
+        "max_tick": 61200,
+        "channel": 1
+      },
+      "3": {
+        "n_notes": 96,
+        "off16": 0,
+        "max_tick": 59520,
+        "channel": 2
+      },
+      "4": {
+        "n_notes": 160,
+        "off16": 0,
+        "max_tick": 61200,
+        "channel": 3
+      },
+      "5": {
+        "n_notes": 24,
+        "off16": 0,
+        "max_tick": 45360,
+        "channel": 4
+      },
+      "6": {
+        "n_notes": 624,
+        "off16": 0,
+        "max_tick": 61200,
+        "channel": 9
+      }
+    },
+    "voice_full_lengths": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "zero_drift": true,
+    "off16_total": 0
+  },
+  "humanized": {
+    "tracks": {
+      "1": {
+        "n_notes": 80,
+        "off16": 73,
+        "max_tick": 60485,
+        "channel": 0
+      },
+      "2": {
+        "n_notes": 280,
+        "off16": 248,
+        "max_tick": 61200,
+        "channel": 1
+      },
+      "3": {
+        "n_notes": 96,
+        "off16": 86,
+        "max_tick": 59527,
+        "channel": 2
+      },
+      "4": {
+        "n_notes": 160,
+        "off16": 154,
+        "max_tick": 61207,
+        "channel": 3
+      },
+      "5": {
+        "n_notes": 24,
+        "off16": 24,
+        "max_tick": 45364,
+        "channel": 4
+      },
+      "6": {
+        "n_notes": 624,
+        "off16": 451,
+        "max_tick": 61200,
+        "channel": 9
+      }
+    },
+    "voice_full_lengths": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "zero_drift": true,
+    "off16_total": 1036
+  },
+  "phase1": {
+    "tracks": {
+      "1": {
+        "n_notes": 258,
+        "off16": 256,
+        "max_tick": 61431,
+        "channel": 0
+      }
+    },
+    "voice_full_lengths": [
+      61440
+    ],
+    "zero_drift": true,
+    "off16_total": 256
+  }
+}

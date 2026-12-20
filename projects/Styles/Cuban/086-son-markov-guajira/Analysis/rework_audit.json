@@ -1,0 +1,32 @@
+{
+  "chosen": "/opt/data/projects/Styles/Cuban/086-son-markov-guajira",
+  "genre": "Cuban",
+  "method": "002 Markov Probabilistic Transitions",
+  "primary_midi": "MIDI/086-son-markov-guajira.mid",
+  "phase1_midi": "MIDI/086-son-markov-guajira-phase1.mid",
+  "standards": {
+    "1_engine_not_hand_rolled": "PASS (UnitMatrixComposer + generators.chain + rules.voice_leading)",
+    "2_zero_drift": "PASS (6 voice tracks all 46080 ticks)",
+    "3_rhythm_grid_sync": "PASS (0 off-grid pitched onsets)",
+    "4_valid_track_setup": "PASS (6 voice tracks >= 4)",
+    "5_two_phase_artifacts": "PASS (both .mid and -phase1.mid present)",
+    "6_provenance_and_index_html": "FAIL (provenance.json present, index.html MISSING)"
+  },
+  "standard_failures": [
+    "index.html missing"
+  ],
+  "redesign_required": true,
+  "redesign_note": "Sole failure is the missing index.html dashboard; the composition code is already canonical engine-authored, zero-drift, grid-locked, two-phase. Rebuild therefore collapses to extend-in-place: identity preserved, new longer more-varied piece + index.html.",
+  "source_identity": {
+    "genre": "Cuban son (guajira-leaning montuno)",
+    "key": "A minor (aeolian, harmonic-minor G# on V7 cadences)",
+    "bpm": 104,
+    "meter": "4/4",
+    "form": "AAB (6 sections x 4 bars = 24 bars)",
+    "voices": ["Lead tres (nylon 24)", "Montuno piano (1)", "Comp guitar (25)", "Bass contrabass (43)", "Trumpet (56)", "Drums ch9 + woodblock son clave"],
+    "core_identity": "tonic-biased Markov degree walk -> chord-tone quantized tres lead; piano guajeo; 3-2 son clave; tumbao bass",
+    "sections": ["ClaveIntro", "SonA", "Montuno", "SonA2", "Montuno2", "Outro"]
+  },
+  "audit_date_utc": "2026-12-20",
+  "audit_tool": "mido read-only parse (Analysis/_rework_audit_check.py)"
+}

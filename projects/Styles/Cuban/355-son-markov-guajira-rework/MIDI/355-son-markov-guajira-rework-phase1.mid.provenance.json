@@ -1,0 +1,21 @@
+{
+  "artifact": "355-son-markov-guajira-rework-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "Markov 002 (phase-1 raw draft)",
+  "sources": [],
+  "parameters": {
+    "phase": "1",
+    "layer": "raw",
+    "style": "cuban",
+    "key": "Am",
+    "bpm": 104,
+    "seed": 20261218,
+    "sections": 8,
+    "bars": 32
+  },
+  "notes": "phase1 raw draft: single marimba voice, OFF-GRID fractional onset jitter + unquantized degree pitch walk.",
+  "sha256": "8ab2dd3c085e055b72ad8ef0cb45cc1653b7d19cd5272f1423286d844217c9db",
+  "bytes": 2279,
+  "created_utc": "2026-12-20T01:08:40.910409+00:00",
+  "provenance_version": "1.0"
+}

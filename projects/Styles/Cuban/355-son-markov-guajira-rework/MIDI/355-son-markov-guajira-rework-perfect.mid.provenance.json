@@ -1,0 +1,44 @@
+{
+  "artifact": "355-son-markov-guajira-rework-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "Markov 002 + harmoniser(functional) + musicom rules (perfect)",
+  "sources": [],
+  "parameters": {
+    "phase": "2",
+    "layer": "perfect",
+    "style": "cuban",
+    "key": "Am",
+    "bpm": 104,
+    "seed": 20261218,
+    "humanize_seed": 141828527,
+    "harmonizer": "method:002",
+    "compose_order": "harmony-first",
+    "generative_signature": "markov probabilistic degree walk @ 8th; tonic-biased transition matrix (i self-retains, v->i gravity) mapped per bar onto the son chord progression, chord-tone quantised + grid locked",
+    "sections": 8,
+    "bars": 32,
+    "form": "intro-son-montuno-sonA2-montuno2-mambo-sonA3-outro",
+    "variation_ops": [
+      "sparse-theme",
+      "theme",
+      "diminution",
+      "retrograde",
+      "inversion",
+      "register-shift",
+      "augmentation",
+      "theme-reprise"
+    ],
+    "voices": [
+      "Lead",
+      "Montuno",
+      "Comp",
+      "Bass",
+      "Trumpet",
+      "Drums"
+    ]
+  },
+  "notes": "grid-locked concrete layer; EIGHT markov lead variation passes + trumpet counterline; harmony voiced by engine harmoniser (not hand-rolled pad).",
+  "sha256": "d04961baa023b2b0264d369a5de5a4467be5396dcdb61710b80743e03ed24e89",
+  "bytes": 10436,
+  "created_utc": "2026-12-20T01:08:40.911111+00:00",
+  "provenance_version": "1.0"
+}
