@@ -1,0 +1,75 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-20",
+  "seed": 20261220,
+  "method": "SP-099",
+  "method_module": "sound.effects.ir_designer",
+  "method_desc": "Impulse Response Designer \u2014 10 algorithmic IR synthesis techniques (Convolution Playground-style)",
+  "layer": "ABSOLUTE - effect method: FFT-convolve the whole dry mix with a designed impulse response (IR Designer toolbox). No source notes changed.",
+  "engine_params": {
+    "primary_recipe": "reverb",
+    "primary_kw": {
+      "rt60_s": 1.5,
+      "duration_s": 2.0,
+      "density": "full"
+    },
+    "alt_recipe": "chord_body",
+    "alt_kw": {
+      "duration_s": 1.5,
+      "frequencies_hz": [
+        261.63,
+        329.63,
+        392.0,
+        523.25
+      ],
+      "decay_rate": 8.0
+    },
+    "wet_amount": 0.45,
+    "ir_recipes_available": [
+      "reverse_bloom",
+      "drawn_echoes",
+      "chord_body",
+      "filter_sweep",
+      "vowel",
+      "spectral_delay",
+      "rain",
+      "reverb",
+      "metallic_bloom",
+      "fm_body"
+    ]
+  },
+  "target_lufs": -14.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Experimental/032-prime-fractal-full/voice-leading-graph-search-example.mid",
+  "source_bpm": 88.0,
+  "source_key": "C major",
+  "source_form": "Neo-Riemannian SATB voice-leading study, I -> vi -> IV -> ii -> V -> I (6 chords)",
+  "output_midi": "/opt/data/repos/musicom/projects/Styles/Production/SP099-ir-designer-032-voice-leading-graph-search/MIDI/voice-leading-graph-search-example.mid",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP099-ir-designer-032-voice-leading-graph-search/Audio/SP099-ir-designer-032-voice-leading-graph-search.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP099-ir-designer-032-voice-leading-graph-search/Audio/SP099-ir-designer-032-voice-leading-graph-search.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP099-ir-designer-032-voice-leading-graph-search/Audio/dry_full_mix_sp001_reference.wav",
+  "wet_raw_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP099-ir-designer-032-voice-leading-graph-search/Audio/wet_convolution_reverb_raw.wav",
+  "lufs": -14.0,
+  "peak": 0.805420682128545,
+  "silence_pct": 42.656095405195046,
+  "rms": 0.10157909806256867,
+  "stereo_width_ratio": 0.6152644070069938,
+  "pitch_verdict": "PASS",
+  "final_hit_rate": 1.0,
+  "final_he": 0.6954684016004877,
+  "dry_hit_rate": 1.0,
+  "dry_he": 0.5049689656924995,
+  "he_retention": 1.3772497892949578,
+  "source_preflight": {
+    "grid_off": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "total_notes": 24,
+    "zero_drift": true,
+    "track_ends": [
+      2880
+    ]
+  },
+  "stems_ok": true,
+  "n_stems": 4
+}

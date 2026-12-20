@@ -145,6 +145,7 @@ _INSTRUMENT_MODULES = {
     "Synth.volt.volt": "volt",
     "Synth.aeolian.aeolian": "aeolian",
     "Synth.cymatic.cymatic": "cymatic",
+    "Synth.aura_chime.aura_chime": "aura_chime",
 }
 
 _FIELDS = (
@@ -153,6 +154,7 @@ _FIELDS = (
     "synthesis", "modal_preset", "karplus_defaults", "fm_defaults",
     "polysynth_defaults",
     "bowed_defaults", "drum606_defaults", "tzfm_defaults", "synthesis_defaults",
+    "noise_resonator_defaults",
     "motor_defaults", "string_ensemble_defaults",
     "xylophone_modes", "celesta_modes",
     "agogo_modes",
@@ -432,6 +434,7 @@ BBD_GLASS = ALL_INSTRUMENTS["bbd_glass"]
 VOLT = ALL_INSTRUMENTS["volt"]
 AEOLIAN = ALL_INSTRUMENTS["aeolian"]
 CYMATIC = ALL_INSTRUMENTS["cymatic"]
+AURA_CHIME = ALL_INSTRUMENTS["aura_chime"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
 # key is the umbrella (vox humana); each member is also addressable directly.
 VOICE_LIKE = ALL_INSTRUMENTS["voice_like"]
@@ -649,6 +652,8 @@ def registry_table():
             role = "pad, harmony, texture, drone, accent, fx"
         elif low == "pad 7 (halo)":
             role = "pad, harmony, texture, drone, accent, shimmer"
+        elif low == "aura chime":
+            role = "pad, texture, drone, atmosphere, shimmer, fx"
         else:
             role = "lead, harmony, accent"
         rng = f"{inst.range_min}–{inst.range_max}" if inst.range_min else "-"

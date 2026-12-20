@@ -1,0 +1,424 @@
+{
+  "project": "354-bossanova-hawkes-cascade",
+  "style": "bossa nova",
+  "method_id": "045",
+  "method": "Hawkes Process Self-Exciting Composition",
+  "layer": "concrete",
+  "paradigm": "Stochastic",
+  "signature": "self-exciting point process: each onset raises the near-future rate (baseline 0.7/s + aftershock kernel a=1.6, b=4.0), so onsets cluster into cascading 'aftershock' bursts; F-major bossa realization @ 16th with syncopated off-beat accents",
+  "key": "F",
+  "bpm": 100,
+  "form": "intro-a-a-b-a",
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 2026121923,
+  "hz_seed": 2026121923,
+  "bars": 36,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "A1",
+      8
+    ],
+    [
+      "A2",
+      8
+    ],
+    [
+      "B",
+      8
+    ],
+    [
+      "A3",
+      8
+    ]
+  ],
+  "scale_pcs": [
+    5,
+    7,
+    9,
+    10,
+    0,
+    2,
+    4
+  ],
+  "hawkes": {
+    "mu": 0.7,
+    "alpha": 1.6,
+    "beta": 4.0
+  },
+  "chord_progression_pcs": [
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ]
+  ],
+  "voices": [
+    "Lead",
+    "Comp",
+    "Bass",
+    "Arp",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 1767
+  },
+  "grid_humanized": {
+    "off_16": 1561,
+    "total": 1767
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      69120,
+      69120,
+      69120,
+      69120,
+      69120
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 85,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Comp": {
+      "audible": 599,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 314,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Arp": {
+      "audible": 355,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 204638314223,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 85,
+      "mean_abs_shift_ticks": 3.894,
+      "max_abs_shift_ticks": 11,
+      "mean_abs_vel_delta": 5.953,
+      "timing_sigma_ticks": 5.6
+    },
+    "Comp": {
+      "seed": 204638314224,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 599,
+      "mean_abs_shift_ticks": 5.064,
+      "max_abs_shift_ticks": 16,
+      "mean_abs_vel_delta": 4.654,
+      "timing_sigma_ticks": 5.6
+    },
+    "Bass": {
+      "seed": 204638314225,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 314,
+      "mean_abs_shift_ticks": 6.691,
+      "max_abs_shift_ticks": 24,
+      "mean_abs_vel_delta": 4.614,
+      "timing_sigma_ticks": 8.0
+    },
+    "Arp": {
+      "seed": 204638314226,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 355,
+      "mean_abs_shift_ticks": 3.935,
+      "max_abs_shift_ticks": 19,
+      "mean_abs_vel_delta": 4.065,
+      "timing_sigma_ticks": 5.6
+    },
+    "Drums": {
+      "seed": 204638314227,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 414,
+      "mean_abs_shift_ticks": 1.024,
+      "max_abs_shift_ticks": 4,
+      "mean_abs_vel_delta": 3.184,
+      "timing_sigma_ticks": 1.6
+    }
+  },
+  "renders": {
+    "354-bossanova-hawkes-cascade-phase1": {
+      "wav_bytes": 15673900,
+      "ogg_bytes": 693517,
+      "lufs": -16.22,
+      "dbtp": -1.0,
+      "silence_ratio": 0.5309884179106915,
+      "target_lufs": -14.0,
+      "duration": 88.8540589569161
+    },
+    "354-bossanova-hawkes-cascade-perfect": {
+      "wav_bytes": 15744812,
+      "ogg_bytes": 665535,
+      "lufs": -14.3,
+      "dbtp": -1.0,
+      "silence_ratio": 0.04201725932068354,
+      "target_lufs": -14.0,
+      "duration": 89.25605442176871
+    },
+    "354-bossanova-hawkes-cascade-humanized": {
+      "wav_bytes": 15745068,
+      "ogg_bytes": 662183,
+      "lufs": -14.32,
+      "dbtp": -1.0,
+      "silence_ratio": 0.042245981968652445,
+      "target_lufs": -14.0,
+      "duration": 89.25750566893424
+    }
+  }
+}

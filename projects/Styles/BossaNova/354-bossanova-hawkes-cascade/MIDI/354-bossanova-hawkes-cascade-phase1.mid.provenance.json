@@ -1,0 +1,32 @@
+{
+  "artifact": "354-bossanova-hawkes-cascade-phase1.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Hawkes Process Self-Exciting Composition (method 045)",
+  "sources": [
+    "methods_db:045",
+    "style_registry:bossa nova"
+  ],
+  "parameters": {
+    "style": "bossa nova",
+    "method_id": "045",
+    "method": "Hawkes Process Self-Exciting Composition",
+    "layer": "concrete",
+    "paradigm": "Stochastic",
+    "key": "F",
+    "bpm": 100,
+    "form": "intro-a-a-b-a",
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "seed": 2026121923,
+    "hz_seed": 2026121923,
+    "signature": "self-exciting point process: each onset raises the near-future rate (baseline 0.7/s + aftershock kernel a=1.6, b=4.0), so onsets cluster into cascading 'aftershock' bursts; F-major bossa realization @ 16th with syncopated off-beat accents",
+    "hawkes_mu": 0.7,
+    "hawkes_alpha": 1.6,
+    "hawkes_beta": 4.0
+  },
+  "notes": "",
+  "sha256": "27b1fcb39902c32b7e14243c54ca47b97f7ee59fa7cc87237ef8cbfc340b133f",
+  "bytes": 832,
+  "created_utc": "2026-12-19T23:17:47.820910+00:00",
+  "provenance_version": "1.0"
+}

@@ -1,25 +1,23 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-19",
-  "seed": 20261219,
-  "method": "SP-162",
-  "method_module": "sound.generators.fm_groovebox",
-  "method_desc": "Four-Operator FM Groovebox \u2014 8 algorithm routings as data, per-step ratio/index/feedback/algorithm parameter locks, 4-track step sequencer with ratchet/probability/tie/swing, absolute-tick events + audio render (Pikoto-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/Funk/271-funk-snn-spiking/MIDI/271-funk-snn-spiking-humanized.mid",
-  "source_project": "Funk/271-funk-snn-spiking/MIDI/271-funk-snn-spiking-humanized.mid",
+  "date": "2026-12-20",
+  "seed": 20261220,
+  "method": "SP-099",
+  "method_module": "sound.effects.ir_designer",
+  "method_desc": "Impulse Response Designer \u2014 10 algorithmic IR synthesis techniques (Convolution Playground-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Experimental/032-prime-fractal-full/voice-leading-graph-search-example.mid",
+  "source_project": "Experimental/032-prime-fractal-full/voice-leading-graph-search-example.mid",
   "registry_size": 122,
   "recent_excluded": [
     "SP-037",
     "SP-071",
     "SP-083",
     "SP-090",
-    "SP-097",
     "SP-111",
-    "SP-134"
+    "SP-134",
+    "SP-162"
   ],
-  "already_on_source": [
-    "SP-097"
-  ],
+  "already_on_source": [],
   "baseline_excluded": [
     "SP-001"
   ],
@@ -55,6 +53,7 @@
     "SP-094",
     "SP-095",
     "SP-096",
+    "SP-097",
     "SP-098",
     "SP-099",
     "SP-100",
@@ -114,7 +113,6 @@
     "SP-159",
     "SP-160",
     "SP-161",
-    "SP-162",
     "SP-163",
     "SP-164",
     "SP-165",
@@ -139,6 +137,6 @@
     "SP-184",
     "SP-185"
   ],
-  "n_candidates": 559,
-  "n_well_formed": 445
+  "n_candidates": 563,
+  "n_well_formed": 449
 }

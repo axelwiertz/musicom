@@ -176,9 +176,10 @@ Classification of active Musicom composition methods categorized by their primar
 || **166** | concrete | Frieze-Wallpaper Symmetry Composition (FWSC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Motif-determined: HOME = untransformed motif statement, LIFT = transposition/vertical translation, TENSE = inversion or retrograde transformation, TURN = return to original orientation) | Grid-Locked (translation vectors quantize to tick grid; motif duration sets the period) | Local / Motif Duration (the motif is the fundamental cell; group operations extend it to the full section) | $\mathcal{O}(G \cdot V \cdot T)$ where $G$ = number of group generators, $V$ = voices, $T$ = repeats | Generates polyphonic musical textures by applying the 7 frieze groups and 14 musical wallpaper groups to a motif in the pitch×time plane. Each section is assigned a symmetry group whose operations (translation, reflection, rotation, glide reflection) generate transformed copies of the motif across voices and time slices. The 8 musical isometries (horizontal/vertical translation, horizontal/vertical reflection, 180° rotation, horizontal/vertical glide reflection, combined translation) exhaust all possible motif transformations. Conway footprint groups (Hop, Step, Jump, Sidle, Spinning Hop, Spinning Jump, Spinning Sidle) give 7 canonical frieze textures; the 14 wallpaper groups tile the full voice×section grid. Feeds `generators/frieze_wallpaper_symmetry.py`. |
 || **167** | concrete | Reed-Solomon Code Composition (RSCC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Polynomial-anchored: HOME = message polynomial at tonic anchors; LIFT = polynomial degree increase; TENSE = error burst beyond correction radius $t$; TURN = return to original evaluation points) | Grid-Locked / Continuous (finite field GF($q$) arithmetic; event slots quantize to tick grid) | Macro / Code Block (RS($n,k$) block spans whole piece; section = evaluation point set) | $\mathcal{O}(n \log n)$ encoding, $\mathcal{O}(n)$ evaluation, $\mathcal{O}(n \log n)$ decoding | Generates multi-voice music from Reed–Solomon error-correcting codes RS($n,k$) over GF($q$). Message polynomial encodes composition skeleton; codeword symbols = voice parts. MDS property: any $k$ voices reconstruct the skeleton. Errors within $t=\lfloor (n-k)/2\rfloor$ = ornamentation; erasures = voice dropouts. Feeds `generators/reed_solomon_code.py`. |
 || **168** | abstract | Morse Theory Composition (MTC) | **Rules-Based** | Structure, Pitch, Harmony, Texture | Strict (Morse-function-defined: HOME = global minimum / index-0 critical point at tonic; LIFT = ascending gradient flow / crossing index-1 saddles; TENSE = high-index critical points / gradient bifurcations / index-2 saddles; TURN = descending gradient flow back to minimum) | Grid-Agnostic (abstract, tick-free; the gradient-flow topology is continuous; concrete instantiation is Grid-Locked) | Macro / Morse Complex (handlebody decomposition = form; gradient flow lines between critical points = voice-leading paths) | $\mathcal{O}(N \log N)$ (Morse-Smale complex computation via discrete Morse theory on a cubical complex); $O(N^2)$ worst-case for persistence pairing | Composes from Morse theory (Milnor 1963): a smooth tension function $f$ on a 2D manifold (pitch $\times$ time) has critical points (minima, saddles, maxima) whose indices and gradient flow define structural boundaries, cadences, climaxes, and voice-leading topology. The Morse complex (chain complex of critical points connected by gradient flow lines) replaces functional harmony with a topological hierarchy. Sublevel-set filtration gives hierarchical form decomposition. Discrete Morse theory (Forman 1998) on the UnitMatrix cubical complex makes computation tractable. Feeds `rules/subset_network.py`. |
-||| **169** | concrete | Musical Dice Game / Combinatorial Table Composition (MDGC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strict (Table-precomposed: HOME/LIFT/TENSE/TURN encoded in form template per position) | Grid-Locked (measure-length cells; concatenation preserves bar grid) | None / Local (each cell independent; no state between selections) | $\mathcal{O}(M)$ (one table lookup per position; pre-composition offline $\mathcal{O}(M \cdot N)$) | Earliest documented algorithmic method (Kirnberger 1757, Mozart K.516f 1792). Pre-composed constraint-validated measure-length cells indexed by form position $\times$ dice roll. Every selection guaranteed coherent — the "no wrong answers" property from front-loaded constraint engineering. Generalized table + selection pattern for any form. Feeds `generators/combinatorial_dice.py`. |
-||| **170** | concrete | Lempel-Ziv Composition (LZC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Corpus-learned: HOME = high-frequency LZ phrase (common motif/scale fragment); LIFT = tree branch extension (phrase continuation); TENSE = novel branch creation (new motif at low copy probability); TURN = phrase-boundary reset to root (return to corpus baseline)) | Grid-Locked / Continuous (generated durations quantized to tick grid; LZ reset points = continuous-time phrase boundaries) | Macro / LZ Tree (full dictionary of variable-length phrases; memory of ALL seen patterns, not fixed-order Markov) | $\mathcal{O}(N)$ tree building, $\mathcal{O}(G)$ generation ($N$ = training length, $G$ = generated symbols) | Applies LZ78 incremental parsing to music: builds a prefix tree of recurring interval/duration/chord patterns from a corpus, then generates by traversing the tree with controllable copy-vs-randomization balance. Copy probability $p_{\text{copy}}$ and max phrase depth $D_{\max}$ control the repetition-novelty trade-off. Feeds `generators/lempel_ziv.py`. |
-|### Source
+|| **169** | concrete | Musical Dice Game / Combinatorial Table Composition (MDGC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strict (Table-precomposed: HOME/LIFT/TENSE/TURN encoded in form template per position) | Grid-Locked (measure-length cells; concatenation preserves bar grid) | None / Local (each cell independent; no state between selections) | $\mathcal{O}(M)$ (one table lookup per position; pre-composition offline $\mathcal{O}(M \cdot N)$) | Earliest documented algorithmic method (Kirnberger 1757, Mozart K.516f 1792). Pre-composed constraint-validated measure-length cells indexed by form position $\times$ dice roll. Every selection guaranteed coherent — the "no wrong answers" property from front-loaded constraint engineering. Generalized table + selection pattern for any form. Feeds `generators/combinatorial_dice.py`. |
+|| **170** | concrete | Lempel-Ziv Composition (LZC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Corpus-learned: HOME = high-frequency LZ phrase (common motif/scale fragment); LIFT = tree branch extension (phrase continuation); TENSE = novel branch creation (new motif at low copy probability); TURN = phrase-boundary reset to root (return to corpus baseline)) | Grid-Locked / Continuous (generated durations quantize to tick grid; LZ reset points = continuous-time phrase boundaries) | Macro / LZ Tree (full dictionary of variable-length phrases; memory of ALL seen patterns, not fixed-order Markov) | $\mathcal{O}(N)$ tree building, $\mathcal{O}(G)$ generation ($N$ = training length, $G$ = generated symbols) | Applies LZ78 incremental parsing to music: builds a prefix tree of recurring interval/duration/chord patterns from a corpus, then generates by traversing the tree with controllable copy-vs-randomization balance. Copy probability $p_{\text{copy}}$ and max phrase depth $D_{\max}$ control the repetition-novelty trade-off. Feeds `generators/lempel_ziv.py`. |
+|| **171** | concrete | Differential Privacy Composition (DPC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong ($\varepsilon$-budget-guided: HOME = high-$\varepsilon$ locked, LIFT = medium-$\varepsilon$ ornament, TENSE = low-$\varepsilon$ chaotic, TURN = $\varepsilon$-schedule return) | Grid-Locked / Continuous (Laplace/Gaussian noise on continuous ticks; Exponential mechanism on discrete candidates) | Macro / $\varepsilon$-Budget Schedule ($\varepsilon_{\text{total}}$ split across sections per sequential composition) | $\mathcal{O}(N \cdot K)$ (Laplace: $\mathcal{O}(N)$, Exponential: $\mathcal{O}(|\mathcal{R}|)$ per choice, $N$ events, $K$ per-section candidates) | Adds calibrated, provably-bounded noise to a base musical skeleton via formal DP mechanisms (Laplace, Exponential). Privacy budget $\varepsilon$ is a creativity/tension dial; $\varepsilon$-budget schedule across sections = macro-form; per-voice $\varepsilon$ = texture via parallel composition. First DP-based composition method. Feeds `generators/dprivacy_composition.py`. |
+||### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
 ### Layer
@@ -405,9 +406,10 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 ||| **SP-166** | Optimal Transport Spectral Morphing (OTSM) | **Post-Processing / DSP** | Spectral Morph / Timbre Interpolation | Morphs between two audio spectra via Wasserstein-2 optimal transport, producing smooth timbral interpolation without crossfade artifacts. NMF decomposition extracts spectral bases; optimal transport (Sinkhorn algorithm) pairs them; displacement interpolation (McCann 1997) slides spectral mass from source to target frequencies along the Wasserstein geodesic. HPSS pre-processing splits harmonic/percussive components for independent morph control. Phase reconstructed via PGHI or Griffin-Lim. $\mathcal{O}(I \cdot K \cdot F \cdot T)$ NMF + $\mathcal{O}(K^2)$ Sinkhorn per sound pair. Candidate: `sound/effects/spectral_morph.py`. |
 || **SP-167** | Residual Vector Quantization Neural Audio Codec Synthesis (RVQ-NACS) | **Synthesis Engines** | Neural Codec / Generative Audio Tokens | Generates audio via learned encoder→RVQ→decoder pipeline (SoundStream/EnCodec). Coarse RVQ layers encode pitch/harmony; fine layers encode texture/transients. Generative mode uses causal transformer over token sequence (MusicGen/AudioLM). Bitrate-scalable (1.5–24 kbps), parallel decode, text/chroma conditioning. $\mathcal{O}(N \cdot N_q \cdot H \cdot d)$ per token generation; $\mathcal{O}(L)$ decoder inference. Candidate: `sound/synthesis/rvq_codec.py`. |
 || **SP-168** | Shepard-Risset Glissando / Endless Tone Synthesis (SRG-ETS) | **Post-Processing / DSP** | Psychoacoustic Perpetual Motion Illusion / Endless Pitch Ascent/Descent | Stacks $K$ octave-spaced sine waves under a fixed bell-shaped loudness window (raised cosine or Gaussian, 4–8 octave span). All layers glide/step together logarithmically; each fades in at the window bottom and fades out at the top, creating the illusion of endless ascent/descent (Shepard 1964, Risset 1969). $\mathcal{O}(K)$ per sample per voice, deterministic per seed, zero-drift safe. Supports discrete Shepard scale (chromatic steps) and continuous Shepard-Risset glissando. Candidate: `sound/effects/shepard_glissando.py`. |
-|| **SP-169** | Multiband Frequency-Dependent Stereo Width Processor (MFDSWP) | **Post-Processing / DSP** | Frequency-Dependent Stereo Spatialization / Bass-Mono Wide-Highs Enhancement | Splits stereo audio into $B$ frequency bands via Linkwitz-Riley 4th-order crossover filters, applies independent stereo width per band via Mid/Side gain scaling, and recombines. Canonical "bass mono, wide highs" spatial enhancement. Optional per-band Haas delay for depth layering, transient protection to prevent attack smearing. $\mathcal{O}(B \cdot N)$ per sample, zero-drift safe. Candidate: `sound/effects/stereo_width_processor.py`. |
-||
-||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
+||| **SP-169** | Multiband Frequency-Dependent Stereo Width Processor (MFDSWP) | **Post-Processing / DSP** | Frequency-Dependent Stereo Spatialization / Bass-Mono Wide-Highs Enhancement | Splits stereo audio into $B$ frequency bands via Linkwitz-Riley 4th-order crossover filters, applies independent stereo width per band via Mid/Side gain scaling, and recombines. Canonical "bass mono, wide highs" spatial enhancement. Optional per-band Haas delay for depth layering, transient protection to prevent attack smearing. $\mathcal{O}(B \cdot N)$ per sample, zero-drift safe. Candidate: `sound/effects/stereo_width_processor.py`. |
+||| **SP-170** | Wave Terrain Synthesis (WTS) | **Synthesis Engines** | 2D Terrain Scanning / Orbital Timbre Synthesis | Generates audio by scanning a 2D height-field terrain $T(u,v)$ with a closed orbital trajectory $(u(t), v(t))$ at the fundamental frequency $f_0$, producing $s(t) = T(u(t), v(t))$. Orbit types: elliptical, Lissajous (rational/irrational ratios), spiral, line. Terrain types: analytic (saddle/cos-sin), raster (image texture, procedural noise, video), fractal. Bilinear interpolation for raster terrains. DFT mip pyramid anti-aliasing. $\mathcal{O}(1)$ per sample analytic, $\mathcal{O}(1)$ per sample raster (preprocessed). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/wave_terrain.py`. |
+|||
+|||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
 
@@ -38505,3 +38507,243 @@ produce(midi_path, method="SP-169", params={
 4. **Haas delay comb filtering**: Per-band inter-channel delay introduces comb filtering in the summed signal. Delay values below 5 ms are most audible as coloration. Mitigation: keep Haas delays in the 5–20 ms range and apply only to high bands (>2 kHz) where comb filtering is less audible.
 5. **Over-widening artifacts**: Width > 1.5 on broadband material can cause "hole in the middle" effect where the phantom center weakens. Mitigation: keep low/mid bands at width ≤ 1.0; apply extreme width only to high bands.
 6. **Crossover frequency choice**: Fixed crossover frequencies may not align with the spectral content of the voice. A lead vocal centered at 1 kHz might sound thin if the crossover at 250 Hz splits its fundamental from its formants. Mitigation: voice-adaptive crossover frequencies based on spectral centroid analysis, or at minimum, per-voice crossover presets.
+### Source
+Dwork, C., McSherry, F., Nissim, K. & Smith, A. (2006). "Calibrating noise to sensitivity in private data analysis." *Theory of Cryptography* (TCC 2006), LNCS 3876, 265–284. — McSherry, F. & Talwar, K. (2007). "Mechanism design via differential privacy." *48th Annual IEEE Symposium on Foundations of Computer Science* (FOCS 2007), 94–103. — Dwork, C. & Roth, A. (2014). "The algorithmic foundations of differential privacy." *Foundations and Trends in Theoretical Computer Science* 9(3–4), 211–407.
+
+### Layer
+**concrete** — generates events (pitch, rhythm, velocity, harmonic choice) that fill UnitMatrix cells by applying formal differential privacy mechanisms (Laplace, Exponential) to seed musical material. The mechanisms add calibrated noise whose scale is mathematically guaranteed by the privacy budget ε and sensitivity Δ. Feeds generators/ directly via dprivacy_composition.py.
+
+### Paradigm
+**Stochastic** — the noise injected by the Laplace and Exponential mechanisms is inherently random, drawn from Laplace and exponential-family distributions with mathematically defined scales. There are no deterministic rewrite rules, no nature-inspired dynamics, and no learned neural parameters — the method is a stochastic perturbation of a base skeleton.
+
+### Description
+**Differential Privacy Composition (DPC)** applies the formal privacy framework of Dwork et al. (2006) — originally designed to prevent re-identification of individuals in statistical databases — to the problem of generating musical variation with calibrated, provably-bounded randomness.
+
+The method treats the compositional process as a sequence of queries on a "musical database" (a base skeleton or template piece), each query being answered with a differentially private mechanism. The privacy budget ε serves as a single, interpretable creativity/tension dial:
+
+- **Low ε** ($\varepsilon \to 0$): high noise → maximal randomness, creative exploration, chaotic textural variation.
+- **High ε** ($\varepsilon \to \infty$): near-deterministic output → strict adherence to the skeleton, minimal ornamentation, locked groove.
+- **Intermediate ε** ($\varepsilon \approx 0.1$–$1.0$): calibrated variation → idiomatic ornamentation, tasteful deviation.
+
+Three core mechanisms from differential privacy are adapted to music:
+
+#### 1. Laplace Mechanism (pitch, duration, velocity noise)
+
+For a deterministic function $f: \mathcal{D} \to \mathbb{R}^k$ (e.g., pitch sequence, duration list, velocity vector), the Laplace mechanism releases:
+
+$$M_L(\mathcal{D}) = f(\mathcal{D}) + \bigl(\mathrm{Lap}(\Delta f / \varepsilon)\bigr)^k$$
+
+where $\Delta f = \max_{\mathcal{D}, \mathcal{D}'} \|f(\mathcal{D}) - f(\mathcal{D}')\|_1$ is the **sensitivity** — the maximum change in $f$ when one musical element (one note, one onset) is modified, and $\mathrm{Lap}(b)$ is the zero-mean Laplace distribution with scale $b$ and density $p(x) = \frac{1}{2b}e^{-|x|/b}$.
+
+**Musical interpretation**: For pitch, $\Delta f = \text{max pitch change per note}$ (e.g., 12 semitones for an octave-leap bound). Then $\mathrm{Lap}(12/\varepsilon)$ noise is added to each pitch value. For duration, $\Delta f = \text{max duration change}$ (e.g., 1920 ticks for a whole note). For velocity, $\Delta f = \text{max velocity change}$ (e.g., 64 for a half-range bound). The $L_1$ sensitivity ensures the total noise budget across all notes is controlled.
+
+#### 2. Exponential Mechanism (harmonic selection, voicing choice)
+
+For selecting from a discrete set of musical alternatives $\mathcal{R}$ (e.g., which chord to play, which voicing, which scale degree), with a utility function $u: \mathcal{D} \times \mathcal{R} \to \mathbb{R}$ scoring each alternative's musical quality (tonal fit, smoothness, consonance), the Exponential mechanism releases:
+
+$$M_E(\mathcal{D}, u, \mathcal{R}) = \text{choose } r \in \mathcal{R} \text{ with probability } \propto \exp\left(\frac{\varepsilon \cdot u(\mathcal{D}, r)}{2 \Delta u}\right)$$
+
+where $\Delta u = \max_{r} \max_{\mathcal{D}, \mathcal{D}'} |u(\mathcal{D}, r) - u(\mathcal{D}', r)|$ is the sensitivity of the utility function.
+
+**Musical interpretation**: When choosing a chord for a slot, $u$ scores each candidate by tonal fit (e.g., common-tone count with previous chord, scale-degree membership). Low ε flattens the distribution toward uniform (random chords), high ε concentrates on the best candidate (deterministic progression). This provides a formal, principled alternative to softmax sampling with an interpretable temperature parameter.
+
+#### 3. Sequential Composition (macro-form via ε-budget schedule)
+
+The fundamental composition theorem of DP states: if mechanism $M_1$ satisfies $\varepsilon_1$-DP and $M_2$ satisfies $\varepsilon_2$-DP, then their sequential composition satisfies $(\varepsilon_1 + \varepsilon_2)$-DP. Applied to music:
+
+$$\varepsilon_{\text{section } s} = \varepsilon_{\text{total}} \cdot w_s, \quad \sum_s w_s = 1$$
+
+The total budget $\varepsilon_{\text{total}}$ is split across sections with weight $w_s$. A low-ε section (e.g., intro $w=0.05$) is highly random/exploratory; a high-ε section (e.g., chorus $w=0.4$) is tight and repetitive. The **budget schedule** $\{w_s\}$ is the macro-form — a principled, provably-bounded variation arc.
+
+#### 4. Parallel Composition (texture via per-voice ε-independence)
+
+If mechanisms $M_1, \ldots, M_V$ operate on disjoint datasets (separate voices), parallel composition guarantees $\max(\varepsilon_1, \ldots, \varepsilon_V)$-DP overall — not the sum. This means each voice can independently consume its own ε budget without penalizing the others:
+
+$$\varepsilon_{\text{voice } v} \text{ independent} \implies \text{overall } \varepsilon = \max_v \varepsilon_v$$
+
+**Musical interpretation**: Bass voice (high ε = locked groove) and lead voice (low ε = wild improvisation) coexist without cross-contamination. The max-over-voices guarantee means texture emerges from the distribution of ε budgets across voices: homophony = all voices at similar ε, polyphony = widely different ε values.
+
+#### 5. Gaussian Mechanism (alternative to Laplace)
+
+For $(\varepsilon, \delta)$-DP (a relaxation allowing a tiny failure probability $\delta$), the Gaussian mechanism adds noise $\mathcal{N}(0, \sigma^2)$ with $\sigma = \Delta f \cdot \sqrt{2 \ln(1.25/\delta)} / \varepsilon$. The Gaussian produces smoother, less impulsive noise than Laplace — better for continuous pitch bends, velocity gradations, and gradual texture evolution.
+
+### Musical Elements Framework
+
+**PITCH**: The Laplace mechanism adds $\mathrm{Lap}(\Delta_{\text{pitch}}/\varepsilon)$ noise to each pitch value, where $\Delta_{\text{pitch}}$ bounds the maximum allowable pitch deviation (default: 12 semitones = one octave). Low ε ($\varepsilon \leq 0.1$) produces large pitch jitter spanning the full octave range (exploratory, chromatic); high ε ($\varepsilon \geq 10$) produces sub-semitone jitter (microtonal ornamentation or near-exact pitch). The Exponential mechanism selects scale-degree alternatives with probability proportional to $\exp(\varepsilon \cdot u_{\text{tonal}} / (2\Delta u))$ where $u_{\text{tonal}}$ scores each degree's membership in the current scale/chord. Tonal gravity is encoded in the utility function: tonic = high utility, leading tone = medium utility, chromatic = low utility. The sequential composition theorem guarantees that the total tonal drift across the piece is $\varepsilon_{\text{total}}$-bounded.
+
+**RHYTHM**: The Laplace mechanism perturbs onset ticks and durations: $\mathrm{Lap}(\Delta_{\text{rhythm}}/\varepsilon)$ added to each tick value, with $\Delta_{\text{rhythm}} = \text{max bars of shift}$ (default: 1920 ticks = 1 bar). Low ε produces swing feel, flam-like micro-offsets, and polyrhythmic drift; high ε produces quantized, grid-locked rhythm. The Exponential mechanism selects duration-class alternatives (whole, half, quarter, eighth) by utility $u_{\text{groove}}$ that scores metric-position fit (downbeat = high utility, offbeat = lower). The sensitivity $\Delta_{\text{rhythm}}$ can be set per-section: tight $\Delta=480$ (quarter) for locked sections, loose $\Delta=1920$ (whole) for rubato sections.
+
+**HARMONY**: Harmonic choices are governed by the Exponential mechanism. The candidate set $\mathcal{R}$ is the pool of available chords (diatonic, secondary, chromatic) for each harmonic slot. The utility function $u_{\text{harmony}}(\mathcal{D}, \text{chord})$ scores:
+- Common-tone count with previous chord (smooth voice-leading): $u_{\text{CT}} = |\text{pc}(\text{chord}) \cap \text{pc}(\text{prev})|$
+- Tonal function proximity (circle-of-fifths distance): $u_{\text{func}} = \text{closeness in functional harmony graph}$
+- Cadential strength (V→I = highest utility)
+The sensitivity $\Delta u_{\text{harmony}}$ normalizes these scores to a consistent scale (default: $\Delta u = 3$, the max change from one common-tone count to another). Low ε flattens the distribution across all candidates (random chord substitutions, modal interchange, abrupt modulation); high ε concentrates on the most functional choice (deterministic diatonic progression).
+
+**STRUCTURE**: Macro-form is the ε-budget schedule $\{(\varepsilon_s, \Delta_s)\}_{s=1}^S$ across sections. Each section gets an ε allocation (controls randomness) and a Δ allocation (controls sensitivity/variation magnitude). A typical form might be:
+- Intro: $\varepsilon=0.05, \Delta=1920$ — high noise, wide variation (atmospheric, exploratory)
+- Verse: $\varepsilon=0.2, \Delta=480$ — moderate noise, tight range (stable with ornamentation)
+- Chorus: $\varepsilon=0.5, \Delta=240$ — lower noise, very tight (repetitive, locked)
+- Bridge: $\varepsilon=0.1, \Delta=960$ — higher noise, wider (departure, tension)
+- Outro: $\varepsilon=0.3, \Delta=1920$ — moderate noise, wide (fade, dissolution)
+
+The sequential composition guarantee $\varepsilon_{\text{total}} = \sum_s \varepsilon_s$ provides a formal bound on total variation — a provable, interpretable structural constraint that no other method offers.
+
+**TEXTURE**: Texture is the distribution of ε budgets across voices (parallel composition). The max-over-voices guarantee ($\varepsilon_{\text{overall}} = \max_v \varepsilon_v$) means texture design is the inverse problem: given a target ensemble character, assign ε budgets per voice. Examples:
+- Monophony: one voice $\varepsilon_{\text{lead}} = 0.5$, others $\varepsilon = \infty$ (silent, zero noise)
+- Homophony: all voices $\varepsilon \approx 0.5$ (all similarly tight)
+- Polyphony: bass $\varepsilon=10$ (locked), pad $\varepsilon=0.5$ (moderate), lead $\varepsilon=0.05$ (wild)
+- Hocket: alternating ε spikes per voice (one voice active with finite ε while others at $\infty$ = no events)
+- Pointillism: all voices $\varepsilon=0.01$ (maximal randomness, Webern-like dispersion)
+
+The Gaussian mechanism ($(\varepsilon,\delta)$-DP) provides smoother texture transitions, useful for ambient or drone material where impulsive Laplace noise is undesirable.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices (rows)**: Each voice $v$ has its own ε-budget $\varepsilon_v$ (parallel composition guarantee: overall $\varepsilon = \max_v \varepsilon_v$) and its own sensitivity $\Delta_v$ per parameter (pitch, rhythm, velocity). This enables independent character per voice: bass locks the groove ($\varepsilon_{\text{bass}}=10$), harmony adds tasteful substitutions ($\varepsilon_{\text{pad}}=0.5$), lead improvises wildly ($\varepsilon_{\text{lead}}=0.05$). The Exponential mechanism per voice selects from its own candidate pool (scale degrees for melody, chord tones for harmony, rhythm classes for percussion).
+
+**Sections (columns)**: Each section $s$ receives a weight $w_s$ of the total ε budget (sequential composition: $\varepsilon_s = \varepsilon_{\text{total}} \cdot w_s$, $\sum w_s = 1$) and its own sensitivity $\Delta_s$ per parameter. The ε-budget schedule across sections IS the macro-form: a high-ε chorus ($w_{\text{chorus}}=0.4$) locks the material, a low-ε bridge ($w_{\text{bridge}}=0.05$) dissolves structure. Sections can also switch between Laplace and Gaussian noise (Gaussian for smooth ambient, Laplace for impulsive rhythmic) and between bounded/unbounded Δ settings.
+
+**Cells (MusicUnit)**: A cell at $(v,s)$ receives pitch values perturbed by $\mathrm{Lap}(\Delta_{\text{pitch}} / \varepsilon_v)$, durations perturbed by $\mathrm{Lap}(\Delta_{\text{rhythm}} / \varepsilon_v)$, and harmonic choices selected by the Exponential mechanism with utility $u_{\text{harmony}}$ and sensitivity $\Delta u$. The total noise per cell is $(\varepsilon_v + \varepsilon_s)$-DP by the composition theorem of DP mechanisms operating on overlapping data (here, the same seed material). The cell's output is a set of MusicEvents with the DP-perturbed parameters.
+
+**Candidate code path**: `generators/dprivacy_composition.py`
+
+### Pitfalls
+
+1. **Sensitivity calibration is critical**: Setting Δ too low clips natural variation (all notes forced into a narrow band); setting Δ too high wastes the ε budget on irrelevant parameters. The $L_1$ sensitivity across all notes in a cell grows with cell length, so for $N$-note cells, the sensitivity is $N \cdot \Delta_{\text{single}}$. This can make large cells impractical at low ε — split into smaller sub-cells or use parallel composition per note (each note gets $\varepsilon/N$).
+
+2. **Laplace noise is unbounded**: The Laplace distribution has infinite support, so extreme outliers are possible (though exponentially unlikely). Clamp outputs to valid musical ranges (0–127 for MIDI pitch, 0–127 for velocity, 1–max ticks for duration) after adding noise. This post-processing does not affect the DP guarantee.
+
+3. **Exponential mechanism requires a well-defined utility function**: If $u$ is poorly designed (e.g., zero utility for all candidates), the mechanism degenerates to uniform random selection regardless of ε. Design utility with distinct, meaningful scores across the candidate set, and verify $\Delta u$ is correct.
+
+4. **ε-interpretability is asymptotic**: While ε provides a formal bound ($e^\varepsilon$ multiplicative change in probability), human perception of "creative variation" does not map linearly to ε. ε=0.1 vs ε=1.0 is a 10× difference in formal guarantee but may produce imperceptibly different music. Tuning ε to perceptible variation requires empirical adjustment — the mathematical guarantee and the perceptual effect are not the same scale.
+
+5. **Sequential composition tightness**: The basic sequential composition ($\sum \varepsilon_i$) is loose for many adaptive compositions. Advanced composition theorems (Dwork-Roth 2014, Theorem 3.20) give tighter bounds via $\varepsilon' = \varepsilon\sqrt{2k\ln(1/\delta')} + k\varepsilon(e^\varepsilon-1)$ for $(\varepsilon, \delta)$-DP. For long pieces (many sections), use the advanced composition to avoid over-conservative ε allocation.
+
+6. **Seed skeleton required**: DPC is a perturbation method, not a generative method from scratch — it requires a base musical skeleton (from 001 Skeleton-First, 002 Markov, or another method) to perturb. This is a feature, not a bug: it means DPC naturally chains with other methods as a variation/ornamentation layer.
+
+7. **Gaussian vs Laplace choice**: Gaussian noise ($(\varepsilon,\delta)$-DP) is smoother and more appropriate for continuous parameters (velocity, pitch bend) but requires the $\delta$ relaxation parameter. For strict $\varepsilon$-DP (no relaxation), use Laplace. Mixing both in one piece is valid under composition (each section chooses its mechanism).# Wave Terrain Synthesis (WTS) (Method SP-170)
+
+### Source
+Gold, R. (1978) in Bischoff, J., Gold, R. & Horton, J. "Music for an Interactive Network of Microcomputers." *Computer Music Journal*. — Mitsuhashi, Y. (1982). "Audio Signal Synthesis by Functions of Two Variables." *Journal of the Audio Engineering Society* 30(10), 701–706. — Borgonovo, A. & Haus, G. (1986). "Sound Synthesis by Means of Two-Variable Functions: Experimental Criteria and Results." *Interface* 15(1), 35–57. — Comajuncosas, J. M. "Wave Terrain Synthesis with Csound." *Csounds.com*. — Roads, C. (1996). *The Computer Music Tutorial*. MIT Press. — Soni, N. (2026). "Wave Terrain Synthesis Explained (Real-Time 3D Synth)." *Infinite Devices Blog*.
+
+### Layer
+**absolute** — Sound Production (Synthesis Engines — 2D Terrain Scanning Synthesis). Candidate code path: `sound/synthesis/wave_terrain.py`.
+
+### Description
+Wave Terrain Synthesis (WTS) generates audio by scanning a 2D height-field terrain $T(u,v)$ with a closed orbital trajectory $(u(t), v(t))$ at the fundamental frequency $f_0$. Instead of reading a 1D wavetable (conventional wavetable synthesis) or computing trigonometric oscillator formulas, the instantaneous height of the terrain at the orbital position directly produces the output sample:
+
+$$s(t) = T\bigl(u(t), v(t)\bigr)$$
+
+The resulting waveform depends on two independent factors: (1) the **topography** of the terrain surface (ridges, valleys, saddle points, gradients), and (2) the **geometry** of the orbit (shape, scale, center offset, orientation). This decoupling gives two independent modulation axes for timbre control. Modulating the orbit changes harmonic balance and formant character; modulating the terrain changes the underlying timbre.
+
+Originally conceived by Rich Gold (1978) for an interactive microcomputer network and formalized by Mitsuhashi (1982), WTS was historically rare in real-time systems due to the need for simultaneous 2D image interpolation and sample-accurate DSP. Modern implementations (Infinite Devices 2026, Csound) provide real-time WTS with DFT-based anti-aliasing, 8-voice polyphony, and unison spreading.
+
+### Technical Mechanics
+
+**Terrain function.** The terrain $T: [0,1] \times [0,1] \to [-1, 1]$ can be defined as:
+- **Analytic**: closed-form mathematical surface (e.g., sums of sine products, polynomials, saddle functions)
+- **Raster**: discrete 2D pixel array (image texture, procedural noise, video feed) with bilinear interpolation
+
+Example analytic terrain (Mitsuhashi's classic saddle surface):
+
+$$T(u, v) = \cos(2\pi u) \cdot \sin(2\pi v) + 0.5 \cdot \sin(4\pi (u+v))$$
+
+**Orbital trajectories.** The path $(u(t), v(t))$ repeats at $f_0$ (the played note). Normalized phase $t \in [0, 1)$ advances at rate $f_0 / f_s$ where $f_s$ is the sample rate.
+
+1. **Elliptical orbit (circle):**
+   $$u(t) = c_x + r_x \cos(2\pi t)$$
+   $$v(t) = c_y + r_y \sin(2\pi t + 2\pi\phi)$$
+   $r_x = r_y$, $\phi = 0$ gives a circle. Orbit radii act like the modulation index in FM: small radii = gentle slopes (sine-like tones), large radii = steep peaks/troughs (rich spectra).
+
+2. **Lissajous orbit:**
+   $$u(t) = c_x + r_x \sin(2\pi t \cdot \text{ratioA} + 2\pi\phi)$$
+   $$v(t) = c_y + r_y \sin(2\pi t \cdot \text{ratioB})$$
+   Integer ratio pairs (3:2, 5:4) produce rational closed curves with harmonically related spectral content. Irrational ratios produce quasi-periodic paths.
+
+3. **Spiral orbit (decaying/inward):**
+   $$u(t) = c_x + r_x(1 - t) \cos(2\pi t \cdot \text{ratio})$$
+   $$v(t) = c_y + r_y(1 - t) \sin(2\pi t \cdot \text{ratio})$$
+   The radius shrinks over the cycle, scanning from outer terrain to inner. Reversing direction scans from inner to outer.
+
+4. **Linear/line segment orbit:**
+   $$u(t) = u_0 + (u_1 - u_0) \cdot t, \quad v(t) = v_0 + (v_1 - v_0) \cdot t$$
+   A straight diagonal scan, useful for terrain morphing between two regions.
+
+**Bilinear interpolation (raster terrains).** For a $W \times H$ pixel raster, the continuous terrain value at $(u, v)$ is:
+
+$$f_x = u \cdot W - 0.5, \quad f_y = v \cdot H - 0.5$$
+$$x_0 = \lfloor f_x \rfloor, \quad x_1 = x_0 + 1$$
+$$y_0 = \lfloor f_y \rfloor, \quad y_1 = y_0 + 1$$
+$$t_x = f_x - x_0, \quad t_y = f_y - y_0$$
+$$T(u,v) = (1-t_x)(1-t_y)c_{00} + t_x(1-t_y)c_{10} + (1-t_x)t_y c_{01} + t_x t_y c_{11}$$
+
+where $c_{ij}$ are the four nearest-neighbor pixel values.
+
+**Anti-aliasing.** The high spatial frequencies of the terrain, combined with fast orbital scanning, produce aliasing. Mitigation strategies:
+- DFT mip pyramid: precompute multiple downsampled terrain resolutions, select the appropriate level per orbital velocity
+- Pre-lowpass-filtered terrain: apply a spatial lowpass to the terrain before scanning
+- Oversampling: render at 2× or 4× sample rate and decimate
+
+**Computational complexity.** $\mathcal{O}(1)$ per sample for analytic terrains (constant-time terrain evaluation). For raster terrains, $\mathcal{O}(W \cdot H)$ preprocessing (load + optional mip pyramid) + $\mathcal{O}(1)$ per sample (bilinear interpolation). Deterministic per seed, sample-count preserving, zero-drift safe.
+
+### Musical Elements Framework
+
+| Element | Application |
+|---|---|
+| **PITCH** | Fundamental frequency $f_0$ sets orbital traversal rate. Orbit radius and terrain gradient control harmonic content: small orbits over gentle terrain = fundamental-heavy (sine-like); large orbits over steep terrain = rich harmonics. Pitch bends correspond to orbital speed modulation. |
+| **RHYTHM** | WTS is inherently continuous — rhythm is shaped by amplitude envelopes, orbital speed modulation, and terrain amplitude features. Transient-like bursts arise when the orbit crosses sharp terrain edges. No grid-locked rhythmic structure. |
+| **HARMONY** | Harmony is implicit: the spectral content of the terrain determines chordal/interval character. Multi-voice WTS (multiple orbits over same or different terrains) produces harmonic intervals. Terrain morphing between different surfaces creates harmonic progression. |
+| **STRUCTURE** | Macro-form via section-level terrain switching, orbit-type changes, and parameter automation (radius, center, ratio, phase). Form arc: sparse terrain → complex terrain → return to sparse. |
+| **TEXTURE** | Texture is the primary axis: terrain roughness controls spectral density (smooth terrain = pure tones, rough/fractal terrain = noise-like). Orbit radius controls spectral width. Lissajous ratios control harmonicity (integer = harmonic, irrational = inharmonic). Unison detuning (stacked orbits at slightly different $f_0$) adds ensemble thickness. |
+
+### UnitMatrix Integration
+
+WTS operates at the **Absolute layer** (sound production — Synthesis Engines), accepting MIDI note-on/note-off events and generating audio sample-by-sample.
+
+- **Voices (rows)**: Each voice has its own terrain $T_v(u,v)$, orbit type, and orbit parameters $(c_x, c_y, r_x, r_y, \phi, \text{ratioA}, \text{ratioB})$. Per-voice unison stacks (N orbits at slight detune offsets) produce thick textures. Voice independence is natural since each voice scans independently.
+- **Sections (columns)**: Each section defines a terrain source (or terrain morph target), orbit type, and parameter set. Section transitions can interpolate orbit parameters (smooth morph) or switch terrain abruptly (contrast). The section's duration in bars determines how many orbital cycles at $f_0$ occur.
+- **Cells (MusicUnit)**: Each cell receives a MIDI note value that determines $f_0$ (orbital traversal rate), a velocity that can map to orbit radius, and a duration that gates the output envelope. Multi-note cells stack multiple orbital scans.
+
+**Stage placement in the render chain:**
+`per-row WTS (SP-170) → per-row EQ (SP-007) → stereo width (SP-169) → spatialize (SP-021/SP-053 VBAP) → room tail (SP-009/SP-032/SP-140/SP-148) → bus dynamics (SP-008/SP-107) → loudness (SP-126) → dither (SP-122)`
+
+**Produce dispatch:**
+```python
+produce(midi_path, method="SP-170", params={
+    "rows": {
+        "lead": {
+            "terrain": "saddle",  # analytic: "saddle", "cos_sin", "fractal", "raster"
+            "orbit": "lissajous",
+            "params": {"ratioA": 3.0, "ratioB": 2.0, "rx": 0.4, "ry": 0.4, "phi": 0.0},
+            "unison": {"voices": 3, "detune_cents": 5}
+        },
+        "pad": {
+            "terrain": "fractal",
+            "orbit": "circle",
+            "params": {"rx": 0.6, "ry": 0.6, "phi": 0.0},
+            "unison": {"voices": 5, "detune_cents": 12}
+        },
+        "bass": {
+            "terrain": "saddle",
+            "orbit": "line",
+            "params": {"u0": 0.0, "v0": 0.0, "u1": 1.0, "v1": 1.0}
+        }
+    },
+    "columns": {
+        "intro": {"terrain": "saddle", "orbit": "circle", "rx": 0.2, "ry": 0.2},
+        "verse": {"terrain": "cos_sin", "orbit": "lissajous", "ratioA": 2.0, "ratioB": 1.0},
+        "chorus": {"terrain": "fractal", "orbit": "lissajous", "ratioA": 5.0, "ratioB": 4.0},
+        "bridge": {"terrain": "saddle", "orbit": "spiral", "rx": 0.6, "ry": 0.6},
+        "outro": {"terrain": "cos_sin", "orbit": "circle", "rx": 0.1, "ry": 0.1}
+    }
+})
+```
+
+### Pitfalls
+1. **Aliasing**: The terrain's spatial frequencies interact with orbital velocity to produce aliasing when the effective spatial frequency exceeds half the sample rate. Mitigation: DFT mip pyramids, spatial lowpass filtering, or oversampling. Without anti-aliasing, WTS produces harsh, metallic artifacts at high pitches.
+2. **DC offset**: Asymmetric terrains (non-zero mean over the orbit's path) produce DC offset in the output. Mitigation: subtract the orbital mean or use terrains with zero-mean symmetry.
+3. **Orbit closure**: Irrational Lissajous ratios produce non-closed (quasi-periodic) orbits that never repeat exactly — this can be desirable (evolving drones) or undesirable (unpredictable pitch content). For pitched notes, ensure rational ratios or use synchronous orbit restart per note-on.
+4. **Terrain design complexity**: Unlike wavetable synthesis where the waveform is directly visible, WTS timbre is an emergent property of terrain × orbit — hard to predict without visual/auditory feedback. Start with simple analytic terrains (Mitsuhashi saddle surface) before attempting raster or fractal terrains.
+5. **Bilinear interpolation cost**: For large raster terrains (e.g., 4K video feed), bilinear interpolation at audio rate is expensive. Pre-downsample the terrain to 256×256 or use GPU-based terrain evaluation (CUDA/OpenGL).
+6. **Multi-voice CPU load**: Each voice requires independent terrain evaluation and orbital advancement. For $V$ voices at $f_s$ sample rate, the cost is $V \cdot f_s$ terrain evaluations per second. With unison stacks, this multiplies further. Use terrain caching and SIMD-optimized evaluation for polyphonic WTS.
+7. **Phase discontinuity on note transitions**: When a new note starts, the orbit restarts at $t=0$ — this can produce a click if the terrain at the restart position is non-zero. Mitigation: ramp-in envelope (5–10 ms) or phase-continuous note transitions (orbit continues from current position, only $f_0$ changes).

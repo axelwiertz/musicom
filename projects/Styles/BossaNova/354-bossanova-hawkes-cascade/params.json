@@ -1,0 +1,48 @@
+{
+  "project": "354-bossanova-hawkes-cascade",
+  "proj_num": 354,
+  "style": "bossa nova",
+  "method_id": "045",
+  "layer": "concrete",
+  "form": "intro-a-a-b-a",
+  "key": "F",
+  "bpm": 100,
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 2026121923,
+  "sections": [
+    "Intro",
+    "A1",
+    "A2",
+    "B",
+    "A3"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "flute"
+    ],
+    [
+      "Comp",
+      "acoustic_guitar"
+    ],
+    [
+      "Bass",
+      "double_bass"
+    ],
+    [
+      "Arp",
+      "vibraphone"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "hawkes": {
+    "mu": 0.7,
+    "alpha": 1.6,
+    "beta": 4.0
+  },
+  "signature": "self-exciting point process: each onset raises the near-future rate (baseline 0.7/s + aftershock kernel a=1.6, b=4.0), so onsets cluster into cascading 'aftershock' bursts; F-major bossa realization @ 16th with syncopated off-beat accents"
+}
