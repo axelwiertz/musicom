@@ -89,10 +89,15 @@ def test_level_counts_match_plan():
     # (+2 → 104); 158/159/161 at L3 and HC-108/109/110/112/113/114 at L3
     # (+9 → 118); 157/160/162 at L1 (+3 → 19). All spec-only (no generator
     # modules yet).
-    assert len(methods_by_level("L4")) == 104
-    assert len(methods_by_level("L3")) == 118
+    # Weekly registration (2026-12-20) added 164/165/167/ABS-168/170 at L4
+    # and HC-115/118/120 at L4 (+8 → 112); HC-116/117/119/121 at L3
+    # (+4 → 122); 166/169 at L1 (+2 → 21). ABS-168 (MTC) is abstract-layer,
+    # routed to rules.subset_network. Numeric concrete methods are spec-only
+    # (SCALE only); HC methods spec-only (SCALE + GENERATOR_REGISTRY).
+    assert len(methods_by_level("L4")) == 112
+    assert len(methods_by_level("L3")) == 122
     assert len(methods_by_level("L2")) == 22
-    assert len(methods_by_level("L1")) == 19
+    assert len(methods_by_level("L1")) == 21
 
 
 def test_level_of_known_and_unknown():

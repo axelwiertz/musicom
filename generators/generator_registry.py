@@ -165,6 +165,16 @@ GENERATOR_REGISTRY = {
     "HC-112": (None, None, "Ewe (Ghana) Drum Ensemble — Vu Architecture & Time-Line Interlock (spec in human_methods_db.md)"),
     "HC-113": (None, None, "Hip-Hop Sample-Based Beat (MPC/Drum-Machine) — Record Digging & Boom-Bap (spec in human_methods_db.md)"),
     "HC-114": (None, None, "Electric Guitar Riff (Hard Rock / Metal) — Palm-Mute Chug & Power-Chord Grid (spec in human_methods_db.md)"),
+    # --- Abstract layer weekly promotion 2026-12-20 (report 168) ---
+    "ABS-168": ("rules.subset_network", None, "Morse Theory Composition (MTC) — abstract critical-point / gradient-flow form design (rules.subset_network)"),
+    # --- Human methods weekly promotion 2026-12-20 (reports HC-115..HC-121) ---
+    "HC-115": (None, None, "New Orleans Brass Band / Second Line Parade — Head-Arrangement Street-Beat Craft (spec in human_methods_db.md)"),
+    "HC-116": (None, None, "Samba Batucada Composition & Bateria Arrangement — Surdo Grid × Caixa Carpet (spec in human_methods_db.md)"),
+    "HC-117": (None, None, "Maracatu Nação (Baque Virado) — Alfaia Triad & Viração Interlock (spec in human_methods_db.md)"),
+    "HC-118": (None, None, "Harmolodics — Ornette Coleman Collective Composition (Equal-Value Doctrine) (spec in human_methods_db.md)"),
+    "HC-119": (None, None, "Cajun / Zydeco — Diatonic-Accordion Dance-Tune & Frottoir Craft (spec in human_methods_db.md)"),
+    "HC-120": (None, None, "Samul Nori (Korean Percussion Quartet) — Changdan Cycle Sequence (spec in human_methods_db.md)"),
+    "HC-121": (None, None, "Punjabi Bhangra — Dhol Chaal & Boliyan Call-and-Response Craft (spec in human_methods_db.md)"),
 }
 
 

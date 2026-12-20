@@ -322,6 +322,21 @@ METHOD_LEVELS = {
     "HC-112": ("L3", False),  # Ewe (Ghana) Drum Ensemble Composition (spec)
     "HC-113": ("L3", False),  # Hip-Hop Sample-Based Beat Composition (spec)
     "HC-114": ("L3", False),  # Electric Guitar Riff Composition (spec)
+    # REGISTERED 2026-12-20 (weekly prose->code promotion, reports 164..170, HC-115..121)
+    "164": ("L4", False),   # Maximum Caliber Composition (MCC) (spec)
+    "165": ("L4", False),   # Riemann Zeta Zero Composition (RZFC) (spec)
+    "166": ("L1", False),   # Frieze-Wallpaper Symmetry Composition (FWSC) (spec)
+    "167": ("L4", False),   # Reed-Solomon Code Composition (RSCC) (spec)
+    "ABS-168": ("L4", True),  # Morse Theory Composition (MTC) — rules.subset_network (abstract)
+    "169": ("L1", False),   # Musical Dice Game / Combinatorial Table Composition (MDGC) (spec)
+    "170": ("L4", False),   # Lempel-Ziv Composition (LZC) (spec)
+    "HC-115": ("L4", False),  # New Orleans Brass Band / Second Line Parade Composition (spec)
+    "HC-116": ("L3", False),  # Samba Batucada Composition & Bateria Arrangement (spec)
+    "HC-117": ("L3", False),  # Maracatu Nação (Baque Virado) Composition (spec)
+    "HC-118": ("L4", False),  # Harmolodics — Ornette Coleman Collective Composition (spec)
+    "HC-119": ("L3", False),  # Cajun / Zydeco Composition & Arrangement Craft (spec)
+    "HC-120": ("L4", False),  # Samul Nori (Korean Percussion Quartet) Composition (spec)
+    "HC-121": ("L3", False),  # Punjabi Bhangra Composition & Folk Dance Arrangement (spec)
     # --- L1 MICRO ---
     "002": ("L1", True),   # Markov Transitions
     "011": ("L1", False),  # Voice-Leading Graph Search
