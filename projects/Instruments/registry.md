@@ -3380,3 +3380,24 @@ contributors 3–12% of total energy (authentic analog character).
 **Cymatic added** (2026-12-19): GM102 (stand-in; real audio = west_coast engine), **Synth-family eighteenth entry** — a west-coast wavefolded fluid-resonance pad (cymatic standing-wave fluid surface model). Engine: `west_coast.WestCoastVoice` (saw oscillator → Serge-style wavefolder with slow LFO modulation → vactrol LowpassGate → stereo spread). Range C2–C7 (36–96), sweet spot C4–G5 (60–79). Role: pad, texture, drone, atmosphere, accent. 7 articulations: evolve (default fluid fold), bright (complex folding), dark (smooth minimal fold), fold (maximum folding), liquid (gentle gate), spike (aggressive fold), drone (long decay). Verified: peak **−1.77 dBFS** (C4, 1.5 s), RMS −9.75 dBFS, spectral centroid **2078 Hz**, FFT peak at **1308 Hz** (5.00× f0 — characteristic wavefolder 5th-harmonic dominance), harmonics 3×/4×/5×/6×/7× present with even and odd fold character, 4–8 kHz buzz **0.2%** (clean, no comb-filtering). C4–E4–G4–C5 arpeggio motif WAV rendered (3.2 s stereo). Registration proof: `by_name('cymatic')` → Cymatic ✓, `by_program(102)` → Cymatic ✓, convenience constant `CYMATIC`. No program collision (1 instrument at 102). Fifth novel-invention instrument (after Heliotrope, BBD Glass, Volt Arc, Aeolian) — a timbre that does not exist in General MIDI, created entirely through west-coast wavefolder + LPG synthesis (no SoundFont patch at program 102 produces this sound). Quirk: wavefolder character is amount-dependent (low <1.5 ≈ sine, moderate 2.0–3.0 = 5th-harmonic dominance, high >4.0 = dense chaos); polyphonic pad voice (2–4 note chords OK); LPG attack requires ≥ 0.15 s for full fold development.
 
 **Aura Chime added** (2026-12-20): GM103 (stand-in; real audio = noise_resonator engine), **Synth-family nineteenth entry** — a crystalline shimmer pad: white noise exciting three slightly detuned VA (sawtooth) resonators through a lowpass filter. Engine: `noise_resonator.NoiseResonatorVoice` (Noisy-style noise-through-resonance). Range C3–C7 (48–96), sweet spot E4–G5 (64–79). Role: pad, texture, drone, atmosphere, shimmer, fx. 6 articulations: shimmer (default), bright, dark, evolving, breathy, glass. Verified: peak −6.8 dBFS (A4=440 Hz, 1.5 s), RMS −21.1 dBFS, spectral centroid 3408 Hz, FFT peak at 432 Hz (≈1× f0 — slight detuning), harmonic series confirmed (1× f0 504.6, 2× 411.8, 3× 250.1, 4× 186.5 — each harmonic has 3 closely-spaced peaks from ±0.3 semi detuning = the chorus shimmer). Noise excitation produces evolving "breathing" texture. C major arpeggio motif WAV rendered (5.55 s). Registration proof: `by_name('aura_chime')` → Aura Chime ✓, `by_program(103)` → Aura Chime ✓, convenience constant `AURA_CHIME`. No program collision (free slot 103). Sixth novel-invention instrument (after Heliotrope, BBD Glass, Volt Arc, Aeolian, Cymatic) — a timbre that does not exist in General MIDI, created entirely through noise-resonator synthesis (no SoundFont patch at program 103 produces this sound). Quirk: pad voice — slow attack from noise-excited onset (use ≥ 0.5 s notes); no fast staccato lines; rich in 2–4 kHz presence band (pair with darker instruments for contrast).
+
+**Flocksong added** (2026-12-21): GM120, Synth-family novel-instrument entry — a
+boid-flock wavetable swarm pad (16 virtual oscillators moving across a 7×7
+wavetable grid via Reynolds flocking rules), producing an ever-evolving organic
+choral-like texture (instrument.md + flocksong.py), verified via BoidFlock
+render → spectral analysis ✓; RenderPipeline stem label `trackXX_Flocksong.wav` ✓
+(GM_PROGRAMS[120] = "Flocksong" — no FluidR3 preset at program 120, audio is
+synthesis-only, **no quirk**). BoidFlock primary (16 boids, 7×7 grid, lissajous
+attractor, 12¢ detune, 0.12 fm_depth). Solo-render spectral verification at F5
+(698.5 Hz): peak -0.45 dBFS, RMS -8.55 dBFS, fundamental confirmed at 699.5 Hz,
+spectral centroid 4425 Hz, rich harmonic spectrum with 16+ partials (energy
+spread across h=1–16, 3rd harmonic dominant at 128.6% — characteristic of the
+swarm texture), 4-8 kHz buzz 2.6% (clean single voice). Motif WAV rendered
+(C4-C6 arpeggio, 538 KB). Range 36–96 (C2–C7, synthesis compass); sweet spot
+60–84 (C4–C6). Identity: electronic swarm pad — the first instrument in the KB
+using the boids_wavetable engine, and the only instrument whose timbre is
+defined by a Reynolds flocking algorithm. Pad/texture voice quirk: needs ≥500 ms
+to develop character; 2–3 voice polyphony limit. Registry table row:
+```
+| Synth | Flocksong | 120 | 36–96 | pad, texture, drone, atmosphere, shimmer, fx |
+```

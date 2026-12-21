@@ -409,6 +409,7 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 || **SP-168** | Shepard-Risset Glissando / Endless Tone Synthesis (SRG-ETS) | **Post-Processing / DSP** | Psychoacoustic Perpetual Motion Illusion / Endless Pitch Ascent/Descent | Stacks $K$ octave-spaced sine waves under a fixed bell-shaped loudness window (raised cosine or Gaussian, 4–8 octave span). All layers glide/step together logarithmically; each fades in at the window bottom and fades out at the top, creating the illusion of endless ascent/descent (Shepard 1964, Risset 1969). $\mathcal{O}(K)$ per sample per voice, deterministic per seed, zero-drift safe. Supports discrete Shepard scale (chromatic steps) and continuous Shepard-Risset glissando. Candidate: `sound/effects/shepard_glissando.py`. |
 ||| **SP-169** | Multiband Frequency-Dependent Stereo Width Processor (MFDSWP) | **Post-Processing / DSP** | Frequency-Dependent Stereo Spatialization / Bass-Mono Wide-Highs Enhancement | Splits stereo audio into $B$ frequency bands via Linkwitz-Riley 4th-order crossover filters, applies independent stereo width per band via Mid/Side gain scaling, and recombines. Canonical "bass mono, wide highs" spatial enhancement. Optional per-band Haas delay for depth layering, transient protection to prevent attack smearing. $\mathcal{O}(B \cdot N)$ per sample, zero-drift safe. Candidate: `sound/effects/stereo_width_processor.py`. |
 ||| **SP-170** | Wave Terrain Synthesis (WTS) | **Synthesis Engines** | 2D Terrain Scanning / Orbital Timbre Synthesis | Generates audio by scanning a 2D height-field terrain $T(u,v)$ with a closed orbital trajectory $(u(t), v(t))$ at the fundamental frequency $f_0$, producing $s(t) = T(u(t), v(t))$. Orbit types: elliptical, Lissajous (rational/irrational ratios), spiral, line. Terrain types: analytic (saddle/cos-sin), raster (image texture, procedural noise, video), fractal. Bilinear interpolation for raster terrains. DFT mip pyramid anti-aliasing. $\mathcal{O}(1)$ per sample analytic, $\mathcal{O}(1)$ per sample raster (preprocessed). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/wave_terrain.py`. |
+||| **SP-171** | Pulse Width Modulation Synthesis (PWM) | **Synthesis Engines** | Dynamic Pulse Wave / Classic Analog PWM Timbre | Generates audio from a pulse wave whose duty cycle $D$ is continuously modulated by LFO, envelope, or audio-rate source. Harmonic content follows the sinc envelope $|c_n| = |A \sin(n\pi D)/(\pi n)|$, sweeping null positions across the harmonic series as $D$ varies. PolyBLEP anti-aliasing at both rising and falling edges. $\mathcal{O}(1)$ per sample. Deterministic per seed, zero-drift safe. The classic "one-oscillator chorus" effect: a single PWM oscillator is psychoacoustically equivalent to two detuned sawtooth oscillators. Candidate: `sound/synthesis/pwm_synthesis.py`. |
 |||
 |||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
@@ -21387,7 +21388,7 @@ where $\\mathbf{f}_i \\in \\mathbb{R}^d$ is the feature vector at position $i$.
 2. **Initialize feature sequence** $\\mathbf{f}_1 \\ldots \\mathbf{f}_N$ (random or from a seed reference).
 
 3. **Optimize** to minimize the Frobenius-norm mismatch between the current SSM $S(\\mathbf{f})$ and the target $S^*$:
-   $$\\mathcal{L}(\\mathbf{f}_1 \\ldots \\mathbf{f}_N) = \\sum_{i,j} \\left( S_{ij}(\\mathbf{f}) - S^*_{ij} \\right)^2 + \\lambda \\sum_i \\|\\mathbf{f}_i - \\mathbf{f}_{i-1}\\|^2$$
+   $$\mathcal{L}(\\mathbf{f}_1 \\ldots \\mathbf{f}_N) = \\sum_{i,j} \\left( S_{ij}(\\mathbf{f}) - S^*_{ij} \\right)^2 + \\lambda \\sum_i \\|\\mathbf{f}_i - \\mathbf{f}_{i-1}\\|^2$$
 
    The regularization term $\\lambda$ enforces smooth temporal evolution (prevents abrupt, musically incoherent jumps between adjacent positions).
 
@@ -21772,7 +21773,7 @@ i.e., $f_0 = f_s / K$, $f_1 = 2f_0$, $f_2 = 3f_0$, etc. — a perfectly harmonic
 
 The -3 dB bandwidth of each peak (resonance bandwidth) is:
 
-$$\\Delta f = \\frac{f_s}{\\pi K} \cdot (1 - g)$$
+$$\\Delta f = \\frac{f_s}{\pi K} \cdot (1 - g)$$
 
 As $g \\to 1$ (high feedback), the peaks become infinitely sharp (the resonator rings indefinitely). As $g \\to 0$, the comb becomes a single echo at delay $K$ (no resonance).
 
@@ -21818,7 +21819,7 @@ The output $y[n] = A g^{\\lfloor n/K \\rfloor}$ (decaying impulse train at pitch
 
 $$x[n] = A \cdot u[n] \cdot e^{-n / \\tau_{\\text{burst}}} \cdot w[n]$$
 
-where $w[n] \\sim \\mathcal{U}(-0.5, 0.5)$ is white noise and $\\tau_{\\text{burst}}$ controls the burst duration (typically 1–10 ms for percussive, 10–100 ms for sustained textures). The noise burst broadband content excites all comb resonances uniformly; the burst's spectral envelope imparts a spectral tilt. Use for noise-based metallic percussion, snare-like pitched noise, or body-resonator effects.
+where $w[n] \\sim \mathcal{U}(-0.5, 0.5)$ is white noise and $\\tau_{\\text{burst}}$ controls the burst duration (typically 1–10 ms for percussive, 10–100 ms for sustained textures). The noise burst broadband content excites all comb resonances uniformly; the burst's spectral envelope imparts a spectral tilt. Use for noise-based metallic percussion, snare-like pitched noise, or body-resonator effects.
 
 **c. Filtered Noise Excitation (Pre-Comb Shaping):**
 
@@ -21828,7 +21829,7 @@ Bandpass filtering the noise before the comb concentrates excitation energy near
 
 **d. Oscillator Ping Excitation:**
 
-$$x[n] = A \cdot \\sin(2\\pi f_{\\text{exc}} n / f_s) \cdot e^{-n / \\tau_{\\text{ping}}}$$
+$$x[n] = A \cdot \sin(2\pi f_{\\text{exc}} n / f_s) \cdot e^{-n / \\tau_{\\text{ping}}}$$
 
 A sinusoidal ping at frequency $f_{\\text{exc}}$ excites the comb. When $f_{\\text{exc}}$ is an integer multiple of $f_0$, the comb rings strongly at that harmonic; when $f_{\\text{exc}}$ is non-harmonic, the comb rings at its own resonances while the ping's spectral content acts as a partial selector. This models the "tuning fork in a resonant cavity" effect: the comb acts as the cavity, the oscillator ping as the fork.
 
@@ -22400,21 +22401,21 @@ The algorithm proceeds in four steps per iteration $t$:
    - $S_{\\text{texture}}$ rewards target density and independence (bounded event count per window, voice separation)
    - $S_{\\text{structure}}$ rewards section-contrast and form adherence (repetition index vs. novelty)
 
-3. **Select**: Sort candidates by $S(X)$ descending. Keep the top $N_{\text{elite}} = \\lceil \\rho N \\rceil$ samples (elite set $\\mathcal{E}$), where $\\rho \\in (0,1)$ is the elite ratio (typically $\\rho = 0.05$-$0.2$). Optionally, also keep the $\\gamma_t = \\min_{i \\in \\mathcal{E}} S(X_i)$ as the threshold parameter.
+3. **Select**: Sort candidates by $S(X)$ descending. Keep the top $N_{\text{elite}} = \\lceil \\rho N \\rceil$ samples (elite set $\mathcal{E}$), where $\\rho \\in (0,1)$ is the elite ratio (typically $\\rho = 0.05$-$0.2$). Optionally, also keep the $\\gamma_t = \\min_{i \\in \mathcal{E}} S(X_i)$ as the threshold parameter.
 
 4. **Update**: Find new parameters $\\theta_t$ that minimize the Kullback–Leibler divergence $D_{\\text{KL}}(\\mathbb{I}_{\\{S(X) \\geq \\gamma_t\\}} \\, \\| \\, f(\\cdot; \\theta))$ between the optimal importance sampling distribution and the parametric family. When $f$ belongs to the natural exponential family (e.g., multivariate Gaussian for continuous tokens, categorical/product distribution for discrete tokens), this reduces to maximum likelihood estimation on the elite set:
-   $$\\theta_t = \\arg\\max_\\theta \\sum_{i \\in \\mathcal{E}} \\log f(X_i; \\theta)$$
+   $$\\theta_t = \\arg\\max_\\theta \\sum_{i \\in \mathcal{E}} \\log f(X_i; \\theta)$$
 
    To prevent premature convergence (mode collapse), a smoothing factor $\\alpha \\in (0,1)$ damps the update:
    $$\\theta_t = \\alpha \cdot \\theta^{\\text{MLE}} + (1-\\alpha) \cdot \\theta_{t-1}$$
 
    For discrete token distributions (categorical over $q$ symbols), the MLE update for a given position's categorical parameter $p_j$ (probability of symbol $j$) is:
-   $$p_j^{(t)} = \\frac{\\sum_{i \\in \\mathcal{E}} \\mathbb{I}\\{X_i = j\\} + \\lambda}{|\\mathcal{E}| + q \\lambda}$$
+   $$p_j^{(t)} = \\frac{\\sum_{i \\in \mathcal{E}} \\mathbb{I}\\{X_i = j\\} + \\lambda}{|\mathcal{E}| + q \\lambda}$$
    where $\\lambda$ is a Laplace-smoothing pseudo-count that prevents zero probabilities.
 
    For continuous token distributions (e.g., velocity, microtiming offset), the MLE update for mean $\\mu$ and variance $\\sigma^2$ at each token position is:
-   $$\\mu^{(t)} = \\frac{1}{|\\mathcal{E}|} \\sum_{i \\in \\mathcal{E}} X_i$$
-   $$\\sigma^{2(t)} = \\frac{1}{|\\mathcal{E}|} \\sum_{i \\in \\mathcal{E}} (X_i - \\mu^{(t)})^2$$
+   $$\\mu^{(t)} = \\frac{1}{|\mathcal{E}|} \\sum_{i \\in \mathcal{E}} X_i$$
+   $$\\sigma^{2(t)} = \\frac{1}{|\mathcal{E}|} \\sum_{i \\in \mathcal{E}} (X_i - \\mu^{(t)})^2$$
 
 The algorithm iterates until one of: (a) maximum iterations $T_{\\max}$ reached, (b) the elite fitness variance drops below $\\varepsilon$, or (c) $\\|\\theta_t - \\theta_{t-1}\\| < \\delta$.
 
@@ -22532,9 +22533,9 @@ $$y^+[n] = H_L(z) \cdot (-y^-[n-K]) = -H_L(z) \cdot (-H_L(z) \cdot y^+[n-2K])$$
 
 $$y^+[n] = H_L^2(z) \cdot y^+[n-2K]$$
 
-Every round trip through the loop (every $2K$ samples) applies the filter twice, so the decay spectrum is: $\\hat{H}_L(f) = g^2 \cdot |H_L(e^{j\\pi f/f_s})|^2$ per cycle. The $T_{60}(f)$ at frequency $f$ is:
+Every round trip through the loop (every $2K$ samples) applies the filter twice, so the decay spectrum is: $\\hat{H}_L(f) = g^2 \cdot |H_L(e^{j\pi f/f_s})|^2$ per cycle. The $T_{60}(f)$ at frequency $f$ is:
 
-$$T_{60}(f) = \\frac{-3K}{f_s \cdot \\log_{10} g \cdot \\frac{1}{2} \\log_{10}|H_L(e^{j\\pi f/f_s})|^2}$$
+$$T_{60}(f) = \\frac{-3K}{f_s \cdot \\log_{10} g \cdot \\frac{1}{2} \\log_{10}|H_L(e^{j\pi f/f_s})|^2}$$
 
 #### 3. Fractional Delay for Exact Pitch Tuning
 
@@ -22695,15 +22696,15 @@ Cosenza, E., Valenti, A. & Bacciu, D. (2023). "Graph-based Polyphonic Multitrack
 
 The method decomposes into four phases:
 
-**Phase 1 — Graph construction**: Build a heterogeneous graph $\\mathcal{G} = (\\mathcal{V}, \\mathcal{E})$ where:
-- **Note nodes** $n_i \\in \\mathcal{V}_N$ carry attributes (pitch MIDI, onset tick, duration ticks, velocity, voice-id, section-id).
-- **Chord nodes** $c_j \\in \\mathcal{V}_C$ carry chord-root, type (major/minor/dim/etc.), and inversion.
-- **Bar nodes** $b_k \\in \\mathcal{V}_B$ carry bar number, time signature, and harmony summarization.
-- **Edges** $e \\in \\mathcal{E}$ are typed: `TEMPORAL` (note $\\to$ next note in the same voice), `HARMONIC` (note $\\to$ chord it belongs to), `METRIC` (note/bar $\\to$ containing bar/section), `SIMULTANEITY` (notes with overlapping time, same section), `VOICE` (all notes in a voice chain), and `ATTENTIONAL` (long-range similarity edges between motifs).
+**Phase 1 — Graph construction**: Build a heterogeneous graph $\mathcal{G} = (\mathcal{V}, \mathcal{E})$ where:
+- **Note nodes** $n_i \\in \mathcal{V}_N$ carry attributes (pitch MIDI, onset tick, duration ticks, velocity, voice-id, section-id).
+- **Chord nodes** $c_j \\in \mathcal{V}_C$ carry chord-root, type (major/minor/dim/etc.), and inversion.
+- **Bar nodes** $b_k \\in \mathcal{V}_B$ carry bar number, time signature, and harmony summarization.
+- **Edges** $e \\in \mathcal{E}$ are typed: `TEMPORAL` (note $\\to$ next note in the same voice), `HARMONIC` (note $\\to$ chord it belongs to), `METRIC` (note/bar $\\to$ containing bar/section), `SIMULTANEITY` (notes with overlapping time, same section), `VOICE` (all notes in a voice chain), and `ATTENTIONAL` (long-range similarity edges between motifs).
 
 **Phase 2 — Message passing**: For $T$ rounds (typically 4–12), each node aggregates messages from its neighbors via a type-specific message function and updates its hidden state:
-$$h_v^{(t+1)} = \\text{GRU}\\left( h_v^{(t)}, \\sum_{r \\in \\mathcal{R}} \\sum_{u \\in \\mathcal{N}_r(v)} W_r \cdot h_u^{(t)} \\right)$$
-where $\\mathcal{R}$ is the set of edge types, $\\mathcal{N}_r(v)$ are neighbors of $v$ via relation $r$, and $W_r$ is a learned transformation matrix per relation type. After $T$ rounds, every node's representation encodes information from its $T$-hop relational neighborhood — temporal, harmonic, metric, and timbral context all mutually inform each other.
+$$h_v^{(t+1)} = \\text{GRU}\\left( h_v^{(t)}, \\sum_{r \\in \mathcal{R}} \\sum_{u \\in \mathcal{N}_r(v)} W_r \cdot h_u^{(t)} \\right)$$
+where $\mathcal{R}$ is the set of edge types, $\mathcal{N}_r(v)$ are neighbors of $v$ via relation $r$, and $W_r$ is a learned transformation matrix per relation type. After $T$ rounds, every node's representation encodes information from its $T$-hop relational neighborhood — temporal, harmonic, metric, and timbral context all mutually inform each other.
 
 **Phase 3 — Decoding**: The final node embeddings are passed through per-attribute decoders (MLPs or linear projections):
 - **Pitch decoder**: $p_i = \\text{softmax}(\\text{MLP}_p(h_i))$ — a categorical distribution over MIDI note values.
@@ -22715,8 +22716,8 @@ where $\\mathcal{R}$ is the set of edge types, $\\mathcal{N}_r(v)$ are neighbors
 **Phase 4 — UnitMatrix assembly**: Decoded nodes are placed into the UnitMatrix by voice-id (row) and section-id (column). Nodes within the same bar/section cell are merged into MusicUnits, sorted by onset. The graph structure guarantees zero drift because every note has a well-defined metric position and voice assignment.
 
 **Training**: The model is trained with a composite loss over a corpus of symbolic music (MIDI):
-$$\\mathcal{L} = \\mathcal{L}_{\\text{pitch}} + \\mathcal{L}_{\\text{dur}} + \\mathcal{L}_{\\text{vel}} + \\mathcal{L}_{\\text{struct}} + \\mathcal{L}_{\\text{KL}} + \\lambda_{\\text{graph}} \\mathcal{L}_{\\text{edge}}$$
-where $\\mathcal{L}_{\\text{edge}}$ is a link-prediction loss ensuring the generated graph structure matches the training-corpus relational patterns. Variants use a VAE framework where the graph is encoded to a latent vector then decoded (Cosenza et al. 2023), or a hierarchical VAE with separate graph generators for phrase structure and bar-level content (Lim et al. 2024).
+$$\mathcal{L} = \mathcal{L}_{\\text{pitch}} + \mathcal{L}_{\\text{dur}} + \mathcal{L}_{\\text{vel}} + \mathcal{L}_{\\text{struct}} + \mathcal{L}_{\\text{KL}} + \\lambda_{\\text{graph}} \mathcal{L}_{\\text{edge}}$$
+where $\mathcal{L}_{\\text{edge}}$ is a link-prediction loss ensuring the generated graph structure matches the training-corpus relational patterns. Variants use a VAE framework where the graph is encoded to a latent vector then decoded (Cosenza et al. 2023), or a hierarchical VAE with separate graph generators for phrase structure and bar-level content (Lim et al. 2024).
 
 **Key advantage over sequential models**: Unlike left-to-right autoregressive models (054 ATS, 060 S4SC) which generate notes in strict temporal order and cannot revise earlier decisions, GNNC operates on the entire graph concurrently. This enables:
 - **Bidirectionality**: Each note's embedding benefits from both past and future context (like masked music modeling, but relational).
@@ -22748,7 +22749,7 @@ where $\\mathcal{L}_{\\text{edge}}$ is a link-prediction loss ensuring the gener
 
 1. **Graph construction is costly**: Building the heterogeneous graph for a full piece (hundreds of bars, thousands of notes) requires careful batched encoding to avoid excessive memory. For training, pieces are often chunked into 8–32 bar segments.
 
-2. **Edge type explosion**: With 6+ edge types, the message-passing step has $O(|\\mathcal{E}| \cdot d)$ complexity, and the attention/aggregation step per type requires storing $|\\mathcal{R}|$ adjacency matrices. Type-agnostic or relation-bundling (keeping only TEMPORAL + HARMONIC + VOICE) is a practical simplification.
+2. **Edge type explosion**: With 6+ edge types, the message-passing step has $O(|\mathcal{E}| \cdot d)$ complexity, and the attention/aggregation step per type requires storing $|\mathcal{R}|$ adjacency matrices. Type-agnostic or relation-bundling (keeping only TEMPORAL + HARMONIC + VOICE) is a practical simplification.
 
 3. **Training data needs graph annotations**: Edge labels (e.g., chord-tone membership) require symbolic MIDI with chord annotations or inferred harmony, which limits available training data. Synthetic data augmentation using chord syntax grammar can help.
 
@@ -23390,7 +23391,7 @@ This is the **Mask-Predict** algorithm (Ghazvininejad et al. 2019), adapted from
 
 **The un-masking schedule.** The count of tokens to un-mask per iteration follows a **cosine schedule** or **linear decay**:
 
-$$K_t = \\left\\lceil N \cdot \\frac{\\cos\\left(\\frac{\\pi t}{2R}\\right)}{\\cos\\left(\\frac{\\pi (t-1)}{2R}\\right)} \\right\\rceil$$
+$$K_t = \\left\\lceil N \cdot \\frac{\\cos\\left(\\frac{\pi t}{2R}\\right)}{\\cos\\left(\\frac{\pi (t-1)}{2R}\\right)} \\right\\rceil$$
 
 where $N$ = total token count per refinement step (sum of all tokens in all voices), $t$ = current refinement iteration, $R$ = total iterations. In practice, a simple **linear** schedule also works well:
 
@@ -23402,9 +23403,9 @@ A **confidence-based** refinement step proposes tokens for all positions, but on
 
 **Training.** The model is trained by randomly masking a fraction of tokens in each training sequence (typically 15–35%, following BERT's protocol) and optimizing:
 
-$$\\mathcal{L}_{\\text{MLM}} = -\\mathbb{E}_{x \\sim \\mathcal{D}} \\mathbb{E}_{\\mathcal{M} \\sim p_{\\text{mask}}} \\sum_{i \\in \\mathcal{M}} \\log P(x_i \\mid x_{\\setminus \\mathcal{M}})$$
+$$\mathcal{L}_{\\text{MLM}} = -\\mathbb{E}_{x \\sim \mathcal{D}} \\mathbb{E}_{\mathcal{M} \\sim p_{\\text{mask}}} \\sum_{i \\in \mathcal{M}} \\log P(x_i \\mid x_{\\setminus \mathcal{M}})$$
 
-where $\\mathcal{M}$ is the set of masked positions, $x_{\\setminus \\mathcal{M}}$ are the unmasked observed tokens, and $P$ is the model's predicted distribution. **Multi-mask training**: for NAPC to learn to refine from many masked states, a **discrete diffusion training** variant masks a random number of tokens per training step (not just 15%), spanning the full range from 0% to 100% masking, so the model learns to denoise at all masking densities — mirroring the iterative refinement process at test time.
+where $\mathcal{M}$ is the set of masked positions, $x_{\\setminus \mathcal{M}}$ are the unmasked observed tokens, and $P$ is the model's predicted distribution. **Multi-mask training**: for NAPC to learn to refine from many masked states, a **discrete diffusion training** variant masks a random number of tokens per training step (not just 15%), spanning the full range from 0% to 100% masking, so the model learns to denoise at all masking densities — mirroring the iterative refinement process at test time.
 
 **Voice-aware encoding.** The input sequence is a flat concatenation of all voice token sequences, interleaved with a **voice embedding** (learned per-voice token) and **position embedding**. The bidirectional transformer attends across both time and voice dimensions, so harmonic and voice-leading constraints are captured from the full context at every refinement step.
 
@@ -25984,17 +25985,17 @@ DSFS historically influenced early digital synthesis languages (MUSIC V, cmusic)
 
 The fundamental DSF synthesis equation generates $N{+}1$ partials spaced $f_m$ apart starting at $f_c$, with partial amplitudes decaying by factor $a$ each step:
 
-$$x[n] = \\sum_{k=0}^{N} a^k \\sin(\\theta[n] + k \\beta[n])$$
+$$x[n] = \\sum_{k=0}^{N} a^k \sin(\\theta[n] + k \\beta[n])$$
 
 where:
-- $\\theta[n] = 2\\pi f_c n / f_s$ (carrier phase)
-- $\\beta[n] = 2\\pi f_m n / f_s$ (modulator phase increment)
+- $\\theta[n] = 2\pi f_c n / f_s$ (carrier phase)
+- $\\beta[n] = 2\pi f_m n / f_s$ (modulator phase increment)
 - $a \\in [0, 1)$ (ratio; spectral rolloff, $a=0$ = pure sine)
 - $N$ = number of partials minus 1 (bandlimit control)
 
 This sum has the exact closed form (Jolley 1961, Moorer 1976):
 
-$$x[n] = \\frac{\\sin\\theta - a\\sin(\\theta-\\beta) - a^{N+1}[\\sin(\\theta+(N+1)\\beta) - a\\sin(\\theta+N\\beta)]}{1 + a^2 - 2a\\cos\\beta}$$
+$$x[n] = \\frac{\sin\\theta - a\sin(\\theta-\\beta) - a^{N+1}[\sin(\\theta+(N+1)\\beta) - a\sin(\\theta+N\\beta)]}{1 + a^2 - 2a\\cos\\beta}$$
 
 Complexity: $\mathcal{O}(1)$ per sample — 5 trig calls + ~10 arithmetic operations (or fewer with phasor recurrence).
 
@@ -26002,7 +26003,7 @@ Complexity: $\mathcal{O}(1)$ per sample — 5 trig calls + ~10 arithmetic operat
 
 Permitting the sum to infinity ($N \\to \\infty$) eliminates the numerator's $a^{N+1}$ terms, giving:
 
-$$x[n] = \\frac{\\sin\\theta - a\\sin(\\theta-\\beta)}{1 + a^2 - 2a\\cos\\beta}$$
+$$x[n] = \\frac{\sin\\theta - a\sin(\\theta-\\beta)}{1 + a^2 - 2a\\cos\\beta}$$
 
 This is the simplest DSF expression. The constraint $a < 1$ guarantees convergence. The spectrum is two-sided in sense that all partials exist up to Nyquist, but their amplitudes decay geometrically so aliasing is negligible for sufficiently small $a$. The form is a rational function of three sine/cosine terms — roughly 3 trig calls + 8 arithmetic ops per sample.
 
@@ -26010,11 +26011,11 @@ This is the simplest DSF expression. The constraint $a < 1$ guarantees convergen
 
 To generate spectral energy on both sides of the carrier symmetrically:
 
-$$x[n] = \\sin\\theta + \\sum_{k=1}^{N} a^k [\\sin(\\theta+k\\beta) + \\sin(\\theta-k\\beta)]$$
+$$x[n] = \sin\\theta + \\sum_{k=1}^{N} a^k [\sin(\\theta+k\\beta) + \sin(\\theta-k\\beta)]$$
 
 Closed form (Moorer 1976, eq. 3):
 
-$$x[n] = \\frac{\\sin\\theta \\left(1 - a^2 - 2a^{N+1}[\\cos((N+1)\\beta) - a\\cos(N\\beta)]\\right)}{1 + a^2 - 2a\\cos\\beta}$$
+$$x[n] = \\frac{\sin\\theta \\left(1 - a^2 - 2a^{N+1}[\\cos((N+1)\\beta) - a\\cos(N\\beta)]\\right)}{1 + a^2 - 2a\\cos\\beta}$$
 
 This produces partials at $f_c \\pm k f_m$, $k = 0, 1, \\dots, N$, with the carrier present at full amplitude. The spectrum is symmetric around $f_c$. At $a = 0$ the carrier alone remains; as $a \\to 1$ the sidebands grow toward the carrier amplitude.
 
@@ -26030,9 +26031,9 @@ The spectral character is determined by the ratio $f_c : f_m$:
 
 The complex phasor formulation simultaneously generates a cosine (real) and sine (imag) signal:
 
-$$c[n] = [\\cos u,\\; \\sin u] \cdot \\frac{1 - [w\\cos v,\\; w\\sin v]^{N+1}}{1 - [w\\cos v,\\; w\\sin v]}$$
+$$c[n] = [\\cos u,\\; \sin u] \cdot \\frac{1 - [w\\cos v,\\; w\sin v]^{N+1}}{1 - [w\\cos v,\\; w\sin v]}$$
 
-where $u = 2\\pi f_c n / f_s$, $v = 2\\pi f_m n / f_s$, and $w = a$. The real part is a cosine sum, the imaginary part the sine sum. Outputting $\\Re(c)$ and $\\Im(c)$ to left and right channels yields a quadrature stereo signal whose partials are pairwise 90° out of phase — a spacious, constantly rotating stereo field derived from a single computation.
+where $u = 2\pi f_c n / f_s$, $v = 2\pi f_m n / f_s$, and $w = a$. The real part is a cosine sum, the imaginary part the sine sum. Outputting $\\Re(c)$ and $\\Im(c)$ to left and right channels yields a quadrature stereo signal whose partials are pairwise 90° out of phase — a spacious, constantly rotating stereo field derived from a single computation.
 
 #### Amplitude Normalization
 
@@ -26044,11 +26045,11 @@ Divide each sample by $A_{\\max}$ to normalize to unit amplitude. For the infini
 
 #### Efficient Recurrence (Phasor-Based)
 
-The classic DSF formula requires evaluating $\\sin$ and $\\cos$ of $\\theta$ and $\\beta$ every sample. For real-time use, the complex phasor method eliminates per-sample trig calls:
+The classic DSF formula requires evaluating $\sin$ and $\\cos$ of $\\theta$ and $\\beta$ every sample. For real-time use, the complex phasor method eliminates per-sample trig calls:
 
 1. Initialize $z_c = e^{j\\theta_0}$ and $z_m = e^{j\\beta_0}$ as complex phasors.
 2. Per sample: multiply $z_c \\leftarrow z_c \cdot e^{j\\Delta_c}$, $z_m \\leftarrow z_m \cdot e^{j\\Delta_m}$ (two complex multiplications).
-3. Evaluate the DSF closed form using $\\cos\\theta = \\Re(z_c)$, $\\sin\\theta = \\Im(z_c)$, $\\cos\\beta = \\Re(z_m)$, $\\sin\\beta = \\Im(z_m)$.
+3. Evaluate the DSF closed form using $\\cos\\theta = \\Re(z_c)$, $\sin\\theta = \\Im(z_c)$, $\\cos\\beta = \\Re(z_m)$, $\sin\\beta = \\Im(z_m)$.
 4. Occasional phasor renormalization (every ~1000 samples) prevents magnitude drift from FP rounding.
 
 This reduces per-sample cost to ~4 multiplications + ~4 additions for phasor rotation plus ~6 ops for the DSF rational expression — roughly 10 arithmetic ops per sample, zero trig.
@@ -26195,7 +26196,7 @@ All forms are sample-rate independent and require zero oversampling, zero FFT, z
 - **Lead voice**: harmonic DSF ($f_c = f_m$), moderate $a$ (~0.7), $N$ such that $f_c + N f_c < 22$ kHz.
 - **Bass voice**: low $f_c$, $f_c = f_m$ (harmonic), high $a$ (~0.85) for rich low-end, low $N$ (fundamental-heavy).
 - **Pad/Texture voice**: two-sided or quadrature DSF, low-to-moderate $a$, $f_c/f_m$ set to produce a chord spread (e.g. $f_c = 1.5 f_0$, $f_m = 0.5 f_0$ for a fifth-rich pad).
-- **Percussive/bell voice**: inharmonic DSF ($f_c/f_m$ irrational, e.g. $\\pi/2$), high $a$ for dense partials, moderate $N$.
+- **Percussive/bell voice**: inharmonic DSF ($f_c/f_m$ irrational, e.g. $\pi/2$), high $a$ for dense partials, moderate $N$.
 
 The produce workflow (`workflows.musicom_workflow.produce(method="SP-116")`) processes the rendered UnitMatrix track per voice: iterates each voice's MusicUnits, converts them to note events, renders each note as a DSF buffer segment with its own $(f_c, f_m, a, N)$, applies the note's velocity as amplitude scaling, concatenates segments with per-note onset/decay envelopes, and sums all voices to the output stereo bus.
 
@@ -26220,7 +26221,7 @@ Zero-drift is guaranteed because each note's buffer length equals its MIDI durat
 
 ### Pitfalls
 
-1. **Denominator singularity**: The DSF denominator $1 + a^2 - 2a\\cos\\beta$ approaches zero when $a \\to 1$ and $\\beta \\to 0$ (i.e., $f_m \\to 0$). At $\\beta = 0$, the denominator is exactly $(1-a)^2$ and the numerator is also zero — the expression is indeterminate 0/0. Implementation must detect $|\\beta| < \\epsilon$ and fall back to the limiting case $x[n] = \\sin(\\theta) \cdot (N+1)$ (for finite sum) or $x[n] = \\sin(\\theta) / (1-a)$ (infinite sum), both derived via L'Hôpital's rule. Similarly, guard against $a = 0$ (degenerates to pure sine) and $a \\geq 1$ with finite $N$ (OK only for finite $N$; diverges for infinite sum).
+1. **Denominator singularity**: The DSF denominator $1 + a^2 - 2a\\cos\\beta$ approaches zero when $a \\to 1$ and $\\beta \\to 0$ (i.e., $f_m \\to 0$). At $\\beta = 0$, the denominator is exactly $(1-a)^2$ and the numerator is also zero — the expression is indeterminate 0/0. Implementation must detect $|\\beta| < \\epsilon$ and fall back to the limiting case $x[n] = \sin(\\theta) \cdot (N+1)$ (for finite sum) or $x[n] = \sin(\\theta) / (1-a)$ (infinite sum), both derived via L'Hôpital's rule. Similarly, guard against $a = 0$ (degenerates to pure sine) and $a \\geq 1$ with finite $N$ (OK only for finite $N$; diverges for infinite sum).
 
 2. **Numerical instability at high $N$**: $a^{N+1}$ underflows to zero for large $N$ and moderate $a$ (e.g., $a=0.5, N=1075$ in double precision). This effectively truncates the spectrum earlier than $N$ specifies. Mitigation: detect when $a^{N+1} < 10^{-15}$ and clip $N$ to the effective range, or switch to the infinite-sum form (which assumes $N = \\infty$ and is correct in this regime).
 
@@ -31892,7 +31893,7 @@ Measured facts (all from the prototype logs):
 
 ### Source
 
-- **Wikipedia: "Catalan number"** (rev. 2026-11-02, fetched 2026-11-18 via curl) — $C_n = \\frac{1}{n+1}\\binom{2n}{n} = \\binom{2n}{n} - \\binom{2n}{n+1}$; the sequence $1,1,2,5,14,42,132,429,1430,\\dots$; Dyck words of length $2n$ ("no initial segment has more Y's than X's"); Désiré André's 1887 reflection-counting proof; Mingantu's 1730s discovery; the Bertrand-ballot interpretation ($C_n$ = ways for candidate A with $n{+}1$ votes to lead B with $n$); asymptotics $C_n \\sim 4^n/(n^{3/2}\\sqrt{\\pi})$.
+- **Wikipedia: "Catalan number"** (rev. 2026-11-02, fetched 2026-11-18 via curl) — $C_n = \\frac{1}{n+1}\\binom{2n}{n} = \\binom{2n}{n} - \\binom{2n}{n+1}$; the sequence $1,1,2,5,14,42,132,429,1430,\\dots$; Dyck words of length $2n$ ("no initial segment has more Y's than X's"); Désiré André's 1887 reflection-counting proof; Mingantu's 1730s discovery; the Bertrand-ballot interpretation ($C_n$ = ways for candidate A with $n{+}1$ votes to lead B with $n$); asymptotics $C_n \\sim 4^n/(n^{3/2}\\sqrt{\pi})$.
 - **Wikipedia: "Bertrand's ballot theorem"** (fetched 2026-11-18) — the ballot number $b(p,q) = \\frac{p-q}{p+q}\\binom{p+q}{p}$ (A strictly ahead throughout, $p > q$); André's bijective/permutation proof (often mislabeled "reflection principle"); the cycle-lemma proof; the ties-allowed variant (A never behind), which for $p = q = n$ is exactly the Dyck count $C_n$.
 - **Wikipedia: "Narayana number"** (fetched 2026-11-18) — $N(n,k) = \\frac{1}{k}\\binom{n-1}{k-1}\\binom{n}{k-1} = \\frac{1}{n}\\binom{n}{k}\\binom{n}{k-1}$; counts Dyck paths of semilength $n$ with exactly $k$ peaks; $\sum_k N(n,k) = C_n$; row $n{=}8$: $1,28,196,490,490,196,28,1$.
 - **Wikipedia: "Dyck language"** (fetched 2026-11-18) — the Dyck language is a canonical **context-free** language (balanced parentheses) and is provably **not regular** — the precise formal-language contrast with 130 SFT-C (subshifts of finite type are regular languages).
@@ -34751,7 +34752,7 @@ where:
 - $\\delta$ = predator growth efficiency (tension amplification factor)
 - $\\gamma$ = predator death rate (tension decay / relaxation rate)
 
-**Fixed point and cycles**: The non-trivial equilibrium is $(x^*, y^*) = (\\gamma/\\delta,\\; \\alpha/\\beta)$. Linearization around this point yields purely imaginary eigenvalues $\\lambda = \\pm i\\sqrt{\\alpha\\gamma}$, confirming **neutrally stable cycles** — the system never settles but oscillates forever, with amplitude determined solely by initial conditions. The period of small oscillations is $T \\approx 2\\pi/\\sqrt{\\alpha\\gamma}$.
+**Fixed point and cycles**: The non-trivial equilibrium is $(x^*, y^*) = (\\gamma/\\delta,\\; \\alpha/\\beta)$. Linearization around this point yields purely imaginary eigenvalues $\\lambda = \\pm i\\sqrt{\\alpha\\gamma}$, confirming **neutrally stable cycles** — the system never settles but oscillates forever, with amplitude determined solely by initial conditions. The period of small oscillations is $T \\approx 2\pi/\\sqrt{\\alpha\\gamma}$.
 
 **Conserved quantity**: The function $V = \\delta x - \\gamma\\ln x + \\beta y - \\alpha\\ln y$ is a first integral ($dV/dt = 0$), meaning every trajectory is a closed contour in the $(x,y)$ phase plane. This gives the method its deterministic form: once initial conditions $(x_0, y_0)$ and parameters $(\\alpha,\\beta,\\gamma,\\delta)$ are set, the entire tension-release trajectory is determined, guaranteeing a coherent macro-arc.
 
@@ -34780,7 +34781,7 @@ Per-section parameter schedules $(\\alpha_s, \\beta_s, \\gamma_s, \\delta_s)$ an
 
 **PITCH**: Prey population $x(t)$ controls pitch range and registral density. When $x$ is high, more pitch classes are active (wider range, fuller voicings). When $x$ is low, pitch collapses to a narrow band (tessitura focus). In the N-species model, each voice $N_i$ has its own pitch register, and competition $\\alpha_{ij}$ governs registral overlap — high $\\alpha_{ij}$ forces voices apart (registral separation), low $\\alpha_{ij}$ allows interleaving.
 
-**RHYTHM**: Prey $x(t)$ directly controls onset density (events per beat). Predator $y(t)$ controls micro-timing irregularity (higher $y$ = more syncopation, off-beat accents). The boom-bust cycle of $x$ creates natural accelerando-rallentando arcs. The oscillation period $T = 2\\pi/\\sqrt{\\alpha\\gamma}$ sets the phrase length.
+**RHYTHM**: Prey $x(t)$ directly controls onset density (events per beat). Predator $y(t)$ controls micro-timing irregularity (higher $y$ = more syncopation, off-beat accents). The boom-bust cycle of $x$ creates natural accelerando-rallentando arcs. The oscillation period $T = 2\pi/\\sqrt{\\alpha\\gamma}$ sets the phrase length.
 
 **HARMONY**: Predator $y(t)$ is the primary harmonic driver. $y$ low → consonant intervals (thirds, sixths), diatonic chords. $y$ rising → accumulating chromaticism, added tensions (7ths, 9ths, altered extensions). $y$ peak → cluster chords, tone clusters, atonal density. $y$ falling → stepwise resolution, cadential progression. The conserved quantity $V$ guarantees the tension-release arc is closed: the piece returns to its initial harmonic state.
 
@@ -34817,7 +34818,7 @@ where $c_{ij}$ and $d_{ij}$ are coupling coefficients (diffusive coupling betwee
 
 ### Pitfalls
 
-1. **Parameter sensitivity**: The Lotka-Volterra system is structurally unstable — small parameter changes can dramatically alter the cycle amplitude and period. Parameters must be tuned carefully for the desired musical timescale. Use the linearized period $T \\approx 2\\pi/\\sqrt{\\alpha\\gamma}$ as a guide: set $\\alpha\\gamma \\approx (2\\pi/T)^2$ to match the phrase/section length.
+1. **Parameter sensitivity**: The Lotka-Volterra system is structurally unstable — small parameter changes can dramatically alter the cycle amplitude and period. Parameters must be tuned carefully for the desired musical timescale. Use the linearized period $T \\approx 2\pi/\\sqrt{\\alpha\\gamma}$ as a guide: set $\\alpha\\gamma \\approx (2\pi/T)^2$ to match the phrase/section length.
 
 2. **Neutral cycles are fragile**: The classical LV model has no damping — cycles persist forever with the same amplitude. Real ecosystems (and real music) have damping. Add a logistic term $-\\epsilon x^2$ to the prey equation to introduce amplitude stabilization: $dx/dt = \\alpha x - \\beta xy - \\epsilon x^2$. This converts neutral cycles to stable limit cycles with a unique amplitude.
 
@@ -34889,12 +34890,12 @@ where $K = \\lfloor f_s/\\rho \\rfloor$, $m = 1,\\dots,M$, $k = 1,\\dots,K$
 
 Gain at center frequency uses a raised-cosine envelope:
 $$L_c(m,k) = L_\\min + \\frac{(L_\\max - L_\\min)(1 - \\cos[\\theta(m,k)])}{2}$$
-$$\\theta(m,k) = 2\\pi\\frac{(m-1)K + k - 1}{MK}$$
+$$\\theta(m,k) = 2\pi\\frac{(m-1)K + k - 1}{MK}$$
 
 Parametric EQ filter (cut mode) transfer function:
-$$H(z) = \\frac{\\frac{1+G\\beta}{1+\\beta} - 2\\frac{\\cos(2\\pi f_c/f_s)}{1+\\beta}z^{-1} + \\frac{1-G\\beta}{1+\\beta}z^{-2}}{1 - 2\\frac{\\cos(2\\pi f_c/f_s)}{1+\\beta}z^{-1} + \\frac{1-\\beta}{1+\\beta}z^{-2}}$$
+$$H(z) = \\frac{\\frac{1+G\\beta}{1+\\beta} - 2\\frac{\\cos(2\pi f_c/f_s)}{1+\\beta}z^{-1} + \\frac{1-G\\beta}{1+\\beta}z^{-2}}{1 - 2\\frac{\\cos(2\pi f_c/f_s)}{1+\\beta}z^{-1} + \\frac{1-\\beta}{1+\\beta}z^{-2}}$$
 
-where $G = 10^{L_c/20}$, $\\beta = \\sqrt{\\frac{G_B^2-1}{G^2-G_B^2}}\\tan(\\Delta\\omega/2)$, constant Q $= 2\\pi f_c/(\\Delta\\omega f_s)$.
+where $G = 10^{L_c/20}$, $\\beta = \\sqrt{\\frac{G_B^2-1}{G^2-G_B^2}}\\tan(\\Delta\\omega/2)$, constant Q $= 2\pi f_c/(\\Delta\\omega f_s)$.
 
 State-variable forwarding between filter resets prevents transient clicks (Välimäki–Laakso transient cancellation).
 
@@ -35035,7 +35036,7 @@ class ThroughZeroFlanger:
 
 ### Pitfalls
 
-1. **Reset transient clicks**: When a delay line wraps from max→min (or min→max), the abrupt discontinuity produces an audible click if the crossfade is not aligned. The 90° phase-offset crossfade must meet at the zero-gain point of each delay line. Use smooth raised-cosine or sine-squared crossfade windows ($\\cos^2$, $\\sin^2$).
+1. **Reset transient clicks**: When a delay line wraps from max→min (or min→max), the abrupt discontinuity produces an audible click if the crossfade is not aligned. The 90° phase-offset crossfade must meet at the zero-gain point of each delay line. Use smooth raised-cosine or sine-squared crossfade windows ($\\cos^2$, $\sin^2$).
 2. **Zipper noise**: Without fractional delay interpolation, the notch frequencies step in quantized jumps. Always use at least first-order (linear) interpolation; third-order Lagrange is recommended for clean high-frequency response.
 3. **Lowpass interpolation rolloff**: Fractional delay interpolators act as lowpass filters. Third-order Lagrange has a slight HF droop; for pristine highs, use Thiran allpass or higher-order Lagrange (5th order).
 4. **Feedback instability**: Feedback adds energy. For $g_{\\text{fb}} > 0.5$, the comb resonances can become self-oscillating. Use a soft limiter or feedback clamp at $|g_{\\text{feedback}}| < 0.95$.
@@ -35553,7 +35554,7 @@ At $\\tau_r = 0$ ms, correction applies instantly — each new frame jumps direc
 
 $$g_i[n] = w[n] \cdot x[t_a^i - T_0 + n], \\quad n = 0,\\ldots,2T_0-1$$
 
-where $w[n] = \\frac{1}{2}\\left(1 - \\cos\\frac{\\pi n}{T_0}\\right)$ is the Hann window.
+where $w[n] = \\frac{1}{2}\\left(1 - \\cos\\frac{\pi n}{T_0}\\right)$ is the Hann window.
 
 **Synthesis:** Grains are placed on a new output grid with spacing $T_s = \\hat{T}_0 / r$, where $r = 2^{\\Delta c/1200}$ is the pitch-shift ratio. For $r > 1$ (upward correction), grains are packed closer: $T_s < T_0$, raising pitch. For $r < 1$ (downward), grains are spread: $T_s > T_0$, lowering pitch.
 
@@ -35565,11 +35566,11 @@ $$y[n] = \\frac{\\sum_i g_i[n - t_s^i]}{\\sum_i w[n - t_s^i + T_0]}$$
 
 The phase vocoder (Laroche & Dolson 1999) operates in the frequency domain:
 
-**STFT analysis:** Overlapping frames $x_m[n] = x[mH + n]$, windowed and FFT-transformed: $X_m[k] = \\sum_n w[n] x[mH + n] e^{-2\\pi j kn / N}$.
+**STFT analysis:** Overlapping frames $x_m[n] = x[mH + n]$, windowed and FFT-transformed: $X_m[k] = \\sum_n w[n] x[mH + n] e^{-2\pi j kn / N}$.
 
 **Phase estimation:** Instantaneous frequency for each bin is estimated from the phase difference between frames:
 
-$$\\hat{\\omega}_k = \\angle X_{m+1}[k] - \\angle X_m[k] + 2\\pi k H / N$$
+$$\\hat{\\omega}_k = \\angle X_{m+1}[k] - \\angle X_m[k] + 2\pi k H / N$$
 
 **Synthesis:** The corrected pitch ratio $r$ scales the frequency axis: bins are remapped and phase-incremented to maintain coherence across frames. The inverse STFT reconstructs the time-domain signal via overlap-add with a synthesis window.
 
@@ -36096,7 +36097,7 @@ The reconstructed or forecast state at any future time $t$ is:
 
 $$\\mathbf{x}(t) = \\sum_{k=1}^{r} b_k \\phi_k \\, e^{\\omega_k t} = \\mathbf{\\Phi} \\, \\mathrm{diag}(e^{\\boldsymbol{\\omega} t}) \\, \\mathbf{b}$$
 
-where $\\phi_k$ is the $k$-th DMD mode (spatial pattern), $\\omega_k = \\mu_k + i 2\\pi f_k$ is the complex eigenvalue (growth rate $\\mu_k$ and oscillation frequency $f_k$), and $b_k$ is the mode amplitude.
+where $\\phi_k$ is the $k$-th DMD mode (spatial pattern), $\\omega_k = \\mu_k + i 2\pi f_k$ is the complex eigenvalue (growth rate $\\mu_k$ and oscillation frequency $f_k$), and $b_k$ is the mode amplitude.
 
 #### Musical Interpretation
 
@@ -36104,7 +36105,7 @@ Each DMD mode $\\phi_k$ is a **spatial pattern** — a pitch-class or pitch-velo
 - **$|\\lambda_k| = 1$** ($\\mu_k = 0$): Sustained oscillation — the pattern repeats periodically, like a loop or ostinato
 - **$|\\lambda_k| < 1$** ($\\mu_k < 0$): Decaying mode — the pattern fades, like a dying resonance or a cadential resolution
 - **$|\\lambda_k| > 1$** ($\\mu_k > 0$): Growing mode — the pattern amplifies, like a crescendo or build-up
-- **$\\arg(\\lambda_k) = 2\\pi f_k \\Delta t$**: Oscillation frequency — how fast the pattern cycles
+- **$\\arg(\\lambda_k) = 2\pi f_k \\Delta t$**: Oscillation frequency — how fast the pattern cycles
 
 The **mode amplitude** $b_k$ determines the initial strength of each pattern. Together, the triplet $(\\phi_k, \\omega_k, b_k)$ completely characterizes the musical dynamics.
 
@@ -36132,9 +36133,9 @@ The **mode amplitude** $b_k$ determines the initial strength of each pattern. To
 
 - **PITCH**: DMD modes $\\phi_k$ are spatial pitch profiles — each mode contains the relative pitch-class/register distribution. Pitch evolution is the linear combination of modes weighted by $b_k e^{\\omega_k t}$. Mode editing (zeroing, phase-shifting) directly modifies pitch content. The mode spectrum encodes the tonal center: the mean-subtracted data ensures the $\\lambda=1$ mode captures the DC (average pitch distribution).
 
-- **RHYTHM**: The DMD eigenvalues $\\omega_k = \\mu_k + i 2\\pi f_k$ directly encode rhythmic frequencies $f_k$. A mode with $f_k = 2$ Hz at 120 BPM produces half-note oscillations; $f_k = 8$ Hz = eighth-notes. The growth/decay rate $\\mu_k$ controls accent patterns (crescendo/diminuendo envelopes). Onset detection from the reconstructed envelope — zero-crossings or threshold crossings of the mode amplitude evolution — provides event timing.
+- **RHYTHM**: The DMD eigenvalues $\\omega_k = \\mu_k + i 2\pi f_k$ directly encode rhythmic frequencies $f_k$. A mode with $f_k = 2$ Hz at 120 BPM produces half-note oscillations; $f_k = 8$ Hz = eighth-notes. The growth/decay rate $\\mu_k$ controls accent patterns (crescendo/diminuendo envelopes). Onset detection from the reconstructed envelope — zero-crossings or threshold crossings of the mode amplitude evolution — provides event timing.
 
-- **HARMONY**: Mode superposition produces vertical pitch structures. A mode with energy on scale degrees 0, 4, 7 (C, E, G) represents a C major triad. The eigenvalue phase $\\arg(\\lambda_k)$ controls chord rotation: a $\\pi/2$ phase shift per time step moves through the four-note cycle Cmaj → Emin → Gdim → Cmaj (for a 3-note chord). Multiple modes with harmonically related frequencies create functional chord progressions. The mean mode ($\\lambda=1$) holds the tonic reference.
+- **HARMONY**: Mode superposition produces vertical pitch structures. A mode with energy on scale degrees 0, 4, 7 (C, E, G) represents a C major triad. The eigenvalue phase $\\arg(\\lambda_k)$ controls chord rotation: a $\pi/2$ phase shift per time step moves through the four-note cycle Cmaj → Emin → Gdim → Cmaj (for a 3-note chord). Multiple modes with harmonically related frequencies create functional chord progressions. The mean mode ($\\lambda=1$) holds the tonic reference.
 
 - **STRUCTURE**: Macro-form emerges from three mechanisms: (1) section-dependent mode amplitude schedules $b_k^{(s)}$ create dynamic arcs (verse/chorus/bridge), (2) mrDMD slow modes provide the phrase/period backbone while fast modes add ornamentation, (3) DMD with control (DMDc) separates the autonomous dynamics from section-switching control inputs. Per-section eigenvalue modifications (spectral editing) create contrast — stable $|\\lambda|=1$ modes for consonance, decaying modes for tension, growing modes for build-up.
 
@@ -36528,9 +36529,9 @@ Independent per-voice parameter sets allow, e.g., lead vocal doubled but backing
 
 - Collins, N. (2019). "Sonification of the Riemann Zeta Function." *Proc. 25th International Conference on Auditory Display (ICAD 2019)*. doi:10.21785/icad2019.003. — The foundational sonification framework: direct synthesis of zeros, Riemann–Siegel formula, prime-power spectrum rendering, rhythm/pitch extraction.
 - Edwards, H. M. (1974). *Riemann's Zeta Function*. Academic Press. — The canonical monograph: functional equation, critical line, Riemann–Siegel formula, explicit formula linking zeros to primes.
-- Odlyzko, A. M. (1987). "On the distribution of spacings between zeros of the zeta function." *Mathematics of Computation* 48(177), 273–308. — Numerical verification of GUE statistics; the Montgomery–Odlyzko law $P(s) \\approx (\\pi^2 s/6)e^{-\\pi s^2/16}$ for normalized zero spacings; the $10^{22}$-nd zero computation (2001).
+- Odlyzko, A. M. (1987). "On the distribution of spacings between zeros of the zeta function." *Mathematics of Computation* 48(177), 273–308. — Numerical verification of GUE statistics; the Montgomery–Odlyzko law $P(s) \\approx (\pi^2 s/6)e^{-\pi s^2/16}$ for normalized zero spacings; the $10^{22}$-nd zero computation (2001).
 - Berry, M. V. & Shukla, P. (2013). "Hearing random matrices and random waves." *New Journal of Physics* 15, 013026. — Audio sonification of GUE eigenangles; the Berry–Keating semiclassical interpretation of the zeros as eigenvalues of a quantum chaotic system.
-- Buch, P. (2005). "Favored Cardinalities of Scales." Unpublished. — The zeta function as an equal-temperament quality metric: $|\\zeta(1/2 + 2\\pi i / \\log 2 \cdot t)|$ peaks at EDO sizes 5, 12, 19, 22, 31, 41, 53, 72, 99, 171…
+- Buch, P. (2005). "Favored Cardinalities of Scales." Unpublished. — The zeta function as an equal-temperament quality metric: $|\\zeta(1/2 + 2\pi i / \\log 2 \cdot t)|$ peaks at EDO sizes 5, 12, 19, 22, 31, 41, 53, 72, 99, 171…
 - Stopple, J. (2001). "Explicit Formula Sonification." http://web.math.ucsb.edu/~stopple/explicit.html — Interactive sonification of the explicit formula: the sum over zeros yields spikes at prime powers.
 - Xenharmonic Wiki. "Riemann zeta function." https://en.xen.wiki/w/Riemann_zeta_function — EDO quality metric, zeta peak edos, zeta zero edos, Gram points.
 
@@ -36549,21 +36550,21 @@ The method uses four distinct mappings from zeta data to musical parameters:
 
 **1. Zero-Height Pitch Mapping.** The imaginary parts $t_n$ are the primary pitch source. After normalisation and folding into a chosen scale (12-ET, Bohlen–Pierce, or a microtonal EDO), $t_n \\bmod 12$ or $t_n \\bmod N$ maps to pitch class; the integer part $\\lfloor t_n \\rfloor$ maps to register. Because the zeros follow GUE random-matrix statistics (Montgomery–Odlyzko law), successive zero spacings exhibit level repulsion — small intervals are suppressed, giving a built-in tendency toward balanced melodic intervals, unlike Poisson-distributed generators (002 Markov, 053 Lévy) which allow arbitrarily small steps.
 
-**2. Gram-Point Tuning and EDO Selection.** The Gram points $g_n$ satisfy $\\vartheta(g_n) = n\\pi$ where $\\vartheta(t) = \\Im\\log\\Gamma(1/4 + it/2) - (t/2)\\log\\pi$ is the Riemann–Siegel theta function. At Gram points, $Z(t) = e^{i\\vartheta(t)}\\zeta(1/2 + it)$ is real. The magnitude $|\\zeta(1/2 + it)|$ peaks at EDO sizes (Buch 2005):
-$$\\operatorname*{argmax}_t \\left|\\zeta\\left(\\tfrac12 + \\tfrac{2\\pi i}{\\log 2} t\\right)\\right|$$
+**2. Gram-Point Tuning and EDO Selection.** The Gram points $g_n$ satisfy $\\vartheta(g_n) = n\pi$ where $\\vartheta(t) = \\Im\\log\\Gamma(1/4 + it/2) - (t/2)\\log\pi$ is the Riemann–Siegel theta function. At Gram points, $Z(t) = e^{i\\vartheta(t)}\\zeta(1/2 + it)$ is real. The magnitude $|\\zeta(1/2 + it)|$ peaks at EDO sizes (Buch 2005):
+$$\\operatorname*{argmax}_t \\left|\\zeta\\left(\\tfrac12 + \\tfrac{2\pi i}{\\log 2} t\\right)\\right|$$
 yields the "zeta peak" EDOs: 5, 12, 19, 22, 31, 41, 53, 72, 99, 171, 270, 342, 612, 1170, 1854… These serve as built-in scale-structure anchors. A section can fix the EDO from the nearest Gram point, giving each section a distinct microtonal flavour.
 
 **3. Explicit-Formula Harmonic Development.** The explicit formula (Riemann 1859; von Mangoldt 1895) connects zeros to primes:
-$$\\psi(x) = x - \\sum_{\\rho} \\frac{x^\\rho}{\\rho} - \\log 2\\pi - \\tfrac12 \\log(1 - x^{-2})$$
+$$\\psi(x) = x - \\sum_{\\rho} \\frac{x^\\rho}{\\rho} - \\log 2\pi - \\tfrac12 \\log(1 - x^{-2})$$
 where $\\psi(x) = \\sum_{p^k \\le x} \\log p$ is the Chebyshev function. In its dual (Fourier) form:
 $$\\sum_{\\rho} e^{i\\rho t} \\sim -\\sum_{p} \\frac{\\log p}{p^{1/2}} \\left(e^{it\\log p} + e^{-it\\log p}\\right)$$
 A sum over zeros yields spectral peaks at $\\log p$ — the logarithms of prime numbers. This provides a built-in harmonic vocabulary: the prime-power spectrum defines chord families (period-2 = octave, period-3 = twelfth, period-5 = 5-limit, period-7 = 7-limit). Per-section prime-limit selection drives harmonic complexity (HOME = 5-limit consonance, TENSE = high-limit primes).
 
-**4. Zero-Spacing Rhythm Generation.** Normalized zero spacings $\\delta_n = (t_{n+1} - t_n) \cdot \\frac{\\log(t_n/2\\pi)}{2\\pi}$ follow the GUE Gaudin distribution:
-$$P(s) \\approx \\frac{32}{\\pi^2} s^2 e^{-4s^2/\\pi} \\quad (\\text{conjectured exact Wigner surmise for GUE})$$
+**4. Zero-Spacing Rhythm Generation.** Normalized zero spacings $\\delta_n = (t_{n+1} - t_n) \cdot \\frac{\\log(t_n/2\pi)}{2\pi}$ follow the GUE Gaudin distribution:
+$$P(s) \\approx \\frac{32}{\pi^2} s^2 e^{-4s^2/\pi} \\quad (\\text{conjectured exact Wigner surmise for GUE})$$
 The distribution has mean 1 and variance $\\approx 0.088$. Mapping $\\delta_n$ to inter-onset intervals (IOIs) produces rhythms that are neither Poisson (too irregular) nor periodic (too regular) but "just right" — the same spacing distribution found in the energy levels of chaotic quantum systems (Bohigas–Giannoni–Schmit conjecture). This gives organic rhythmic flow with built-in long-range rigidity.
 
-**Macro-form** emerges from the zero-index schedule: section $s$ uses zeros $t_{a_s}$ to $t_{b_s}$ with a chosen prime-limit $L_s$ and EDO anchor $E_s$. As $n$ increases, the zero density $\\sim \\log(t_n/2\\pi)/(2\\pi)$ increases slowly, giving a natural density arc. The Gram-point sequence $g_n$ itself is roughly periodic in $n$ with period ~$\\pi/\\log(2)$ ≈ 4.53 — the Gram law — giving a built-in formal periodicity for reprise detection.
+**Macro-form** emerges from the zero-index schedule: section $s$ uses zeros $t_{a_s}$ to $t_{b_s}$ with a chosen prime-limit $L_s$ and EDO anchor $E_s$. As $n$ increases, the zero density $\\sim \\log(t_n/2\pi)/(2\pi)$ increases slowly, giving a natural density arc. The Gram-point sequence $g_n$ itself is roughly periodic in $n$ with period ~$\pi/\\log(2)$ ≈ 4.53 — the Gram law — giving a built-in formal periodicity for reprise detection.
 
 ### Musical Elements Framework
 
@@ -36576,7 +36577,7 @@ The distribution has mean 1 and variance $\\approx 0.088$. Mapping $\\delta_n$ t
 ### UnitMatrix Integration (Voices & Sections)
 
 - **Voices**: Each voice $v$ reads zero heights $t_{v + kV}$ (interleaved) or from a contiguous zero-index band. Voice coupling via shared Gram-point EDO anchor and prime limit ensures vertical coherence while zero-spacing repulsion preserves per-voice independence.
-- **Sections**: Each section $s$ spans a zero-index interval $[a_s, b_s]$ with parameters $(E_s, L_s, \\tau_s)$. The zero-density gradient ($\\sim \\log n / 2\\pi$) provides a built-in tension arc per section (dense at high indices = TENSE). Section seams occur at Gram points (where $Z(t)$ is real), giving clean tonal pivots.
+- **Sections**: Each section $s$ spans a zero-index interval $[a_s, b_s]$ with parameters $(E_s, L_s, \\tau_s)$. The zero-density gradient ($\\sim \\log n / 2\pi$) provides a built-in tension arc per section (dense at high indices = TENSE). Section seams occur at Gram points (where $Z(t)$ is real), giving clean tonal pivots.
 - **Cells** ($\\text{voice}_v \\times \\text{section}_s$): Each cell contains the events derived from zeros $t_{v + kV}$ for $k$ such that $a_s \\le v+kV \\le b_s$. The IOIs are summed in absolute ticks; the terminal cell landmark is the cumulative IOI sum, ensuring zero-drift by construction.
 
 ### Pitfalls
@@ -37815,7 +37816,7 @@ The method has three canonical forms:
 
 **Octave-stacked sine wave model.** A Shepard tone at time $t$ is a sum of $K$ sine waves at octave-spaced frequencies, each weighted by a spectral envelope $w(f)$:
 
-$$s(t) = \\sum_{k=0}^{K-1} w\\left(\\frac{f(t) \\cdot 2^k}{f_{\\text{ref}}}\\right) \\cdot \\sin\\left(2\\pi \\int_0^t f(\\tau) \\cdot 2^k\\, d\\tau\\right)$$
+$$s(t) = \\sum_{k=0}^{K-1} w\\left(\\frac{f(t) \\cdot 2^k}{f_{\\text{ref}}}\\right) \\cdot \sin\\left(2\pi \\int_0^t f(\\tau) \\cdot 2^k\\, d\\tau\\right)$$
 
 where:
 - $f(t)$ is the instantaneous fundamental frequency (rising or falling over time)
@@ -37825,7 +37826,7 @@ where:
 
 **Spectral envelope (loudness window).** Shepard's original raised-cosine window on a log-frequency scale:
 
-$$w(x) = \\begin{cases} \\frac{1}{2}\\left[1 + \\cos\\left(\\pi \\cdot \\frac{\\log_2 x}{R}\\right)\\right] & \\text{if } |\\log_2 x| \\le R \\\\ 0 & \\text{otherwise} \\end{cases}$$
+$$w(x) = \\begin{cases} \\frac{1}{2}\\left[1 + \\cos\\left(\pi \\cdot \\frac{\\log_2 x}{R}\\right)\\right] & \\text{if } |\\log_2 x| \\le R \\\\ 0 & \\text{otherwise} \\end{cases}$$
 
 where $R$ is the half-width of the window in octaves (typically $R = 4$ octaves, so the window spans 8 octaves total, peaking at $f_{\\text{ref}}$ and reaching 0 at $f_{\\text{ref}} \\cdot 2^{\\pm R}$). A Gaussian alternative:
 
@@ -37835,7 +37836,7 @@ ensures smooth tapering with no hard cutoff.
 
 **Discrete Shepard scale.** For a chromatic scale ascending in $N$ semitone steps (typically $N=12$ for one octave), the $n$-th tone ($n=0,\\dots,N-1$) has fundamental $f_n = f_0 \\cdot 2^{n/N}$ and is built from $K$ octave layers:
 
-$$S_n(t) = \\sum_{k=0}^{K-1} A_{n,k} \\cdot \\sin\\left(2\\pi f_n 2^k t + \\phi_{n,k}\\right)$$
+$$S_n(t) = \\sum_{k=0}^{K-1} A_{n,k} \\cdot \sin\\left(2\pi f_n 2^k t + \\phi_{n,k}\\right)$$
 
 where $A_{n,k} = w\\left(f_n 2^k / f_{\\text{ref}}\\right)$. The layers span from below audibility to above audibility; the envelope ensures that only ~3 octaves are audible at any time, and the illusion holds when the layers cycle around: $f_n 2^K \\approx f_{n+N}$.
 
@@ -37845,7 +37846,7 @@ $$f(t) = f_{\\text{start}} \\cdot \\left(\\frac{f_{\\text{end}}}{f_{\\text{start
 
 where $T$ is the glide duration (typically 8–20 seconds per perceptual octave). The octave-stacked sum at time $t$ is:
 
-$$s(t) = \\sum_{k=-K_{\\text{low}}}^{K_{\\text{high}}} w\\left(\\frac{f(t) \\cdot 2^k}{f_{\\text{ref}}}\\right) \\cdot \\sin\\left(2\\pi \\frac{f(t) \\cdot 2^k \\cdot t}{\\ln(f_{\\text{end}}/f_{\\text{start}})/T + 1}\\right)$$
+$$s(t) = \\sum_{k=-K_{\\text{low}}}^{K_{\\text{high}}} w\\left(\\frac{f(t) \\cdot 2^k}{f_{\\text{ref}}}\\right) \\cdot \sin\\left(2\pi \\frac{f(t) \\cdot 2^k \\cdot t}{\\ln(f_{\\text{end}}/f_{\\text{start}})/T + 1}\\right)$$
 
 In practice, a numerically simpler approach is to generate $K$ simultaneous logarithmic sweeps, each an octave apart, amplitude-modulated by the time-varying envelope:
 
@@ -37853,13 +37854,13 @@ $$A_k(t) = w\\left(\\frac{f(t) \\cdot 2^k}{f_{\\text{ref}}}\\right)$$
 
 **Phase continuity.** To avoid clicks at layer boundaries, each sine component must maintain phase continuity across the envelope fade. This is naturally satisfied when all components are derived from a single phase accumulator per layer:
 
-$$\\phi_k(t) = 2\\pi \\int_0^t f(\\tau) \\cdot 2^k\\, d\\tau$$
+$$\\phi_k(t) = 2\pi \\int_0^t f(\\tau) \\cdot 2^k\\, d\\tau$$
 
-For a logarithmic glissando, $\\phi_k(t) = 2\\pi f_{\\text{start}} 2^k \\cdot \\frac{T}{\\ln(f_{\\text{end}}/f_{\\text{start}})} \\left(\\left(\\frac{f_{\\text{end}}}{f_{\\text{start}}}\\right)^{t/T} - 1\\right)$.
+For a logarithmic glissando, $\\phi_k(t) = 2\pi f_{\\text{start}} 2^k \\cdot \\frac{T}{\\ln(f_{\\text{end}}/f_{\\text{start}})} \\left(\\left(\\frac{f_{\\text{end}}}{f_{\\text{start}}}\\right)^{t/T} - 1\\right)$.
 
 **Layer count and window placement.** A typical setup: 7 octave layers ($K=7$) from $f_0/8$ to $f_0 \\cdot 8$, centered on a reference frequency $f_{\\text{ref}}$ (e.g., A4 = 440 Hz). The window spans 8 octaves (A0 = 27.5 Hz to A8 = 7040 Hz). The 7 layers A1 (55 Hz) through A7 (3520 Hz) sit under the window. At any moment, the loudest layer is at the window center (~440 Hz), and the outermost layers are 16.7 dB down. After one octave of glissando, the roles have shifted: what was A1 at −16.7 dB is now A2 at −6.0 dB, etc.
 
-**Computational complexity.** $\\mathcal{O}(K)$ per sample where $K$ = number of octave layers (typically 7–11). For $N$ simultaneous voices, $\\mathcal{O}(K \\cdot N)$ per sample. The method is deterministic per seed (random initial phases for sine components) and sample-count preserving.
+**Computational complexity.** $\mathcal{O}(K)$ per sample where $K$ = number of octave layers (typically 7–11). For $N$ simultaneous voices, $\mathcal{O}(K \\cdot N)$ per sample. The method is deterministic per seed (random initial phases for sine components) and sample-count preserving.
 
 ### Musical Elements Framework
 
@@ -38814,3 +38815,263 @@ $$n = \bigoplus_{i=0}^{k-1} (g \gg i)$$
 6. **Voice independence**: All voices are locked to the same Gray code clock. True rhythmic independence requires separate Gray code walks per voice group, increasing complexity.
 
 7. **No functional harmony**: The harmonic vocabulary is purely combinatorial — all $2^k$ subsets of the pitch pool appear with equal frequency. Tonal function (HOME/LIFT/TENSE/TURN) must be imposed by external pitch assignment (e.g., assigning tonic/dominant/subdominant pitches to specific voices) or by a secondary layer.
+### Source
+Reid, G. (2000). "Synth Secrets: Pulse Width Modulation." *Sound on Sound* (SOS Synth Secrets series). — Chowning, J. & Bristow, D. (1986). *FM Theory and Applications: By Musicians for Musicians.* Yamaha. — Stilson, T. & Smith, J. O. (1996). "Alias-Free Digital Synthesis of Classic Analog Waveforms." *ICMC Proceedings*, Stanford CCRMA. — Välimäki, V. et al. (2010). "Perceptually informed synthesis of bandlimited classical waveforms using integrated polynomial interpolation." *Journal of the Audio Engineering Society* 58(10), 834–848. — Brandt, E. (2001). "Hard Sync Without Aliasing." *ICMC Proceedings*. — Bristow-Johnson, R. (1996). "Wavetable Synthesis 101: A Fundamental Perspective." *AES Convention* 101, preprint 4370. — Smith, J. O. (2010). *Physical Audio Signal Processing.* W3K Publishing. — Roads, C. (1996). *The Computer Music Tutorial.* MIT Press.
+
+### Layer
+**absolute** — Sound Production (Synthesis Engines — Analog-Style Pulse Wave Synthesis). Candidate code path: `sound/synthesis/pwm_synthesis.py`.
+
+### Description
+Pulse Width Modulation (PWM) Synthesis generates audio from a pulse wave whose duty cycle $D$ (the fraction of each period the waveform spends in the high state) is continuously varied over time by a modulation source (LFO, envelope, audio-rate oscillator, or manual control). A pulse wave at duty cycle $D=0.5$ is a square wave (only odd harmonics present). As $D$ deviates from 0.5, the harmonic null pattern shifts: even harmonics appear, certain harmonics cancel at specific $D$ values, and the timbre evolves from hollow (square) to reedy/narrow ($D$ near 0.1 or 0.9) to thin/piercing (extreme $D$ near 0.05 or 0.95). Dynamic modulation of $D$ produces a characteristic chorusing, animated, or "two-oscillator" effect from a single oscillator.
+
+Historically, PWM originated in analog synthesizers as a way for a single-oscillator voice to simulate the beating of two detuned oscillators. The Minimoog (1970) offered fixed pulse widths but no dynamic modulation. The Prophet-5 (1978) established LFO-modulated PWM as a standard synthesis feature. The Roland Juno-106 (1984) used a comparator-based DCO topology where a DC reference voltage set the duty cycle, and automating that reference produced analog PWM. Gordon Reid's "Synth Secrets" series (SOS, 2000) provided the definitive technical treatment, including the mathematical equivalence between PWM and two detuned sawtooth oscillators.
+
+### Technical Mechanics
+
+**Pulse wave definition.** A pulse wave $p(t)$ with period $T=1/f_0$, amplitude $A$, and duty cycle $D \in [0, 1]$ is:
+
+$$p(t) = \begin{cases} +A & \text{if } 0 \le (t \bmod T) < DT \\ -A & \text{if } DT \le (t \bmod T) < T \end{cases}$$
+
+The duty cycle $D = \tau / T$ where $\tau$ is the pulse width (high-state duration). At $D=0.5$, the waveform is a square wave.
+
+**Fourier series (harmonic content).** The pulse wave's complex exponential Fourier series coefficients are:
+
+$$c_n = A D \, \text{sinc}(n D) = A \frac{\sin(n\pi D)}{\pi n}$$
+
+where $\text{sinc}(x)=\sin(\pi x)/(\pi x)$. The real trigonometric form (cosine series, zero-phase alignment) is:
+
+$$p(t) = A D + \sum_{n=1}^{\infty} \frac{2A}{\pi n} \sin(n\pi D) \cos(2\pi n f_0 t)$$
+
+Key properties:
+
+1. **DC component**: $A D$ — the average value. Non-zero $D \neq 0.5$ introduces a DC offset proportional to $D-0.5$.
+
+2. **Harmonic amplitudes**: $|c_n| = \left|\frac{A}{\pi n} \sin(n\pi D)\right|$. The envelope is a $|\text{sinc}|$ function: zeros occur at every $n = k/D$ for integer $k$ (when $nD$ is integer). As $D$ changes, the null positions sweep across the harmonic series.
+
+3. **Square wave limit** ($D=0.5$): $\sin(n\pi/2)=0$ for even $n$, so only odd harmonics survive: $|c_n| = 2A/(\pi n)$ for $n$ odd, $c_n=0$ for $n$ even. Amplitude drops at $-6$ dB/octave.
+
+4. **Pulse wave nulls**: At $D=1/3$, harmonics 3, 6, 9, ... cancel. At $D=1/4$, harmonics 4, 8, 12, ... cancel. In general, $D=p/q$ cancels every $q$-th harmonic. This is the basis of the "selective harmonic elimination" property of PWM.
+
+5. **Two-oscillator equivalence** (Reid 2000): A PWM pulse wave is mathematically equivalent to the sum of a constant-frequency sawtooth and a frequency-modulated sawtooth:
+   $$p_{PWM}(t) \approx s_{saw}(t) + s_{saw}(t + \delta(t))$$
+   where $\delta(t)$ is the time-varying pulse-width-induced delay. This equivalence explains the psychoacoustic "chorus" effect — the auditory system interprets the sweeping harmonic nulls as two detuned sources beating against each other.
+
+**Modulation sources.** $D(t)$ can be modulated by:
+
+- **LFO**: Triangle wave (most common, classic PWM animation), sine, saw, square, sample-and-hold. Typical LFO rate 0.1–10 Hz. Depth typically $\pm 0.25$ (25% duty cycle swing) to $\pm 0.45$ (extreme).
+- **Envelope**: ADSR/AR envelope shapes the duty cycle per note-on, creating expressive attacks (wide→narrow or narrow→wide).
+- **Manual**: Fixed potentiometer or fader setting a static pulse width.
+- **Audio-rate (cross-modulation)**: $D(t)$ modulated at $f_m > 20$ Hz by another VCO. This is equivalent to ring modulation of the pulse width, producing sidebands, formants, and chaotic spectra when $f_m/f_0$ is irrational.
+
+**Anti-aliasing (PolyBLEP).** A naive digital pulse wave (phase accumulator compared against threshold) produces infinite harmonics that alias. The PolyBLEP correction removes aliasing by applying a polynomial bandlimited step correction at each discontinuity (both rising and falling edges):
+
+For a pulse wave, two PolyBLEP corrections are needed per cycle — one at the rising edge ($t=0$) and one at the falling edge ($t=D$). The corrected sample is:
+
+$$y[n] = p_{\text{naive}}[n] + \text{blep}(\phi[n]) - \text{blep}((\phi[n] - D) \bmod 1)$$
+
+where $\phi[n] \in [0, 1)$ is the normalized phase and $\text{blep}(t)$ is the PolyBLEP correction function (Tale 2009):
+
+$$\text{blep}(t) = \begin{cases}
+2(t/\Delta) - (t/\Delta)^2 - 1 & 0 \le t < \Delta \\
+(t/\Delta - 1)^2 + 2(t/\Delta - 1) + 1 & 1-\Delta < t < 1 \\
+0 & \text{otherwise}
+\end{cases}$$
+
+where $\Delta = f_0/f_s$ (phase increment per sample). This cubic polynomial approximates the ideal bandlimited step integral (Si(x) function). The correction vanishes outside a $\pm\Delta$ window around each discontinuity, giving $\mathcal{O}(1)$ cost per sample.
+
+**Computational complexity.** $\mathcal{O}(1)$ per sample per voice (one phase accumulator + comparison + two PolyBLEP evaluations). Zero memory beyond phase state. Deterministic per seed, sample-count preserving, zero-drift safe.
+
+**Python/NumPy implementation sketch:**
+
+```python
+import numpy as np
+from typing import Optional
+
+class PulseWidthModulationOscillator:
+    """PolyBLEP-antialiased pulse wave oscillator with dynamic PWM."""
+
+    def __init__(self, sample_rate: int = 48000):
+        self.sample_rate = sample_rate
+        self.phase = 0.0
+
+    @staticmethod
+    def _poly_blep(t: float, dt: float) -> float:
+        """PolyBLEP correction (Tale cubic). t in [0,1), dt = phase increment."""
+        if t < dt:
+            t /= dt
+            return t + t - t*t - 1.0
+        elif t > 1.0 - dt:
+            t = (t - 1.0) / dt
+            return t*t + t + t + 1.0
+        return 0.0
+
+    def render(self, frequency: float, duration: float,
+               duty_cycle: float = 0.5,
+               modulation: Optional[np.ndarray] = None) -> np.ndarray:
+        """Render PWM waveform.
+
+        Args:
+            frequency: Fundamental frequency in Hz.
+            duration: Render duration in seconds.
+            duty_cycle: Base duty cycle (0.05–0.95). 0.5 = square.
+            modulation: Optional modulation signal added to duty_cycle.
+                       Shape (num_samples,) values in [-0.45, 0.45].
+                       If None, static duty_cycle is used.
+
+        Returns:
+            np.ndarray of shape (num_samples,)
+        """
+        num_samples = int(self.sample_rate * duration)
+        out = np.zeros(num_samples)
+        dt = frequency / self.sample_rate  # phase increment per sample
+
+        for n in range(num_samples):
+            # Current duty cycle with modulation
+            d = duty_cycle
+            if modulation is not None:
+                d = np.clip(duty_cycle + modulation[n], 0.01, 0.99)
+
+            # Naive pulse wave
+            value = 1.0 if self.phase < d else -1.0
+
+            # PolyBLEP at rising edge (phase = 0)
+            value += self._poly_blep(self.phase, dt)
+
+            # PolyBLEP at falling edge (phase = d)
+            fall_phase = (self.phase - d) % 1.0
+            value -= self._poly_blep(fall_phase, dt)
+
+            out[n] = value
+
+            # Advance phase
+            self.phase += dt
+            if self.phase >= 1.0:
+                self.phase -= 1.0
+
+        return out
+
+    def render_lfo_modulated(self, frequency: float, duration: float,
+                              base_duty: float = 0.5,
+                              lfo_rate: float = 2.0,
+                              lfo_depth: float = 0.25) -> np.ndarray:
+        """Render PWM with LFO modulation (triangle wave)."""
+        t = np.arange(int(self.sample_rate * duration)) / self.sample_rate
+        # Triangle LFO
+        lfo = 2.0 * np.abs(2.0 * (t * lfo_rate - np.floor(t * lfo_rate + 0.5))) - 1.0
+        lfo = lfo * lfo_depth
+        return self.render(frequency, duration, base_duty, lfo)
+
+
+# Usage example
+if __name__ == "__main__":
+    import sounddevice as sd
+
+    osc = PulseWidthModulationOscillator(sample_rate=48000)
+
+    # Static square wave (A4, 2 sec)
+    square = osc.render(440.0, 2.0, duty_cycle=0.5)
+
+    # Classic LFO PWM (A4, 4 sec, triangle LFO at 3 Hz, ±25% depth)
+    pwm = osc.render_lfo_modulated(440.0, 4.0, base_duty=0.5,
+                                    lfo_rate=3.0, lfo_depth=0.25)
+
+    # Normalize
+    pwm = pwm / np.max(np.abs(pwm))
+
+    # Audio-rate PWM (carrier C4, modulator C5, extreme depth)
+    mod_signal = np.sin(2 * np.pi * 523.25 * np.arange(int(48000 * 2)) / 48000) * 0.4
+    ar_pwm = osc.render(261.63, 2.0, duty_cycle=0.5, modulation=mod_signal)
+
+    sd.play(pwm, samplerate=48000)
+    sd.wait()
+```
+
+### Musical Elements Framework
+
+| Element | Application |
+|---|---|
+| **PITCH** | Pulse wave fundamental $f_0$ carries pitch. PWM does not alter $f_0$ — pitch stability is a defining feature. At extreme modulation depths (audio-rate PWM near $f_m/f_0$ integer ratios), subharmonic sidebands may create the illusion of pitch shift, but the fundamental remains stable. |
+| **RHYTHM** | Inherently continuous. Rhythm shaped by amplitude envelopes (ADSR gating the oscillator) and by LFO-rate PWM creating a rhythmic "wobble" or "pulse" at the modulation rate. Slow PWM (0.1–2 Hz) gives textural animation; faster PWM (4–10 Hz) produces a tremolo-like rhythmic pulse. |
+| **HARMONY** | Implicit in the spectrum: duty cycle controls which harmonics are present. $D=0.5$ = odd-only (hollow). $D=0.25$ = every 4th harmonic cancels (bright). $D=0.1$ = dense cluster with nasal quality. Multi-voice PWM (stacked detuned oscillators with independent PWM) produces the classic "string machine" chordal texture. |
+| **STRUCTURE** | Macro-form via per-section automation of LFO rate, LFO depth, base duty cycle, and modulation source. A section arc: static narrow pulse → square → slow LFO PWM → fast LFO PWM → audio-rate cross-modulation. Modulation source switching (LFO→envelope→manual→audio-rate) defines sections. |
+| **TEXTURE** | Primary expressive dimension. LFO rate = animation speed, LFO depth = width of harmonic sweep (subtle vs extreme), base duty cycle = average brightness. Audio-rate PWM = metallic/chaotic texture. Unison detune + independent per-voice PWM = the classic "thick analog" pad texture. |
+
+### UnitMatrix Integration
+
+PWM operates at the **Absolute layer** (sound production — Synthesis Engines), accepting MIDI note-on/note-off events and generating audio sample-by-sample.
+
+- **Voices (rows)**: Each voice has its own oscillator with independent base duty cycle $D_v$, modulation source (LFO/envelope/audio-rate), LFO rate, LFO depth, and modulation waveform shape. Per-voice unison stacks (2–7 detuned oscillators, each with independent PWM phase) produce thick ensemble textures. The classic "supersaw" effect can be approximated by stacking detuned PWM oscillators instead of sawtooths.
+
+- **Sections (columns)**: Each section defines the modulation parameters: LFO rate $r_s$, LFO depth $d_s$, base duty cycle $D_s$, modulation waveform (triangle/sine/saw/square/S&H), and audio-rate cross-modulation enable. Section transitions can interpolate modulation parameters (smooth morph) or switch abruptly (contrast). The section's duration in bars determines how many LFO cycles occur.
+
+- **Cells (MusicUnit)**: Each cell receives MIDI note → $f_0$, velocity → initial duty cycle offset or LFO depth scaling, duration → output envelope gate. Multi-note cells stack multiple oscillator instances (polyphonic PWM).
+
+**Stage placement in the render chain:**
+```
+per-row PWM (SP-171) → per-row filter (SP-029/SP-020) → per-row EQ (SP-007) → stereo width (SP-169) → spatialize (SP-021/SP-053) → room tail (SP-009/SP-032/SP-140/SP-148) → bus dynamics (SP-008/SP-107) → loudness (SP-126) → dither (SP-122)
+```
+
+**Produce dispatch:**
+```python
+produce(midi_path, method="SP-171", params={
+    "rows": {
+        "lead": {
+            "oscillator": "pulse",
+            "base_duty": 0.5,
+            "modulation": {
+                "source": "lfo",
+                "waveform": "triangle",
+                "rate_hz": 3.0,
+                "depth": 0.25
+            },
+            "unison": {"voices": 3, "detune_cents": 7, "pwm_phase_spread": 0.33}
+        },
+        "pad": {
+            "oscillator": "pulse",
+            "base_duty": 0.35,
+            "modulation": {
+                "source": "lfo",
+                "waveform": "triangle",
+                "rate_hz": 1.5,
+                "depth": 0.30
+            },
+            "unison": {"voices": 5, "detune_cents": 12, "pwm_phase_spread": 0.5}
+        },
+        "bass": {
+            "oscillator": "pulse",
+            "base_duty": 0.5,
+            "modulation": {
+                "source": "envelope",
+                "attack_duty": 0.7,
+                "decay_duty": 0.3,
+                "sustain_duty": 0.4
+            }
+        }
+    },
+    "columns": {
+        "intro": {"lfo_rate": 0.5, "lfo_depth": 0.1, "base_duty": 0.5},
+        "verse": {"lfo_rate": 2.0, "lfo_depth": 0.2, "base_duty": 0.4},
+        "chorus": {"lfo_rate": 4.0, "lfo_depth": 0.35, "base_duty": 0.5},
+        "bridge": {"lfo_rate": 0.3, "lfo_depth": 0.05, "base_duty": 0.25},
+        "outro": {"lfo_rate": 0.5, "lfo_depth": 0.1, "base_duty": 0.5}
+    }
+})
+```
+
+### Pitfalls
+
+1. **Aliasing**: Naive pulse wave (phase-comparison) generates infinite harmonics. Without PolyBLEP/minBLEP anti-aliasing, audible aliasing appears above ~2 kHz. PolyBLEP cubic correction is adequate for most pitches but leaves small artifacts above 8 kHz at extreme $D$. MinBLEP or 2× oversampling recommended for critical high-frequency content.
+
+2. **DC offset**: Duty cycles $D \neq 0.5$ produce a DC offset proportional to $D-0.5$. In analog synths this is blocked by coupling capacitors; in digital, a DC blocker (one-pole HPF at ~20 Hz) or AC coupling is essential. Failure to DC-block causes audible thumps when modulating $D$ rapidly.
+
+3. **Extreme duty cycle clipping**: At $D < 0.02$ or $D > 0.98$, the pulse becomes so narrow that the waveform is nearly silent (very short high pulse). Analog synths typically clamp $D$ to 5–95%; digital implementations must clamp or limit modulation depth to prevent signal collapse.
+
+4. **Phase discontinuity on note start**: The phase accumulator starts at 0, meaning the first sample is always at the rising edge (high state). If the envelope opens at this instant, a click can occur. Mitigation: short ramp-in (0.5–2 ms) or phase randomization per note-on.
+
+5. **PolyBLEP edge interaction at extreme $D$**: When $D$ is very small (or very close to 1), the rising and falling edges are less than $2\Delta$ apart, causing the PolyBLEP correction kernels to overlap and interfere. At extreme $D$, the correction is no longer independent per edge. Mitigation: clamp $D$ to $[\Delta, 1-\Delta]$ where $\Delta = f_0/f_s$.
+
+6. **Modulation depth vs. harmonic clarity**: Deep PWM (depth > 0.35) sweeps through many harmonic nulls, producing a "swishing" or "tearing" sound that can be musically distracting. Subtle PWM (depth 0.05–0.15) produces a gentle ensemble/chorus effect without drawing attention to the modulation.
+
+7. **Audio-rate PWM pitch ambiguity**: When $D(t)$ is modulated at audio rate ($f_m > 20$ Hz), the spectrum becomes complex with sum/difference sidebands. At $f_m/f_0$ ratios that are not small integers, the output can sound dissonant or chaotic. This is musically useful for effects but not for pitched material — use with intention.
+
+8. **Comparison to FM (SP-010/SP-017)**: PWM and FM both modulate a waveform parameter at audio rate, but PWM modulates the *pulse width* (keeping pitch stable), while FM modulates the *frequency* (changing pitch). PWM produces harmonic null sweeping; FM produces sideband generation. PWM is more suited to pad/string/ensemble textures; FM excels at bell/brass/bass timbres.

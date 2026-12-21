@@ -1,23 +1,31 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-20",
-  "seed": 20261220,
-  "method": "SP-099",
-  "method_module": "sound.effects.ir_designer",
-  "method_desc": "Impulse Response Designer \u2014 10 algorithmic IR synthesis techniques (Convolution Playground-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/Experimental/032-prime-fractal-full/voice-leading-graph-search-example.mid",
-  "source_project": "Experimental/032-prime-fractal-full/voice-leading-graph-search-example.mid",
-  "registry_size": 122,
+  "date": "2026-12-21",
+  "seed": 20261221,
+  "method": "SP-011",
+  "method_module": "sound.synthesis.karplus_strong",
+  "method_desc": "Karplus-Strong String Synthesis",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Latin/bossa-nova-daily-2026-06-15/composition.mid",
+  "source_project": "Latin/bossa-nova-daily-2026-06-15/composition.mid",
+  "registry_size": 124,
   "recent_excluded": [
     "SP-037",
-    "SP-071",
     "SP-083",
     "SP-090",
+    "SP-099",
     "SP-111",
     "SP-134",
     "SP-162"
   ],
-  "already_on_source": [],
+  "already_on_source": [
+    "SP-080",
+    "SP-090",
+    "SP-098",
+    "SP-107",
+    "SP-108",
+    "SP-111",
+    "SP-117"
+  ],
   "baseline_excluded": [
     "SP-001"
   ],
@@ -34,6 +42,7 @@
     "SP-036",
     "SP-069",
     "SP-070",
+    "SP-071",
     "SP-072",
     "SP-073",
     "SP-074",
@@ -42,7 +51,6 @@
     "SP-077",
     "SP-078",
     "SP-079",
-    "SP-080",
     "SP-081",
     "SP-082",
     "SP-084",
@@ -54,8 +62,6 @@
     "SP-095",
     "SP-096",
     "SP-097",
-    "SP-098",
-    "SP-099",
     "SP-100",
     "SP-101",
     "SP-102",
@@ -63,8 +69,6 @@
     "SP-104",
     "SP-105",
     "SP-106",
-    "SP-107",
-    "SP-108",
     "SP-109",
     "SP-110",
     "SP-112",
@@ -72,7 +76,6 @@
     "SP-114",
     "SP-115",
     "SP-116",
-    "SP-117",
     "SP-118",
     "SP-119",
     "SP-120",
@@ -135,8 +138,10 @@
     "SP-182",
     "SP-183",
     "SP-184",
-    "SP-185"
+    "SP-185",
+    "SP-186",
+    "SP-187"
   ],
-  "n_candidates": 563,
-  "n_well_formed": 449
+  "n_candidates": 567,
+  "n_well_formed": 453
 }

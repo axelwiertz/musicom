@@ -1,0 +1,54 @@
+{
+  "lufs": -20.07234103487612,
+  "peak": 0.8912509083747864,
+  "silence_pct": 51.07103825136612,
+  "rms": 0.06037694588303566,
+  "rms_per_sec": [
+    0.0753,
+    0.0739,
+    0.0765,
+    0.0841,
+    0.0613,
+    0.0629,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "stereo_width_ratio": 0.2061162143945694,
+  "pitch_hit_rate": 1.0,
+  "mean_harmonic_energy": 0.353181835227518,
+  "valid_windows": 12,
+  "pitch_verdict": "PASS",
+  "target_lufs": -13.0,
+  "bpm": 84.0,
+  "output_seconds": 8.714,
+  "roles": {
+    "bass": {
+      "notes": 33,
+      "config": {
+        "gains": [
+          1.0
+        ],
+        "width": 0.35,
+        "pan_drift": false,
+        "gain_db": -6.0,
+        "loop_gain": 0.999
+      }
+    },
+    "lead": {
+      "notes": 36,
+      "config": {
+        "gains": [
+          1.0,
+          0.62,
+          0.52
+        ],
+        "width": 0.55,
+        "pan_drift": true,
+        "gain_db": -2.0,
+        "loop_gain": 0.9985
+      }
+    }
+  },
+  "note_count": 69
+}

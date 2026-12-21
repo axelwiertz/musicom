@@ -1,0 +1,73 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-21",
+  "seed": 20261221,
+  "method": "SP-011",
+  "method_module": "sound.synthesis.karplus_strong",
+  "method_desc": "Karplus-Strong String Synthesis",
+  "layer": "ABSOLUTE - synthesis method: Karplus-Strong plucked-string physical model replaces the production layer for ALL voices (bass/comping/drums). No source notes changed.",
+  "engine_params": {
+    "sample_rate": 44100,
+    "excitation": "2-sample uniform noise burst scaled by velocity",
+    "delay_line": "N = round(sr/f0) full cycle period (no octave drop)",
+    "loop_filter": "2-point moving average y[n]=0.5*(y[n-N]+y[n-N-1])",
+    "loop_gain": "role-derived (lead 0.9985 / bass 0.9990) x spectral tilt",
+    "role_map": "ch9 or pitch<48 -> bass; else lead"
+  },
+  "target_lufs": -13.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Latin/bossa-nova-daily-2026-06-15/composition.mid",
+  "fixed_midi": "/opt/data/repos/musicom/projects/Styles/Production/SP011-karplus-strong-bossa-nova-daily-2026-06-15/MIDI/composition.mid",
+  "source_bpm": 84.0,
+  "source_key": "A minor (Am7 vamp: A-C-E-G)",
+  "source_form": "bossa nova daily loop, 5.71 s, 16th subdivision",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP011-karplus-strong-bossa-nova-daily-2026-06-15/Audio/SP011-karplus-strong-bossa-nova-daily-2026-06-15.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP011-karplus-strong-bossa-nova-daily-2026-06-15/Audio/SP011-karplus-strong-bossa-nova-daily-2026-06-15.ogg",
+  "lufs": -20.07234103487612,
+  "peak": 0.8912509083747864,
+  "silence_pct": 51.07103825136612,
+  "rms": 0.06037694588303566,
+  "stereo_width_ratio": 0.2061162143945694,
+  "pitch_verdict": "PASS",
+  "pitch_hit_rate": 1.0,
+  "mean_harmonic_energy": 0.353181835227518,
+  "preflight_before": {
+    "grid_off": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "total_pitched": 44,
+    "total_notes": 69,
+    "note_track_ends": [
+      3840,
+      3720,
+      3660
+    ],
+    "zero_drift": false
+  },
+  "preflight_after": {
+    "grid_off": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "total_pitched": 44,
+    "total_notes": 69,
+    "note_track_ends": [
+      3840,
+      3840,
+      3840
+    ],
+    "zero_drift": true
+  },
+  "zero_drift_fix": "normalized 3 note-track end-of-tracks 3840/3720/3660 -> 3840",
+  "stems": {
+    "lead": {
+      "stem": "/opt/data/repos/musicom/projects/Styles/Production/SP011-karplus-strong-bossa-nova-daily-2026-06-15/Audio/stems/SP011-lead.wav",
+      "notes": 36,
+      "bytes": 1505744
+    },
+    "bass": {
+      "stem": "/opt/data/repos/musicom/projects/Styles/Production/SP011-karplus-strong-bossa-nova-daily-2026-06-15/Audio/stems/SP011-bass.wav",
+      "notes": 33,
+      "bytes": 1537244
+    }
+  }
+}
