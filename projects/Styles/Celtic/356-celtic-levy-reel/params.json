@@ -1,0 +1,46 @@
+{
+  "project": "356-celtic-levy-reel",
+  "proj_num": 356,
+  "style": "celtic",
+  "method_id": "053",
+  "layer": "concrete",
+  "form": "aabb",
+  "key": "D",
+  "bpm": 118,
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 2026122023,
+  "sections": [
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "fiddle"
+    ],
+    [
+      "Harm",
+      "harp"
+    ],
+    [
+      "Counter",
+      "whistle"
+    ],
+    [
+      "Bass",
+      "double_bass"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "levy": {
+    "alpha": 1.5,
+    "step_scale": 0.035
+  },
+  "signature": "heavy-tailed (alpha-stable) random walk in pitch space: clusters of short steps = stepwise reel motifs, rare long jumps = dramatic melodic leaps; long jumps also open a longer gap (a musical breath). D-major fiddle realization @ 16th with a celtic band"
+}

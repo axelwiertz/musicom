@@ -1,0 +1,31 @@
+{
+  "artifact": "356-celtic-levy-reel-phase1.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Levy Flight Composition (method 053)",
+  "sources": [
+    "methods_db:053",
+    "style_registry:celtic"
+  ],
+  "parameters": {
+    "style": "celtic",
+    "method_id": "053",
+    "method": "Levy Flight Composition",
+    "layer": "concrete",
+    "paradigm": "Stochastic",
+    "key": "D",
+    "bpm": 118,
+    "form": "aabb",
+    "harmonizer": "functional",
+    "compose_order": "harmony-first",
+    "seed": 2026122023,
+    "hz_seed": 2026122023,
+    "signature": "heavy-tailed (alpha-stable) random walk in pitch space: clusters of short steps = stepwise reel motifs, rare long jumps = dramatic melodic leaps; long jumps also open a longer gap (a musical breath). D-major fiddle realization @ 16th with a celtic band",
+    "levy_alpha": 1.5,
+    "levy_step": 0.035
+  },
+  "notes": "",
+  "sha256": "a3b0b27bf3747c646fdbb77dd2aba6115257debbfada186f9bdcdfdff11369b5",
+  "bytes": 2274,
+  "created_utc": "2026-12-20T23:15:22.714149+00:00",
+  "provenance_version": "1.0"
+}

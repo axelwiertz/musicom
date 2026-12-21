@@ -379,6 +379,9 @@ SP_METHODS = {
     "SP-183": ("sound.effects.spectral_unmasking", "Spectral Unmasking Delay — 32-band STFT overlap analysis between dry signal and delayed repeats, per-band attenuation of competing frequencies in repeats only (PhotonDSP 3D GammaDelay-style)"),
     "SP-184": ("sound.generators.auto_articulations", "Auto Articulations — rule-based articulation suggestion from note context (length/velocity/interval/phrase position), 15 built-in orchestral articulations (Orchestral Tools Eclectic-style)"),
     "SP-185": ("sound.effects.pitch_to_midi", "Pitch-to-MIDI — monophonic YIN autocorrelation pitch detection, adaptive onset/offset segmentation, MIDI note event output (Akai MPC OS 3.11 Pitch-to-MIDI-style)"),
+    # 2026-12-21 surveillance scan
+    "SP-186": ("sound.effects.multiband_spatial", "5-Band Multiband Spatial Processor — LR8 crossovers (150/400/2000/6000 Hz), per-band pan/Haas delay/detune/width, Advanced Spatial mode (asymmetric nonlinear, comb filtering, early reflections, phase decorrelation), transient-aware spatial reduction (PhotonDSP 3D WideEngine-style)"),
+    "SP-187": ("sound.effects.cycle_wavetable", "Time-Domain Cycle Slicer / Wavetable Scanner — zero-crossing cycle extraction from waveforms, per-cycle normalisation, frame-interpolated wavetable scanning with variable scan rate/offset (VirSyn Tera Pro 3.4 Cycles Mode-style)"),
 }
 
 

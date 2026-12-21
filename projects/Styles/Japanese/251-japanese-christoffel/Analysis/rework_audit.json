@@ -1,0 +1,30 @@
+{
+  "chosen": "251-japanese-christoffel",
+  "source_project": "251-japanese-christoffel",
+  "genre": "Japanese",
+  "primary_midi": "MIDI/251-japanese-christoffel-perfect.mid",
+  "standard_failures": [],
+  "redesign_required": false,
+  "source_identity": {
+    "method": "069 Christoffel Word Combinatorial Composition (CWCC)",
+    "key": "E yo pentatonic {4,6,8,11,1}",
+    "root_pc": 4,
+    "bpm": 88,
+    "meter": "4/4",
+    "form": "rondo A-B-A-C-A",
+    "voices": [
+      "Koto(107)",
+      "Shakuhachi(77)",
+      "Shamisen(106)",
+      "Taiko(116)"
+    ],
+    "bars": 20,
+    "sections": [
+      "A1",
+      "B",
+      "A2",
+      "C",
+      "A3"
+    ]
+  }
+}

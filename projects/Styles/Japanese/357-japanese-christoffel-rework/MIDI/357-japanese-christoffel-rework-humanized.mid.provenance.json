@@ -1,0 +1,67 @@
+{
+  "artifact": "357-japanese-christoffel-rework-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "Christoffel 069 + harmoniser + musicom rules (humanized)",
+  "sources": [],
+  "parameters": {
+    "phase": "2",
+    "layer": "humanized",
+    "style": "japanese",
+    "key": "E",
+    "bpm": 88,
+    "seed": 20261221,
+    "humanize_seed": 141828548,
+    "harmonizer": "chordarp",
+    "humanize_profiles": {
+      "Koto": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Shakuhachi": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Shamisen": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "Taiko": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      }
+    }
+  },
+  "notes": "style-derived seeded humanization (japanese profile + per-instrument DNA).",
+  "sha256": "53cf8b6aaaf9f37a3257a8fc6658b885579f16fa3738ecaee1e8d760b5bbd6b0",
+  "bytes": 7359,
+  "created_utc": "2026-12-21T01:06:20.183994+00:00",
+  "provenance_version": "1.0"
+}

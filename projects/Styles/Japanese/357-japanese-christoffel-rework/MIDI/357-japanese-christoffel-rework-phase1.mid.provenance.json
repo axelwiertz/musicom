@@ -1,0 +1,21 @@
+{
+  "artifact": "357-japanese-christoffel-rework-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "Christoffel 069 (phase-1 raw draft)",
+  "sources": [],
+  "parameters": {
+    "phase": "1",
+    "layer": "raw",
+    "style": "japanese",
+    "key": "E",
+    "bpm": 88,
+    "seed": 20261221,
+    "sections": 7,
+    "bars": 28
+  },
+  "notes": "phase1 raw draft: single koto voice, OFF-GRID Christoffel-pentatonic random walk, no harmony.",
+  "sha256": "43d250a70b98d80d3dfd8fccd236cc1cb367d1ed70e36d12cd450600e1b96183",
+  "bytes": 1611,
+  "created_utc": "2026-12-21T01:06:20.182951+00:00",
+  "provenance_version": "1.0"
+}

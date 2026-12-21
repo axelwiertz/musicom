@@ -1,0 +1,100 @@
+{
+  "project": "357-japanese-christoffel-rework",
+  "source": "251-japanese-christoffel",
+  "genre": "Japanese",
+  "method": "069 Christoffel Word Combinatorial Composition (CWCC)",
+  "layer": "concrete",
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "generative_signature": "Christoffel word combinatorial composition @ 8th: the balanced binary word C(3,2)='aabab' drives a pentatonic scale over {whole-step,minor-3rd}; the dual word C(2,3) schedules episode chords; Euclidean rhythms are Christoffel words over {onset,rest}; the Sturmian morphism A->AB produces the rondo A-B-A-C-A-D-A form. Refined to the full E-major ionian via C(5,2)='aaabaab' rotation.",
+  "form": "rondo A-B-A-C-A-D-A",
+  "key": "E",
+  "key_pcs": [
+    1,
+    3,
+    4,
+    6,
+    8,
+    9,
+    11
+  ],
+  "pentatonic_pcs": [
+    4,
+    6,
+    8,
+    11,
+    1
+  ],
+  "scale_step_word": [
+    0,
+    0,
+    1,
+    0,
+    1
+  ],
+  "dia_step_word": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+  ],
+  "bpm": 88,
+  "bars": 28,
+  "sections": [
+    "A1",
+    "B",
+    "A2",
+    "C",
+    "A3",
+    "D",
+    "A4"
+  ],
+  "seed": 20261221,
+  "hz_seed": 141828548,
+  "variation_ops": [
+    "theme",
+    "diminution",
+    "retrograde",
+    "inversion",
+    "register-shift",
+    "augmentation",
+    "reprise"
+  ],
+  "phase1_midi": "/opt/data/projects/Styles/Japanese/357-japanese-christoffel-rework/MIDI/357-japanese-christoffel-rework-phase1.mid",
+  "perfect_midi": "/opt/data/projects/Styles/Japanese/357-japanese-christoffel-rework/MIDI/357-japanese-christoffel-rework-perfect.mid",
+  "humanized_midi": "/opt/data/projects/Styles/Japanese/357-japanese-christoffel-rework/MIDI/357-japanese-christoffel-rework-humanized.mid",
+  "grid_audit": {
+    "Koto:16th": "0/76",
+    "Koto:8th": "0/76",
+    "Shakuhachi:16th": "0/56",
+    "Shakuhachi:8th": "0/56",
+    "Shamisen:16th": "0/653",
+    "Shamisen:8th": "301/653"
+  },
+  "harmony_audit": {
+    "Koto": {
+      "passes": true,
+      "audible": 76,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Shakuhachi": {
+      "passes": true,
+      "audible": 56,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Shamisen": {
+      "passes": true,
+      "audible": 653,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  }
+}

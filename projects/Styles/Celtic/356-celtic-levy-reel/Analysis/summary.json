@@ -1,0 +1,433 @@
+{
+  "project": "356-celtic-levy-reel",
+  "style": "celtic",
+  "method_id": "053",
+  "method": "Levy Flight Composition",
+  "layer": "concrete",
+  "paradigm": "Stochastic",
+  "signature": "heavy-tailed (alpha-stable) random walk in pitch space: clusters of short steps = stepwise reel motifs, rare long jumps = dramatic melodic leaps; long jumps also open a longer gap (a musical breath). D-major fiddle realization @ 16th with a celtic band",
+  "key": "D",
+  "bpm": 118,
+  "form": "aabb",
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 2026122023,
+  "hz_seed": 2026122023,
+  "bars": 32,
+  "sections": [
+    [
+      "A1",
+      8
+    ],
+    [
+      "A2",
+      8
+    ],
+    [
+      "B1",
+      8
+    ],
+    [
+      "B2",
+      8
+    ]
+  ],
+  "scale_pcs": [
+    2,
+    4,
+    6,
+    7,
+    9,
+    11,
+    1
+  ],
+  "levy": {
+    "alpha": 1.5,
+    "step_scale": 0.035
+  },
+  "chord_progression_pcs": [
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      1,
+      6,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      1,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ]
+  ],
+  "chord_progression_degree": [
+    "I",
+    "V",
+    "I",
+    "vi",
+    "V",
+    "iii",
+    "ii",
+    "V",
+    "vi",
+    "ii",
+    "V",
+    "I",
+    "IV",
+    "V",
+    "vi",
+    "ii",
+    "V",
+    "vi",
+    "V",
+    "iii",
+    "IV",
+    "ii",
+    "V",
+    "vi",
+    "V",
+    "vi",
+    "IV",
+    "V",
+    "vi",
+    "V",
+    "V",
+    "I"
+  ],
+  "voices": [
+    "Lead",
+    "Harm",
+    "Counter",
+    "Bass",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 897
+  },
+  "grid_humanized": {
+    "off_16": 776,
+    "total": 897
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 257,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Harm": {
+      "audible": 96,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Counter": {
+      "audible": 128,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 96,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 204638324323,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 257,
+      "mean_abs_shift_ticks": 4.775,
+      "max_abs_shift_ticks": 17,
+      "mean_abs_vel_delta": 4.907,
+      "timing_sigma_ticks": 6.608
+    },
+    "Harm": {
+      "seed": 204638324324,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 4.385,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 5.364,
+      "timing_sigma_ticks": 6.608
+    },
+    "Counter": {
+      "seed": 204638324325,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 128,
+      "mean_abs_shift_ticks": 4.258,
+      "max_abs_shift_ticks": 13,
+      "mean_abs_vel_delta": 5.554,
+      "timing_sigma_ticks": 6.608
+    },
+    "Bass": {
+      "seed": 204638324326,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 8.583,
+      "max_abs_shift_ticks": 20,
+      "mean_abs_vel_delta": 5.198,
+      "timing_sigma_ticks": 9.44
+    },
+    "Drums": {
+      "seed": 204638324327,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 320,
+      "mean_abs_shift_ticks": 1.231,
+      "max_abs_shift_ticks": 5,
+      "mean_abs_vel_delta": 3.344,
+      "timing_sigma_ticks": 1.888
+    }
+  },
+  "renders": {
+    "356-celtic-levy-reel-phase1": {
+      "wav_bytes": 11905068,
+      "ogg_bytes": 523712,
+      "lufs": -14.02,
+      "dbtp": -1.0,
+      "silence_ratio": 0.21803903965250301,
+      "target_lufs": -14.0,
+      "duration": 67.48879818594105
+    },
+    "356-celtic-levy-reel-perfect": {
+      "wav_bytes": 13212972,
+      "ogg_bytes": 574544,
+      "lufs": -14.0,
+      "dbtp": -1.0,
+      "silence_ratio": 0.13650449014783098,
+      "target_lufs": -14.0,
+      "duration": 74.90321995464852
+    },
+    "356-celtic-levy-reel-humanized": {
+      "wav_bytes": 13212716,
+      "ogg_bytes": 571712,
+      "lufs": -14.0,
+      "dbtp": -1.0,
+      "silence_ratio": 0.13488293662326592,
+      "target_lufs": -14.0,
+      "duration": 74.90176870748299
+    }
+  }
+}

@@ -210,7 +210,9 @@ Status: `implemented` = in sound/ package · `partial` = some pieces exist · `r
 ||||||| SP-182 | 2×8 Step Sequencer — transpose, custom scales (4 user), active step skip, step jump, slide/glide, MIDI clock sync, CV/Gate (V/Oct + Hz/V), 8 playback modes (Korg SQ-1 mkII-style) | implemented | sound/generators/sq1_seq.py |
 ||||||| SP-183 | Spectral Unmasking Delay — 32-band STFT overlap analysis between dry signal and delayed repeats, per-band attenuation of competing frequencies (PhotonDSP 3D GammaDelay-style) | implemented | sound/effects/spectral_unmasking.py |
 ||||||| SP-184 | Auto Articulations — rule-based articulation suggestion from note context, 15 built-in orchestral articulations (Orchestral Tools Eclectic-style) | implemented | sound/generators/auto_articulations.py |
-||||||| SP-185 | Pitch-to-MIDI — monophonic YIN autocorrelation pitch detection, onset/offset segmentation, MIDI note events (Akai MPC OS 3.11-style) | implemented | sound/effects/pitch_to_midi.py |
+||||||| SP-185 | Pitch-to-MIDI — monophonic YIN autocorrelation pitch detection, adaptive onset/offset segmentation, MIDI note event output (Akai MPC OS 3.11 Pitch-to-MIDI-style) | implemented | sound/effects/pitch_to_midi.py |
+||||||| SP-186 | 5-Band Multiband Spatial Processor — LR8 crossovers, per-band pan/Haas/detune/width, Advanced Spatial mode, transient-aware spatial reduction (PhotonDSP 3D WideEngine-style) | implemented | sound/effects/multiband_spatial.py |
+||||||| SP-187 | Time-Domain Cycle Slicer / Wavetable Scanner — zero-crossing cycle extraction, frame-interpolated wavetable scanning (VirSyn Tera Pro 3.4 Cycles Mode-style) | implemented | sound/effects/cycle_wavetable.py |
 |
 ## Mastering (from MusicTech workflow)
 

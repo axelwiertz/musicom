@@ -1,0 +1,41 @@
+{
+  "artifact": "357-japanese-christoffel-rework-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "Christoffel 069 + harmoniser + musicom rules (perfect)",
+  "sources": [],
+  "parameters": {
+    "phase": "2",
+    "layer": "perfect",
+    "style": "japanese",
+    "key": "E",
+    "bpm": 88,
+    "seed": 20261221,
+    "humanize_seed": 141828548,
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "generative_signature": "Christoffel word combinatorial composition @ 8th: the balanced binary word C(3,2)='aabab' drives a pentatonic scale over {whole-step,minor-3rd}; the dual word C(2,3) schedules episode chords; Euclidean rhythms are Christoffel words over {onset,rest}; the Sturmian morphism A->AB produces the rondo A-B-A-C-A-D-A form. Refined to the full E-major ionian via C(5,2)='aaabaab' rotation.",
+    "sections": 7,
+    "bars": 28,
+    "form": "rondo A-B-A-C-A-D-A",
+    "variation_ops": [
+      "theme",
+      "diminution",
+      "retrograde",
+      "inversion",
+      "register-shift",
+      "augmentation",
+      "reprise"
+    ],
+    "voices": [
+      "Koto",
+      "Shakuhachi",
+      "Shamisen",
+      "Taiko"
+    ]
+  },
+  "notes": "grid-locked concrete layer; SEVEN koto variation passes + shakuhachi scale-only counter; harmony voiced by engine harmoniser (not hand-rolled pad).",
+  "sha256": "8f7596892b01b1a1bb293637ac471d830a770b22e1990d2aa41866817f1e0c3f",
+  "bytes": 7311,
+  "created_utc": "2026-12-21T01:06:20.183637+00:00",
+  "provenance_version": "1.0"
+}
