@@ -1,15 +1,15 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-21",
-  "seed": 20261221,
-  "method": "SP-011",
-  "method_module": "sound.synthesis.karplus_strong",
-  "method_desc": "Karplus-Strong String Synthesis",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/Latin/bossa-nova-daily-2026-06-15/composition.mid",
-  "source_project": "Latin/bossa-nova-daily-2026-06-15/composition.mid",
+  "date": "2026-12-22",
+  "seed": 20261222,
+  "method": "SP-178",
+  "method_module": "sound.effects.percolate_granular",
+  "method_desc": "Percolate Granular Engine \u2014 random impulse selector/combiner from transient-detected segments, controlled density/overlap/amplitude jitter/probability (ebbandflow Lanes Percolate-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Trap/001-trap-half-time/MIDI/trap-half-time.mid",
+  "source_project": "Trap/001-trap-half-time/MIDI/trap-half-time.mid",
   "registry_size": 124,
   "recent_excluded": [
-    "SP-037",
+    "SP-011",
     "SP-083",
     "SP-090",
     "SP-099",
@@ -18,28 +18,21 @@
     "SP-162"
   ],
   "already_on_source": [
-    "SP-080",
-    "SP-090",
-    "SP-098",
-    "SP-107",
-    "SP-108",
-    "SP-111",
-    "SP-117"
+    "SP-033"
   ],
   "baseline_excluded": [
     "SP-001"
   ],
   "pool_methods": [
-    "SP-011",
     "SP-021",
     "SP-024",
     "SP-026",
     "SP-028",
     "SP-032",
-    "SP-033",
     "SP-034",
     "SP-035",
     "SP-036",
+    "SP-037",
     "SP-069",
     "SP-070",
     "SP-071",
@@ -51,6 +44,7 @@
     "SP-077",
     "SP-078",
     "SP-079",
+    "SP-080",
     "SP-081",
     "SP-082",
     "SP-084",
@@ -62,6 +56,7 @@
     "SP-095",
     "SP-096",
     "SP-097",
+    "SP-098",
     "SP-100",
     "SP-101",
     "SP-102",
@@ -69,6 +64,8 @@
     "SP-104",
     "SP-105",
     "SP-106",
+    "SP-107",
+    "SP-108",
     "SP-109",
     "SP-110",
     "SP-112",
@@ -76,6 +73,7 @@
     "SP-114",
     "SP-115",
     "SP-116",
+    "SP-117",
     "SP-118",
     "SP-119",
     "SP-120",
@@ -142,6 +140,6 @@
     "SP-186",
     "SP-187"
   ],
-  "n_candidates": 567,
-  "n_well_formed": 453
+  "n_candidates": 571,
+  "n_well_formed": 457
 }

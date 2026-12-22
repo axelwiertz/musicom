@@ -1,0 +1,440 @@
+{
+  "project": "358-klezmer-thue-morse",
+  "proj_num": 358,
+  "style": "klezmer",
+  "method_id": "076",
+  "method": "Prouhet-Thue-Morse Automatic Sequence",
+  "layer": "concrete",
+  "paradigm": "Rules-Based",
+  "signature": "Thue-Morse parity-of-popcount pitch walk: t(n)=popcount(n) mod 2 drives a self-similar rise/fall contour (0=statement up, 1=complement down); overlap-free & aperiodic (no XXX cube), so the melody is recursively nested with zero verbatim repeats. Golden-ratio aperiodic onset gaps echo the sequence's aperiodicity. D-natural-minor clarinet realization @ 16th with a klezmer band.",
+  "key": "Dm",
+  "key_label": "D natural minor",
+  "bpm": 138,
+  "form": "intro-falseta-letra-falseta-cierre",
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 20261221,
+  "hz_seed": 20261221,
+  "bars": 32,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Falseta1",
+      8
+    ],
+    [
+      "Letra",
+      8
+    ],
+    [
+      "Falseta2",
+      8
+    ],
+    [
+      "Cierre",
+      4
+    ]
+  ],
+  "scale_pcs": [
+    2,
+    4,
+    5,
+    7,
+    9,
+    10,
+    0
+  ],
+  "thue_morse": {
+    "step": 0.05,
+    "dt_lo": 0.1,
+    "dt_hi": 0.18
+  },
+  "chord_progression_pcs": [
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      5,
+      9
+    ]
+  ],
+  "chord_progression_degree": [
+    "i",
+    "v",
+    "i",
+    "VI",
+    "iv",
+    "i",
+    "v",
+    "i",
+    "v",
+    "VI",
+    "v",
+    "VI",
+    "v",
+    "i",
+    "VI",
+    "iv",
+    "i",
+    "VI",
+    "iv",
+    "i",
+    "v",
+    "i",
+    "iv",
+    "v",
+    "i",
+    "v",
+    "VI",
+    "v",
+    "VI",
+    "iv",
+    "iv",
+    "i"
+  ],
+  "voices": [
+    "Lead",
+    "Harm",
+    "Counter",
+    "Bass",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 1038
+  },
+  "grid_humanized": {
+    "off_16": 931,
+    "total": 1038
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 398,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Harm": {
+      "audible": 96,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Counter": {
+      "audible": 128,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 96,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 2046383321,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 398,
+      "mean_abs_shift_ticks": 5.055,
+      "max_abs_shift_ticks": 18,
+      "mean_abs_vel_delta": 5.809,
+      "timing_sigma_ticks": 7.728
+    },
+    "Harm": {
+      "seed": 2046383322,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 4.677,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 4.073,
+      "timing_sigma_ticks": 7.728
+    },
+    "Counter": {
+      "seed": 2046383323,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 128,
+      "mean_abs_shift_ticks": 4.891,
+      "max_abs_shift_ticks": 20,
+      "mean_abs_vel_delta": 4.953,
+      "timing_sigma_ticks": 7.728
+    },
+    "Bass": {
+      "seed": 2046383324,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 9.562,
+      "max_abs_shift_ticks": 21,
+      "mean_abs_vel_delta": 3.146,
+      "timing_sigma_ticks": 5.52
+    },
+    "Drums": {
+      "seed": 2046383325,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 320,
+      "mean_abs_shift_ticks": 1.491,
+      "max_abs_shift_ticks": 5,
+      "mean_abs_vel_delta": 2.987,
+      "timing_sigma_ticks": 2.208
+    }
+  },
+  "renders": {
+    "358-klezmer-thue-morse-phase1": {
+      "wav_bytes": 10174764,
+      "ogg_bytes": 596887,
+      "lufs": -14.0,
+      "dbtp": -3.21,
+      "silence_ratio": 0.09777566360548497,
+      "target_lufs": -14.0,
+      "duration": 57.67981859410431
+    },
+    "358-klezmer-thue-morse-perfect": {
+      "wav_bytes": 11635756,
+      "ogg_bytes": 492687,
+      "lufs": -14.0,
+      "dbtp": -1.56,
+      "silence_ratio": 0.14474541824342163,
+      "target_lufs": -14.0,
+      "duration": 65.96208616780045
+    },
+    "358-klezmer-thue-morse-humanized": {
+      "wav_bytes": 11635756,
+      "ogg_bytes": 487126,
+      "lufs": -14.0,
+      "dbtp": -1.41,
+      "silence_ratio": 0.1441472597465458,
+      "target_lufs": -14.0,
+      "duration": 65.96208616780045
+    }
+  }
+}

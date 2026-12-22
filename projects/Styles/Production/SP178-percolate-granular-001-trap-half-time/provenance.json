@@ -1,0 +1,61 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-22",
+  "seed": 20261222,
+  "method": "SP-178",
+  "method_module": "sound.effects.percolate_granular",
+  "method_desc": "Percolate Granular Engine \u2014 random impulse selector/combiner from transient-detected segments, controlled density/overlap/amplitude jitter/probability (ebbandflow Lanes Percolate-style)",
+  "layer": "ABSOLUTE - effect method: granular re-texture of the whole dry mix (PercolateEngine random impulse selector/combiner over transient-detected segments). No source notes changed beyond the pre-flight harmonic rework.",
+  "engine_params": {
+    "density": 20.0,
+    "impulse_length_ms": 40.0,
+    "overlap": 0.35,
+    "position_jitter": 0.4,
+    "probability": 0.85,
+    "amplitude_jitter_db": 6.0,
+    "seed": 20261222
+  },
+  "wet_amount": 0.45,
+  "target_lufs": -8.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Trap/001-trap-half-time/MIDI/trap-half-time.mid",
+  "reworked_midi": "/opt/data/repos/musicom/projects/Styles/Production/SP178-percolate-granular-001-trap-half-time/MIDI/trap-half-time-reworked.mid",
+  "source_bpm": 140.0,
+  "source_key": "C minor (dark trap; Cm(maj7) - Eb - G - Cm(maj7))",
+  "source_form": "4-section half-time trap, 5 voices, 27.4 s",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP178-percolate-granular-001-trap-half-time/Audio/SP178-percolate-granular-001-trap-half-time.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP178-percolate-granular-001-trap-half-time/Audio/SP178-percolate-granular-001-trap-half-time.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP178-percolate-granular-001-trap-half-time/Audio/dry_full_mix_sp001_reference.wav",
+  "wet_raw_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP178-percolate-granular-001-trap-half-time/Audio/wet_percolate_granular_raw.wav",
+  "lufs": -9.455868127364623,
+  "peak": 0.8912509381337457,
+  "silence_pct": 15.116977979383172,
+  "rms": 0.1871186982641949,
+  "stereo_width_ratio": 0.6458910236943346,
+  "pitch_verdict": "PASS",
+  "final_hit_rate": 1.0,
+  "final_he": 0.3215894017203506,
+  "dry_hit_rate": 1.0,
+  "dry_he": 0.3644852101793414,
+  "he_retention": 0.8823112508793312,
+  "source_preflight": {
+    "grid_off": 0,
+    "out_chord": 16,
+    "total_pitched": 96,
+    "zero_drift": true,
+    "track_ends": [
+      30720
+    ]
+  },
+  "reworked_preflight": {
+    "grid_off": 0,
+    "out_chord": 0,
+    "total_pitched": 96,
+    "zero_drift": true,
+    "track_ends": [
+      30720
+    ]
+  },
+  "stems_ok": true,
+  "n_stems": 5
+}

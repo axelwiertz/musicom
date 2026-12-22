@@ -1,0 +1,43 @@
+{
+  "project": "358-klezmer-thue-morse",
+  "proj_num": 358,
+  "style": "klezmer",
+  "method_id": "076",
+  "layer": "concrete",
+  "form": "intro-falseta-letra-falseta-cierre",
+  "key": "Dm",
+  "bpm": 138,
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 20261221,
+  "sections": [
+    "Intro",
+    "Falseta1",
+    "Letra",
+    "Falseta2",
+    "Cierre"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "clarinet"
+    ],
+    [
+      "Harm",
+      "accordion"
+    ],
+    [
+      "Counter",
+      "fiddle"
+    ],
+    [
+      "Bass",
+      "acoustic_bass"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "Thue-Morse parity-of-popcount pitch walk: t(n)=popcount(n) mod 2 drives a self-similar rise/fall contour (0=statement up, 1=complement down); overlap-free & aperiodic (no XXX cube), so the melody is recursively nested with zero verbatim repeats. Golden-ratio aperiodic onset gaps echo the sequence's aperiodicity. D-natural-minor clarinet realization @ 16th with a klezmer band."
+}

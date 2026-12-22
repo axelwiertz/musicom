@@ -1,0 +1,50 @@
+{
+  "project": "359-minimalism-isorhythm-rework",
+  "proj_num": 359,
+  "style": "minimal",
+  "method_id": "032",
+  "layer": "concrete",
+  "form": "through-composed",
+  "key": "Em",
+  "bpm": 92,
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 20261222,
+  "sections": [
+    "Intro",
+    "Mvt1",
+    "Mvt2",
+    "Mvt3",
+    "Mvt4",
+    "Mvt5",
+    "Mvt6",
+    "Outro"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "viola"
+    ],
+    [
+      "Tintin",
+      "cello"
+    ],
+    [
+      "Pad",
+      "violin"
+    ],
+    [
+      "Bass",
+      "double_bass"
+    ],
+    [
+      "Bells",
+      "glockenspiel"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "Isorhythmic talea->color mapping: a 12-offset PART color cycle (semitone steps from the tonic) glides against a 7-beat talea duration cycle; coprime lengths (lcm 84) keep pitch and rhythm from ever repeating verbatim, so the melody is an endless non-repetitive tintinnabuli walk. E-natural-minor viola M-voice realized @ 16th with a cello T-voice shadow + violin pad + double-bass drone + glockenspiel bells."
+}

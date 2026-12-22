@@ -1,0 +1,54 @@
+{
+  "artifact": "359-minimalism-isorhythm-rework-phase1.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Isorhythmic Talea-Color Mapping (method 032)",
+  "sources": [
+    "methods_db:032",
+    "style_registry:minimal",
+    "project:079-minimalism-isorhythm"
+  ],
+  "parameters": {
+    "style": "minimal",
+    "method_id": "032",
+    "method": "Isorhythmic Talea-Color Mapping",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "Em",
+    "key_label": "E natural minor",
+    "bpm": 92,
+    "form": "through-composed",
+    "harmonizer": "functional",
+    "compose_order": "harmony-first",
+    "seed": 20261222,
+    "hz_seed": 20261222,
+    "signature": "Isorhythmic talea->color mapping: a 12-offset PART color cycle (semitone steps from the tonic) glides against a 7-beat talea duration cycle; coprime lengths (lcm 84) keep pitch and rhythm from ever repeating verbatim, so the melody is an endless non-repetitive tintinnabuli walk. E-natural-minor viola M-voice realized @ 16th with a cello T-voice shadow + violin pad + double-bass drone + glockenspiel bells.",
+    "color_cycle": [
+      0,
+      2,
+      4,
+      7,
+      5,
+      7,
+      4,
+      2,
+      0,
+      -1,
+      -3,
+      -5
+    ],
+    "talea_cycle": "length 7 (coprime with 12)",
+    "source_project": "079-minimalism-isorhythm",
+    "rework": {
+      "redesign": true,
+      "reasons": [
+        "standard 6: missing top-level provenance.json + index.html",
+        "pre-dual-export (no perfect/humanized split)"
+      ]
+    }
+  },
+  "notes": "",
+  "sha256": "9f0a7c374981638674484a57fe14e2266a3ce633e15b1822493ed37ef6062cfb",
+  "bytes": 1234,
+  "created_utc": "2026-12-22T01:20:13.062009+00:00",
+  "provenance_version": "1.0"
+}

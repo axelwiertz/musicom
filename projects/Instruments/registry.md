@@ -3401,3 +3401,32 @@ to develop character; 2–3 voice polyphony limit. Registry table row:
 ```
 | Synth | Flocksong | 120 | 36–96 | pad, texture, drone, atmosphere, shimmer, fx |
 ```
+
+**Digital Ghost added** (2026-12-22): GM121, **Synth-family twentieth entry** — a
+pitched-noise lead instrument powered by an LFSR (linear-feedback shift register)
+oscillator clocked at audio rate. The FIRST instrument in the KB using the
+`lfsr_voice` engine (`sound/synthesis/lfsr_voice.py`). Files:
+`Synth/digital_ghost/instrument.md` + `digital_ghost.py`. Verified through LFSR
+synthesis engine (no FluidSynth — GM121 is an SFX slot stand-in):
+`render_note()` produces −0.4 dBFS peak, −9.5 dBFS RMS at C4 (consistent across
+C4–C5), pitch accurate within ±0.4% (autocorrelation verified), spectral centroid
+6178–7336 Hz (LFSR high-frequency character), even harmonic spread h1–h5 each
+~10–16% (distinctive LFSR spectral signature — no h1-dominant rolloff like
+traditional oscillators), 4–8 kHz energy 19–20.5% (characteristic LFSR noise buzz).
+Six articulations: ghost (default 8-bit, staircase=2), hollow (8-bit, staircase=1),
+dark (10-bit noise), scream (8-bit, pure 2-level), pulse (8-bit, staircase=3),
+wail (10-bit slow). C4–E4–G4–C5 arpeggio motif WAV rendered (221 KB) — placed
+in instrument folder. Range 48–96 (C3–C7), sweet spot 64–79 (E4–G5). Registration
+proof: `by_name('digital_ghost')` → Digital Ghost ✓, `by_program(121)` →
+Digital Ghost ✓, `registry_table()` row
+```
+| Synth | Digital Ghost | 121 | 48–96 | lead, counter, accent, fx, melody |
+```
+convenience constant `DIGITAL_GHOST`. No program collision (1 instrument at 121).
+Seventh novel-invention instrument (after Heliotrope, BBD Glass, Volt Arc,
+Aeolian, Cymatic, Aura Chime, Flocksong) — a timbre that does not exist in
+General MIDI, created entirely through LFSR synthesis (no SoundFont patch at
+program 121 produces this sound). **Quirks**: (1) tuning limit at F5 (MIDI 77,
+622.6 Hz) — above this the LFSR falls into noise character; (2) monophonic lead
+voice — sparse intervals only; (3) retro/chiptune character from the 2-level
+staircase DAC; (4) no FluidSynth fallback.

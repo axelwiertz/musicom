@@ -1,0 +1,108 @@
+{
+  "project": "359-minimalism-isorhythm-rework",
+  "proj_num": 359,
+  "classification": "ai-generated",
+  "generator": "musicom Isorhythmic Talea-Color Mapping (method 032)",
+  "created_utc": "",
+  "sources": [
+    "methods_db:032",
+    "style_registry:minimal",
+    "project:079-minimalism-isorhythm"
+  ],
+  "parameters": {
+    "style": "minimal",
+    "method_id": "032",
+    "method": "Isorhythmic Talea-Color Mapping",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "Em",
+    "key_label": "E natural minor",
+    "bpm": 92,
+    "form": "through-composed",
+    "harmonizer": "functional",
+    "compose_order": "harmony-first",
+    "seed": 20261222,
+    "hz_seed": 20261222,
+    "signature": "Isorhythmic talea->color mapping: a 12-offset PART color cycle (semitone steps from the tonic) glides against a 7-beat talea duration cycle; coprime lengths (lcm 84) keep pitch and rhythm from ever repeating verbatim, so the melody is an endless non-repetitive tintinnabuli walk. E-natural-minor viola M-voice realized @ 16th with a cello T-voice shadow + violin pad + double-bass drone + glockenspiel bells.",
+    "color_cycle": [
+      0,
+      2,
+      4,
+      7,
+      5,
+      7,
+      4,
+      2,
+      0,
+      -1,
+      -3,
+      -5
+    ],
+    "talea_cycle": "length 7 (coprime with 12)",
+    "source_project": "079-minimalism-isorhythm",
+    "rework": {
+      "redesign": true,
+      "reasons": [
+        "standard 6: missing top-level provenance.json + index.html",
+        "pre-dual-export (no perfect/humanized split)"
+      ]
+    }
+  },
+  "artifacts": {
+    "phase1_midi": "MIDI/359-minimalism-isorhythm-rework-phase1.mid",
+    "perfect_midi": "MIDI/359-minimalism-isorhythm-rework-perfect.mid",
+    "humanized_midi": "MIDI/359-minimalism-isorhythm-rework-humanized.mid"
+  },
+  "verification": {
+    "grid_perfect_off16": 0,
+    "grid_humanized_off16": 593,
+    "zero_drift_distinct": 1,
+    "harmony_audit": {
+      "Lead": {
+        "audible": 113,
+        "passes": true,
+        "channel": 0,
+        "mode": "in-scale-only",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Tintin": {
+        "audible": 113,
+        "passes": true,
+        "channel": 1,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Pad": {
+        "audible": 96,
+        "passes": true,
+        "channel": 2,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Bass": {
+        "audible": 64,
+        "passes": true,
+        "channel": 3,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Bells": {
+        "audible": 128,
+        "passes": true,
+        "channel": 4,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      }
+    }
+  }
+}

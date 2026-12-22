@@ -1,0 +1,515 @@
+{
+  "project": "359-minimalism-isorhythm-rework",
+  "proj_num": 359,
+  "style": "minimal",
+  "method_id": "032",
+  "method": "Isorhythmic Talea-Color Mapping",
+  "layer": "concrete",
+  "paradigm": "Rules-Based",
+  "signature": "Isorhythmic talea->color mapping: a 12-offset PART color cycle (semitone steps from the tonic) glides against a 7-beat talea duration cycle; coprime lengths (lcm 84) keep pitch and rhythm from ever repeating verbatim, so the melody is an endless non-repetitive tintinnabuli walk. E-natural-minor viola M-voice realized @ 16th with a cello T-voice shadow + violin pad + double-bass drone + glockenspiel bells.",
+  "key": "Em",
+  "key_label": "E natural minor",
+  "bpm": 92,
+  "form": "through-composed",
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 20261222,
+  "hz_seed": 20261222,
+  "bars": 32,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Mvt1",
+      4
+    ],
+    [
+      "Mvt2",
+      4
+    ],
+    [
+      "Mvt3",
+      4
+    ],
+    [
+      "Mvt4",
+      4
+    ],
+    [
+      "Mvt5",
+      4
+    ],
+    [
+      "Mvt6",
+      4
+    ],
+    [
+      "Outro",
+      4
+    ]
+  ],
+  "scale_pcs": [
+    4,
+    6,
+    7,
+    9,
+    11,
+    0,
+    2
+  ],
+  "isorhythm": {
+    "color": [
+      0,
+      2,
+      4,
+      7,
+      5,
+      7,
+      4,
+      2,
+      0,
+      -1,
+      -3,
+      -5
+    ],
+    "talea_length": 7,
+    "color_step": 0.032,
+    "section_rotation": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      2,
+      4,
+      6
+    ],
+    "section_density": [
+      0.45,
+      0.7,
+      0.9,
+      1.0,
+      1.0,
+      0.85,
+      0.7,
+      0.5
+    ]
+  },
+  "chord_progression_pcs": [
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      11
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ]
+  ],
+  "chord_progression_degree": [
+    "i",
+    "VI",
+    "iv",
+    "v",
+    "i",
+    "VI",
+    "v",
+    "i",
+    "iv",
+    "v",
+    "III",
+    "iv",
+    "i",
+    "v",
+    "i",
+    "v",
+    "VI",
+    "iv",
+    "v",
+    "i",
+    "III",
+    "VI",
+    "v",
+    "III",
+    "iv",
+    "i",
+    "v",
+    "III",
+    "iv",
+    "i",
+    "iv",
+    "i"
+  ],
+  "voices": [
+    "Lead",
+    "Tintin",
+    "Pad",
+    "Bass",
+    "Bells",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 758
+  },
+  "grid_humanized": {
+    "off_16": 593,
+    "total": 758
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 113,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Tintin": {
+      "audible": 113,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Pad": {
+      "audible": 96,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 64,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bells": {
+      "audible": 128,
+      "passes": true,
+      "channel": 4,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 2046383422,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 113,
+      "mean_abs_shift_ticks": 2.301,
+      "max_abs_shift_ticks": 8,
+      "mean_abs_vel_delta": 5.301,
+      "timing_sigma_ticks": 3.68
+    },
+    "Tintin": {
+      "seed": 2046383423,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 113,
+      "mean_abs_shift_ticks": 1.673,
+      "max_abs_shift_ticks": 7,
+      "mean_abs_vel_delta": 4.911,
+      "timing_sigma_ticks": 3.68
+    },
+    "Pad": {
+      "seed": 2046383424,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 2.219,
+      "max_abs_shift_ticks": 8,
+      "mean_abs_vel_delta": 4.531,
+      "timing_sigma_ticks": 3.68
+    },
+    "Bass": {
+      "seed": 2046383425,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 64,
+      "mean_abs_shift_ticks": 9.203,
+      "max_abs_shift_ticks": 22,
+      "mean_abs_vel_delta": 4.375,
+      "timing_sigma_ticks": 7.36
+    },
+    "Bells": {
+      "seed": 2046383426,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 128,
+      "mean_abs_shift_ticks": 2.68,
+      "max_abs_shift_ticks": 7,
+      "mean_abs_vel_delta": 3.75,
+      "timing_sigma_ticks": 3.68
+    },
+    "Drums": {
+      "seed": 2046383427,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 244,
+      "mean_abs_shift_ticks": 0.91,
+      "max_abs_shift_ticks": 4,
+      "mean_abs_vel_delta": 3.16,
+      "timing_sigma_ticks": 1.472
+    }
+  },
+  "renders": {
+    "359-minimalism-isorhythm-rework-phase1": {
+      "wav_bytes": 15137580,
+      "ogg_bytes": 621967,
+      "lufs": -18.15,
+      "dbtp": -1.0,
+      "silence_ratio": 0.5299121336523989,
+      "target_lufs": -18.0,
+      "duration": 85.81369614512472
+    },
+    "359-minimalism-isorhythm-rework-perfect": {
+      "wav_bytes": 15667756,
+      "ogg_bytes": 605798,
+      "lufs": -18.0,
+      "dbtp": -4.1,
+      "silence_ratio": 0.06594555733472762,
+      "target_lufs": -18.0,
+      "duration": 88.81922902494331
+    },
+    "359-minimalism-isorhythm-rework-humanized": {
+      "wav_bytes": 15668268,
+      "ogg_bytes": 602493,
+      "lufs": -18.0,
+      "dbtp": -4.46,
+      "silence_ratio": 0.06609581277367492,
+      "target_lufs": -18.0,
+      "duration": 88.82213151927438
+    }
+  }
+}

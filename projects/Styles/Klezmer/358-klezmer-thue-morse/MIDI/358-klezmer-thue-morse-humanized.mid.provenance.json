@@ -1,0 +1,32 @@
+{
+  "artifact": "358-klezmer-thue-morse-humanized.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Prouhet-Thue-Morse Automatic Sequence (method 076)",
+  "sources": [
+    "methods_db:076",
+    "style_registry:klezmer"
+  ],
+  "parameters": {
+    "style": "klezmer",
+    "method_id": "076",
+    "method": "Prouhet-Thue-Morse Automatic Sequence",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "Dm",
+    "bpm": 138,
+    "form": "intro-falseta-letra-falseta-cierre",
+    "harmonizer": "functional",
+    "compose_order": "harmony-first",
+    "seed": 20261221,
+    "hz_seed": 20261221,
+    "signature": "Thue-Morse parity-of-popcount pitch walk: t(n)=popcount(n) mod 2 drives a self-similar rise/fall contour (0=statement up, 1=complement down); overlap-free & aperiodic (no XXX cube), so the melody is recursively nested with zero verbatim repeats. Golden-ratio aperiodic onset gaps echo the sequence's aperiodicity. D-natural-minor clarinet realization @ 16th with a klezmer band.",
+    "tm_step": 0.05,
+    "dt_lo": 0.1,
+    "dt_hi": 0.18
+  },
+  "notes": "",
+  "sha256": "23f7f42d0f2e766fe7a75283b3d38b6f2dfd393616e517f15a45b9379ee08437",
+  "bytes": 8558,
+  "created_utc": "2026-12-21T23:13:10.725137+00:00",
+  "provenance_version": "1.0"
+}

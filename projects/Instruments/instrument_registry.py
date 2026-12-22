@@ -147,6 +147,7 @@ _INSTRUMENT_MODULES = {
     "Synth.cymatic.cymatic": "cymatic",
     "Synth.aura_chime.aura_chime": "aura_chime",
     "Synth.flocksong.flocksong": "flocksong",
+    "Synth.digital_ghost.digital_ghost": "digital_ghost",
 }
 
 _FIELDS = (
@@ -437,6 +438,7 @@ AEOLIAN = ALL_INSTRUMENTS["aeolian"]
 CYMATIC = ALL_INSTRUMENTS["cymatic"]
 AURA_CHIME = ALL_INSTRUMENTS["aura_chime"]
 FLOCKSONG = ALL_INSTRUMENTS["flocksong"]
+DIGITAL_GHOST = ALL_INSTRUMENTS["digital_ghost"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
 # key is the umbrella (vox humana); each member is also addressable directly.
 VOICE_LIKE = ALL_INSTRUMENTS["voice_like"]
@@ -658,6 +660,8 @@ def registry_table():
             role = "pad, texture, drone, atmosphere, shimmer, fx"
         elif low == "flocksong":
             role = "pad, texture, drone, atmosphere, shimmer, fx"
+        elif low == "digital ghost":
+            role = "lead, counter, accent, fx, melody"
         else:
             role = "lead, harmony, accent"
         rng = f"{inst.range_min}–{inst.range_max}" if inst.range_min else "-"

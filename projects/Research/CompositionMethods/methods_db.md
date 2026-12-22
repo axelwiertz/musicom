@@ -179,8 +179,10 @@ Classification of active Musicom composition methods categorized by their primar
 || **169** | concrete | Musical Dice Game / Combinatorial Table Composition (MDGC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strict (Table-precomposed: HOME/LIFT/TENSE/TURN encoded in form template per position) | Grid-Locked (measure-length cells; concatenation preserves bar grid) | None / Local (each cell independent; no state between selections) | $\mathcal{O}(M)$ (one table lookup per position; pre-composition offline $\mathcal{O}(M \cdot N)$) | Earliest documented algorithmic method (Kirnberger 1757, Mozart K.516f 1792). Pre-composed constraint-validated measure-length cells indexed by form position $\times$ dice roll. Every selection guaranteed coherent — the "no wrong answers" property from front-loaded constraint engineering. Generalized table + selection pattern for any form. Feeds `generators/combinatorial_dice.py`. |
 || **170** | concrete | Lempel-Ziv Composition (LZC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Corpus-learned: HOME = high-frequency LZ phrase (common motif/scale fragment); LIFT = tree branch extension (phrase continuation); TENSE = novel branch creation (new motif at low copy probability); TURN = phrase-boundary reset to root (return to corpus baseline)) | Grid-Locked / Continuous (generated durations quantize to tick grid; LZ reset points = continuous-time phrase boundaries) | Macro / LZ Tree (full dictionary of variable-length phrases; memory of ALL seen patterns, not fixed-order Markov) | $\mathcal{O}(N)$ tree building, $\mathcal{O}(G)$ generation ($N$ = training length, $G$ = generated symbols) | Applies LZ78 incremental parsing to music: builds a prefix tree of recurring interval/duration/chord patterns from a corpus, then generates by traversing the tree with controllable copy-vs-randomization balance. Copy probability $p_{\text{copy}}$ and max phrase depth $D_{\max}$ control the repetition-novelty trade-off. Feeds `generators/lempel_ziv.py`. |
 ||| **171** | concrete | Differential Privacy Composition (DPC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong ($\varepsilon$-budget-guided: HOME = high-$\varepsilon$ locked, LIFT = medium-$\varepsilon$ ornament, TENSE = low-$\varepsilon$ chaotic, TURN = $\varepsilon$-schedule return) | Grid-Locked / Continuous (Laplace/Gaussian noise on continuous ticks; Exponential mechanism on discrete candidates) | Macro / $\varepsilon$-Budget Schedule ($\varepsilon_{\text{total}}$ split across sections per sequential composition) | $\mathcal{O}(N \cdot K)$ (Laplace: $\mathcal{O}(N)$, Exponential: $\mathcal{O}(|\mathcal{R}|)$ per choice, $N$ events, $K$ per-section candidates) | Adds calibrated, provably-bounded noise to a base musical skeleton via formal DP mechanisms (Laplace, Exponential). Privacy budget $\varepsilon$ is a creativity/tension dial; $\varepsilon$-budget schedule across sections = macro-form; per-voice $\varepsilon$ = texture via parallel composition. First DP-based composition method. Feeds `generators/dprivacy_composition.py`. |
-||| **172** | concrete | Gray Code Binary Hypercube Composition (GCBHC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Voice-assignment-governed) | Grid-Locked | Local / Step (one hypercube step) | $\mathcal{O}(2^k)$ | Walks a binary-reflected Gray code through a $k$-dimensional hypercube: each bit = one voice's active state, adjacent codewords differ by exactly one bit (maximally parsimonious voice leading). All $2^k$ voice-subset chords appear exactly once per cycle. Feeds `generators/gray_code_hypercube.py`. |
-|||### Source
+| **172** | concrete | Gray Code Binary Hypercube Composition (GCBHC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Voice-assignment-governed) | Grid-Locked | Local / Step (one hypercube step) | $\mathcal{O}(2^k)$ | Walks a binary-reflected Gray code through a $k$-dimensional hypercube: each bit = one voice's active state, adjacent codewords differ by exactly one bit (maximally parsimonious voice leading). All $2^k$ voice-subset chords appear exactly once per cycle. Feeds `generators/gray_code_hypercube.py`. |
+| **173** | concrete | Deep Energy-Based Model Composition (DEBMC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (Energy-guided) | Grid-Locked / Continuous | Macro / Boltzmann-Gibbs | $\mathcal{O}(T \cdot N \cdot d)$ | Deep neural network parameterizes an energy landscape over musical sequences; Langevin MCMC sampling descends from noise to coherent multi-voice composition. AND/OR/NOT composition operators combine concepts for zero-shot controllable generation. Trained via persistent contrastive divergence. |
+
+### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
 ### Layer
@@ -409,7 +411,8 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 || **SP-168** | Shepard-Risset Glissando / Endless Tone Synthesis (SRG-ETS) | **Post-Processing / DSP** | Psychoacoustic Perpetual Motion Illusion / Endless Pitch Ascent/Descent | Stacks $K$ octave-spaced sine waves under a fixed bell-shaped loudness window (raised cosine or Gaussian, 4–8 octave span). All layers glide/step together logarithmically; each fades in at the window bottom and fades out at the top, creating the illusion of endless ascent/descent (Shepard 1964, Risset 1969). $\mathcal{O}(K)$ per sample per voice, deterministic per seed, zero-drift safe. Supports discrete Shepard scale (chromatic steps) and continuous Shepard-Risset glissando. Candidate: `sound/effects/shepard_glissando.py`. |
 ||| **SP-169** | Multiband Frequency-Dependent Stereo Width Processor (MFDSWP) | **Post-Processing / DSP** | Frequency-Dependent Stereo Spatialization / Bass-Mono Wide-Highs Enhancement | Splits stereo audio into $B$ frequency bands via Linkwitz-Riley 4th-order crossover filters, applies independent stereo width per band via Mid/Side gain scaling, and recombines. Canonical "bass mono, wide highs" spatial enhancement. Optional per-band Haas delay for depth layering, transient protection to prevent attack smearing. $\mathcal{O}(B \cdot N)$ per sample, zero-drift safe. Candidate: `sound/effects/stereo_width_processor.py`. |
 ||| **SP-170** | Wave Terrain Synthesis (WTS) | **Synthesis Engines** | 2D Terrain Scanning / Orbital Timbre Synthesis | Generates audio by scanning a 2D height-field terrain $T(u,v)$ with a closed orbital trajectory $(u(t), v(t))$ at the fundamental frequency $f_0$, producing $s(t) = T(u(t), v(t))$. Orbit types: elliptical, Lissajous (rational/irrational ratios), spiral, line. Terrain types: analytic (saddle/cos-sin), raster (image texture, procedural noise, video), fractal. Bilinear interpolation for raster terrains. DFT mip pyramid anti-aliasing. $\mathcal{O}(1)$ per sample analytic, $\mathcal{O}(1)$ per sample raster (preprocessed). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/wave_terrain.py`. |
-||| **SP-171** | Pulse Width Modulation Synthesis (PWM) | **Synthesis Engines** | Dynamic Pulse Wave / Classic Analog PWM Timbre | Generates audio from a pulse wave whose duty cycle $D$ is continuously modulated by LFO, envelope, or audio-rate source. Harmonic content follows the sinc envelope $|c_n| = |A \sin(n\pi D)/(\pi n)|$, sweeping null positions across the harmonic series as $D$ varies. PolyBLEP anti-aliasing at both rising and falling edges. $\mathcal{O}(1)$ per sample. Deterministic per seed, zero-drift safe. The classic "one-oscillator chorus" effect: a single PWM oscillator is psychoacoustically equivalent to two detuned sawtooth oscillators. Candidate: `sound/synthesis/pwm_synthesis.py`. |
+||| **SP-171** | Pulse Width Modulation Synthesis (PWM) | **Synthesis Engines** | Dynamic Pulse Wave / Classic Analog PWM Timbre | Generates audio from a pulse wave whose duty cycle $D$ is continuously modulated by LFO, envelope, or audio-rate source. Harmonic content follows the sinc envelope $|c_n| = |A \sin(n\pi D)/(\pi n)|$, sweeping null positions across the harmonic series as $D$ varies. PolyBLEP anti-aliasing at both rising and falling edges. $\mathcal{O}(1)$ per sample. Deterministic per seed, zero-drift safe. The classic one-oscillator chorus effect: a single PWM oscillator is psychoacoustically equivalent to two detuned sawtooth oscillators. Candidate: `sound/synthesis/pwm_synthesis.py`. |
+|| **SP-172** | Wave Digital Filter (WDF) Physical Modeling of Analog Circuits | **Synthesis Engines / Post-Processing / DSP** | Virtual Analog Circuit Modeling / Saturation / Filtering | Digitizes analog RLC audio circuits into wave-variable scattering networks (Fettweis 1971). Each circuit element becomes a one-port (resistor: $b=0$; capacitor: $b(n)=a(n-1)$; inductor: $b(n)=-a(n-1)$); interconnections are series/parallel adaptors or R-type full scattering matrices. Nonlinear elements (diodes, triodes) solved via Newton-Raphson. Models Moog ladder filters, diode clippers, tube preamps, wah pedals, analog EQs. $\mathcal{O}(K)$ per sample per voice ($K$ = ports, typically 3-20). Deterministic per seed, zero-drift safe. Candidate: `sound/effects/wdf_physical_modeling.py`. |
 |||
 |||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
@@ -22965,6 +22968,110 @@ The zero-drift invariant is maintained because all voices progress through the s
 - **Inversion invariant scales only**: The 2024 bipartition construction requires a p-scale invariant under a non-trivial inversion I. Asymmetric scales (e.g., whole-tone + one note) do not bipartition cleanly; revert to the general 2023 construction.
 - **Latex double-escape in table**: Mathematical notation in method entries uses single backslashes `\(...\)` for inline and `$$...$$` for display math, never `\\`.
 
+### 173 — Deep Energy-Based Model Composition (DEBMC)
+
+### Source
+Du, Y. & Mordatch, I. (2019). "Implicit Generation and Generalization with Energy-Based Models." *NeurIPS 2019*. — Song, Y. & Kingma, D.P. (2021). "How to Train Your Energy-Based Models." *arXiv:2101.03288*. — Grathwohl, W. et al. (2020). "Your Classifier is Secretly an Energy Based Model and You Should Treat it Like One." *ICLR 2020*. — Qian, Y. et al. (2024). "MusicAOG: an Energy-Based Model for Learning and Sampling a Hierarchical Representation of Symbolic Music." *arXiv:2401.02678*. — Hadjeres, G. et al. (2017). "DeepBach: a Steerable Model for Bach Chorales Generation." *ICML 2017*. — Du, Y. et al. (2020). "Compositional Visual Generation with Energy Based Models." *NeurIPS 2020*.
+
+### Layer
+**concrete** — generates concrete musical events (pitch, onset, duration, velocity) as piano-roll or token-sequence representations that directly fill UnitMatrix cells. The energy function operates on the resolved event space, not on abstract pc-sets. Outputs feed the UnitMatrix composer for validation and MIDI export.
+
+### Paradigm
+**AI-Driven** — the energy function $E_\theta(x)$ is a deep neural network (Transformer, CNN, or MLP) trained on a corpus of symbolic music via maximum likelihood (persistent contrastive divergence, score matching, or MCMC-based gradient estimation). Sampling from the Boltzmann distribution $p_\theta(x) \propto \exp(-E_\theta(x))$ via Langevin MCMC generates novel compositions. No hand-crafted rules, no stochastic sampling from fixed distributions, no nature-inspired dynamics — the model learns what is "musical" from data.
+
+### Description
+**Deep Energy-Based Model Composition (DEBMC)** defines an unnormalized probability density over musical sequences $x$ (piano-roll frames, REMI token sequences, or chord-onset vectors) via a deep neural network energy function $E_\theta(x)$:
+
+$$p_\theta(x) = \frac{1}{Z(\theta)} \exp(-E_\theta(x))$$
+
+where $Z(\theta) = \int \exp(-E_\theta(x)) \, dx$ is the intractable normalizing constant (partition function). The energy $E_\theta(x)$ is a scalar output of a deep network — typically a Transformer encoder or a residual CNN — that maps a musical sequence to a real number. Low energy = high probability (musically coherent), high energy = low probability (unlikely or non-musical).
+
+**Sampling via Langevin MCMC**: Generation proceeds by iteratively refining an initial random noise vector $x_0 \sim \mathcal{N}(0, \sigma^2 I)$ through the Langevin dynamics update:
+
+$$x_{t+1} = x_t - \frac{\epsilon}{2} \nabla_x E_\theta(x_t) + \sqrt{\epsilon} \, z_t, \quad z_t \sim \mathcal{N}(0, I)$$
+
+where $\epsilon$ is the step size and $z_t$ is injected noise ensuring exploration. As $T \to \infty$ and $\epsilon \to 0$, the distribution of $x_T$ converges to $p_\theta(x)$. In practice, $T = 100\text{--}1000$ steps with a cosine-annealed step size schedule suffices. The gradient $\nabla_x E_\theta(x_t)$ is computed by backpropagation through the energy network — it pushes the sample toward regions of low energy (coherent music), while the noise term prevents mode collapse.
+
+**Training**: The energy function is trained by minimizing the negative log-likelihood via persistent contrastive divergence (PCD, Tieleman 2008). For each minibatch of real data $x^+$:
+
+$$\mathcal{L}(\theta) = \mathbb{E}_{x^+ \sim p_{\text{data}}} [E_\theta(x^+)] - \mathbb{E}_{x^- \sim p_\theta} [E_\theta(x^-)]$$
+
+The first term pulls down the energy of real data; the second term pushes up the energy of model samples $x^-$ (drawn from a persistent replay buffer of Langevin chains). An $L_2$ gradient penalty $\lambda \|\nabla_x E_\theta(x)\|^2$ stabilises training (Du & Mordatch 2019). Alternative training objectives include score matching (denoising score matching, sliced score matching) and noise-contrastive estimation.
+
+**Conditional Generation**: To control key, chord, section, or style, the energy function is conditioned on an auxiliary variable $c$: $E_\theta(x, c)$. Conditioning is implemented by concatenating $c$ (a one-hot or embedding vector for key/chord/style) to the input tokens or to a learned CLS token. The Langevin sampler then draws from $p_\theta(x|c) \propto \exp(-E_\theta(x, c))$, enabling per-section tonal gravity, chord-conditioned harmony, and style-consistent texture.
+
+**Composition Operators (AND/OR/NOT)**: A unique advantage of EBMs is the ability to compose independently trained energy functions via logical operators (Du et al. 2020):
+
+- **AND (conjunction)**: $E_{\text{AND}}(x) = E_1(x) + E_2(x)$ — generates music satisfying both concepts (e.g., tonal + rhythmic density).
+- **OR (disjunction)**: $E_{\text{OR}}(x) = -\log(\exp(-E_1(x)) + \exp(-E_2(x)))$ — generates music satisfying either concept.
+- **NOT (negation)**: $E_{\text{NOT}}(x) = -E_1(x)$ — generates music avoiding the concept (useful with AND to ground: $E = E_{\text{wanted}}(x) - E_{\text{unwanted}}(x)$).
+
+These operators enable zero-shot concept combination: train separate EBMs for "melodic smoothness," "harmonic consonance," "rhythmic groove," and "voice independence," then compose them for the desired musical profile.
+
+**Multi-Voice Generation**: Two strategies:
+1. **Joint EBM**: $E_\theta(x_1, x_2, \dots, x_V)$ operates on the concatenated piano-roll of all $V$ voices. The energy network processes a multi-channel input, learning vertical coherence (harmony, voice-leading) directly. Sampling produces all voices simultaneously.
+2. **Composed EBM**: Train one EBM per voice ($E_\theta^{(v)}(x_v)$) plus one inter-voice EBM ($E_\theta^{\text{(int)}}(x_1,\dots,x_V)$), then compose via AND: $E_{\text{total}} = \sum_v E_\theta^{(v)}(x_v) + E_\theta^{\text{(int)}}(x_1,\dots,x_V)$. This allows independent voice character with learned harmonic coupling.
+
+**Relationship to existing methods**: DEBMC is the deep-learning, learned-energy generalization of:
+- 074 RBM-C (shallow, bipartite, contrastive divergence on binary units)
+- 064 MRFCC (hand-crafted Markov Random Field potentials on a regular lattice)
+- 055 SAMC (hand-crafted energy optimized by simulated annealing)
+- 047 DSMG (diffusion models learn a time-dependent score $\nabla_x \log p_t(x)$, not a static energy; DEBMC learns the energy directly and samples via Langevin without diffusion time)
+
+### Musical Elements Framework
+
+**PITCH**: The energy function learns the pitch-class distribution, interval preferences, and melodic contour directly from data. Pitch is represented as a piano-roll matrix (time $\times$ pitch-class) or as discrete MIDI pitch tokens. The gradient $\nabla_x E_\theta$ pushes pitches toward tonally appropriate regions: in a tonal corpus, the energy landscape has basins at scale degrees 1, 3, 5 with ridges at chromatic passing tones. Conditioning on a key $c$ shifts the basins to that key's scale. The composition AND operator can combine a "tonal" EBM with a "conjunct-motion" EBM to enforce stepwise voice-leading.
+
+**RHYTHM**: Rhythm emerges from the temporal structure of the piano-roll / token sequence. Onset density, inter-onset interval distributions, and syncopation patterns are captured by the energy function's sensitivity to temporal sparsity and periodicity. Conditioning on tempo $c$ adjusts the timescale. The NOT operator can suppress "empty bar" (all-rest) configurations by assigning them high energy. The learned energy landscape naturally reproduces the heavy-tailed onset-interval distributions characteristic of real music.
+
+**HARMONY**: Harmony is captured through the co-occurrence statistics of simultaneous pitch activations across voices. The joint EBM learns chord-quality preferences (major vs. minor triads, seventh chords, extensions), chord transition probabilities (harmonic grammar), and functional relationships (tonic-dominant resolution). Conditioning on chord symbols enables strict harmonic control: $E_\theta(x, c_{\text{chord}})$ assigns low energy only to configurations consistent with the specified chord. Multi-voice harmony emerges from the AND composition of per-voice EBMs with a harmony EBM that enforces chord-tone membership.
+
+**STRUCTURE**: Macro-form arises from the energy function's long-range dependencies. A Transformer-based energy network with full self-attention (or sliding-window attention for long pieces) captures section-level repetition patterns, phrase boundaries, and cadential gestures. Structure can be imposed through:
+- Section-conditioning: different $c_{\text{section}}$ (A/B/chorus/bridge) per time segment
+- Sectional energy scheduling: different temperature $T_{\text{section}}$ scales the energy during Langevin sampling (cold $T<1$ = tight, repetitive; hot $T>1$ = exploratory, developmental)
+- Self-similarity energy: $E_{\text{SSM}}$ that penalizes deviation from a target self-similarity matrix (cf. 099 SSMC)
+
+**TEXTURE**: Texture (density, voicing, registral spread) emerges from the energy landscape's sensitivity to the number of simultaneous notes and their distribution across the pitch spectrum. The joint EBM learns registral norms: high energy for extreme clusters in low register (muddy), low energy for balanced voicings. Per-voice range constraints can be encoded as additive penalties. The OR operator allows texture alternatives: $E = -\log(e^{-E_{\text{dense}}} + e^{-E_{\text{sparse}}})$ generates either dense or sparse textures.
+
+### UnitMatrix Integration
+
+**Voices (Rows)**: The UnitMatrix rows are mapped to the multi-voice EBM output:
+- **Joint EBM**: All voices are generated simultaneously as a multi-channel tensor (V channels $\times$ T time steps $\times$ P pitch classes). Each channel corresponds to one voice row. The energy network processes all channels, learning cross-voice dependencies (harmony, voice-leading, registral separation). Sampling produces the complete matrix in one Langevin trajectory.
+- **Composed EBM**: Each voice gets its own EBM $E_\theta^{(v)}(x_v)$, plus a coupling EBM $E_\theta^{\text{(int)}}$. Voices are generated sequentially or in parallel with coupling: voice 1 samples from $E_\theta^{(1)}(x_1)$, then voice 2 samples from $E_\theta^{(2)}(x_2|x_1) \propto \exp(-E_\theta^{(2)}(x_2) - E_\theta^{\text{(int)}}(x_1, x_2))$, and so forth. This allows independent voice character with controlled harmonic coupling.
+
+**Sections (Columns)**: Sections map to temporal segments of the generated piano-roll/token sequence:
+- Each section is a contiguous block of time steps in the sampled $x$
+- Section-conditioning: different $c_{\text{section}}$ vectors per section control key, chord range, texture density, and style
+- Section boundaries can be enforced by: (a) separate Langevin runs per section with conditioning reset, or (b) a single long run with time-dependent conditioning $c(t)$
+- Macro-form emerges from the sequence of section conditions: e.g., intro (quiet, sparse, tonic) → verse (moderate, melodic, I-IV) → chorus (dense, full, V-I) → bridge (developmental, exploratory) → outro (fade, sparse, tonic)
+- Transition smoothness between sections is controlled by the Langevin step size: large $\epsilon$ at section boundaries enables rapid adaptation; small $\epsilon$ within sections maintains coherence
+
+**Cells (MusicUnit)**: Each cell corresponds to a time-slice or token-window of the generated sequence:
+- For piano-roll representation: each time step (e.g., 16th note) defines a cell's pitch/velocity activations per voice
+- For token representation: groups of tokens (note-on/off pairs) define cells
+- The concrete layer quantizes the continuous Langevin samples to discrete MIDI events (pitch, onset tick, duration, velocity)
+- Zero-drift invariant is maintained by ensuring all voice channels produce the same number of time steps/tokens (joint EBM guarantees this; composed EBM requires padding to the longest sequence)
+- Post-sampling, the UnitMatrix composer validates and fills cells via `UnitMatrixComposer.fill_voice_section()`
+
+**Practical Workflow**:
+1. Train or load a pre-trained energy network $E_\theta(x, c)$ on symbolic music data (piano-roll or token sequences)
+2. Define the UnitMatrix structure: V voices, S sections, section durations (bars/ticks)
+3. For each section, set conditioning $c_{\text{section}}$ (key, chord range, texture target)
+4. Initialize $x_0 \sim \mathcal{N}(0, \sigma^2 I)$ as a V-channel $\times$ T-step random tensor
+5. Run Langevin MCMC for $T=200\text{--}1000$ steps with annealed $\epsilon$, optionally composing additional EBMs via AND/OR/NOT
+6. Quantize the continuous $x_T$ to discrete MIDI events: pitch = argmax over pitch dimension, onset = threshold crossing, velocity = scaled amplitude
+7. Fill UnitMatrix cells with the quantized events
+8. Validate (zero-drift check) and export to MIDI
+
+### Pitfalls
+- **Sampling cost**: Langevin MCMC requires 100–1000 forward passes through the energy network. For a Transformer with $d$ hidden dimension and $N$ tokens, each step costs $\mathcal{O}(N d^2)$. Total inference is $\mathcal{O}(T \cdot N \cdot d^2)$, which is 10–100× slower than autoregressive methods (054 ATS). Mitigation: use persistent chains (reuse samples across generations), distill into a student network, or reduce $T$ with a learned initializer.
+- **Mode mixing**: Langevin dynamics can mix slowly between modes (different keys, styles). A multi-modal dataset may cause the sampler to get stuck in one mode. Mitigation: use parallel chains with different seeds, anneal temperature during sampling, or use tempered transitions.
+- **Training instability**: EBM training via PCD is notoriously sensitive to hyperparameters (step size, replay buffer size, gradient penalty weight). Divergence manifests as energy collapse (all samples have the same low energy) or oscillation. Mitigation: spectral normalization of network weights, gradient clipping, and careful learning rate scheduling.
+- **Discrete token handling**: Langevin dynamics operates on continuous variables, but music tokens are discrete (MIDI pitch, onset, duration). The continuous relaxation (piano-roll with sigmoid activations) introduces rounding errors during quantization. Mitigation: use a straight-through estimator during training, or treat the EBM as an energy over the discrete space via Gumbel-softmax relaxation.
+- **Conditioning granularity**: Per-section conditioning requires pre-planning the form. The energy network's conditioning vector must be expressive enough to encode key, chord, density, and style simultaneously. Mitigation: use a learned embedding for each conditioning combination, or decompose into multiple conditioning inputs.
+- **Vertical coherence in composed EBM**: The composed approach (per-voice EBMs + coupling EBM) may produce voices that are individually plausible but harmonically misaligned (e.g., two voices both on the leading note simultaneously). Mitigation: increase the coupling EBM weight, or use the joint EBM for tighter control.
+- **Comparison to diffusion (047 DSMG)**: DEBMC learns a static energy landscape and samples via underdamped/overdamped Langevin. Diffusion models learn a time-dependent score function and integrate a reverse SDE. DEBMC requires no diffusion time discretization but has slower mixing. For large-scale music generation, diffusion models currently scale better; DEBMC excels at concept composition (AND/OR/NOT) and controllable generation where the energy landscape can be dynamically modified.
+
 # Crossover Band Distortion Synthesis (CBDS) (Method SP-103)
 
 ### Source
@@ -39075,3 +39182,172 @@ produce(midi_path, method="SP-171", params={
 7. **Audio-rate PWM pitch ambiguity**: When $D(t)$ is modulated at audio rate ($f_m > 20$ Hz), the spectrum becomes complex with sum/difference sidebands. At $f_m/f_0$ ratios that are not small integers, the output can sound dissonant or chaotic. This is musically useful for effects but not for pitched material — use with intention.
 
 8. **Comparison to FM (SP-010/SP-017)**: PWM and FM both modulate a waveform parameter at audio rate, but PWM modulates the *pulse width* (keeping pitch stable), while FM modulates the *frequency* (changing pitch). PWM produces harmonic null sweeping; FM produces sideband generation. PWM is more suited to pad/string/ensemble textures; FM excels at bell/brass/bass timbres.
+# Wave Digital Filter (WDF) Physical Modeling of Analog Circuits — SP-172
+
+### Source
+[1] Fettweis, A. (1971). "Digital filters related to classical filter networks." *Archiv für Elektronik und Übertragungstechnik*, 25(2), 79–89. — Foundational paper introducing Wave Digital Filters as a digitization of classical RLC filter networks via wave variables and the bilinear transform.
+
+[2] Fettweis, A. (1986). "Wave digital filters: Theory and practice." *Proceedings of the IEEE*, 74(2), 270–327. — Comprehensive survey of WDF theory, adaptors, and practical implementation.
+
+[3] Werner, K. J. (2016). "Virtual analog modeling of audio circuitry using wave digital filters." Ph.D. dissertation, CCRMA, Stanford University. — Modern treatment of WDF for audio, including R-type adaptors, multiport nonlinearities, and practical circuit modeling.
+
+[4] Werner, K. J., Smith, J. O., & Abel, J. S. (2015). "Wave digital filter adaptors for arbitrary topologies and multiport linear elements." *Proc. 18th Int. Conf. Digital Audio Effects (DAFx-15)*. — Scattering matrices for R-type adaptors.
+
+[5] Karjalainen, M. & Pakarinen, J. (2006). "Wave digital simulation of a vacuum-tube amplifier." *Proc. IEEE Int. Conf. Acoustics, Speech, and Signal Processing (ICASSP)*. — Practical WDF tube amp model.
+
+[6] D'Angelo, S., Pakarinen, J., & Välimäki, V. (2007). "New family of wave-digital triode models for tube amplifier simulation." *Proc. 10th Int. Conf. Digital Audio Effects (DAFx-07)*. — Improved triode models in WDF framework.
+
+[7] Yeh, D. T., Abel, J. S., & Smith, J. O. (2007). "Automated physical modeling of nonlinear audio circuits for real-time audio effects." *IEEE Trans. Audio, Speech, Lang. Process.*, 18(4), 728–737. — Automated WDF circuit decomposition.
+
+[8] Bilbao, S. (2004). "Wave and scattering methods for the numerical integration of partial differential equations." Ph.D. dissertation, Stanford University. — Relation between WDF, finite-difference, and digital waveguide methods.
+
+### Layer
+**absolute** — Sound Production (Synthesis Engines / Post-Processing / DSP). WDF models analog audio circuits (filters, nonlinear distortion stages, preamps, EQs, effects pedals) as digital scattering networks operating on wave variables. The method operates at sample-rate resolution and generates or processes audio buffers. Candidate code path: `sound/effects/wdf_physical_modeling.py` (new module in the effects/ tree, alongside existing filter, spatialization, and dynamics modules).
+
+### Description
+Wave Digital Filter (WDF) Physical Modeling is a systematic framework for digitizing lumped analog audio circuits into real-time computable digital signal flow graphs. Developed by Alfred Fettweis (1971–1986), the method transforms Kirchhoff's voltage/current laws into scattering equations on wave variables, eliminating delay-free loops via the bilinear transform and port resistance matching.
+
+The core insight: instead of discretizing the circuit's differential equations directly (which creates delay-free algebraic loops when components are interconnected), WDF replaces each circuit element with a **one-port** or **multi-port** digital element that communicates with its neighbors via **incident wave** $a$ and **reflected wave** $b$ variables at a designated **port resistance** $R_p$. Interconnection is handled by **adaptors** (scattering junctions) that enforce Kirchhoff's laws in the wave domain without creating delay-free paths.
+
+WDF is the dominant paradigm in modern **virtual analog** modeling — used to simulate Moog ladder filters, diode clipper distortion pedals (TS-808 Tube Screamer, ProCo Rat), vacuum-tube preamplifiers (Fender Bassman, Marshall Plexi), analog equalizers (Pultec EQP-1A), wah-wah pedals, ring modulators, and analog synth filters. It bridges the gap between circuit simulation (SPICE-level accuracy) and real-time audio DSP (sample-by-sample processing at 48 kHz).
+
+### Technical Mechanics
+
+**Wave variables.** For every circuit port with instantaneous voltage $v(n)$ and current $i(n)$, define the incident wave $a(n)$ (traveling toward the element) and reflected wave $b(n)$ (traveling away from the element) at a chosen port resistance $R_p > 0$:
+
+$$a(n) = v(n) + R_p \cdot i(n)$$
+$$b(n) = v(n) - R_p \cdot i(n)$$
+
+The port resistance $R_p$ is a free parameter chosen per element for computational convenience (typically $R_p = 2L/T$ for inductors, $R_p = T/(2C)$ for capacitors, $R_p = R$ for resistors, where $T = 1/f_s$ is the sample period). Wave variables are recovered from physical quantities by:
+
+$$v(n) = \frac{a(n) + b(n)}{2}, \quad i(n) = \frac{a(n) - b(n)}{2R_p}$$
+
+**Elementary one-ports in the wave domain** (after bilinear transform $s \to \frac{2}{T}\frac{1-z^{-1}}{1+z^{-1}}$):
+
+| Element | Impedance $Z(s)$ | Wave Relation | Port Resistance $R_p$ |
+|---------|------------------|---------------|----------------------|
+| Resistor $R$ | $R$ | $b(n) = 0$ (reflection-free) | $R$ |
+| Capacitor $C$ | $1/(sC)$ | $b(n) = a(n-1)$ (unit delay) | $T/(2C)$ |
+| Inductor $L$ | $sL$ | $b(n) = -a(n-1)$ (delayed sign flip) | $2L/T$ |
+| Voltage source $V_s$ | — | $b(n) = 2v_s(n) - a(n)$ | any (source resistance) |
+| Open circuit | $\infty$ | $b(n) = a(n)$ (total reflection) | arbitrary |
+| Short circuit | $0$ | $b(n) = -a(n)$ (inverted reflection) | arbitrary |
+
+Key property: capacitors and inductors become **memory elements** (unit delays), eliminating the need for numerical integration at each sample — the bilinear transform has been absorbed into the element definitions.
+
+**Series adaptor (3-port).** Enforces equal current through all ports and voltage sum to zero. For three ports with port resistances $R_1, R_2, R_3$:
+
+$$\Sigma_R = R_1 + R_2 + R_3$$
+
+$$b_k(n) = a_k(n) - \frac{2R_k}{\Sigma_R} \sum_{j=1}^{3} a_j(n), \quad k = 1,2,3$$
+
+**Parallel adaptor (3-port).** Enforces equal voltage across all ports and current sum to zero. For three ports with conductances $G_k = 1/R_k$:
+
+$$\Sigma_G = G_1 + G_2 + G_3$$
+
+$$b_k(n) = a_k(n) - \frac{2G_k}{\Sigma_G} \sum_{j=1}^{3} a_j(n), \quad k = 1,2,3$$
+
+**Generalized scattering matrix.** For an $N$-port adaptor, the scattering relation is:
+
+$$\mathbf{b} = \mathbf{S} \mathbf{a}$$
+
+where $\mathbf{S}$ is the $N \times N$ scattering matrix. For series adaptors $\mathbf{S} = \mathbf{I} - \frac{2}{\Sigma_R} \mathbf{r} \mathbf{1}^T$ where $\mathbf{r} = [R_1, R_2, \ldots, R_N]^T$. For parallel adaptors $\mathbf{S} = \mathbf{I} - \frac{2}{\Sigma_G} \mathbf{g} \mathbf{1}^T$ where $\mathbf{g} = [G_1, G_2, \ldots, G_N]^T$.
+
+**Nonlinear elements.** Diodes, transistors, and vacuum tubes are modeled as nonlinear one-ports or multi-ports in the wave domain. The Shockley ideal diode law in wave variables:
+
+$$i_D(n) = I_S \left( e^{v_D(n)/(\eta V_T)} - 1 \right)$$
+
+Converting to wave variables with port resistance $R_p$:
+
+$$a(n) - b(n) = 2R_p I_S \left( e^{(a(n) + b(n))/(2\eta V_T)} - 1 \right)$$
+
+This implicit equation is solved at each sample by Newton-Raphson iteration. For antiparallel diode pairs (clipping stages), the nonlinear function is antisymmetric and can be solved in closed form for moderate clipping levels.
+
+**R-type adaptors.** When circuit topology cannot be decomposed into a tree of series/parallel adaptors (bridged-T networks, twin-T notch filters, nested feedback loops), an R-type adaptor with a full scattering matrix is required. The scattering matrix is derived from the modified nodal analysis (MNA) of the Thévenin equivalent:
+
+$$\mathbf{S} = (\mathbf{I} - \mathbf{G}\mathbf{R})(\mathbf{I} + \mathbf{G}\mathbf{R})^{-1}$$
+
+where $\mathbf{R} = \operatorname{diag}(R_1, \ldots, R_N)$ is the diagonal matrix of port resistances and $\mathbf{G}$ is the conductance matrix of the linear subnetwork.
+
+**Complexity.** $\mathcal{O}(K)$ per sample where $K$ is the number of ports (typically $K = 3$–$20$ for a complete circuit stage). Each port requires: one adaptor scattering computation ($\mathcal{O}(K)$ multiply-add), one nonlinear solve (Newton-Raphson, typically 3–8 iterations, $\mathcal{O}(1)$ each), and one delay update ($\mathcal{O}(1)$). For a complete 4-pole Moog ladder filter: ~50 ports, ~400 FLOPs/sample, ~19 MFLOPs at 48 kHz — easily real-time on modern CPUs. Deterministic per seed, zero-drift safe.
+
+### Musical Elements Framework
+
+| Element | Application |
+|---------|-------------|
+| **PITCH** | WDF does not generate pitch directly; it processes pitched input (from SP-001 FluidSynth, SP-010 FM, SP-170 WTS, etc.). However, the resonant filter poles in a WDF ladder filter produce self-oscillation at a tunable frequency, effectively generating a pitched sine wave at the filter cutoff. WDF tube saturation adds even/odd harmonic enrichment to existing pitched material, thickening the timbre without pitch shift. |
+| **RHYTHM** | WDF is sample-rate synchronous and intrinsically arrhythmic — it processes whatever audio it receives. Rhythmic effects emerge when WDF nonlinearities are modulated at audio rate (intermodulation distortion) or when envelope followers control WDF parameters (auto-wah creates rhythmic filter sweeps). |
+| **HARMONY** | Intermodulation distortion from WDF nonlinear circuits (diode clippers, tube stages) generates sum and difference frequencies from multi-tone input, creating new harmonic content (e.g., a perfect fifth input to a hard clipper generates a subharmonic at the difference frequency). WDF filter banks can implement multi-band harmonic processing. |
+| **STRUCTURE** | Macro-form is expressed through per-section WDF parameter schedules: cutoff frequency envelope, resonance/Q-factor, drive/gain staging, bias voltage. A typical form arc: clean (low drive, high cutoff) → dirty (high drive, medium cutoff, high resonance) → saturated (max drive, low cutoff) → clean return. Each section can load a different WDF circuit topology (different filter type, different distortion circuit). |
+| **TEXTURE** | Texture is the primary WDF domain. Saturation amount (drive) controls harmonic density: low drive = clean/transparent (no added harmonics), medium drive = warm/creamy (2nd–5th harmonics added, tube-like), high drive = aggressive/distorted (dense harmonic series, square-wave-like). Filter resonance controls spectral peakiness (low Q = flat, high Q = nasal/whistling, self-oscillation = pure tone). Diode clipping asymmetry controls even/odd harmonic balance (symmetric = odd, asymmetric = even). WDF circuits span the full texture range from clean DI to fuzz. |
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices:** Each UnitMatrix voice can be processed through its own WDF circuit instance (per-voice processing) or all voices can be summed through a shared WDF bus processor. Per-voice WDF is expensive ($\mathcal{O}(V \cdot K)$ per sample) but gives independent saturation/filtering per instrument (bass through a different circuit than lead). Bus WDF processes the mix bus after all voices are summed, modeling the analog summing console (console saturation, bus compression).
+
+**Sections:** Each section $s$ defines a WDF parameter cluster $\theta_s = (\text{circuit\_type}_s, \text{drive}_s, \text{cutoff}_s, \text{resonance}_s, \text{bias}_s)$. Parameters are interpolated linearly across section boundaries (typically over 4–64 samples) to prevent zipper noise. Section transitions can also switch circuit topology (e.g., verse uses a diode clipper, chorus switches to a tube screamer model).
+
+**Pipeline placement:** WDF circuits process audio in the post-synthesis signal chain:
+`per-row synthesis (SP-001/SP-010/SP-170/SP-171/...) → per-row WDF (SP-172) → per-row EQ (SP-007) → stereo width (SP-169) → spatialize (SP-021/SP-053) → room tail (SP-009/SP-032/SP-140/SP-148) → bus dynamics (SP-008/SP-107) → loudness (SP-126) → dither (SP-122)`
+
+**Cell filling:** For each active cell $(v, s)$, the WDF engine:
+1. Reads the per-voice audio buffer (pre-WDF) from the preceding synthesis stage
+2. Loads the WDF circuit topology for section $s$ (filter coefficients, nonlinear element parameters, adaptor scattering matrices)
+3. For each sample in the buffer:
+   a. Computes incident waves $a_k$ from input sample and previous state
+   b. Solves nonlinear element equations (Newton-Raphson) to update reflected waves
+   c. Computes adaptor scattering $\mathbf{b} = \mathbf{S} \mathbf{a}$
+   d. Advances delay states (capacitor/inductor one-ports)
+   e. Outputs the processed sample from the read-out port
+4. Writes the processed buffer to the per-voice output buffer (post-WDF)
+
+**Produce dispatch:**
+```python
+produce(midi_path, method="SP-172", params={
+    "rows": {
+        "lead": {
+            "circuit": "tube_screamer",  # circuit topology name
+            "drive": 0.6,
+            "tone": 0.5,
+            "level": 0.8
+        },
+        "pad": {
+            "circuit": "moog_ladder",
+            "cutoff": 0.3,
+            "resonance": 0.7,
+            "drive": 0.4
+        },
+        "bass": {
+            "circuit": "diode_clipper",
+            "drive": 0.3,
+            "saturation": "soft"
+        },
+        "drums": {
+            "circuit": "bypass"  # no processing for percussion
+        }
+    },
+    "columns": {
+        "intro": {"circuit": "bypass"},
+        "verse": {"circuit": "moog_ladder", "cutoff": 0.6, "resonance": 0.3},
+        "chorus": {"circuit": "tube_screamer", "drive": 0.7, "tone": 0.6},
+        "bridge": {"circuit": "diode_clipper", "drive": 0.4},
+        "outro": {"circuit": "bypass"}
+    }
+})
+```
+
+### Pitfalls
+
+1. **Delay-free loop detection is nontrivial.** WDF theory requires that the circuit graph be decomposable into a tree without delay-free paths. Circuits with nested feedback (bridged-T, twin-T, double back-to-back op-amp stages) produce R-type topologies that require full scattering matrix computation. Automated R-type detection and matrix construction (Werner's SPQR-tree method) is essential for a general WDF implementation.
+
+2. **Nonlinear solve cost.** Each sample that activates a nonlinear element (diode, triode) requires iterative solution (Newton-Raphson, 3–8 iterations). Multiple nonlinearities multiply this cost. For heavy saturation sections with multiple diode clippers, the per-sample cost can reach 50+ FLOPs per nonlinear port. Mitigation: pre-computed lookup tables for common diode/tube characteristics, or piecewise-linear approximation for mild clipping.
+
+3. **Port resistance selection.** Poorly chosen port resistances cause numerical instability (eigenvalues of scattering matrix outside unit circle) or slow Newton convergence. Rule of thumb: set $R_p$ for capacitors/inductors to the impedance at the dominant frequency (e.g., $R_p = 1/(2\pi f_c C)$ for a capacitor at cutoff frequency $f_c$). Adaptive port resistance (Werner 2016, §3.4) automates this.
+
+4. **Warped frequency response.** The bilinear transform maps the analog frequency axis $\omega$ to the digital frequency axis $\Omega = \frac{2}{T} \arctan(\omega T/2)$. This warps the cutoff frequency of filters: a WDF lowpass with designed analog cutoff $f_c$ actually cuts off at $f_c' = \frac{f_s}{\pi} \arctan(\pi f_c / f_s)$. Pre-warp the design cutoff: $f_c^{\text{(analog)}} = \frac{f_s}{\pi} \tan(\pi f_c^{\text{(target)}} / f_s)$.
+
+5. **Memory (state) explosion for complex circuits.** Each capacitor/inductor one-port requires one sample of state memory. A complete 4-pole ladder filter has ~20 reactive elements → 20 state variables. For $V$ voices at $f_s = 48000$ with a full circuit per voice, state memory is $20 \cdot V$ floats. Acceptable for $V \le 32$ but grows linearly.
+
+6. **Nonlinear stability.** The bilinear transform + wave variable formulation guarantees passivity for *linear* elements, but nonlinear elements can inject energy. The scattering formalism does *not* guarantee that a diode clipper is passive — numerical oscillation can occur at high drive levels. Mitigation: energy-check each sample ($\sum b_k^2 / R_k \le \sum a_k^2 / R_k$) and clip to the passivity bound if violated.
+
+7. **Circuit topology library required.** WDF is not a single algorithm but a *framework* for implementing specific circuits. A practical WDF engine must ship with a library of pre-analyzed circuits (Moog ladder, Sallen-Key, state-variable filter, diode clipper, Tube Screamer, Fender Bassman preamp, etc.), each with its own adaptor tree, scattering matrices, and nonlinear element definitions. Building this library is the primary implementation cost.

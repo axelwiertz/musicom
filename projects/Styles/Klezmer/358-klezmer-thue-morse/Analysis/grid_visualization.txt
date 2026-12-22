@@ -1,0 +1,16 @@
+# Grid visualization -- 358 Klezmer Thue-Morse
+D natural minor, 138 BPM, intro-falseta-letra-falseta-cierre (32 bars).
+Thue-Morse (method 076): popcount-parity pitch walk,
+  step=0.05, gap 0.1-0.18s (golden-ratio aperiodic).
+Onset histogram per section (16th slots):
+
+Intro o.ooo.oooo.ooo.ooooo.ooo.oo.ooo.ooooo.ooo.oooo.oooo.oo.ooo.ooooo
+     1 0 1 1 1 0 1 1 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 1 0 1 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1
+Falseta1 o.ooo.oooo.ooo.ooooo.ooo.oo.ooo.ooooo.ooo.oooo.oooo.oo.ooo.ooooo.ooo.ooo.ooo.oooo.ooo.ooooo.ooo.oo.ooo.ooooo.ooo.ooooo.ooo.ooo.o
+     1 0 1 1 1 0 1 1 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 1 0 1 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 0 1 1 1 0 1 1 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 0 1
+Letra o.ooo.oooo.ooo.ooooo.ooo.oo.ooo.ooooo.ooo.oooo.oooo.oo.ooo.ooooo.ooo.ooo.ooo.oooo.ooo.ooooo.ooo.oo.ooo.ooooo.ooo.ooooo.ooo.ooo.o
+     1 0 1 1 1 0 1 1 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 1 0 1 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 0 1 1 1 0 1 1 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 0 1
+Falseta2 o.ooo.oooo.ooo.ooooo.ooo.oo.ooo.ooooo.ooo.oooo.oooo.oo.ooo.ooooo.ooo.ooo.ooo.oooo.ooo.ooooo.ooo.oo.ooo.ooooo.ooo.ooooo.ooo.ooo.o
+     1 0 1 1 1 0 1 1 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 1 0 1 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 0 1 1 1 0 1 1 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 0 1
+Cierre o.ooo.oooo.ooo.ooooo.ooo.oo.ooo.ooooo.ooo.oooo.oooo.oo.ooo.ooooo
+     1 0 1 1 1 0 1 1 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1 0 1 1 1 0 1 1 1 1 0 1 1 1 1 0 1 1 0 1 1 1 0 1 1 1 1 1
