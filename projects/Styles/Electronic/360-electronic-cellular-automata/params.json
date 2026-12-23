@@ -1,0 +1,44 @@
+{
+  "project": "360-electronic-cellular-automata",
+  "proj_num": 360,
+  "style": "electronic",
+  "method_id": "021",
+  "layer": "concrete",
+  "form": "through-composed",
+  "key": "Am",
+  "bpm": 124,
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 20261223,
+  "sections": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "lead_1_square"
+    ],
+    [
+      "Pad",
+      "warm_pad"
+    ],
+    [
+      "Bass",
+      "synth_bass_1"
+    ],
+    [
+      "ArpGlock",
+      "music_box"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "Cellular Automata Grid Evolution: a 1-D elementary CA (Rule 90 XOR Sierpinski self-similarity, Rule 30 chaos at the peak) evolves an 8-lane pitch row; each generation = one 8th-note slot, every live cell emits a note whose lane sets its pitch height and whose live-cell count sets its velocity -- density AND register both evolve from the CA state. A-natural-minor square-wave lead @ 16th with warm-pad harmony, synth bass, music-box accents and a four-on-floor kit."
+}

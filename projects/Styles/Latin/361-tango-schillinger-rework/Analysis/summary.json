@@ -1,0 +1,494 @@
+{
+  "project": "361-tango-schillinger-rework",
+  "proj_num": 361,
+  "style": "latin",
+  "method_id": "018",
+  "method": "Schillinger System (rhythm interference)",
+  "layer": "concrete",
+  "paradigm": "Rules-Based",
+  "signature": "Schillinger resultant rhythm + chord-cycle pitch -- tango 3-3-2 lilt realised as a rhythm-interference resultant: a 3-group + 3-group + 2-group partition of the 8-eighth bar (Schillinger interference of 3/pulse vs 2/pulse spans), marcato accent at each group head, per-section regrouping (3+3+2 / 3+2+3 / 4+4) for variation across a 36-bar intro-A-A-B-A form.",
+  "key": "Am",
+  "key_label": "A natural minor (aeolian; source harmonic-minor G# noted as dev.)",
+  "bpm": 128,
+  "form": "intro-a-a-b-a",
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 20261223,
+  "hz_seed": 20261223,
+  "bars": 36,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "A",
+      8
+    ],
+    [
+      "A2",
+      8
+    ],
+    [
+      "B",
+      8
+    ],
+    [
+      "A3",
+      8
+    ]
+  ],
+  "scale_pcs": [
+    9,
+    11,
+    0,
+    2,
+    4,
+    5,
+    7
+  ],
+  "schillinger": {
+    "section_grouping": [
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        3,
+        3,
+        2
+      ],
+      [
+        3,
+        2,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        3,
+        3,
+        2
+      ]
+    ],
+    "section_density": [
+      0.5,
+      0.72,
+      0.95,
+      0.72,
+      0.5
+    ]
+  },
+  "chord_progression_pcs": [
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ]
+  ],
+  "chord_progression_degree": [
+    "i",
+    "VII",
+    "VI",
+    "v",
+    "i",
+    "VII",
+    "VI",
+    "v",
+    "i",
+    "VII",
+    "VI",
+    "v",
+    "i",
+    "VII",
+    "VI",
+    "v",
+    "i",
+    "VII",
+    "VI",
+    "v",
+    "i",
+    "VII",
+    "VI",
+    "v",
+    "i",
+    "VII",
+    "VI",
+    "v",
+    "i",
+    "VII",
+    "VI",
+    "v",
+    "i",
+    "VII",
+    "VI",
+    "v"
+  ],
+  "voices": [
+    "Bandoneon",
+    "Violin",
+    "Piano",
+    "Bass",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 1518
+  },
+  "grid_humanized": {
+    "off_16": 1449,
+    "total": 1518
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      69120,
+      69120,
+      69120,
+      69120,
+      69120
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Bandoneon": {
+      "audible": 109,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Violin": {
+      "audible": 108,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Piano": {
+      "audible": 769,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 72,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Bandoneon": {
+      "seed": 2046383523,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 109,
+      "mean_abs_shift_ticks": 5.183,
+      "max_abs_shift_ticks": 29,
+      "mean_abs_vel_delta": 3.339,
+      "timing_sigma_ticks": 7.168
+    },
+    "Violin": {
+      "seed": 2046383524,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 108,
+      "mean_abs_shift_ticks": 4.861,
+      "max_abs_shift_ticks": 17,
+      "mean_abs_vel_delta": 4.759,
+      "timing_sigma_ticks": 7.168
+    },
+    "Piano": {
+      "seed": 2046383525,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 769,
+      "mean_abs_shift_ticks": 7.201,
+      "max_abs_shift_ticks": 20,
+      "mean_abs_vel_delta": 4.103,
+      "timing_sigma_ticks": 7.168
+    },
+    "Bass": {
+      "seed": 2046383526,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 72,
+      "mean_abs_shift_ticks": 10.292,
+      "max_abs_shift_ticks": 27,
+      "mean_abs_vel_delta": 4.458,
+      "timing_sigma_ticks": 10.24
+    },
+    "Drums": {
+      "seed": 2046383527,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 460,
+      "mean_abs_shift_ticks": 5.793,
+      "max_abs_shift_ticks": 22,
+      "mean_abs_vel_delta": 5.056,
+      "timing_sigma_ticks": 7.168
+    }
+  },
+  "renders": {
+    "361-tango-schillinger-rework-phase1": {
+      "wav_bytes": 12331052,
+      "ogg_bytes": 456680,
+      "lufs": -13.94,
+      "dbtp": -1.0,
+      "silence_ratio": 0.5887242956942368,
+      "target_lufs": -13.0,
+      "duration": 69.90367346938775
+    },
+    "361-tango-schillinger-rework-perfect": {
+      "wav_bytes": 12433964,
+      "ogg_bytes": 509691,
+      "lufs": -13.14,
+      "dbtp": -1.0,
+      "silence_ratio": 0.04954350679431748,
+      "target_lufs": -13.0,
+      "duration": 70.48707482993197
+    },
+    "361-tango-schillinger-rework-humanized": {
+      "wav_bytes": 12434476,
+      "ogg_bytes": 507563,
+      "lufs": -13.11,
+      "dbtp": -1.0,
+      "silence_ratio": 0.0492709276949683,
+      "target_lufs": -13.0,
+      "duration": 70.48997732426304
+    }
+  }
+}

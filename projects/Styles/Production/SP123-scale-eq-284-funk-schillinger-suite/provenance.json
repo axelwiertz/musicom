@@ -1,0 +1,103 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-23",
+  "seed": 20261223,
+  "method": "SP-123",
+  "method_module": "sound.effects.scale_eq",
+  "method_desc": "Scale-Aware Harmonic EQ \u2014 key/scale-locked peaking bank (boost in-key, cut out-of-key), M/S Magic Shelf (Scaler EQ Pro-style)",
+  "layer": "ABSOLUTE - one ScaleEQ chain on the whole dry mix (key-locked harmonic peak bank + M/S Magic Shelf)",
+  "params": {
+    "root_midi": 58,
+    "scale": "major",
+    "boost_db": 4.0,
+    "cut_db": -4.0,
+    "q": 30.0,
+    "midi_lo": 36,
+    "midi_hi": 96,
+    "low_shelf_mid_db": 2.0,
+    "high_shelf_side_db": 1.5,
+    "sample_rate": 44100
+  },
+  "target_lufs": -13.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Funk/284-funk-schillinger-suite/MIDI/284-funk-schillinger-suite-perfect.mid",
+  "humanized_midi": "/opt/data/repos/musicom/projects/Styles/Funk/284-funk-schillinger-suite/MIDI/284-funk-schillinger-suite-humanized.mid",
+  "phase1_midi": "/opt/data/repos/musicom/projects/Styles/Funk/284-funk-schillinger-suite/MIDI/284-funk-schillinger-suite-phase1.mid",
+  "source_key": "Bb major",
+  "source_pitch_classes": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    9,
+    10
+  ],
+  "source_bpm": 100.0,
+  "ppqn": 480,
+  "bars": 32,
+  "meter": "4/4",
+  "source_form": "Funk Schillinger suite (Method 018): 8 sections x 4 bars; Trumpet/Rhodes/Guitar/Bass/Clav/Drums",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP123-scale-eq-284-funk-schillinger-suite/SP123-scale-eq-284-funk-schillinger-suite.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP123-scale-eq-284-funk-schillinger-suite/SP123-scale-eq-284-funk-schillinger-suite.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP123-scale-eq-284-funk-schillinger-suite/dry_full_mix_sp001_reference.wav",
+  "lufs": -13.04620593736988,
+  "peak": 0.8912509381337456,
+  "silence_pct": 3.6446215604733814,
+  "rms": 0.16556036335509483,
+  "stereo_width_ratio": 0.076736760538132,
+  "key_lock_verdict": "PASS",
+  "mean_in_key_ratio": 1.52,
+  "mean_out_key_ratio": 1.4525000000000001,
+  "band_report": {
+    "in_46": {
+      "dry": 0.02035,
+      "wet": 0.03316,
+      "ratio": 1.63
+    },
+    "in_58": {
+      "dry": 0.03002,
+      "wet": 0.04662,
+      "ratio": 1.553
+    },
+    "in_65": {
+      "dry": 0.01634,
+      "wet": 0.02402,
+      "ratio": 1.47
+    },
+    "in_70": {
+      "dry": 0.01246,
+      "wet": 0.01779,
+      "ratio": 1.427
+    },
+    "out_49": {
+      "dry": 0.01707,
+      "wet": 0.02643,
+      "ratio": 1.548
+    },
+    "out_52": {
+      "dry": 0.0255,
+      "wet": 0.03873,
+      "ratio": 1.519
+    },
+    "out_66": {
+      "dry": 0.01209,
+      "wet": 0.01746,
+      "ratio": 1.445
+    },
+    "out_56": {
+      "dry": 0.02484,
+      "wet": 0.03224,
+      "ratio": 1.298
+    }
+  },
+  "preflight": {
+    "pitched": 679,
+    "drum": 407,
+    "off_grid": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "zero_drift": true,
+    "track_len": 61440
+  }
+}

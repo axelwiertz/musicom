@@ -1,0 +1,419 @@
+{
+  "project": "360-electronic-cellular-automata",
+  "proj_num": 360,
+  "style": "electronic",
+  "method_id": "021",
+  "method": "Cellular Automata Grid Evolution",
+  "layer": "concrete",
+  "paradigm": "Rules-Based",
+  "signature": "Cellular Automata Grid Evolution: a 1-D elementary CA (Rule 90 XOR Sierpinski self-similarity, Rule 30 chaos at the peak) evolves an 8-lane pitch row; each generation = one 8th-note slot, every live cell emits a note whose lane sets its pitch height and whose live-cell count sets its velocity -- density AND register both evolve from the CA state. A-natural-minor square-wave lead @ 16th with warm-pad harmony, synth bass, music-box accents and a four-on-floor kit.",
+  "key": "Am",
+  "key_label": "A natural minor",
+  "bpm": 124,
+  "form": "through-composed",
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 20261223,
+  "hz_seed": 20261223,
+  "bars": 24,
+  "sections": [
+    [
+      "S1",
+      4
+    ],
+    [
+      "S2",
+      4
+    ],
+    [
+      "S3",
+      4
+    ],
+    [
+      "S4",
+      4
+    ],
+    [
+      "S5",
+      4
+    ],
+    [
+      "S6",
+      4
+    ]
+  ],
+  "scale_pcs": [
+    9,
+    11,
+    0,
+    2,
+    4,
+    5,
+    7
+  ],
+  "ca": {
+    "width": 8,
+    "slot": 240,
+    "section_rules": [
+      "rule90",
+      "rule90",
+      "rule90",
+      "rule30",
+      "rule90",
+      "rule90"
+    ],
+    "section_density": [
+      0.45,
+      0.65,
+      0.85,
+      0.85,
+      0.65,
+      0.45
+    ],
+    "section_rotation": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "chord_progression_pcs": [
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ]
+  ],
+  "chord_progression_degree": [
+    "i",
+    "iv",
+    "v",
+    "i",
+    "iv",
+    "v",
+    "i",
+    "III",
+    "iv",
+    "v",
+    "VI",
+    "iv",
+    "i",
+    "VI",
+    "iv",
+    "v",
+    "III",
+    "i",
+    "VI",
+    "v",
+    "i",
+    "v",
+    "iv",
+    "i"
+  ],
+  "voices": [
+    "Lead",
+    "Pad",
+    "Bass",
+    "ArpGlock",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 1222
+  },
+  "grid_humanized": {
+    "off_16": 1096,
+    "total": 1222
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      46080,
+      46080,
+      46080,
+      46080,
+      46080
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 128,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Pad": {
+      "audible": 550,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 48,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "ArpGlock": {
+      "audible": 96,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 2046383523,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 128,
+      "mean_abs_shift_ticks": 6.797,
+      "max_abs_shift_ticks": 28,
+      "mean_abs_vel_delta": 2.758,
+      "timing_sigma_ticks": 6.944
+    },
+    "Pad": {
+      "seed": 2046383524,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 550,
+      "mean_abs_shift_ticks": 5.2,
+      "max_abs_shift_ticks": 17,
+      "mean_abs_vel_delta": 3.187,
+      "timing_sigma_ticks": 6.944
+    },
+    "Bass": {
+      "seed": 2046383525,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 48,
+      "mean_abs_shift_ticks": 8.208,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 3.146,
+      "timing_sigma_ticks": 4.96
+    },
+    "ArpGlock": {
+      "seed": 2046383526,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 4.396,
+      "max_abs_shift_ticks": 18,
+      "mean_abs_vel_delta": 3.646,
+      "timing_sigma_ticks": 6.944
+    },
+    "Drums": {
+      "seed": 2046383527,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 400,
+      "mean_abs_shift_ticks": 1.415,
+      "max_abs_shift_ticks": 6,
+      "mean_abs_vel_delta": 3.373,
+      "timing_sigma_ticks": 1.984
+    }
+  },
+  "renders": {
+    "360-electronic-cellular-automata-phase1": {
+      "wav_bytes": 8547372,
+      "ogg_bytes": 159821,
+      "lufs": -14.35,
+      "dbtp": -1.0,
+      "silence_ratio": 0.7828247611417276,
+      "target_lufs": -14.0,
+      "duration": 48.45424036281179
+    },
+    "360-electronic-cellular-automata-perfect": {
+      "wav_bytes": 9019180,
+      "ogg_bytes": 382704,
+      "lufs": -14.4,
+      "dbtp": -1.0,
+      "silence_ratio": 0.09803466762226448,
+      "target_lufs": -14.0,
+      "duration": 51.12888888888889
+    },
+    "360-electronic-cellular-automata-humanized": {
+      "wav_bytes": 9021228,
+      "ogg_bytes": 376144,
+      "lufs": -14.4,
+      "dbtp": -1.0,
+      "silence_ratio": 0.09755127486591561,
+      "target_lufs": -14.0,
+      "duration": 51.14049886621315
+    }
+  }
+}

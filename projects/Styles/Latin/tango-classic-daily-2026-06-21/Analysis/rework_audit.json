@@ -1,0 +1,29 @@
+{
+  "chosen": "/opt/data/projects/Styles/Latin/tango-classic-daily-2026-06-21",
+  "genre": "Latin",
+  "project": "tango-classic-daily-2026-06-21",
+  "audit_date": "2026-12-23",
+  "standard_failures": [
+    "engine_hand_rolled: raw mido.MidiTrack()/note_on/.save() in src/generate.py (bypasses UnitMatrixComposer, no validate() gate)",
+    "zero_drift: 4 voice tracks with distinct max-tick lengths [3792, 3420, 3720, 3624] (must be 1)",
+    "two_phase: no <id>-phase1.mid present",
+    "sidecars: missing provenance.json + index.html"
+  ],
+  "redesign_required": true,
+  "source_identity": {
+    "genre": "Latin Tango (classic)",
+    "key": "A minor (source harmonic minor, realized aeolian)",
+    "bpm": 128,
+    "meter": "4/4",
+    "rhythm_dna": "3-3-2 syncopation (marcato accents at eighth positions 0,3,6,8,11,14)",
+    "core_motif": "dramatic leaps + marcato attacks, bass root-fifth quarter pulse",
+    "instrumentation": ["Double Bass", "Piano", "Bandoneon", "Percussion"],
+    "metrical_gravity": [1.0, 0.3, 0.5, 0.9, 0.4, 0.9, 0.3, 0.8]
+  },
+  "audit_detail": {
+    "tracks": 5,
+    "voice_tracks": 4,
+    "off_grid_pitched": 0,
+    "distinct_track_lengths": 4
+  }
+}

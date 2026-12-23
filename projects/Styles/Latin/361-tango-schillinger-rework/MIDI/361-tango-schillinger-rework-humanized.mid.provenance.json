@@ -1,0 +1,67 @@
+{
+  "artifact": "361-tango-schillinger-rework-humanized.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Schillinger System (rhythm interference) (method 018)",
+  "sources": [
+    "methods_db:018",
+    "style_registry:latin"
+  ],
+  "parameters": {
+    "style": "latin",
+    "method_id": "018",
+    "method": "Schillinger System (rhythm interference)",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "Am",
+    "key_label": "A natural minor (aeolian; source harmonic-minor G# noted as dev.)",
+    "bpm": 128,
+    "form": "intro-a-a-b-a",
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "seed": 20261223,
+    "hz_seed": 20261223,
+    "signature": "Schillinger resultant rhythm + chord-cycle pitch -- tango 3-3-2 lilt realised as a rhythm-interference resultant: a 3-group + 3-group + 2-group partition of the 8-eighth bar (Schillinger interference of 3/pulse vs 2/pulse spans), marcato accent at each group head, per-section regrouping (3+3+2 / 3+2+3 / 4+4) for variation across a 36-bar intro-A-A-B-A form.",
+    "schillinger": {
+      "eighth": 240,
+      "section_grouping": [
+        [
+          2,
+          2,
+          4
+        ],
+        [
+          3,
+          3,
+          2
+        ],
+        [
+          3,
+          2,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          2
+        ]
+      ],
+      "section_density": [
+        0.5,
+        0.72,
+        0.95,
+        0.72,
+        0.5
+      ],
+      "source_rework_of": "tango-classic-daily-2026-06-21"
+    }
+  },
+  "notes": "",
+  "sha256": "5c13c0c86c6884068e44061c16d614bcf364dc5fe4a52f1be6ac3daab9b2f622",
+  "bytes": 11409,
+  "created_utc": "2026-12-23T01:19:41.456787+00:00",
+  "provenance_version": "1.0"
+}

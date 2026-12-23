@@ -180,9 +180,10 @@ Classification of active Musicom composition methods categorized by their primar
 || **170** | concrete | Lempel-Ziv Composition (LZC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Corpus-learned: HOME = high-frequency LZ phrase (common motif/scale fragment); LIFT = tree branch extension (phrase continuation); TENSE = novel branch creation (new motif at low copy probability); TURN = phrase-boundary reset to root (return to corpus baseline)) | Grid-Locked / Continuous (generated durations quantize to tick grid; LZ reset points = continuous-time phrase boundaries) | Macro / LZ Tree (full dictionary of variable-length phrases; memory of ALL seen patterns, not fixed-order Markov) | $\mathcal{O}(N)$ tree building, $\mathcal{O}(G)$ generation ($N$ = training length, $G$ = generated symbols) | Applies LZ78 incremental parsing to music: builds a prefix tree of recurring interval/duration/chord patterns from a corpus, then generates by traversing the tree with controllable copy-vs-randomization balance. Copy probability $p_{\text{copy}}$ and max phrase depth $D_{\max}$ control the repetition-novelty trade-off. Feeds `generators/lempel_ziv.py`. |
 ||| **171** | concrete | Differential Privacy Composition (DPC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong ($\varepsilon$-budget-guided: HOME = high-$\varepsilon$ locked, LIFT = medium-$\varepsilon$ ornament, TENSE = low-$\varepsilon$ chaotic, TURN = $\varepsilon$-schedule return) | Grid-Locked / Continuous (Laplace/Gaussian noise on continuous ticks; Exponential mechanism on discrete candidates) | Macro / $\varepsilon$-Budget Schedule ($\varepsilon_{\text{total}}$ split across sections per sequential composition) | $\mathcal{O}(N \cdot K)$ (Laplace: $\mathcal{O}(N)$, Exponential: $\mathcal{O}(|\mathcal{R}|)$ per choice, $N$ events, $K$ per-section candidates) | Adds calibrated, provably-bounded noise to a base musical skeleton via formal DP mechanisms (Laplace, Exponential). Privacy budget $\varepsilon$ is a creativity/tension dial; $\varepsilon$-budget schedule across sections = macro-form; per-voice $\varepsilon$ = texture via parallel composition. First DP-based composition method. Feeds `generators/dprivacy_composition.py`. |
 | **172** | concrete | Gray Code Binary Hypercube Composition (GCBHC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Voice-assignment-governed) | Grid-Locked | Local / Step (one hypercube step) | $\mathcal{O}(2^k)$ | Walks a binary-reflected Gray code through a $k$-dimensional hypercube: each bit = one voice's active state, adjacent codewords differ by exactly one bit (maximally parsimonious voice leading). All $2^k$ voice-subset chords appear exactly once per cycle. Feeds `generators/gray_code_hypercube.py`. |
-| **173** | concrete | Deep Energy-Based Model Composition (DEBMC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (Energy-guided) | Grid-Locked / Continuous | Macro / Boltzmann-Gibbs | $\mathcal{O}(T \cdot N \cdot d)$ | Deep neural network parameterizes an energy landscape over musical sequences; Langevin MCMC sampling descends from noise to coherent multi-voice composition. AND/OR/NOT composition operators combine concepts for zero-shot controllable generation. Trained via persistent contrastive divergence. |
-
-### Source
+||| **173** | concrete | Deep Energy-Based Model Composition (DEBMC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (Energy-guided) | Grid-Locked / Continuous | Macro / Boltzmann-Gibbs | $\mathcal{O}(T \cdot N \cdot d)$ | Deep neural network parameterizes an energy landscape over musical sequences; Langevin MCMC sampling descends from noise to coherent multi-voice composition. AND/OR/NOT composition operators combine concepts for zero-shot controllable generation. Trained via persistent contrastive divergence. |
+||| **174** | concrete | Information Bottleneck Composition (IBC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (IB-curve-guided, HOME = low-$\beta$ compression to tonic code, LIFT = $\beta$ increase / codebook expansion, TENSE = $D_{\text{KL}}$ spike at code merger, TURN = $\beta$ return with different prior) | Grid-Locked / Continuous (IB codes decoded to discrete tokens; VIB continuous) | Macro / IB Curve ($\beta$ schedule = form arc; IB curve knee = tension peak) | $\mathcal{O}(N \cdot |X|^2)$ Blahut-Arimoto; $\mathcal{O}(N \cdot d)$ VIB | Applies the information bottleneck principle (Tishby 1999): finds the optimal compressed representation $\tilde X$ of musical source $X$ that preserves maximal information about relevance target $Y$, controlled by trade-off parameter $\beta$. $\beta$ schedule = macro-form; per-voice $\beta_v$ = texture; IB curve = formal tension arc. Feeds generators/information_bottleneck.py. |
+|
+|### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
 ### Layer
@@ -412,7 +413,8 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 ||| **SP-169** | Multiband Frequency-Dependent Stereo Width Processor (MFDSWP) | **Post-Processing / DSP** | Frequency-Dependent Stereo Spatialization / Bass-Mono Wide-Highs Enhancement | Splits stereo audio into $B$ frequency bands via Linkwitz-Riley 4th-order crossover filters, applies independent stereo width per band via Mid/Side gain scaling, and recombines. Canonical "bass mono, wide highs" spatial enhancement. Optional per-band Haas delay for depth layering, transient protection to prevent attack smearing. $\mathcal{O}(B \cdot N)$ per sample, zero-drift safe. Candidate: `sound/effects/stereo_width_processor.py`. |
 ||| **SP-170** | Wave Terrain Synthesis (WTS) | **Synthesis Engines** | 2D Terrain Scanning / Orbital Timbre Synthesis | Generates audio by scanning a 2D height-field terrain $T(u,v)$ with a closed orbital trajectory $(u(t), v(t))$ at the fundamental frequency $f_0$, producing $s(t) = T(u(t), v(t))$. Orbit types: elliptical, Lissajous (rational/irrational ratios), spiral, line. Terrain types: analytic (saddle/cos-sin), raster (image texture, procedural noise, video), fractal. Bilinear interpolation for raster terrains. DFT mip pyramid anti-aliasing. $\mathcal{O}(1)$ per sample analytic, $\mathcal{O}(1)$ per sample raster (preprocessed). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/wave_terrain.py`. |
 ||| **SP-171** | Pulse Width Modulation Synthesis (PWM) | **Synthesis Engines** | Dynamic Pulse Wave / Classic Analog PWM Timbre | Generates audio from a pulse wave whose duty cycle $D$ is continuously modulated by LFO, envelope, or audio-rate source. Harmonic content follows the sinc envelope $|c_n| = |A \sin(n\pi D)/(\pi n)|$, sweeping null positions across the harmonic series as $D$ varies. PolyBLEP anti-aliasing at both rising and falling edges. $\mathcal{O}(1)$ per sample. Deterministic per seed, zero-drift safe. The classic one-oscillator chorus effect: a single PWM oscillator is psychoacoustically equivalent to two detuned sawtooth oscillators. Candidate: `sound/synthesis/pwm_synthesis.py`. |
-|| **SP-172** | Wave Digital Filter (WDF) Physical Modeling of Analog Circuits | **Synthesis Engines / Post-Processing / DSP** | Virtual Analog Circuit Modeling / Saturation / Filtering | Digitizes analog RLC audio circuits into wave-variable scattering networks (Fettweis 1971). Each circuit element becomes a one-port (resistor: $b=0$; capacitor: $b(n)=a(n-1)$; inductor: $b(n)=-a(n-1)$); interconnections are series/parallel adaptors or R-type full scattering matrices. Nonlinear elements (diodes, triodes) solved via Newton-Raphson. Models Moog ladder filters, diode clippers, tube preamps, wah pedals, analog EQs. $\mathcal{O}(K)$ per sample per voice ($K$ = ports, typically 3-20). Deterministic per seed, zero-drift safe. Candidate: `sound/effects/wdf_physical_modeling.py`. |
+||| **SP-172** | Wave Digital Filter (WDF) Physical Modeling of Analog Circuits | **Synthesis Engines / Post-Processing / DSP** | Virtual Analog Circuit Modeling / Saturation / Filtering | Digitizes analog RLC audio circuits into wave-variable scattering networks (Fettweis 1971). Each circuit element becomes a one-port (resistor: $b=0$; capacitor: $b(n)=a(n-1)$; inductor: $b(n)=-a(n-1)$); interconnections are series/parallel adaptors or R-type full scattering matrices. Nonlinear elements (diodes, triodes) solved via Newton-Raphson. Models Moog ladder filters, diode clippers, tube preamps, wah pedals, analog EQs. $\mathcal{O}(K)$ per sample per voice ($K$ = ports, typically 3-20). Deterministic per seed, zero-drift safe. Candidate: `sound/effects/wdf_physical_modeling.py`. |
+|| **SP-173** | Commuted Piano Synthesis (CPS) | **Synthesis Engines** | Physical Piano String / Hammer / Soundboard Timbre | Pre-convolves soundboard impulse response with a nonlinear velocity-dependent hammer force pulse into an aggregate excitation wavetable (Smith & Van Duyne 1995). Drives a dispersive digital waveguide string (allpass loop filter for stiffness, gain for loss) with the pre-computed table. Produces authentic piano timbre with inharmonic partials, velocity-dependent attack, and body resonance at $\mathcal{O}(N_{\text{allpass}}+2)$ per sample per voice. Candidate: `sound/synthesis/commuted_piano.py`. |
 |||
 |||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
@@ -39351,3 +39353,174 @@ produce(midi_path, method="SP-172", params={
 6. **Nonlinear stability.** The bilinear transform + wave variable formulation guarantees passivity for *linear* elements, but nonlinear elements can inject energy. The scattering formalism does *not* guarantee that a diode clipper is passive — numerical oscillation can occur at high drive levels. Mitigation: energy-check each sample ($\sum b_k^2 / R_k \le \sum a_k^2 / R_k$) and clip to the passivity bound if violated.
 
 7. **Circuit topology library required.** WDF is not a single algorithm but a *framework* for implementing specific circuits. A practical WDF engine must ship with a library of pre-analyzed circuits (Moog ladder, Sallen-Key, state-variable filter, diode clipper, Tube Screamer, Fender Bassman preamp, etc.), each with its own adaptor tree, scattering matrices, and nonlinear element definitions. Building this library is the primary implementation cost.
+
+# Commuted Piano Synthesis (CPS) — SP-173
+
+### Source
+Smith, J. O. III & Van Duyne, S. A. (1995). "Commuted Piano Synthesis." *Proceedings of the 1995 International Computer Music Conference*, Banff, pp. 335–342. — Smith, J. O. III (2010). "Physical Audio Signal Processing." W3K Publishing. https://ccrma.stanford.edu/~jos/pasp/ — Smith, J. O. III (2024). "MUS420 Lecture: Piano Synthesis." https://ccrma.stanford.edu/~jos/Piano/
+
+### Layer
+**absolute** — Sound Production (Synthesis Engines — Physical Modeling). Generates final audio samples directly from a physical model of the piano (strings, hammer, soundboard). No symbolic intermediate; the output is a waveform. Candidate code path: `sound/synthesis/commuted_piano.py`.
+
+### Paradigm
+**Physical Modeling** — the method directly simulates the acoustic physics of the struck string instrument: a nonlinear felt hammer excites a dispersive waveguide string, which couples to a resonant soundboard. Linearity of the body enables the commutation trick that makes polyphonic real-time operation feasible.
+
+### Description
+**Commuted Piano Synthesis (CPS)** is a digital waveguide-based physical modeling method that synthesizes piano tones by exploiting commutativity of linear, time-invariant (LTI) components. The piano model decomposes into three main subsystems: (1) a **nonlinear hammer** that applies a velocity-dependent force pulse to the string, (2) a **dispersive lossy string** modeled as a bidirectional digital waveguide with an allpass loop filter for stiffness dispersion and a gain for decay, and (3) a **soundboard/enclosure resonator** that radiates the string vibration as acoustic output.
+
+The key insight — **commutation** — recognizes that the string and body are approximately LTI and therefore commute. This means the body impulse response can be pre-convolved with the hammer force pulse to form a single *aggregate excitation wavetable*. During synthesis, this wavetable is simply "played into" the string waveguide, eliminating the need for an expensive high-order body filter per note. This reduces a complete two-key piano to real-time operation on a single 25 MHz Motorola DSP56001.
+
+**Hammer model**: The felt-covered hammer is the only significantly nonlinear component. The hammer-string interaction force is:
+$$f_h(t) = K \cdot [y_s(t) - y_h(t)]^p$$
+where $y_s$ is string displacement at the strike point, $y_h$ is hammer felt compression, $K$ is the hammer stiffness constant, and $p \approx 2.2\text{--}3.0$ (the felt compression exponent, typically 2.5 for pianissimo to 2.2 for fortissimo). The force pulse shape depends strongly on striking velocity $v_0$, becoming shorter and brighter as velocity increases.
+
+**String model**: The digital waveguide string uses bidirectional delay lines:
+$$y(n) = y^+(n) + y^-(n)$$
+$$y^+(n) = \text{Delay}_L\left[ y^+(n) \right] \cdot H_{\text{loop}}(z)$$
+$$y^-(n) = \text{Delay}_L\left[ y^-(n) \right] \cdot H_{\text{loop}}(z)$$
+where $L = f_s / f_0$ is the delay length in samples (fractional via interpolation). The loop filter $H_{\text{loop}}(z) = g \cdot A(z)$ combines:
+- **Loss filter** $g$: a frequency-independent or low-order gain $(0 < g < 1)$ controlling decay time (the T60).
+- **Dispersion filter** $A(z)$: a cascade of allpass filters (typically 4th–6th order) that models the frequency-dependent wave speed caused by string stiffness, producing the characteristic inharmonic partials of piano tones (stretched octaves).
+
+**Body model**: The soundboard impulse response $h_{\text{body}}(t)$ is either (a) a measured impulse response from an acoustic grand piano, or (b) a synthesized multi-modal resonance filterbank. In the commuted framework, the body response is folded into the excitation:
+$$h_{\text{exc}}(n) = \sum_{k} h_{\text{body}}(n - k) \cdot f_{\text{hammer}}(k)$$
+and stored as a velocity-indexed wavetable (one table per velocity layer, with interpolation between layers).
+
+**Complete synthesis pipeline**: MIDI note-on → velocity-indexed excitation wavetable read → inject into digital waveguide string (both directions at strike point) → sum traveling waves at output (bridge pickup point) → output audio sample.
+
+### Technical Mechanics (Equations)
+
+**1. Hammer compression dynamics** (nonlinear):
+$$m_h \ddot{y}_h(t) = -K [y_s(t) - y_h(t)]^p_+$$
+where $[\cdot]_+$ is the positive part (hammer only pushes, never pulls), $m_h$ is the hammer mass, and the double-dot is the second time derivative.
+
+**2. Linearized Hammer Impulse** (for commutation): For a given velocity $v_0$, the force pulse can be approximated as:
+$$F_h(\omega; v_0) \approx \frac{j\omega \cdot v_0 \cdot Z_s}{1 + Z_s / Z_h(\omega)}$$
+where $Z_s = 2\sqrt{T\rho}$ is the string characteristic impedance ($T$ = tension, $\rho$ = linear density), and $Z_h$ is the hammer impedance.
+
+**3. Waveguide string update** (per sample):
+$$y^+(n) = y^+(n-1) * g * a_0 + \sum_{k=1}^{N} a_k \cdot y^+(n-1-k) \quad \text{(loss + dispersion)}$$
+$$y^-(n) = y^-(n+1) * g * a_0 + \sum_{k=1}^{N} a_k \cdot y^-(n+1-k)$$
+$$y_{\text{out}}(n) = y^+(n) + y^-(n) \quad \text{(at the output pickoff point)}$$
+
+**4. Commuted excitation injection** (at strike position $x_s$):
+$$y^+(n) \mathrel{+}= 0.5 \cdot h_{\text{exc}}(n; v_0)$$
+$$y^-(n) \mathrel{+}= 0.5 \cdot h_{\text{exc}}(n; v_0)$$
+
+**5. Computational cost**: $\mathcal{O}(N_{\text{allpass}} + 2)$ per sample per note, where $N_{\text{allpass}}$ is the allpass filter order (4–6). This is approximately 6–8 multiply-adds per sample per voice.
+
+### Musical Elements Framework
+
+**PITCH**: Pitch is determined by the delay length $L = f_s / f_0$ in the waveguide string. Fractional delay interpolation (Lagrange, Thiran allpass) provides continuous pitch control. The allpass dispersion filter shifts partials inharmonically — the $n$th partial frequency $f_n \approx n f_0 \sqrt{1 + B n^2}$ where $B$ is the inharmonicity coefficient (larger for bass strings, smaller for treble). This gives the authentic "piano stretch" automatically.
+
+**RHYTHM**: Rhythm is MIDI-note driven: note-on velocity selects the excitation table; note-on/off timing is per the UnitMatrix schedule. The attack transient duration varies with velocity (harder strike = shorter, brighter attack; softer = longer, duller). The decay envelope is exponential with a velocity-dependent initial amplitude.
+
+**HARMONY**: Harmony is realized polyphonically — each MIDI note spawns an independent waveguide string instance. The soundboard couples all strings passively (via the shared body IR in the excitation). Multiple strings per note (2–3 in acoustic pianos) can be modeled by summing delayed slightly detuned waveguide outputs. Sympathetic resonance (undamped strings ringing when the damper pedal is lifted) is simulated by injecting residual energy from active strings into the silent strings' waveguides via a coupling matrix.
+
+**STRUCTURE**: Macro-form is determined by the MIDI sequence. The method reproduces whatever structure the score supplies. The body IR gives a consistent acoustic space across the entire piece.
+
+**TEXTURE**: Texture is the number of simultaneously active waveguide voices. Polyphonic complexity is bounded only by CPU cost ($\approx$ 8 MACs/note/sample). Pedal-controlled sympathetic resonance adds diffuse, decaying texture behind the active notes. Velocity-dependent hammer hardness provides dynamic timbral contrast.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices**: Each UnitMatrix voice maps to an independent digital waveguide string with its own delay length $L_v$, loop filter $H_{\text{loop},v}$, and hammer excitation table $h_{\text{exc},v}(n; \text{velocity})$. Percussive layers (drums) bypass the waveguide entirely — they are synthesized by convolving a noise burst with the body IR.
+
+**Sections**: Sections set the pitch range and velocity profile. A section transition may switch the body IR (e.g., from grand piano to upright, or from open lid to closed lid). The body IR change applies to all subsequent notes in that section (commutation means the IR is baked into the excitation, so switching the IR at a section boundary only affects new note-ons).
+
+**Cell filling**: For each cell (voice $v$, section $m$), the MIDI events in that cell are rendered by:
+1. At each note-on: select the velocity-indexed excitation wavetable $h_{\text{exc},m,v}(\text{velocity})$
+2. Initialize the waveguide state (delay lines zeroed)
+3. Inject excitation into both delay lines at strike position
+4. Run the waveguide update loop for the note's duration
+5. Sum traveling waves at output pickoff for the audio sample stream
+6. On note-off: either mute instantly (release) or let the waveguide ring with an increased loss $g_{\text{release}}$ (pedal-up)
+
+### Pitfalls
+
+1. **Hammer nonlinearity cannot be commuted**: The hammer-string interaction is strongly nonlinear (felt compression $p > 2$). The commutation trick requires LTI components. Solution: pre-compute velocity-indexed *linearized* hammer pulses, then interpolate between them. Each velocity layer is an LTI approximation valid for that strike speed.
+
+2. **Allpass dispersion filter design**: Piano string stiffness requires carefully designed allpass filters. A 4th–6th order allpass cascade is needed for convincing inharmonicity. Poor design produces metallic or unnatural decay. The allpass coefficients must match the target inharmonicity coefficient $B$ of the specific piano note.
+
+3. **Fractional delay interpolation**: The delay length $L = f_s / f_0$ is rarely integer. Low-order interpolation (linear) causes pitch drift and modulation noise; high-order interpolation (Lagrange-4 or Thiran allpass) is required for clean sustained tones. The interpolation filter must be included in the loop to avoid pitch shift.
+
+4. **Body IR quality**: The sound quality is dominated by the body impulse response. A poor or mismatched IR (e.g., using a concert grand IR for an upright piano piece) sounds unrealistic. IRs must be recorded at multiple microphone positions if stereo output is desired. Algorithmically synthesized body IRs (modal filterbanks) are cleaner but less authentic.
+
+5. **Sympathetic resonance cost**: Modeling undamped string coupling adds $O(N^2)$ cost for $N$ strings (every string feeds every other). Simplified approaches use a bus architecture: all strings inject into a shared coupling filter, which distributes energy back. This reduces cost to $O(N)$.
+
+6. **Velocity interpolation**: Discrete velocity layers (e.g., 8 layers) produce audible stepping when a note falls between layers. Cross-fading adjacent layers (with a short fade window) smooths the transition but adds latency and memory.
+
+7. **Memory footprint**: Each velocity layer stores a full excitation wavetable. At 44.1 kHz, a 1-second wavetable per velocity layer × 8 layers × 88 notes = ~30 MB. Compression (MPEG or ADPCM) or algorithmic excitation generation (modal synthesis of the hammer pulse) reduces this.### Source
+Tishby, N., Pereira, F. C., & Bialek, W. (1999). "The information bottleneck method." *Proc. 37th Allerton Conference on Communication, Control and Computing*, 368–377. — Alemi, A. A., Fischer, I., Dillon, J. V., & Murphy, K. (2017). "Deep variational information bottleneck." *ICLR 2017*. arXiv:1612.00410. — Slonim, N., & Tishby, N. (2000). "Document clustering using word clusters via the information bottleneck method." *SIGIR 2000*, 208–215. — Chechik, G., Globerson, A., Tishby, N., & Weiss, Y. (2005). "Information bottleneck for Gaussian variables." *Journal of Machine Learning Research* 6, 165–188.
+
+### Layer
+**concrete** — generates distributions over concrete pitch/rhythm/harmony events that fill UnitMatrix cells. The IB-optimal representation $\tilde X$ defines the probability distribution over musical tokens (pitch classes, duration labels, chord symbols) per cell; sampling or decoding fills the cell contents. Feeds generators/ directly via the IB decoder.
+
+### Description
+**Information Bottleneck Composition (IBC)** applies the information bottleneck principle (Tishby, Pereira & Bialek 1999) to algorithmic composition: find the optimal compressed representation $\tilde X$ of a musical source $X$ that preserves maximal information about a relevance target $Y$, where the compression-vs-prediction trade-off is controlled by a single parameter $\beta$.
+
+The IB Lagrangian:
+
+$$\mathcal{L} = I(X; \tilde X) - \beta I(Y; \tilde X)$$
+
+defines a family of optimal representations indexed by $\beta \in [0, \infty)$:
+- **$\beta \to 0$**: maximal compression — $\tilde X$ collapses to a single symbol (the most predictable, repetitive, tonic-anchored musical gesture). Every voice plays the same note; the piece is maximally boring/repetitive.
+- **$\beta \to \infty$**: maximal preservation — $\tilde X = X$ (the full corpus/material is kept). No compression, maximum variety, potential chaos.
+- **Intermediate $\beta$**: the sweet spot — $\tilde X$ discards irrelevant detail (ornamentation noise, non-essential passing tones) while keeping structurally important information (tonal centers, phrase arcs, cadence patterns).
+
+For the discrete case (pitch classes, duration symbols, chord labels), the IB problem reduces to finding a stochastic mapping $p(\tilde x | x)$ via the self-consistent equations (the Blahut-Arimoto algorithm for IB):
+
+$$p(\tilde x | x) = \frac{p(\tilde x)}{Z(x;\beta)} \exp\left(-\beta D_{\text{KL}}[p(y|x) \,\|\, p(y|\tilde x)]\right)$$
+
+$$p(\tilde x) = \sum_x p(x) p(\tilde x | x)$$
+
+$$p(y|\tilde x) = \frac{1}{p(\tilde x)} \sum_x p(x) p(\tilde x | x) p(y|x)$$
+
+where:
+- $p(x)$ is the prior distribution over musical source tokens (e.g., empirical unigram distribution of a corpus).
+- $p(y|x)$ is the relevance mapping — the probability that target property $y$ (tonal function, metrical strength, structural role) is associated with source token $x$.
+- $p(\tilde x | x)$ is the stochastic encoder that maps each source token to a compressed code.
+- $p(y|\tilde x)$ is the decoder that predicts the target from the compressed code.
+- $Z(x;\beta) = \sum_{\tilde x} p(\tilde x) \exp(-\beta D_{\text{KL}}[p(y|x) \,\|\, p(y|\tilde x)])$ normalizes the encoder.
+- $D_{\text{KL}}[p \| q]$ is the Kullback-Leibler divergence, measuring how much predictive information is lost when replacing $p(y|x)$ with $p(y|\tilde x)$.
+
+**The IB curve**: The optimal trade-off forms a concave curve in the $(I(\tilde X; X), I(\tilde X; Y))$ plane. For each $\beta$, the solution achieves the maximal $I(\tilde X; Y)$ for a given $I(\tilde X; X)$. The slope of the IB curve at any point equals $\beta^{-1}$ — a formal measure of musical "value per bit": how much relevance is gained per unit of complexity spent.
+
+**Variational IB (VIB) for neural composition**: For high-dimensional or continuous musical parameters (MIDI velocities, continuous pitch bends, microtiming offsets), the variational IB (Alemi et al. 2017) replaces exact IB with variational bounds:
+
+$$\mathcal{L}_{\text{VIB}} = \mathbb{E}_{x,y\sim p_{\text{data}}} \left[ \mathbb{E}_{\tilde x \sim q_\phi(\tilde x|x)} [-\log p_\theta(y|\tilde x)] + \beta \cdot D_{\text{KL}}[q_\phi(\tilde x|x) \,\|\, r(\tilde x)] \right]$$
+
+where $q_\phi(\tilde x|x)$ is a learned encoder (neural network), $p_\theta(y|\tilde x)$ is a learned decoder, and $r(\tilde x)$ is a prior over the latent code. This is the compositional counterpart to VAE (046 VAE-LSI): where VAE maximizes the evidence lower bound (ELBO) for reconstruction, VIB maximizes predictive relevance under a compression penalty — a fundamentally different objective that prioritizes predictive structure over reconstruction fidelity.
+
+### Musical Elements Framework
+
+**PITCH**: $X$ = pitch-class distribution of a motif or corpus; $Y$ = tonal function (tonic, dominant, subdominant, chromatic). The IB encoder compresses the full pitch vocabulary into a smaller codebook where codes correspond to functional categories: at low $\beta$, all tonic pitches map to one code; at high $\beta$, each pitch gets its own code (no compression). The $D_{\text{KL}}$ divergence between $p(y|x)$ and $p(y|\tilde x)$ measures how much tonal information is lost when grouping pitches into the same code — a formal measure of harmonic ambiguity/tension. Codes that merge tonic and dominant = high tension; codes that separate them cleanly = stable.
+
+**RHYTHM**: $X$ = duration vocabulary (whole, half, quarter, eighth, sixteenth); $Y$ = metric strength (downbeat, upbeat, offbeat). IB finds the optimal duration codebook: at $\beta=1$, durations on the same metric level collapse together (quarter and dotted-quarter = same code = same function); at high $\beta$, every distinct duration is preserved. The $D_{\text{KL}}$ measures how much metric information is lost per duration grouping — a formal rhythmic complexity measure. Syncopation = a duration whose IB code predicts a metric function different from its actual position.
+
+**HARMONY**: $X$ = chord vocabulary (I, ii, iii, IV, V, vi, vii°); $Y$ = harmonic function (Tonic, Pre-Dominant, Dominant). IB finds the optimal chord-function mapping: the classical functional categories (T/PD/D) emerge naturally as the IB solution at intermediate $\beta$ — a formal derivation of harmonic function from information-theoretic first principles. At low $\beta$, all chords collapse to one code (monotonic function); at high $\beta$, every chord retains its individual identity (the Riemannian functional equivalence dissolves). The IB curve's knee (where marginal relevance per bit drops) identifies the "natural" number of harmonic categories — typically 3 (T/PD/D) for diatonic music.
+
+**STRUCTURE**: $X$ = section labels (A, B, bridge, coda); $Y$ = formal function (statement, contrast, development, return). The IB encoder compresses the piece's section vocabulary into formal archetypes. The $\beta$ schedule across sections defines macro-form: $\beta$ low = repetitive, high = developmental. The IB curve's curvature quantifies how much compression each section can tolerate before losing structural coherence — a formal measure of section complexity. Self-similar structure (rondo, theme-and-variations) corresponds to section codes that re-appear at multiple timescales.
+
+**TEXTURE**: $X$ = voice density, registral spread, and onset patterns; $Y$ = textural category (homophony, polyphony, monophony, heterophony). IB compresses the textural vocabulary into texture-class codes. Multi-voice texture emerges from coupled IB problems: one per voice, with a shared relevance variable $Y_{\text{ensemble}}$ that couples them. The per-voice $\beta_v$ dial controls textural independence: $\beta_v$ uniform = homophony (all voices compress to same code), $\beta_v$ divergent = polyphony (each voice preserves its own detail).
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices**: Each voice $v$ has its own IB problem $(X_v, Y_v, \beta_v)$. $X_v$ is the voice's motif/gesture vocabulary; $Y_v$ is the voice's functional role (melody, bass, accompaniment, percussion). The per-voice $\beta_v$ dial controls independence: melody voice has high $\beta$ (preserves detail), bass voice has moderate $\beta$ (compresses to root motion), percussion has low $\beta$ (maximally compressed to groove patterns). Cross-voice coupling is achieved through a shared relevance variable $Y_{\text{ensemble}}$ that enforces harmonic coherence (all voices' codes must jointly predict the global chord function).
+
+**Sections**: Each section $m$ defines its own IB parameters $(p_m(x), p_m(y|x), \beta_m)$. The $\beta$ schedule $\beta_1, \beta_2, \ldots, \beta_M$ across sections = macro-form arc. An intro section uses low $\beta$ (repetitive, skeletal); a development section uses high $\beta$ (varied, detailed); a recapitulation section returns to the intro's $\beta$ with a different source prior $p(x)$. Section transition is a continuous $\beta$ ramp: $\beta(t) = \beta_m + (\beta_{m+1} - \beta_m) \cdot t/T$ for $t=0..T$ ticks, generating smooth evolution from one compression regime to the next.
+
+**Cell filling**: For each cell (voice $v$, section $m$): (1) compute the IB-optimal encoder $p(\tilde x|x)$ for the section's $(p_m, p_m(y|x), \beta_m)$ via Blahut-Arimoto iteration; (2) draw source tokens $x$ from the voice's motif/gesture distribution; (3) encode via $p(\tilde x|x)$ to get compressed codes; (4) decode via $p(y|\tilde x)$ to get target predictions (pitch class, duration, velocity); (5) assemble into MusicUnit events. The resulting sequence fills the cell with information-theoretically optimal material — the most relevant musical content for the given compression budget.
+
+### Pitfalls
+
+1. **Blahut-Arimoto convergence**: The self-consistent IB iterations converge slowly for large alphabets ($|X| > 100$). Use deterministic annealing (Rose 1998) — start at high $\beta$ and gradually decrease temperature — to avoid poor local optima and accelerate convergence. For neural VIB, the reparameterization trick (Kingma & Welling 2014) is essential for backpropagation through the stochastic encoder.
+
+2. **Relevance variable design**: The choice of $Y$ (the relevance target) critically determines the compositional output. An overly narrow $Y$ (e.g., just "tonic or not") produces simplistic music; an overly broad $Y$ (e.g., full piano-roll prediction) requires no compression and degenerates to copying. The relevance $Y$ should capture the structural level at which composition occurs — typically tonal function + metric position + formal role, yielding a 3-way relevance variable with $|Y| \approx 20$–$50$ categories.
+
+3. **$\beta$ interpretability**: $\beta$ is not a simple "creativity knob" — its effect depends on the scale of $D_{\text{KL}}$ values, which in turn depends on the entropy of $p(y|x)$. For $H(Y|X)$ near zero (deterministic relevance), moderate $\beta \approx 1$ already achieves high compression; for high $H(Y|X)$ (noisy relevance), much larger $\beta$ is needed. Always normalize $\beta$ by the maximum pairwise KL divergence $\max_{x,x'} D_{\text{KL}}[p(y|x) \,\|\, p(y|x')]$ to make $\beta$ comparable across settings.
+
+4. **IB curve analysis required**: The optimal $\beta$ for a given composition should be selected by analyzing the IB curve's knee point — where the marginal gain $dI(Y;\tilde X)/dI(X;\tilde X)$ drops below a threshold (e.g., 0.1). Without this analysis, $\beta$ selection is arbitrary and the IB method loses its principled advantage over ad-hoc compression.
+
+5. **Multi-voice coupling complexity**: Coupled IB problems (one per voice) require solving a multi-objective IB with a shared $Y_{\text{ensemble}}$. The exact solution is intractable for $V > 3$; use the variational approximation where each voice's encoder is trained jointly via gradient descent on the VIB objective with a coupling penalty $\lambda \sum_{v<w} D_{\text{KL}}[p(y_v|\tilde x_v) \,\|\, p(y_w|\tilde x_w)]$.
+
+6. **Non-stationary sources**: Music is inherently non-stationary — the source distribution $p(x)$ changes over time. The per-section IB approach (different $p_m(x)$ per section) mitigates this but increases the number of IB problems to solve. Use a sliding-window IB with overlapping windows to generate smooth section transitions, or learn a time-dependent prior $p(x; t)$.

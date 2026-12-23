@@ -3430,3 +3430,30 @@ program 121 produces this sound). **Quirks**: (1) tuning limit at F5 (MIDI 77,
 622.6 Hz) — above this the LFSR falls into noise character; (2) monophonic lead
 voice — sparse intervals only; (3) retro/chiptune character from the 2-level
 staircase DAC; (4) no FluidSynth fallback.
+
+**Anukari Glass added** (2026-12-23): GM122 (stand-in; real audio = anukari_modal engine),
+**Synth-family twenty-first entry** — a coupled bar+bell modal resonator instrument.
+Engine: `anukari_modal.AnukariScene` (two ResonatorObjects: a struck "bar" at fundamental
+frequency coupled to a silent "bell" at 2× fundamental — the bar provides inharmonic
+attack partials at 1 : 2.756 : 5.404 : 8.933, the bell adds bell ratios 1 : 2.03 : 2.71 :
+4.13 through coupling). Files: `Synth/anukari_glass/instrument.md` + `anukari_glass.py`.
+Verified through anukari_modal synthesis engine (no FluidSynth — GM122 is an FX slot
+stand-in): `render_note()` produces −0.45 dBFS peak, −13.32 dBFS RMS at C5 (523.25 Hz),
+spectral centroid 812.6 Hz, FFT peak at 523.3 Hz (fundamental confirmed ✓), bar partial
+at 1442.0 Hz (ratio 2.76 — confirmed inharmonic bar character, NOT harmonic 2.00),
+bell coupling through passive resonance. Six articulations: ring (default), bright, dark,
+bell, tap, sustain. C4–E4–G4–C5–E5–G5–C5 arpeggio motif WAV rendered (3.95 s). Range
+48–96 (C3–C7), sweet spot 64–79 (E4–G5). Registration proof: `by_name('anukari_glass')`
+→ Anukari Glass ✓, `by_program(122)` → Anukari Glass ✓, `registry_table()` row
+```
+| Synth | Anukari Glass | 122 | 48–96 | lead, harmony, accent |
+```
+convenience constant `ANUKARI_GLASS`. No program collision (1 instrument at 122).
+Eighth novel-invention instrument (after Heliotrope, BBD Glass, Volt Arc, Aeolian,
+Cymatic, Aura Chime, Flocksong, Digital Ghost) — a timbre that does not exist in
+General MIDI, created entirely through anukari_modal physical resonator synthesis (no
+SoundFont patch at program 122 produces this sound). **Quirks**: (1) bell coupling is
+subtle at default settings (coupling_scale=0.30) — increase to 0.45 for more bell
+presence; (2) monophonic accent voice — best for single-line melodies or sparse
+intervals; (3) first KB instrument to use the anukari_modal engine; (4) no FluidSynth
+fallback.

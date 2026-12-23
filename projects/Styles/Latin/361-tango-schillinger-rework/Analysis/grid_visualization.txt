@@ -1,0 +1,11 @@
+# Grid visualization -- 361-tango-schillinger-rework
+A natural minor (aeolian; source harmonic-minor G# noted as dev.), 128 BPM, intro-a-a-b-a (36 bars, method 018).
+Schillinger rhythm interference: 3-3-2 tango lilt (marcato at group heads).
+  group=[[2, 2, 4], [3, 3, 2], [3, 2, 3], [4, 4], [3, 3, 2]] dens=[0.5, 0.72, 0.95, 0.72, 0.5]
+Onset index per section (16th slots, o = 1):
+
+Intro  ....o.o............o...o.........o............oo.......o........
+A      .....o............o.o.o.........o.....o..o.o...o..o.oo......o..o........oo......o.o.......oo...o.o...o...o.....o...........o....
+A2     ....oo...o..o..o......o..o......o....o....o...oo.....o...o...o..o...oo.o.o.....o.o...o..........o....o.o..o.....o.o...o..o..o...
+B      .....o.........o........oo...o.o..o......o.............o...............o.....o..o......o........o....o.o.o....................o.
+A3     oo...o..o...oo.......o...........o...o.....o..oo................o.....o....o..o....o.........o..o...........oo..o....o.....o..o.

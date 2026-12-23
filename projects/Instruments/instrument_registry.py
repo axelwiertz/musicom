@@ -148,6 +148,7 @@ _INSTRUMENT_MODULES = {
     "Synth.aura_chime.aura_chime": "aura_chime",
     "Synth.flocksong.flocksong": "flocksong",
     "Synth.digital_ghost.digital_ghost": "digital_ghost",
+    "Synth.anukari_glass.anukari_glass": "anukari_glass",
 }
 
 _FIELDS = (
@@ -439,6 +440,7 @@ CYMATIC = ALL_INSTRUMENTS["cymatic"]
 AURA_CHIME = ALL_INSTRUMENTS["aura_chime"]
 FLOCKSONG = ALL_INSTRUMENTS["flocksong"]
 DIGITAL_GHOST = ALL_INSTRUMENTS["digital_ghost"]
+ANUKARI_GLASS = ALL_INSTRUMENTS["anukari_glass"]
 # Voice-like family — one instrument per non-vocal source. The `voice_like`
 # key is the umbrella (vox humana); each member is also addressable directly.
 VOICE_LIKE = ALL_INSTRUMENTS["voice_like"]
