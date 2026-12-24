@@ -181,9 +181,10 @@ Classification of active Musicom composition methods categorized by their primar
 ||| **171** | concrete | Differential Privacy Composition (DPC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Strong ($\varepsilon$-budget-guided: HOME = high-$\varepsilon$ locked, LIFT = medium-$\varepsilon$ ornament, TENSE = low-$\varepsilon$ chaotic, TURN = $\varepsilon$-schedule return) | Grid-Locked / Continuous (Laplace/Gaussian noise on continuous ticks; Exponential mechanism on discrete candidates) | Macro / $\varepsilon$-Budget Schedule ($\varepsilon_{\text{total}}$ split across sections per sequential composition) | $\mathcal{O}(N \cdot K)$ (Laplace: $\mathcal{O}(N)$, Exponential: $\mathcal{O}(|\mathcal{R}|)$ per choice, $N$ events, $K$ per-section candidates) | Adds calibrated, provably-bounded noise to a base musical skeleton via formal DP mechanisms (Laplace, Exponential). Privacy budget $\varepsilon$ is a creativity/tension dial; $\varepsilon$-budget schedule across sections = macro-form; per-voice $\varepsilon$ = texture via parallel composition. First DP-based composition method. Feeds `generators/dprivacy_composition.py`. |
 | **172** | concrete | Gray Code Binary Hypercube Composition (GCBHC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Voice-assignment-governed) | Grid-Locked | Local / Step (one hypercube step) | $\mathcal{O}(2^k)$ | Walks a binary-reflected Gray code through a $k$-dimensional hypercube: each bit = one voice's active state, adjacent codewords differ by exactly one bit (maximally parsimonious voice leading). All $2^k$ voice-subset chords appear exactly once per cycle. Feeds `generators/gray_code_hypercube.py`. |
 ||| **173** | concrete | Deep Energy-Based Model Composition (DEBMC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (Energy-guided) | Grid-Locked / Continuous | Macro / Boltzmann-Gibbs | $\mathcal{O}(T \cdot N \cdot d)$ | Deep neural network parameterizes an energy landscape over musical sequences; Langevin MCMC sampling descends from noise to coherent multi-voice composition. AND/OR/NOT composition operators combine concepts for zero-shot controllable generation. Trained via persistent contrastive divergence. |
-||| **174** | concrete | Information Bottleneck Composition (IBC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (IB-curve-guided, HOME = low-$\beta$ compression to tonic code, LIFT = $\beta$ increase / codebook expansion, TENSE = $D_{\text{KL}}$ spike at code merger, TURN = $\beta$ return with different prior) | Grid-Locked / Continuous (IB codes decoded to discrete tokens; VIB continuous) | Macro / IB Curve ($\beta$ schedule = form arc; IB curve knee = tension peak) | $\mathcal{O}(N \cdot |X|^2)$ Blahut-Arimoto; $\mathcal{O}(N \cdot d)$ VIB | Applies the information bottleneck principle (Tishby 1999): finds the optimal compressed representation $\tilde X$ of musical source $X$ that preserves maximal information about relevance target $Y$, controlled by trade-off parameter $\beta$. $\beta$ schedule = macro-form; per-voice $\beta_v$ = texture; IB curve = formal tension arc. Feeds generators/information_bottleneck.py. |
-|
-|### Source
+||| **174** | concrete | Information Bottleneck Composition (IBC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (IB-curve-guided, HOME = low-$\\beta$ compression to tonic code, LIFT = $\\beta$ increase / codebook expansion, TENSE = $D_{\\text{KL}}$ spike at code merger, TURN = $\\beta$ return with different prior) | Grid-Locked / Continuous (IB codes decoded to discrete tokens; VIB continuous) | Macro / IB Curve ($\\beta$ schedule = form arc; IB curve knee = tension peak) | $\\mathcal{O}(N \\cdot |X|^2)$ Blahut-Arimoto; $\\mathcal{O}(N \\cdot d)$ VIB | Applies the information bottleneck principle (Tishby 1999): finds the optimal compressed representation $\\tilde X$ of musical source $X$ that preserves maximal information about relevance target $Y$, controlled by trade-off parameter $\\beta$. $\\beta$ schedule = macro-form; per-voice $\\beta_v$ = texture; IB curve = formal tension arc. Feeds generators/information_bottleneck.py. |
+|| **175** | concrete | Queueing Theory Composition (QTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Server-utilization-guided: HOME = low-$\rho$ equilibrium, LIFT = $\rho \to 1$ load buildup, TENSE = queue overflow / transient overload, TURN = service-completion return to idle) | Continuous / Fluid (Poisson arrivals in continuous time; events quantized to tick grid) | Local / Queue State (memoryless exponential; queue-length process $Q(t)$ has Markovian memory of current occupancy) | $\mathcal{O}(N)$ (M/M/c closed-form; M/G/1 Pollaczek–Khinchine; Jackson network $\mathcal{O}(K^3)$ traffic equations) | Models musical event generation as a queueing system: arrivals = note onsets, service = note duration, queue length = active polyphony. Per-section $(\lambda, \mu, c)$ schedules = macro-form; multi-queue Jackson networks = harmonic voice-leading. Feeds generators/queueing_composition.py. |
+||
+||### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
 ### Layer
@@ -414,8 +415,9 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 ||| **SP-170** | Wave Terrain Synthesis (WTS) | **Synthesis Engines** | 2D Terrain Scanning / Orbital Timbre Synthesis | Generates audio by scanning a 2D height-field terrain $T(u,v)$ with a closed orbital trajectory $(u(t), v(t))$ at the fundamental frequency $f_0$, producing $s(t) = T(u(t), v(t))$. Orbit types: elliptical, Lissajous (rational/irrational ratios), spiral, line. Terrain types: analytic (saddle/cos-sin), raster (image texture, procedural noise, video), fractal. Bilinear interpolation for raster terrains. DFT mip pyramid anti-aliasing. $\mathcal{O}(1)$ per sample analytic, $\mathcal{O}(1)$ per sample raster (preprocessed). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/wave_terrain.py`. |
 ||| **SP-171** | Pulse Width Modulation Synthesis (PWM) | **Synthesis Engines** | Dynamic Pulse Wave / Classic Analog PWM Timbre | Generates audio from a pulse wave whose duty cycle $D$ is continuously modulated by LFO, envelope, or audio-rate source. Harmonic content follows the sinc envelope $|c_n| = |A \sin(n\pi D)/(\pi n)|$, sweeping null positions across the harmonic series as $D$ varies. PolyBLEP anti-aliasing at both rising and falling edges. $\mathcal{O}(1)$ per sample. Deterministic per seed, zero-drift safe. The classic one-oscillator chorus effect: a single PWM oscillator is psychoacoustically equivalent to two detuned sawtooth oscillators. Candidate: `sound/synthesis/pwm_synthesis.py`. |
 ||| **SP-172** | Wave Digital Filter (WDF) Physical Modeling of Analog Circuits | **Synthesis Engines / Post-Processing / DSP** | Virtual Analog Circuit Modeling / Saturation / Filtering | Digitizes analog RLC audio circuits into wave-variable scattering networks (Fettweis 1971). Each circuit element becomes a one-port (resistor: $b=0$; capacitor: $b(n)=a(n-1)$; inductor: $b(n)=-a(n-1)$); interconnections are series/parallel adaptors or R-type full scattering matrices. Nonlinear elements (diodes, triodes) solved via Newton-Raphson. Models Moog ladder filters, diode clippers, tube preamps, wah pedals, analog EQs. $\mathcal{O}(K)$ per sample per voice ($K$ = ports, typically 3-20). Deterministic per seed, zero-drift safe. Candidate: `sound/effects/wdf_physical_modeling.py`. |
-|| **SP-173** | Commuted Piano Synthesis (CPS) | **Synthesis Engines** | Physical Piano String / Hammer / Soundboard Timbre | Pre-convolves soundboard impulse response with a nonlinear velocity-dependent hammer force pulse into an aggregate excitation wavetable (Smith & Van Duyne 1995). Drives a dispersive digital waveguide string (allpass loop filter for stiffness, gain for loss) with the pre-computed table. Produces authentic piano timbre with inharmonic partials, velocity-dependent attack, and body resonance at $\mathcal{O}(N_{\text{allpass}}+2)$ per sample per voice. Candidate: `sound/synthesis/commuted_piano.py`. |
-|||
+||| **SP-173** | Commuted Piano Synthesis (CPS) | **Synthesis Engines** | Physical Piano String / Hammer / Soundboard Timbre | Pre-convolves soundboard impulse response with a nonlinear velocity-dependent hammer force pulse into an aggregate excitation wavetable (Smith & Van Duyne 1995). Drives a dispersive digital waveguide string (allpass loop filter for stiffness, gain for loss) with the pre-computed table. Produces authentic piano timbre with inharmonic partials, velocity-dependent attack, and body resonance at $\mathcal{O}(N_{\text{allpass}}+2)$ per sample per voice. Candidate: `sound/synthesis/commuted_piano.py`. |
+||| **SP-174** | Parametric Equalization (PEQ) | **Post-Processing / DSP** | Multi-Band Frequency Shaping / Mix-Stage EQ | Multi-band parametric equalizer with cascaded biquad IIR sections (RBJ cookbook). Five filter types per band: peaking, low-shelf, high-shelf, lowpass, highpass — each with independent $f_0$, $G$ (dB), and $Q$. Bilinear transform with pre-warping ensures accurate analog-prototype matching. Optional dynamic EQ mode with envelope-follower-driven gain per band. $\mathcal{O}(N)$ per sample for $N$ bands. Candidate: `sound/effects/parametric_eq.py`. |
+||||
 |||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
@@ -39524,3 +39526,351 @@ where $q_\phi(\tilde x|x)$ is a learned encoder (neural network), $p_\theta(y|\t
 5. **Multi-voice coupling complexity**: Coupled IB problems (one per voice) require solving a multi-objective IB with a shared $Y_{\text{ensemble}}$. The exact solution is intractable for $V > 3$; use the variational approximation where each voice's encoder is trained jointly via gradient descent on the VIB objective with a coupling penalty $\lambda \sum_{v<w} D_{\text{KL}}[p(y_v|\tilde x_v) \,\|\, p(y_w|\tilde x_w)]$.
 
 6. **Non-stationary sources**: Music is inherently non-stationary — the source distribution $p(x)$ changes over time. The per-section IB approach (different $p_m(x)$ per section) mitigates this but increases the number of IB problems to solve. Use a sliding-window IB with overlapping windows to generate smooth section transitions, or learn a time-dependent prior $p(x; t)$.
+### Method 175 — Queueing Theory Composition (QTC)
+
+### Source
+Kendall, D. G. (1953). "Stochastic processes occurring in the theory of queues and their analysis by the method of the imbedded Markov chain." *The Annals of Mathematical Statistics* 24(3), 338–354. — Kleinrock, L. (1975). *Queueing Systems, Volume I: Theory*. Wiley. — Jackson, J. R. (1957). "Networks of waiting lines." *Operations Research* 5(4), 518–521. — Erlang, A. K. (1909). "The theory of probabilities and telephone conversations." *Nyt Tidsskrift for Matematik B* 20, 33–39. — Newell, G. F. (1982). *Applications of Queueing Theory* (2nd ed.). Chapman & Hall. — Original to this DB (2025): no prior queueing-theoretic composition method identified in the algorithmic composition literature.
+
+### Layer
+**concrete** — generates event onsets, durations, pitches, and active-voice densities that fill UnitMatrix cells. The queue-length process and departure stream produce tick-quantized MusicEvents for each voice-section cell. Feeds `generators/queueing_composition.py`.
+
+### Description
+**Queueing Theory Composition (QTC)** models each musical voice (or voice pool) as a queueing system — a service station where musical events "arrive" (note onsets), are "served" (sound for a duration), and "depart" (note-offs). The core mathematical object is the **queue-length process** $Q(t)$: the number of active notes (customers in the system) at time $t$. The arrival process $A(t)$ (typically Poisson with rate $\lambda$) generates inter-onset intervals $X \sim \mathrm{Exp}(\lambda)$; the service process $S$ (typically exponential with rate $\mu$ or general) generates note durations $Y \sim \mathrm{Exp}(\mu)$. The system state evolves as a continuous-time Markov chain on $\mathbb{N}_0$.
+
+The canonical $M/M/1$ queue (Markovian arrivals, Markovian service, 1 server) has the closed-form stationary distribution:
+
+$$\pi_n = \rho^n (1-\rho), \quad n = 0, 1, 2, \ldots$$
+
+where $\rho = \lambda / \mu$ is the **server utilization** (traffic intensity). Stability requires $\rho < 1$; as $\rho \to 1^-$ the queue length diverges (critical density). The **mean queue length** $L = \rho/(1-\rho)$ gives the expected active polyphony; **Little's law** $L = \lambda W$ relates queue length, arrival rate, and mean sojourn time $W = 1/(\mu-\lambda)$. The **idle probability** $\pi_0 = 1-\rho$ is the proportion of silence/rests.
+
+**Key queueing models for composition:**
+
+1. **$M/M/1$** — single voice, memoryless durations, closed-form. $\rho$ controls density: $\rho \ll 1$ = sparse pointillistic texture, $\rho \to 1$ = dense sustained lines, $\rho > 1$ = unstable accumulation (tension/climax). Per-section $\rho(s)$ schedule = macro-form.
+
+2. **$M/M/c$** — $c$ parallel servers = $c$-voice polyphonic pool. Each voice is a server; the system supports up to $c$ simultaneous notes. Erlang's C formula $C(c, \rho c)$ gives the probability that all servers are busy (maximum density). The **Erlang B** formula (blocking probability, $M/M/c/c$) models finite voice capacity.
+
+3. **$M/G/1$** — general service time distribution $G$ with mean $\bar{x}$ and second moment $\overline{x^2}$. The **Pollaczek–Khinchine formula** gives mean queue length:
+   $$L = \rho + \frac{\rho^2 (1 + C_s^2)}{2(1-\rho)}$$
+   where $C_s^2 = \sigma_s^2 / \bar{x}^2$ is the squared coefficient of variation of service time. $C_s^2 > 1$ (hyperexponential) gives bursty durations; $C_s^2 < 1$ (deterministic) gives metronomic regularity. $C_s^2$ per section = the rhythmic regularity dial.
+
+4. **$M/M/1/k$** — finite buffer of size $k$: maximum $k$ active notes, blocking drops arrivals. Models finite-range polyphonic capacity and forced rests.
+
+5. **Jackson queueing networks** — a network of $N$ $M/M/c_i$ queues with Markovian routing (transition matrix $P$). Each voice is a node; departures from voice $i$ join voice $j$ with probability $p_{ij}$ (voice-leading / harmonic motion). The network has product-form stationary distribution:
+   $$\pi(\mathbf{n}) = \prod_{i=1}^N \pi_i(n_i)$$
+   where each node behaves as an independent $M/M/c_i$ queue with effective arrival rate $\lambda_i$ solving the traffic equations:
+   $$\lambda_i = \gamma_i + \sum_{j=1}^N \lambda_j p_{ji}, \quad i = 1,\ldots,N$$
+   This is the **closed-form harmonic grammar**: the routing matrix $P$ encodes the harmonic progression, and the product form guarantees that voice-leading can be analyzed independently per voice.
+
+6. **Priority queues (preemptive/non-preemptive)** — $M/M/1$ with $k$ priority classes. Higher-priority voices (e.g., melody) preempt lower-priority voices (e.g., accompaniment). The **conservation law** $\sum \rho_i W_i = \text{constant}$ governs the tension trade-off between voices.
+
+7. **Retrial queues / queues with reneging** — customers who find the server busy retry later (repetition/ornamentation) or leave (abandoned motif). Models motivic persistence and abandonment.
+
+**Musical mapping:**
+
+| Queue concept | Musical interpretation |
+|---|---|
+| Arrival rate $\lambda$ | Onset density (events per unit time) |
+| Service rate $\mu$ | Note duration rate ($1/\mu$ = mean duration) |
+| Utilization $\rho = \lambda/\mu$ | Active density / tension (0 = silence, 1 = saturated) |
+| Queue length $Q(t)$ | Active polyphonic count / texture density |
+| Server count $c$ | Maximum voice polyphony |
+| Sojourn time $W$ | Note lifetime (onset to completion) |
+| Idle probability $\pi_0$ | Rest probability / silence proportion |
+| Routing matrix $P$ | Voice-leading / harmonic transition grammar |
+| Blocking probability $B$ | Forced rest / dropped ornament probability |
+| Priority class $p$ | Voice hierarchy (melody > bass > accompaniment) |
+
+**Parameter schedules** $( \lambda_s, \mu_s, c_s, \text{discipline}_s )$ per section $s$ define the macro-form. The utilization trajectory $\rho(s)$ is the tension curve: low $\rho$ = HOME (sparse, restful), $\rho \to 1$ = TENSE (saturated, climactic), $\rho > 1$ transient = LIFT (overload buildup), return to low $\rho$ = TURN (cadential release).
+
+### Musical Elements Framework
+
+**PITCH**: Each server (or server pool) is assigned a register/pitch-class region. The queue state $n = Q(t)$ maps to pitch via a function $f(n) = \text{base-pitch} + g(n)$ where $g$ is a designed mapping (linear: higher queue = higher register; modulo: $n \bmod 12$ = pitch class; threshold: $n \ge k$ triggers leap). In a multi-queue network, each queue's server pool is a chord tone; the joint queue-length vector $\mathbf{n}(t)$ is a chord voicing.
+
+**RHYTHM**: Inter-arrival times $X \sim \mathrm{Exp}(\lambda)$ give exponentially distributed inter-onset intervals (or Erlang $E_k$ for more regular onsets). Service times $Y \sim \mathrm{Exp}(\mu)$ give exponentially distributed durations (or deterministic $D$ for metronomic rhythm, or general $G$ for arbitrary duration distributions). The Pollaczek–Khinchine formula provides exact mean queue length for any service distribution, enabling controlled rhythmic character.
+
+**HARMONY**: In a Jackson network, each queue's active set of servers = a chord; the joint state $\mathbf{n}(t)$ across all queues = a harmonic progression. The routing matrix $P = [p_{ij}]$ is the harmonic grammar: $p_{ij}$ = probability of moving from chord/voice $i$ to $j$. The traffic equations $\lambda_i = \gamma_i + \sum_j \lambda_j p_{ji}$ give the effective harmonic density per voice. Stationary distribution $\pi(\mathbf{n})$ is the long-term chord-frequency law. Open networks (external arrivals and departures) model sections; closed networks (constant population) model cyclic ostinati.
+
+**STRUCTURE**: Each section $s$ has its own queueing parameters $(\lambda_s, \mu_s, c_s, \text{discipline}_s, P_s)$. The utilization arc $\rho(s)$ across sections is the formal tension curve. Queueing network topology per section (which voices are connected, routing probabilities) defines the harmonic-form grammar. Transient analysis (time-dependent queue behavior) models section transitions. Phase-type distributions (Coxian) model multi-stage phrase structures.
+
+**TEXTURE**: Queue length $Q(t)$ = active voice count / texture density. Server utilization $\rho$ = proportion of time a voice is active. Blocking probability = forced rest density. Priority queueing models layered texture (melody + accompaniment hierarchy). The **burstiness** of arrivals (coefficient of variation $C_a^2$) and service ($C_s^2$) together determine whether the texture is smooth ($C^2 \approx 1$), metronomic ($C^2 \approx 0$), or bursty/clustered ($C^2 > 1$).
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices (rows):** Each voice $v$ is either:
+- A single $M/M/1$ server (monophonic voice), or
+- An $M/M/c$ server pool (polyphonic voice with up to $c$ simultaneous notes), or
+- A node in a Jackson queueing network (voice with Markovian routing to other voices).
+
+**Sections (columns):** Each section $s$ defines:
+- Arrival rate $\lambda_{v,s}$ (onset density for voice $v$ in section $s$)
+- Service rate $\mu_{v,s}$ (note duration rate)
+- Server count $c_{v,s}$ (max polyphony)
+- Queue discipline (FIFO, priority, LIFO, processor-sharing)
+- Routing matrix $P_s$ (harmonic transitions)
+- External arrival rate $\gamma_{v,s}$ and departure probability $d_{v,s}$ (open vs closed network)
+
+**Cell $(v,s)$:** The cell content is a sequence of MusicEvents generated by simulating the queueing process with parameters $(\lambda_{v,s}, \mu_{v,s}, c_{v,s})$ over the section's duration $T_s$. Each arrival event = note-on with pitch determined by the voice's register assignment and queue-state mapping; each departure = note-off. The sequence is tick-quantized and validated for zero-drift. Queue-length trace $Q_{v,s}(t)$ provides a per-cell density envelope.
+
+**Implementation sketch:**
+```python
+import numpy as np
+from structures import MusicUnit, MusicEvent
+
+def simulate_mm1_queue(lambda_rate, mu_rate, T, base_pitch=60, tick_res=480):
+    """Simulate M/M/1 queue, return list of MusicEvents."""
+    events = []
+    t = 0.0
+    active_offsets = {}  # pitch -> off_time
+    while t < T:
+        if len(active_offsets) == 0:
+            # idle — next arrival
+            dt = np.random.exponential(1.0 / lambda_rate)
+            t += dt
+            if t >= T:
+                break
+            pitch = base_pitch + len(active_offsets)
+            duration = np.random.exponential(1.0 / mu_rate)
+            off_t = t + duration
+            active_offsets[pitch] = off_t
+            events.append(MusicEvent(pitch=int(pitch), start_tick=int(t * tick_res),
+                                      end_tick=int(off_t * tick_res), volume=80))
+        else:
+            # next event = min(next arrival, next departure)
+            next_arrival = t + np.random.exponential(1.0 / lambda_rate)
+            next_departure = min(active_offsets.values())
+            if next_arrival < next_departure:
+                t = next_arrival
+                if t >= T:
+                    break
+                pitch = base_pitch + len(active_offsets)
+                duration = np.random.exponential(1.0 / mu_rate)
+                off_t = t + duration
+                active_offsets[pitch] = off_t
+                events.append(MusicEvent(pitch=int(pitch), start_tick=int(t * tick_res),
+                                          end_tick=int(off_t * tick_res), volume=80))
+            else:
+                t = next_departure
+                # remove the departing pitch
+                departing = [p for p, off in active_offsets.items() if abs(off - t) < 1e-9]
+                for p in departing:
+                    del active_offsets[p]
+    return MusicUnit(events)
+```
+
+### Pitfalls
+1. **Stability constraint**: $\rho < 1$ for stable queues; $\rho \ge 1$ causes unbounded queue growth (can model climax but must be bounded per section). Always bound the simulation horizon and cap queue length.
+2. **Memoryless limitation**: Exponential inter-arrival and service times lack the long-range correlations of real music (phrase arching, motif repetition). Mitigate with phase-type distributions (Coxian), Markov-modulated Poisson processes (MMPP), or per-section parameter evolution.
+3. **Tick quantization drift**: Continuous-time queue events must be quantized to the tick grid. Use the zero-drift padding pattern: compute the exact tick of each event, then pad the final cell to exactly fill the section length.
+4. **Priority queue starvation**: In multi-class priority queues, low-priority voices can be starved under high load. Use fairness mechanisms (weighted fair queueing, processor sharing) for balanced texture.
+5. **Network solvability**: Jackson networks require exponential service times and Poisson arrivals at every node. Non-Markovian networks require approximation or simulation.
+6. **Overfitting to steady-state**: Real music is non-stationary. Use transient queueing analysis (time-dependent $\lambda(t), \mu(t)$) rather than assuming equilibrium. The per-section parameter schedule is the primary creative control.
+7. **Negative exponential durations**: Pure exponential service produces many very short and some very long notes. Clamp durations to a musical range (min_note_ticks, max_note_ticks) and consider lognormal or deterministic service as alternatives.
+
+# Sound Production Method SP-174 — Parametric Equalization (PEQ)
+
+### Source
+Bristow-Johnson, R. (1997). "Cookbook Formulae for Audio EQ Biquad Filter Coefficients." Originally posted to the music-dsp mailing list; hosted at W3C Audio EQ Cookbook.  
+Zölzer, U. (2011). *DAFX: Digital Audio Effects*, 2nd ed. Wiley. Ch. 2 — Filters and equalizers.  
+Smith III, J. O. (2010). *Physical Audio Signal Processing*. W3K Publishing. Ch. 8 — Biquad filters.  
+Regalia, P. A. & Mitra, S. K. (1987). "Kaiser-Window-Based MEF Design." *IEEE Trans. ASSP* 35(6). — Shelf filter design.  
+Orfanidis, S. J. (1997). "Digital Parametric Equalizer Design with Prescribed Nyquist-Frequency Gain." *J. Audio Eng. Soc.* 45(6), 444–455.  
+White, S. A. (1986). "Design of a Digital Biquad Peaking Filter." *J. Audio Eng. Soc.* 34(6), 478–483.
+
+### Layer
+**absolute** — sound production (Post-Processing / DSP). Operates on a rendered mono or stereo buffer as a zero-drift-safe, sample-count-preserving insert effect. Applied per-voice, per-bus, or on the master mix. The candidate code path is `sound/effects/parametric_eq.py`, pluggable into `workflows.musicom_workflow.produce(method="SP-174")`.
+
+### Description
+**Parametric Equalization (PEQ)** is a multi-band filter bank that shapes the frequency response of an audio signal using cascaded second-order IIR biquad sections. Each band independently controls three parameters: center/corner frequency $f_0$, gain $G$ (boost/cut, dB), and quality factor $Q$ (bandwidth). Five filter types are supported: peaking (bell), low-shelf, high-shelf, lowpass, and highpass — covering the full equalization needs of mix-stage tonal shaping.
+
+PEQ is distinct from existing SP EQ/filter methods:
+- **SP-007** (Spectral Masking EQ): operates only in mid/side mode for masking reduction, not general EQ.
+- **SP-020** (ZDF State Variable Filter): a single resonant multimode filter (analog-emulation), not a multi-band parametric bank.
+- **SP-106** (Phaser): modulated allpass notch sweeps, not fixed EQ bands.
+- **SP-114** (Spectral Dynamics): STFT-domain per-band dynamics, not parametric IIR EQ.
+- **SP-115** (Auto-Wah): envelope-follower-driven filter sweep, not static/dynamic EQ.
+- **SP-158** (Multiband Crossover Dynamics): fixed crossover points with Linkwitz-Riley filters + dynamics per band, not parametric bell/shelf EQ.
+
+PEQ is the foundational mix tool that every other EQ method references. Without it the catalogue has no way to perform simple frequency correction, resonance suppression, or tonal balance.
+
+### Technical Mechanics
+
+#### 1. Biquad Filter Structure
+
+Every band is a second-order IIR filter (biquad) in Direct Form 1:
+
+$$y[n] = b_0 x[n] + b_1 x[n-1] + b_2 x[n-2] - a_1 y[n-1] - a_2 y[n-2]$$
+
+Transfer function (normalized $a_0 = 1$):
+
+$$H(z) = \frac{b_0 + b_1 z^{-1} + b_2 z^{-2}}{1 + a_1 z^{-1} + a_2 z^{-2}}$$
+
+#### 2. Pre-warping and Intermediate Variables
+
+Given sampling rate $f_s$, center frequency $f_0$, gain $G$ dB, and quality factor $Q$:
+
+$$\omega_0 = 2\pi f_0 / f_s$$
+$$\alpha = \frac{\sin\omega_0}{2Q}$$
+$$A = 10^{G/40} \quad \text{(peaking and shelving only)}$$
+
+The bilinear transform with pre-warping ensures the analog prototype's frequency response maps correctly to the digital domain.
+
+#### 3. Coefficient Formulas (RBJ Cookbook)
+
+**Peaking EQ** (bell shape, boost/cut at $f_0$):
+$$b_0 = 1 + \alpha A \quad b_1 = -2\cos\omega_0 \quad b_2 = 1 - \alpha A$$
+$$a_0 = 1 + \alpha/A \quad a_1 = -2\cos\omega_0 \quad a_2 = 1 - \alpha/A$$
+
+**Low Shelf** (boost/cut below $f_0$):
+$$b_0 = A\big[(A+1) - (A-1)\cos\omega_0 + 2\sqrt{A}\,\alpha\big]$$
+$$b_1 = 2A\big[(A-1) - (A+1)\cos\omega_0\big]$$
+$$b_2 = A\big[(A+1) - (A-1)\cos\omega_0 - 2\sqrt{A}\,\alpha\big]$$
+$$a_0 = (A+1) + (A-1)\cos\omega_0 + 2\sqrt{A}\,\alpha$$
+$$a_1 = -2\big[(A-1) + (A+1)\cos\omega_0\big]$$
+$$a_2 = (A+1) + (A-1)\cos\omega_0 - 2\sqrt{A}\,\alpha$$
+
+**High Shelf** (boost/cut above $f_0$):
+$$b_0 = A\big[(A+1) + (A-1)\cos\omega_0 + 2\sqrt{A}\,\alpha\big]$$
+$$b_1 = -2A\big[(A-1) + (A+1)\cos\omega_0\big]$$
+$$b_2 = A\big[(A+1) + (A-1)\cos\omega_0 - 2\sqrt{A}\,\alpha\big]$$
+$$a_0 = (A+1) - (A-1)\cos\omega_0 + 2\sqrt{A}\,\alpha$$
+$$a_1 = 2\big[(A-1) - (A+1)\cos\omega_0\big]$$
+$$a_2 = (A+1) - (A-1)\cos\omega_0 - 2\sqrt{A}\,\alpha$$
+
+**Lowpass** (second-order, -12 dB/oct):
+$$b_0 = \frac{1 - \cos\omega_0}{2} \quad b_1 = 1 - \cos\omega_0 \quad b_2 = \frac{1 - \cos\omega_0}{2}$$
+$$a_0 = 1 + \alpha \quad a_1 = -2\cos\omega_0 \quad a_2 = 1 - \alpha$$
+
+**Highpass** (second-order, -12 dB/oct):
+$$b_0 = \frac{1 + \cos\omega_0}{2} \quad b_1 = -(1 + \cos\omega_0) \quad b_2 = \frac{1 + \cos\omega_0}{2}$$
+$$a_0 = 1 + \alpha \quad a_1 = -2\cos\omega_0 \quad a_2 = 1 - \alpha$$
+
+#### 4. Cascaded Architecture
+
+Multiple bands are cascaded (series-connected): the output of band $k$ feeds band $k+1$. The total transfer function is the product of individual transfer functions:
+
+$$H_{\text{total}}(z) = \prod_{k=1}^{N} H_k(z)$$
+
+Because biquads are second-order, cascading preserves numerical stability and makes per-band bypass trivial. Band order matters: low-shelf before peaking before high-shelf is the conventional mix-EQ topology.
+
+#### 5. Implementation
+
+Per sample per band: 5 multiplications + 4 additions (Direct Form 1 transposed avoids data dependency). For $N$ bands, $O(N)$ per sample. Zero-drift safe — the filter processes sample-by-sample with no frame-level buffering.
+
+```python
+import numpy as np
+from scipy import signal
+
+def design_peaking(f0, gain_db, Q, fs):
+    """Return biquad coefficients for a peaking EQ band (RBJ cookbook)."""
+    w0 = 2 * np.pi * f0 / fs
+    alpha = np.sin(w0) / (2 * Q)
+    A = 10.0 ** (gain_db / 40.0)
+
+    b0 = 1.0 + alpha * A
+    b1 = -2.0 * np.cos(w0)
+    b2 = 1.0 - alpha * A
+    a0 = 1.0 + alpha / A
+    a1 = -2.0 * np.cos(w0)
+    a2 = 1.0 - alpha / A
+
+    # Normalize a0 = 1
+    return np.array([b0/a0, b1/a0, b2/a0]), np.array([1.0, a1/a0, a2/a0])
+
+class ParametricEQ:
+    """Multi-band parametric equalizer with cascaded biquads."""
+
+    BAND_TYPES = ('peaking', 'low_shelf', 'high_shelf', 'lowpass', 'highpass')
+
+    def __init__(self, fs=48000):
+        self.fs = fs
+        self.bands = []  # list of (btype, f0, gain_db, Q, b, a, zi)
+
+    def add_band(self, btype, f0, gain_db=0.0, Q=0.707):
+        """Add a band. btype in BAND_TYPES."""
+        coeff_fn = getattr(self, f'_design_{btype}')
+        b, a = coeff_fn(f0, gain_db, Q)
+        zi = signal.lfilter_zi(b, a) * 0  # zero initial state
+        self.bands.append((btype, f0, gain_db, Q, b, a, zi))
+
+    def process(self, x):
+        """Process a 1-D float array through all bands in series."""
+        y = x.astype(np.float64)
+        for i, (_, _, _, _, b, a, zi) in enumerate(self.bands):
+            y, zi = signal.lfilter(b, a, y, zi=zi * y[0] if len(y) else zi)
+            self.bands[i] = (*self.bands[i][:4], b, a, zi)
+        return y
+
+    # Coefficient design methods for each band type...
+    def _design_peaking(self, f0, gain_db, Q):
+        w0 = 2 * np.pi * f0 / self.fs
+        alpha = np.sin(w0) / (2 * Q)
+        A = 10.0 ** (gain_db / 40.0)
+        b0 = 1.0 + alpha * A; b1 = -2.0 * np.cos(w0); b2 = 1.0 - alpha * A
+        a0 = 1.0 + alpha / A; a1 = -2.0 * np.cos(w0); a2 = 1.0 - alpha / A
+        return np.array([b0/a0, b1/a0, b2/a0]), np.array([1.0, a1/a0, a2/a0])
+
+    def _design_low_shelf(self, f0, gain_db, Q):
+        w0 = 2 * np.pi * f0 / self.fs; c = np.cos(w0); s = np.sin(w0)
+        alpha = s / (2 * Q); A = 10.0 ** (gain_db / 40.0); sqrtA = np.sqrt(A)
+        b0 = A * ((A+1) - (A-1)*c + 2*sqrtA*alpha)
+        b1 = 2*A * ((A-1) - (A+1)*c)
+        b2 = A * ((A+1) - (A-1)*c - 2*sqrtA*alpha)
+        a0 = (A+1) + (A-1)*c + 2*sqrtA*alpha
+        a1 = -2 * ((A-1) + (A+1)*c)
+        a2 = (A+1) + (A-1)*c - 2*sqrtA*alpha
+        return np.array([b0/a0, b1/a0, b2/a0]), np.array([1.0, a1/a0, a2/a0])
+
+    def _design_high_shelf(self, f0, gain_db, Q):
+        w0 = 2 * np.pi * f0 / self.fs; c = np.cos(w0); s = np.sin(w0)
+        alpha = s / (2 * Q); A = 10.0 ** (gain_db / 40.0); sqrtA = np.sqrt(A)
+        b0 = A * ((A+1) + (A-1)*c + 2*sqrtA*alpha)
+        b1 = -2*A * ((A-1) + (A+1)*c)
+        b2 = A * ((A+1) + (A-1)*c - 2*sqrtA*alpha)
+        a0 = (A+1) - (A-1)*c + 2*sqrtA*alpha
+        a1 = 2 * ((A-1) - (A+1)*c)
+        a2 = (A+1) - (A-1)*c - 2*sqrtA*alpha
+        return np.array([b0/a0, b1/a0, b2/a0]), np.array([1.0, a1/a0, a2/a0])
+
+    def _design_lowpass(self, f0, gain_db, Q):
+        w0 = 2 * np.pi * f0 / self.fs; alpha = np.sin(w0) / (2 * Q)
+        b0 = (1 - np.cos(w0)) / 2; b1 = 1 - np.cos(w0); b2 = b0
+        a0 = 1 + alpha; a1 = -2 * np.cos(w0); a2 = 1 - alpha
+        return np.array([b0/a0, b1/a0, b2/a0]), np.array([1.0, a1/a0, a2/a0])
+
+    def _design_highpass(self, f0, gain_db, Q):
+        w0 = 2 * np.pi * f0 / self.fs; alpha = np.sin(w0) / (2 * Q)
+        b0 = (1 + np.cos(w0)) / 2; b1 = -(1 + np.cos(w0)); b2 = b0
+        a0 = 1 + alpha; a1 = -2 * np.cos(w0); a2 = 1 - alpha
+        return np.array([b0/a0, b1/a0, b2/a0]), np.array([1.0, a1/a0, a2/a0])
+```
+
+#### 6. Dynamic EQ Mode (optional extension)
+
+Each band can be augmented with an envelope follower that modulates the band's gain $G$ based on the input signal level in that band's frequency region. When the signal exceeds a threshold $T$, the gain moves from its static value to a target value at rate $R$ (compressor-like behavior). This turns a static parametric EQ into a **dynamic EQ** — frequency-selective dynamics without crossover artifacts. Implementation: the envelope follower runs at the band's output, and the gain coefficient $A = 10^{G(t)/40}$ is updated per frame (not per sample, to avoid zipper noise; linear-interpolated between frames).
+
+### Musical Elements Framework
+
+| Element | Role in PEQ |
+|---------|-------------|
+| **PITCH** | Indirect — EQ shapes the spectral balance of pitched content but does not change pitch. Highpass/lowpass filters set the registral range. |
+| **RHYTHM** | None — PEQ is a linear (or quasi-linear) time-invariant process; it does not affect onset timing. |
+| **HARMONY** | Indirect — boosting/cutting frequency regions emphasizes or de-emphasizes specific harmonics, changing the perceived chord voicing weight. A low-shelf cut reduces muddy root-position density; a high-shelf boost brings out upper extensions. |
+| **STRUCTURE** | Per-section EQ parameter automation provides macro-form (verse vs chorus tonal balance). Sections with different EQ settings act as distinct sonic scenes. |
+| **TEXTURE** | Direct — EQ is the primary tool for texture sculpting: cutting resonant frequencies cleans mud, boosting presence adds air/detail, lowpass creates lo-fi/telephone effects, highpass thins percussive bodies. |
+
+### UnitMatrix Integration
+
+- **Voices (rows)**: Each voice gets its own `ParametricEQ` instance with independent bands. The bass voice gets a low-shelf cut at 200 Hz + sub-boost at 60 Hz; the lead voice gets a presence peak at 4 kHz + highpass at 80 Hz.
+- **Sections (columns)**: Per-section EQ automation — a `List[ParametricEQParams]` per voice, one entry per section. The chorus might have a bright high-shelf boost (+3 dB at 8 kHz), the verse a gentle low-shelf cut (-2 dB at 300 Hz).
+- **Cells (MusicUnit → Audio)**: EQ applies sample-by-sample during the voice render stage, after the synthesis engine (SP-001/SP-029/SP-141) and before dynamics (SP-008/SP-107) in the per-voice processing chain.
+- **Produce dispatch**: `workflows.musicom_workflow.produce(method="SP-174")` applies the per-voice, per-section EQ parameters from the UnitMatrix metadata and returns the equalized buffer.
+
+### Pitfalls
+
+1. **Cascaded filter numerical noise**: Very high Q (>10) or extreme boost/cut (>20 dB) can produce internal overflow in fixed-point or single-precision float. Use double-precision (float64) internally and clamp coefficients to stable ranges.
+2. **Phase accumulation**: Cascaded biquads accumulate phase shift. A 10-band PEQ can produce significant group delay, especially at low frequencies. For linear-phase applications, use FIR EQ instead (not covered here; SP-026 phase vocoder approach or FFT convolution).
+3. **Shelf filter gain at Nyquist**: The RBJ high-shelf filter's gain at $f_s/2$ converges to $G$ dB only if designed correctly. The shelf slope parameter $S$ affects the transition steepness; default $S=1$ gives the classic Baxandall curve.
+4. **Filter band interaction**: Adjacent bands with overlapping Q interact — boosting two nearby frequencies can produce a higher combined peak. The total response is the product of individual responses, not the sum in dB. Use the additive-dB approximation only for gentle curves; verify with a frequency response sweep.
+5. **Zipper noise on parameter automation**: Changing coefficients per sample (e.g. sweeping frequency) produces clicks. Always interpolate coefficients or state variables over a ramp (typically 1–10 ms) using crossfade or linear parameter smoothing.
+6. **Pre-warping accuracy at high frequencies**: The bilinear transform's frequency warping is most severe near Nyquist. For corner frequencies above $f_s/6$, consider oversampling or IIR filter designs with better high-frequency accuracy (e.g., matched-Z transform).
+7. **Bypass latency**: When bypassing a band, the signal must still pass through the biquad's state variables to maintain sample-accurate timing. Never skip the filter — set $b=[1,0,0], a=[1,0,0]$ for a transparent bypass.

@@ -149,6 +149,7 @@ _INSTRUMENT_MODULES = {
     "Synth.flocksong.flocksong": "flocksong",
     "Synth.digital_ghost.digital_ghost": "digital_ghost",
     "Synth.anukari_glass.anukari_glass": "anukari_glass",
+    "Synth.vortex_fm.vortex_fm": "vortex_fm",
 }
 
 _FIELDS = (
@@ -450,6 +451,8 @@ JAW_HARP = ALL_INSTRUMENTS["jaw_harp"]
 DIDGERIDOO = ALL_INSTRUMENTS["didgeridoo"]
 SINGING_SAW = ALL_INSTRUMENTS["singing_saw"]
 TALKBOX = ALL_INSTRUMENTS["talkbox"]
+ANUKARI_GLASS = ALL_INSTRUMENTS["anukari_glass"]
+VORTEX_FM = ALL_INSTRUMENTS["vortex_fm"]
 
 #: Registry keys whose audio must come from VoiceLikeInstrument, not FluidSynth.
 VOICE_LIKE_KEYS = (

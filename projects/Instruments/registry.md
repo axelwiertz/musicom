@@ -597,6 +597,23 @@ GLASS_HARMONICA convenience constant. Line/pad voice quirk: use for sustained
 ethereal leads, floating pads, ghost countermelodies, NOT for percussion or
 bass — the armonica is purely a "voice of the angels" texture instrument.
 
+**Vortex FM added** (2026-12-24): GM123, Synth-family novel FM instrument — a
+morphing 4-operator Sandbender FM voice whose algorithm cycles through all five
+routing topologies (stack4, pair_pair, three_into_one, tower, two_carriers)
+over the note's duration, producing a swirling, evolving FM timbre. Engine:
+`SandbenderFM` (sound/synthesis/sandbender_fm.py). Verified via `render_note` →
+spectral analysis ✓; Motif WAV rendered (C-major arpeggio, 264 KB). Stand-in
+program 123 (free SFX slot — no FluidR3 preset, synthesis-only). Range 36–96
+(C2–C7); sweet spot 60–79 (C4–G5). Registration proof: `by_name('vortex fm')`
+→ Vortex FM, `by_program(123)` → Vortex FM, no collision. Verification at F4
+(349.23 Hz): peak -0.45 dBFS, RMS -9.65 dBFS, FFT peak 349.9 Hz (match ✓),
+spectral centroid 3906 Hz (11.19× f0), harmonic energy 37.9%, 4-8 kHz buzz
+20.3% (slightly above gate — inherent to FM wide-band character). Registered
+in `instrument_registry.py` as VORTEX_FM convenience constant. Quirks: (1)
+algorithm morph requires note duration > 0.5 s for full cycle; (2) monophonic
+per voice; (3) 4-8 kHz buzz slightly above 20% gate in upper register, inherent
+to FM sideband character; (4) synthesis-only, no FluidR3 patch at program 123.
+
 ## Python usage
 
 ```python
@@ -709,6 +726,7 @@ Zero-drift pitfall: drum units MUST end with a terminal landmark
 | Synth | Synth Voice | 54 | 36–96 | lead, melody, harmony, pad, countermelody, accent |
 | Synth | Lead 1 (square) | 80 | 36–96 | lead, melody, accent, ornament |
 | Synth | Glass Harmonica | 96 | 36–96 | lead, pad, counter, ethereal accent, drone, ornament |
+| Synth | Vortex FM | 123 | 36–96 | pad, texture, lead, fx, drone, atmosphere |
 | Vocal | Choir Aahs | 52 | 40–88 | pad, harmony, melody, countermelody, anthem, texture |
 | Woodwind | Bagpipe | 109 | 53–96 | lead, melody, ornament, drone, accent |
 | Woodwind | Ocarina | 79 | 55–96 | lead, harmony, accent |

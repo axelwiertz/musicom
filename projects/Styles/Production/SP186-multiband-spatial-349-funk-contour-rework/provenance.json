@@ -1,0 +1,116 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-24",
+  "seed": 20261224,
+  "method": "SP-186",
+  "method_module": "sound.effects.multiband_spatial",
+  "method_desc": "5-Band Multiband Spatial Processor \u2014 LR8 crossovers (150/400/2000/6000 Hz), per-band pan/Haas/detune/width, Advanced Spatial (early reflections + phase decorrelation), transient-aware (PhotonDSP 3D WideEngine-style)",
+  "layer": "ABSOLUTE - one MultibandSpatialProcessor chain on the whole dry mix (sub narrow, mids/highs widened, transient-aware)",
+  "params": {
+    "master_width": 1.0,
+    "transient_reduction": 0.6,
+    "mix": 1.0,
+    "bands": [
+      {
+        "band": 0,
+        "range": "<150Hz",
+        "pan": 0.0,
+        "width": 0.5
+      },
+      {
+        "band": 1,
+        "range": "150-400",
+        "pan": -0.15,
+        "width": 1.15,
+        "haas_ms": 4
+      },
+      {
+        "band": 2,
+        "range": "400-2000",
+        "pan": 0.0,
+        "width": 1.35,
+        "haas_ms": 7
+      },
+      {
+        "band": 3,
+        "range": "2000-6000",
+        "pan": 0.2,
+        "width": 1.5,
+        "detune_cents": 3
+      },
+      {
+        "band": 4,
+        "range": ">6000Hz",
+        "pan": 0.0,
+        "width": 1.7,
+        "haas_ms": 11,
+        "detune_cents": 5
+      }
+    ],
+    "advanced": {
+      "enabled": true,
+      "nonlinear_drive": 0.08,
+      "comb_feedback": 0.0,
+      "early_reflections": 0.18,
+      "phase_decorrelation": 0.12,
+      "n_reflections": 16,
+      "room_size": 0.5
+    },
+    "sample_rate": 44100
+  },
+  "target_lufs": -13.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Funk/349-funk-contour-rework/MIDI/349-funk-contour-rework-perfect.mid",
+  "humanized_midi": "/opt/data/repos/musicom/projects/Styles/Funk/349-funk-contour-rework/MIDI/349-funk-contour-rework-humanized.mid",
+  "phase1_midi": "/opt/data/repos/musicom/projects/Styles/Funk/349-funk-contour-rework/MIDI/349-funk-contour-rework-phase1.mid",
+  "source_key": "E minor (pentatonic melodic over aeolian harmony)",
+  "source_pentatonic_pcs": [
+    2,
+    4,
+    7,
+    9,
+    11
+  ],
+  "source_aeolian_pcs": [
+    0,
+    2,
+    4,
+    6,
+    7,
+    9,
+    11
+  ],
+  "source_bpm": 100.0,
+  "ppqn": 480,
+  "bars": 32,
+  "meter": "4/4",
+  "source_form": "Funk contour-8 (Method 095 CTC): 8 sections x 4 bars; Lead Trumpet/Counter Tenor Sax/Pad Clavi/Bass Double Bass/Drums",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP186-multiband-spatial-349-funk-contour-rework/SP186-multiband-spatial-349-funk-contour-rework.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP186-multiband-spatial-349-funk-contour-rework/SP186-multiband-spatial-349-funk-contour-rework.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP186-multiband-spatial-349-funk-contour-rework/dry_full_mix_sp001_reference.wav",
+  "lufs": -13.616553243964288,
+  "peak": 0.8912509381337457,
+  "silence_pct": 4.163190507972499,
+  "rms": 0.15467901410625798,
+  "width_ratio_dry": 0.12900539403136704,
+  "width_ratio_final": 0.2297988363356102,
+  "stereo_corr_dry": 0.9674617471196385,
+  "stereo_corr_final": 0.9015729333068856,
+  "per_band_width": [
+    0.36,
+    0.423,
+    0.249,
+    0.194,
+    0.242
+  ],
+  "spatial_verdict": "PASS",
+  "preflight": {
+    "pitched": 1782,
+    "drum": 736,
+    "off_grid": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "zero_drift": true,
+    "track_len": 61440
+  }
+}

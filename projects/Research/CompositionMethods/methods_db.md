@@ -415,8 +415,9 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 ||| **SP-170** | Wave Terrain Synthesis (WTS) | **Synthesis Engines** | 2D Terrain Scanning / Orbital Timbre Synthesis | Generates audio by scanning a 2D height-field terrain $T(u,v)$ with a closed orbital trajectory $(u(t), v(t))$ at the fundamental frequency $f_0$, producing $s(t) = T(u(t), v(t))$. Orbit types: elliptical, Lissajous (rational/irrational ratios), spiral, line. Terrain types: analytic (saddle/cos-sin), raster (image texture, procedural noise, video), fractal. Bilinear interpolation for raster terrains. DFT mip pyramid anti-aliasing. $\mathcal{O}(1)$ per sample analytic, $\mathcal{O}(1)$ per sample raster (preprocessed). Deterministic per seed, zero-drift safe. Candidate: `sound/synthesis/wave_terrain.py`. |
 ||| **SP-171** | Pulse Width Modulation Synthesis (PWM) | **Synthesis Engines** | Dynamic Pulse Wave / Classic Analog PWM Timbre | Generates audio from a pulse wave whose duty cycle $D$ is continuously modulated by LFO, envelope, or audio-rate source. Harmonic content follows the sinc envelope $|c_n| = |A \sin(n\pi D)/(\pi n)|$, sweeping null positions across the harmonic series as $D$ varies. PolyBLEP anti-aliasing at both rising and falling edges. $\mathcal{O}(1)$ per sample. Deterministic per seed, zero-drift safe. The classic one-oscillator chorus effect: a single PWM oscillator is psychoacoustically equivalent to two detuned sawtooth oscillators. Candidate: `sound/synthesis/pwm_synthesis.py`. |
 ||| **SP-172** | Wave Digital Filter (WDF) Physical Modeling of Analog Circuits | **Synthesis Engines / Post-Processing / DSP** | Virtual Analog Circuit Modeling / Saturation / Filtering | Digitizes analog RLC audio circuits into wave-variable scattering networks (Fettweis 1971). Each circuit element becomes a one-port (resistor: $b=0$; capacitor: $b(n)=a(n-1)$; inductor: $b(n)=-a(n-1)$); interconnections are series/parallel adaptors or R-type full scattering matrices. Nonlinear elements (diodes, triodes) solved via Newton-Raphson. Models Moog ladder filters, diode clippers, tube preamps, wah pedals, analog EQs. $\mathcal{O}(K)$ per sample per voice ($K$ = ports, typically 3-20). Deterministic per seed, zero-drift safe. Candidate: `sound/effects/wdf_physical_modeling.py`. |
-|| **SP-173** | Commuted Piano Synthesis (CPS) | **Synthesis Engines** | Physical Piano String / Hammer / Soundboard Timbre | Pre-convolves soundboard impulse response with a nonlinear velocity-dependent hammer force pulse into an aggregate excitation wavetable (Smith & Van Duyne 1995). Drives a dispersive digital waveguide string (allpass loop filter for stiffness, gain for loss) with the pre-computed table. Produces authentic piano timbre with inharmonic partials, velocity-dependent attack, and body resonance at $\mathcal{O}(N_{\text{allpass}}+2)$ per sample per voice. Candidate: `sound/synthesis/commuted_piano.py`. |
-|||
+||| **SP-173** | Commuted Piano Synthesis (CPS) | **Synthesis Engines** | Physical Piano String / Hammer / Soundboard Timbre | Pre-convolves soundboard impulse response with a nonlinear velocity-dependent hammer force pulse into an aggregate excitation wavetable (Smith & Van Duyne 1995). Drives a dispersive digital waveguide string (allpass loop filter for stiffness, gain for loss) with the pre-computed table. Produces authentic piano timbre with inharmonic partials, velocity-dependent attack, and body resonance at $\mathcal{O}(N_{\text{allpass}}+2)$ per sample per voice. Candidate: `sound/synthesis/commuted_piano.py`. |
+||| **SP-174** | Parametric Equalization (PEQ) | **Post-Processing / DSP** | Multi-Band Frequency Shaping / Mix-Stage EQ | Multi-band parametric equalizer with cascaded biquad IIR sections (RBJ cookbook). Five filter types per band: peaking, low-shelf, high-shelf, lowpass, highpass — each with independent $f_0$, $G$ (dB), and $Q$. Bilinear transform with pre-warping ensures accurate analog-prototype matching. Optional dynamic EQ mode with envelope-follower-driven gain per band. $\mathcal{O}(N)$ per sample for $N$ bands. Candidate: `sound/effects/parametric_eq.py`. |
+||||
 |||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
@@ -39664,3 +39665,212 @@ def simulate_mm1_queue(lambda_rate, mu_rate, T, base_pitch=60, tick_res=480):
 5. **Network solvability**: Jackson networks require exponential service times and Poisson arrivals at every node. Non-Markovian networks require approximation or simulation.
 6. **Overfitting to steady-state**: Real music is non-stationary. Use transient queueing analysis (time-dependent $\lambda(t), \mu(t)$) rather than assuming equilibrium. The per-section parameter schedule is the primary creative control.
 7. **Negative exponential durations**: Pure exponential service produces many very short and some very long notes. Clamp durations to a musical range (min_note_ticks, max_note_ticks) and consider lognormal or deterministic service as alternatives.
+
+# Sound Production Method SP-174 — Parametric Equalization (PEQ)
+
+### Source
+Bristow-Johnson, R. (1997). "Cookbook Formulae for Audio EQ Biquad Filter Coefficients." Originally posted to the music-dsp mailing list; hosted at W3C Audio EQ Cookbook.  
+Zölzer, U. (2011). *DAFX: Digital Audio Effects*, 2nd ed. Wiley. Ch. 2 — Filters and equalizers.  
+Smith III, J. O. (2010). *Physical Audio Signal Processing*. W3K Publishing. Ch. 8 — Biquad filters.  
+Regalia, P. A. & Mitra, S. K. (1987). "Kaiser-Window-Based MEF Design." *IEEE Trans. ASSP* 35(6). — Shelf filter design.  
+Orfanidis, S. J. (1997). "Digital Parametric Equalizer Design with Prescribed Nyquist-Frequency Gain." *J. Audio Eng. Soc.* 45(6), 444–455.  
+White, S. A. (1986). "Design of a Digital Biquad Peaking Filter." *J. Audio Eng. Soc.* 34(6), 478–483.
+
+### Layer
+**absolute** — sound production (Post-Processing / DSP). Operates on a rendered mono or stereo buffer as a zero-drift-safe, sample-count-preserving insert effect. Applied per-voice, per-bus, or on the master mix. The candidate code path is `sound/effects/parametric_eq.py`, pluggable into `workflows.musicom_workflow.produce(method="SP-174")`.
+
+### Description
+**Parametric Equalization (PEQ)** is a multi-band filter bank that shapes the frequency response of an audio signal using cascaded second-order IIR biquad sections. Each band independently controls three parameters: center/corner frequency $f_0$, gain $G$ (boost/cut, dB), and quality factor $Q$ (bandwidth). Five filter types are supported: peaking (bell), low-shelf, high-shelf, lowpass, and highpass — covering the full equalization needs of mix-stage tonal shaping.
+
+PEQ is distinct from existing SP EQ/filter methods:
+- **SP-007** (Spectral Masking EQ): operates only in mid/side mode for masking reduction, not general EQ.
+- **SP-020** (ZDF State Variable Filter): a single resonant multimode filter (analog-emulation), not a multi-band parametric bank.
+- **SP-106** (Phaser): modulated allpass notch sweeps, not fixed EQ bands.
+- **SP-114** (Spectral Dynamics): STFT-domain per-band dynamics, not parametric IIR EQ.
+- **SP-115** (Auto-Wah): envelope-follower-driven filter sweep, not static/dynamic EQ.
+- **SP-158** (Multiband Crossover Dynamics): fixed crossover points with Linkwitz-Riley filters + dynamics per band, not parametric bell/shelf EQ.
+
+PEQ is the foundational mix tool that every other EQ method references. Without it the catalogue has no way to perform simple frequency correction, resonance suppression, or tonal balance.
+
+### Technical Mechanics
+
+#### 1. Biquad Filter Structure
+
+Every band is a second-order IIR filter (biquad) in Direct Form 1:
+
+$$y[n] = b_0 x[n] + b_1 x[n-1] + b_2 x[n-2] - a_1 y[n-1] - a_2 y[n-2]$$
+
+Transfer function (normalized $a_0 = 1$):
+
+$$H(z) = \frac{b_0 + b_1 z^{-1} + b_2 z^{-2}}{1 + a_1 z^{-1} + a_2 z^{-2}}$$
+
+#### 2. Pre-warping and Intermediate Variables
+
+Given sampling rate $f_s$, center frequency $f_0$, gain $G$ dB, and quality factor $Q$:
+
+$$\omega_0 = 2\pi f_0 / f_s$$
+$$\alpha = \frac{\sin\omega_0}{2Q}$$
+$$A = 10^{G/40} \quad \text{(peaking and shelving only)}$$
+
+The bilinear transform with pre-warping ensures the analog prototype's frequency response maps correctly to the digital domain.
+
+#### 3. Coefficient Formulas (RBJ Cookbook)
+
+**Peaking EQ** (bell shape, boost/cut at $f_0$):
+$$b_0 = 1 + \alpha A \quad b_1 = -2\cos\omega_0 \quad b_2 = 1 - \alpha A$$
+$$a_0 = 1 + \alpha/A \quad a_1 = -2\cos\omega_0 \quad a_2 = 1 - \alpha/A$$
+
+**Low Shelf** (boost/cut below $f_0$):
+$$b_0 = A\big[(A+1) - (A-1)\cos\omega_0 + 2\sqrt{A}\,\alpha\big]$$
+$$b_1 = 2A\big[(A-1) - (A+1)\cos\omega_0\big]$$
+$$b_2 = A\big[(A+1) - (A-1)\cos\omega_0 - 2\sqrt{A}\,\alpha\big]$$
+$$a_0 = (A+1) + (A-1)\cos\omega_0 + 2\sqrt{A}\,\alpha$$
+$$a_1 = -2\big[(A-1) + (A+1)\cos\omega_0\big]$$
+$$a_2 = (A+1) + (A-1)\cos\omega_0 - 2\sqrt{A}\,\alpha$$
+
+**High Shelf** (boost/cut above $f_0$):
+$$b_0 = A\big[(A+1) + (A-1)\cos\omega_0 + 2\sqrt{A}\,\alpha\big]$$
+$$b_1 = -2A\big[(A-1) + (A+1)\cos\omega_0\big]$$
+$$b_2 = A\big[(A+1) + (A-1)\cos\omega_0 - 2\sqrt{A}\,\alpha\big]$$
+$$a_0 = (A+1) - (A-1)\cos\omega_0 + 2\sqrt{A}\,\alpha$$
+$$a_1 = 2\big[(A-1) - (A+1)\cos\omega_0\big]$$
+$$a_2 = (A+1) - (A-1)\cos\omega_0 - 2\sqrt{A}\,\alpha$$
+
+**Lowpass** (second-order, -12 dB/oct):
+$$b_0 = \frac{1 - \cos\omega_0}{2} \quad b_1 = 1 - \cos\omega_0 \quad b_2 = \frac{1 - \cos\omega_0}{2}$$
+$$a_0 = 1 + \alpha \quad a_1 = -2\cos\omega_0 \quad a_2 = 1 - \alpha$$
+
+**Highpass** (second-order, -12 dB/oct):
+$$b_0 = \frac{1 + \cos\omega_0}{2} \quad b_1 = -(1 + \cos\omega_0) \quad b_2 = \frac{1 + \cos\omega_0}{2}$$
+$$a_0 = 1 + \alpha \quad a_1 = -2\cos\omega_0 \quad a_2 = 1 - \alpha$$
+
+#### 4. Cascaded Architecture
+
+Multiple bands are cascaded (series-connected): the output of band $k$ feeds band $k+1$. The total transfer function is the product of individual transfer functions:
+
+$$H_{\text{total}}(z) = \prod_{k=1}^{N} H_k(z)$$
+
+Because biquads are second-order, cascading preserves numerical stability and makes per-band bypass trivial. Band order matters: low-shelf before peaking before high-shelf is the conventional mix-EQ topology.
+
+#### 5. Implementation
+
+Per sample per band: 5 multiplications + 4 additions (Direct Form 1 transposed avoids data dependency). For $N$ bands, $O(N)$ per sample. Zero-drift safe — the filter processes sample-by-sample with no frame-level buffering.
+
+```python
+import numpy as np
+from scipy import signal
+
+def design_peaking(f0, gain_db, Q, fs):
+    """Return biquad coefficients for a peaking EQ band (RBJ cookbook)."""
+    w0 = 2 * np.pi * f0 / fs
+    alpha = np.sin(w0) / (2 * Q)
+    A = 10.0 ** (gain_db / 40.0)
+
+    b0 = 1.0 + alpha * A
+    b1 = -2.0 * np.cos(w0)
+    b2 = 1.0 - alpha * A
+    a0 = 1.0 + alpha / A
+    a1 = -2.0 * np.cos(w0)
+    a2 = 1.0 - alpha / A
+
+    # Normalize a0 = 1
+    return np.array([b0/a0, b1/a0, b2/a0]), np.array([1.0, a1/a0, a2/a0])
+
+class ParametricEQ:
+    """Multi-band parametric equalizer with cascaded biquads."""
+
+    BAND_TYPES = ('peaking', 'low_shelf', 'high_shelf', 'lowpass', 'highpass')
+
+    def __init__(self, fs=48000):
+        self.fs = fs
+        self.bands = []  # list of (btype, f0, gain_db, Q, b, a, zi)
+
+    def add_band(self, btype, f0, gain_db=0.0, Q=0.707):
+        """Add a band. btype in BAND_TYPES."""
+        coeff_fn = getattr(self, f'_design_{btype}')
+        b, a = coeff_fn(f0, gain_db, Q)
+        zi = signal.lfilter_zi(b, a) * 0  # zero initial state
+        self.bands.append((btype, f0, gain_db, Q, b, a, zi))
+
+    def process(self, x):
+        """Process a 1-D float array through all bands in series."""
+        y = x.astype(np.float64)
+        for i, (_, _, _, _, b, a, zi) in enumerate(self.bands):
+            y, zi = signal.lfilter(b, a, y, zi=zi * y[0] if len(y) else zi)
+            self.bands[i] = (*self.bands[i][:4], b, a, zi)
+        return y
+
+    # Coefficient design methods for each band type...
+    def _design_peaking(self, f0, gain_db, Q):
+        w0 = 2 * np.pi * f0 / self.fs
+        alpha = np.sin(w0) / (2 * Q)
+        A = 10.0 ** (gain_db / 40.0)
+        b0 = 1.0 + alpha * A; b1 = -2.0 * np.cos(w0); b2 = 1.0 - alpha * A
+        a0 = 1.0 + alpha / A; a1 = -2.0 * np.cos(w0); a2 = 1.0 - alpha / A
+        return np.array([b0/a0, b1/a0, b2/a0]), np.array([1.0, a1/a0, a2/a0])
+
+    def _design_low_shelf(self, f0, gain_db, Q):
+        w0 = 2 * np.pi * f0 / self.fs; c = np.cos(w0); s = np.sin(w0)
+        alpha = s / (2 * Q); A = 10.0 ** (gain_db / 40.0); sqrtA = np.sqrt(A)
+        b0 = A * ((A+1) - (A-1)*c + 2*sqrtA*alpha)
+        b1 = 2*A * ((A-1) - (A+1)*c)
+        b2 = A * ((A+1) - (A-1)*c - 2*sqrtA*alpha)
+        a0 = (A+1) + (A-1)*c + 2*sqrtA*alpha
+        a1 = -2 * ((A-1) + (A+1)*c)
+        a2 = (A+1) + (A-1)*c - 2*sqrtA*alpha
+        return np.array([b0/a0, b1/a0, b2/a0]), np.array([1.0, a1/a0, a2/a0])
+
+    def _design_high_shelf(self, f0, gain_db, Q):
+        w0 = 2 * np.pi * f0 / self.fs; c = np.cos(w0); s = np.sin(w0)
+        alpha = s / (2 * Q); A = 10.0 ** (gain_db / 40.0); sqrtA = np.sqrt(A)
+        b0 = A * ((A+1) + (A-1)*c + 2*sqrtA*alpha)
+        b1 = -2*A * ((A-1) + (A+1)*c)
+        b2 = A * ((A+1) + (A-1)*c - 2*sqrtA*alpha)
+        a0 = (A+1) - (A-1)*c + 2*sqrtA*alpha
+        a1 = 2 * ((A-1) - (A+1)*c)
+        a2 = (A+1) - (A-1)*c - 2*sqrtA*alpha
+        return np.array([b0/a0, b1/a0, b2/a0]), np.array([1.0, a1/a0, a2/a0])
+
+    def _design_lowpass(self, f0, gain_db, Q):
+        w0 = 2 * np.pi * f0 / self.fs; alpha = np.sin(w0) / (2 * Q)
+        b0 = (1 - np.cos(w0)) / 2; b1 = 1 - np.cos(w0); b2 = b0
+        a0 = 1 + alpha; a1 = -2 * np.cos(w0); a2 = 1 - alpha
+        return np.array([b0/a0, b1/a0, b2/a0]), np.array([1.0, a1/a0, a2/a0])
+
+    def _design_highpass(self, f0, gain_db, Q):
+        w0 = 2 * np.pi * f0 / self.fs; alpha = np.sin(w0) / (2 * Q)
+        b0 = (1 + np.cos(w0)) / 2; b1 = -(1 + np.cos(w0)); b2 = b0
+        a0 = 1 + alpha; a1 = -2 * np.cos(w0); a2 = 1 - alpha
+        return np.array([b0/a0, b1/a0, b2/a0]), np.array([1.0, a1/a0, a2/a0])
+```
+
+#### 6. Dynamic EQ Mode (optional extension)
+
+Each band can be augmented with an envelope follower that modulates the band's gain $G$ based on the input signal level in that band's frequency region. When the signal exceeds a threshold $T$, the gain moves from its static value to a target value at rate $R$ (compressor-like behavior). This turns a static parametric EQ into a **dynamic EQ** — frequency-selective dynamics without crossover artifacts. Implementation: the envelope follower runs at the band's output, and the gain coefficient $A = 10^{G(t)/40}$ is updated per frame (not per sample, to avoid zipper noise; linear-interpolated between frames).
+
+### Musical Elements Framework
+
+| Element | Role in PEQ |
+|---------|-------------|
+| **PITCH** | Indirect — EQ shapes the spectral balance of pitched content but does not change pitch. Highpass/lowpass filters set the registral range. |
+| **RHYTHM** | None — PEQ is a linear (or quasi-linear) time-invariant process; it does not affect onset timing. |
+| **HARMONY** | Indirect — boosting/cutting frequency regions emphasizes or de-emphasizes specific harmonics, changing the perceived chord voicing weight. A low-shelf cut reduces muddy root-position density; a high-shelf boost brings out upper extensions. |
+| **STRUCTURE** | Per-section EQ parameter automation provides macro-form (verse vs chorus tonal balance). Sections with different EQ settings act as distinct sonic scenes. |
+| **TEXTURE** | Direct — EQ is the primary tool for texture sculpting: cutting resonant frequencies cleans mud, boosting presence adds air/detail, lowpass creates lo-fi/telephone effects, highpass thins percussive bodies. |
+
+### UnitMatrix Integration
+
+- **Voices (rows)**: Each voice gets its own `ParametricEQ` instance with independent bands. The bass voice gets a low-shelf cut at 200 Hz + sub-boost at 60 Hz; the lead voice gets a presence peak at 4 kHz + highpass at 80 Hz.
+- **Sections (columns)**: Per-section EQ automation — a `List[ParametricEQParams]` per voice, one entry per section. The chorus might have a bright high-shelf boost (+3 dB at 8 kHz), the verse a gentle low-shelf cut (-2 dB at 300 Hz).
+- **Cells (MusicUnit → Audio)**: EQ applies sample-by-sample during the voice render stage, after the synthesis engine (SP-001/SP-029/SP-141) and before dynamics (SP-008/SP-107) in the per-voice processing chain.
+- **Produce dispatch**: `workflows.musicom_workflow.produce(method="SP-174")` applies the per-voice, per-section EQ parameters from the UnitMatrix metadata and returns the equalized buffer.
+
+### Pitfalls
+
+1. **Cascaded filter numerical noise**: Very high Q (>10) or extreme boost/cut (>20 dB) can produce internal overflow in fixed-point or single-precision float. Use double-precision (float64) internally and clamp coefficients to stable ranges.
+2. **Phase accumulation**: Cascaded biquads accumulate phase shift. A 10-band PEQ can produce significant group delay, especially at low frequencies. For linear-phase applications, use FIR EQ instead (not covered here; SP-026 phase vocoder approach or FFT convolution).
+3. **Shelf filter gain at Nyquist**: The RBJ high-shelf filter's gain at $f_s/2$ converges to $G$ dB only if designed correctly. The shelf slope parameter $S$ affects the transition steepness; default $S=1$ gives the classic Baxandall curve.
+4. **Filter band interaction**: Adjacent bands with overlapping Q interact — boosting two nearby frequencies can produce a higher combined peak. The total response is the product of individual responses, not the sum in dB. Use the additive-dB approximation only for gentle curves; verify with a frequency response sweep.
+5. **Zipper noise on parameter automation**: Changing coefficients per sample (e.g. sweeping frequency) produces clicks. Always interpolate coefficients or state variables over a ramp (typically 1–10 ms) using crossfade or linear parameter smoothing.
+6. **Pre-warping accuracy at high frequencies**: The bilinear transform's frequency warping is most severe near Nyquist. For corner frequencies above $f_s/6$, consider oversampling or IIR filter designs with better high-frequency accuracy (e.g., matched-Z transform).
+7. **Bypass latency**: When bypassing a band, the signal must still pass through the biquad's state variables to maintain sample-accurate timing. Never skip the filter — set $b=[1,0,0], a=[1,0,0]$ for a transparent bypass.

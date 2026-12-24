@@ -1,18 +1,18 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-23",
-  "seed": 20261223,
-  "method": "SP-123",
-  "method_module": "sound.effects.scale_eq",
-  "method_desc": "Scale-Aware Harmonic EQ \u2014 key/scale-locked peaking bank: boosts only in-key note freqs, cuts only out-of-key; Live Band (bands at played MIDI notes); dynamic comp/exp per band; M/S Magic Shelf (low shelf on Mid, high shelf on Sides) (Scaler EQ Pro-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/Funk/284-funk-schillinger-suite/MIDI/284-funk-schillinger-suite-perfect.mid",
-  "source_project": "Funk/284-funk-schillinger-suite/MIDI/284-funk-schillinger-suite-perfect.mid",
-  "registry_size": 124,
+  "date": "2026-12-24",
+  "seed": 20261224,
+  "method": "SP-186",
+  "method_module": "sound.effects.multiband_spatial",
+  "method_desc": "5-Band Multiband Spatial Processor \u2014 LR8 crossovers (150/400/2000/6000 Hz), per-band pan/Haas delay/detune/width, Advanced Spatial mode (asymmetric nonlinear, comb filtering, early reflections, phase decorrelation), transient-aware spatial reduction (PhotonDSP 3D WideEngine-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Funk/349-funk-contour-rework/MIDI/349-funk-contour-rework-perfect.mid",
+  "source_project": "Funk/349-funk-contour-rework/MIDI/349-funk-contour-rework-perfect.mid",
+  "registry_size": 126,
   "recent_excluded": [
     "SP-011",
     "SP-083",
-    "SP-090",
     "SP-099",
+    "SP-123",
     "SP-134",
     "SP-162",
     "SP-178"
@@ -49,6 +49,7 @@
     "SP-084",
     "SP-085",
     "SP-086",
+    "SP-090",
     "SP-091",
     "SP-092",
     "SP-094",
@@ -77,7 +78,6 @@
     "SP-118",
     "SP-119",
     "SP-120",
-    "SP-123",
     "SP-124",
     "SP-125",
     "SP-126",
@@ -137,8 +137,10 @@
     "SP-184",
     "SP-185",
     "SP-186",
-    "SP-187"
+    "SP-187",
+    "SP-188",
+    "SP-189"
   ],
-  "n_candidates": 575,
-  "n_well_formed": 461
+  "n_candidates": 579,
+  "n_well_formed": 465
 }
