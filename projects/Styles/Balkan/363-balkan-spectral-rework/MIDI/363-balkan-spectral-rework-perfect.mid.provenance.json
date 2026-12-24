@@ -1,0 +1,123 @@
+{
+  "artifact": "363-balkan-spectral-rework-perfect.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Spectral Graph Laplacian Mapping (SGLM) (method 051)",
+  "sources": [
+    "methods_db:051",
+    "style_registry:balkan",
+    "source:228-balkan-spectral"
+  ],
+  "parameters": {
+    "style": "balkan",
+    "method_id": "051",
+    "method": "Spectral Graph Laplacian Mapping (SGLM)",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "G Dorian",
+    "key_label": "G Dorian (G A Bb C D E F) -- raised 6th = bright major IV",
+    "bpm": 132,
+    "meter": "7/8",
+    "harmonizer": "abstract",
+    "compose_order": "harmony-first",
+    "seed": 20261224,
+    "hz_seed": 20261224,
+    "signature": "051 -- G-Dorian spectral-order walk: Fiedler vector (v1) sorts the 7 degrees of a circle-of-fifths affinity graph into a 'spectral scale' -> clarinet lead contour; 2nd eigenvector (v2) is the counter-axis -> violin counterline; algebraic connectivity lambda_1 is the harmonic-tension scalar (HOME high / TENSE low) -> section function + density. 8 sections trip through two spectral connectivity regimes (cycle-degenerate tonic-boost graph morph) on the 7/8 dajcovo (2+2+3) pulse.",
+    "section_names": [
+      "Intro",
+      "VerseA",
+      "LiftA",
+      "VerseB",
+      "Dance",
+      "Dance2",
+      "Bridge",
+      "Coda"
+    ],
+    "section_function": [
+      "HOME",
+      "HOME",
+      "TURN",
+      "TENSE",
+      "TURN",
+      "TURN",
+      "TENSE",
+      "HOME"
+    ],
+    "bars_per": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "total_bars": 32,
+    "section_chords": [
+      [
+        "i",
+        "i",
+        "i",
+        "i"
+      ],
+      [
+        "i",
+        "VII",
+        "IV",
+        "i"
+      ],
+      [
+        "IV",
+        "v",
+        "VII",
+        "v"
+      ],
+      [
+        "i",
+        "III",
+        "VII",
+        "IV"
+      ],
+      [
+        "IV",
+        "VII",
+        "i",
+        "v"
+      ],
+      [
+        "v",
+        "IV",
+        "VII",
+        "i"
+      ],
+      [
+        "i",
+        "vi\u00b0",
+        "VII",
+        "v"
+      ],
+      [
+        "i",
+        "VII",
+        "IV",
+        "i"
+      ]
+    ],
+    "section_density": [
+      7,
+      7,
+      6,
+      5,
+      6,
+      6,
+      5,
+      7
+    ],
+    "source_rework_of": "228-balkan-spectral"
+  },
+  "notes": "",
+  "sha256": "1310a4ddd9e1377d6a1b2d46e636dbd15d903f2e19541d1031d3cbc98544a774",
+  "bytes": 4681,
+  "created_utc": "2026-12-24T01:18:42.636011+00:00",
+  "provenance_version": "1.0"
+}

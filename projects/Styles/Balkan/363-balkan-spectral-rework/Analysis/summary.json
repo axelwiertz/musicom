@@ -1,0 +1,496 @@
+{
+  "project": "363-balkan-spectral-rework",
+  "proj_num": 363,
+  "style": "balkan",
+  "method_id": "051",
+  "method": "Spectral Graph Laplacian Mapping (SGLM)",
+  "layer": "concrete",
+  "paradigm": "Rules-Based",
+  "signature": "051 -- G-Dorian spectral-order walk: Fiedler vector (v1) sorts the 7 degrees of a circle-of-fifths affinity graph into a 'spectral scale' -> clarinet lead contour; 2nd eigenvector (v2) is the counter-axis -> violin counterline; algebraic connectivity lambda_1 is the harmonic-tension scalar (HOME high / TENSE low) -> section function + density. 8 sections trip through two spectral connectivity regimes (cycle-degenerate tonic-boost graph morph) on the 7/8 dajcovo (2+2+3) pulse.",
+  "key": "G Dorian",
+  "key_label": "G Dorian (G A Bb C D E F) -- raised 6th = bright major IV",
+  "bpm": 132,
+  "meter": "7/8",
+  "harmonizer": "abstract",
+  "compose_order": "harmony-first",
+  "seed": 20261224,
+  "hz_seed": 20261224,
+  "bars": 32,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "VerseA",
+      4
+    ],
+    [
+      "LiftA",
+      4
+    ],
+    [
+      "VerseB",
+      4
+    ],
+    [
+      "Dance",
+      4
+    ],
+    [
+      "Dance2",
+      4
+    ],
+    [
+      "Bridge",
+      4
+    ],
+    [
+      "Coda",
+      4
+    ]
+  ],
+  "section_function": [
+    "HOME",
+    "HOME",
+    "TURN",
+    "TENSE",
+    "TURN",
+    "TURN",
+    "TENSE",
+    "HOME"
+  ],
+  "scale_pcs": [
+    7,
+    9,
+    10,
+    0,
+    2,
+    4,
+    5
+  ],
+  "section_chords": [
+    [
+      "i",
+      "i",
+      "i",
+      "i"
+    ],
+    [
+      "i",
+      "VII",
+      "IV",
+      "i"
+    ],
+    [
+      "IV",
+      "v",
+      "VII",
+      "v"
+    ],
+    [
+      "i",
+      "III",
+      "VII",
+      "IV"
+    ],
+    [
+      "IV",
+      "VII",
+      "i",
+      "v"
+    ],
+    [
+      "v",
+      "IV",
+      "VII",
+      "i"
+    ],
+    [
+      "i",
+      "vi\u00b0",
+      "VII",
+      "v"
+    ],
+    [
+      "i",
+      "VII",
+      "IV",
+      "i"
+    ]
+  ],
+  "section_density": [
+    7,
+    7,
+    6,
+    5,
+    6,
+    6,
+    5,
+    7
+  ],
+  "chord_progression_pcs": [
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      4,
+      7,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      7,
+      10
+    ]
+  ],
+  "chord_progression_degree": [
+    "i",
+    "i",
+    "i",
+    "i",
+    "i",
+    "VII",
+    "IV",
+    "i",
+    "IV",
+    "v",
+    "VII",
+    "v",
+    "i",
+    "III",
+    "VII",
+    "IV",
+    "IV",
+    "VII",
+    "i",
+    "v",
+    "v",
+    "IV",
+    "VII",
+    "i",
+    "i",
+    "vi\u00b0",
+    "VII",
+    "v",
+    "i",
+    "VII",
+    "IV",
+    "i"
+  ],
+  "voices": [
+    "Clarinet",
+    "Violin",
+    "Accordion",
+    "Bass"
+  ],
+  "grid_perfect": {
+    "off_8": 0,
+    "total": 507
+  },
+  "grid_humanized": {
+    "off_8": 470,
+    "total": 507
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      53760,
+      53760,
+      53760,
+      53760
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Clarinet": {
+      "audible": 191,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Violin": {
+      "audible": 92,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Accordion": {
+      "audible": 96,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 128,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Clarinet": {
+      "seed": 2046383624,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 191,
+      "mean_abs_shift_ticks": 5.058,
+      "max_abs_shift_ticks": 23,
+      "mean_abs_vel_delta": 5.304,
+      "timing_sigma_ticks": 7.392
+    },
+    "Violin": {
+      "seed": 2046383625,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 92,
+      "mean_abs_shift_ticks": 4.391,
+      "max_abs_shift_ticks": 15,
+      "mean_abs_vel_delta": 4.543,
+      "timing_sigma_ticks": 7.392
+    },
+    "Accordion": {
+      "seed": 2046383626,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 5.177,
+      "max_abs_shift_ticks": 13,
+      "mean_abs_vel_delta": 3.594,
+      "timing_sigma_ticks": 7.392
+    },
+    "Bass": {
+      "seed": 2046383627,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 128,
+      "mean_abs_shift_ticks": 8.93,
+      "max_abs_shift_ticks": 26,
+      "mean_abs_vel_delta": 4.656,
+      "timing_sigma_ticks": 10.56
+    }
+  },
+  "renders": {
+    "363-balkan-spectral-rework-phase1": {
+      "wav_bytes": 9333548,
+      "ogg_bytes": 347784,
+      "lufs": -14.0,
+      "dbtp": -1.9,
+      "silence_ratio": 0.39539962697824954,
+      "target_lufs": -14.0,
+      "duration": 52.91102040816327
+    },
+    "363-balkan-spectral-rework-perfect": {
+      "wav_bytes": 9438252,
+      "ogg_bytes": 418147,
+      "lufs": -14.01,
+      "dbtp": -1.0,
+      "silence_ratio": 0.05759313632418357,
+      "target_lufs": -14.0,
+      "duration": 53.50458049886621
+    },
+    "363-balkan-spectral-rework-humanized": {
+      "wav_bytes": 9438764,
+      "ogg_bytes": 433790,
+      "lufs": -14.04,
+      "dbtp": -1.0,
+      "silence_ratio": 0.05882577298616762,
+      "target_lufs": -14.0,
+      "duration": 53.50748299319728
+    }
+  }
+}

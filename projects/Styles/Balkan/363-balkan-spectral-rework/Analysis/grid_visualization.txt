@@ -1,0 +1,24 @@
+# Grid visualization -- 363-balkan-spectral-rework
+
+G Dorian (G A Bb C D E F) -- raised 6th = bright major IV, 132 BPM, 7/8 (2+2+3), 32 bars, method 051.
+Spectral graph Laplacian: Fiedler vector -> lead, 2nd eig -> counter.
+  dens=[7, 7, 6, 5, 6, 6, 5, 7]  func=['HOME', 'HOME', 'TURN', 'TENSE', 'TURN', 'TURN', 'TENSE', 'HOME']
+Onset index per section (8th slots, o = 1):
+
+Intro    oS.ooSo.S.oooooooS.ooooooooo
+VerseA   o.oooooSooooo.ooS.S.oSo.oooo
+LiftA    .oooo.oS.S.o.S.oS.o.oooSo..o
+VerseB   .oo.ooo.ooo..ooo.ooo.S.o.oo.
+Dance    .So.oo.Sooo..ooSoo..S.S.S.o.
+Dance2   .oS.oo.S.oooo.ooooo.oSo.S..o
+Bridge   oo.ooo.S..ooo.ooo.o.oS..S..o
+Coda     ooooooSoo.Soooooo.oS.oooSoo.
+
+Intro    ['i', 'i', 'i', 'i']
+VerseA   ['i', 'VII', 'IV', 'i']
+LiftA    ['IV', 'v', 'VII', 'v']
+VerseB   ['i', 'III', 'VII', 'IV']
+Dance    ['IV', 'VII', 'i', 'v']
+Dance2   ['v', 'IV', 'VII', 'i']
+Bridge   ['i', 'vi°', 'VII', 'v']
+Coda     ['i', 'VII', 'IV', 'i']

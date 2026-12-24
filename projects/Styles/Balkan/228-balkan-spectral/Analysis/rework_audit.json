@@ -1,0 +1,32 @@
+{
+  "chosen": "/opt/data/projects/Styles/Balkan/228-balkan-spectral",
+  "source_project": "228-balkan-spectral",
+  "genre": "Balkan",
+  "audit_date": "2026-12-24",
+  "standard_failures": [
+    "sidecars: missing root provenance.json + index.html (per-midi *.mid.provenance.json sidecars present, but no project-root provenance.json / index.html)"
+  ],
+  "redesign_required": false,
+  "mode": "extension",
+  "source_identity": {
+    "genre": "Balkan (dajcovo 7/8 dance)",
+    "key": "G Dorian (raised 6th = bright major IV)",
+    "bpm": 132,
+    "meter": "7/8 (2+2+3)",
+    "method": "051 Spectral Graph Laplacian Mapping (SGLM)",
+    "rhythm_dna": "dajcovo 2+2+3 eighth pulse, bass root/fifth ostinato interlock",
+    "core_motif": "Fiedler-vector spectral ordering -> lead; 2nd eigenvector -> counterline; i-VII-IV Dorian turnaround",
+    "instrumentation": ["Clarinet", "Accordion", "Violin", "Double Bass"]
+  },
+  "audit_detail": {
+    "tracks": 5,
+    "voice_tracks": 4,
+    "total_ticks": 40320,
+    "distinct_track_lengths": 1,
+    "off_grid_pitched": 0,
+    "off_grid_total": 532,
+    "phase1_present": true,
+    "root_provenance": false,
+    "index_html": false
+  }
+}
