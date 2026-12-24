@@ -212,7 +212,9 @@ Status: `implemented` = in sound/ package · `partial` = some pieces exist · `r
 ||||||| SP-184 | Auto Articulations — rule-based articulation suggestion from note context, 15 built-in orchestral articulations (Orchestral Tools Eclectic-style) | implemented | sound/generators/auto_articulations.py |
 ||||||| SP-185 | Pitch-to-MIDI — monophonic YIN autocorrelation pitch detection, adaptive onset/offset segmentation, MIDI note event output (Akai MPC OS 3.11 Pitch-to-MIDI-style) | implemented | sound/effects/pitch_to_midi.py |
 ||||||| SP-186 | 5-Band Multiband Spatial Processor — LR8 crossovers, per-band pan/Haas/detune/width, Advanced Spatial mode, transient-aware spatial reduction (PhotonDSP 3D WideEngine-style) | implemented | sound/effects/multiband_spatial.py |
-||||||| SP-187 | Time-Domain Cycle Slicer / Wavetable Scanner — zero-crossing cycle extraction, frame-interpolated wavetable scanning (VirSyn Tera Pro 3.4 Cycles Mode-style) | implemented | sound/effects/cycle_wavetable.py |
+||||||| SP-187 | Time-Domain Cycle Slicer / Wavetable Scanner — zero-crossing cycle extraction, frame-interpolated scanning (VirSyn Tera Pro 3.4 Cycles Mode-style) | implemented | sound/effects/cycle_wavetable.py |
+||||||| SP-188 | 5-Band M/S + Transient/Sustain Matrix Processor — per-band dynamics and saturation with continuous 2D matrix targeting (Mid↔Side × Transient↔Sustain), LR4 crossover, comp/expand, odd/even/both harmonics (Panorama Labs Panomatrix-style) | implemented | sound/effects/panomatrix.py |
+||||||| SP-189 | Physically Modeled Struck-Bar / Chime Instrument — inharmonic modal synthesis (free-free bar mode series), material character (metal/wood/glass/synthetic), decay, detune, velocity controls (VirtualRobot Chime-style) | implemented | sound/synthesis/struck_bar.py |
 |
 ## Mastering (from MusicTech workflow)
 

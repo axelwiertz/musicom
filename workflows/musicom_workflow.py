@@ -382,6 +382,9 @@ SP_METHODS = {
     # 2026-12-21 surveillance scan
     "SP-186": ("sound.effects.multiband_spatial", "5-Band Multiband Spatial Processor — LR8 crossovers (150/400/2000/6000 Hz), per-band pan/Haas delay/detune/width, Advanced Spatial mode (asymmetric nonlinear, comb filtering, early reflections, phase decorrelation), transient-aware spatial reduction (PhotonDSP 3D WideEngine-style)"),
     "SP-187": ("sound.effects.cycle_wavetable", "Time-Domain Cycle Slicer / Wavetable Scanner — zero-crossing cycle extraction from waveforms, per-cycle normalisation, frame-interpolated wavetable scanning with variable scan rate/offset (VirSyn Tera Pro 3.4 Cycles Mode-style)"),
+    # 2026-12-24 surveillance scan
+    "SP-188": ("sound.effects.panomatrix", "5-Band M/S + Transient/Sustain Matrix Processor — per-band dynamics and saturation with continuous 2D matrix targeting (Mid↔Side × Transient↔Sustain), LR4 crossover, comp/expand, odd/even/both harmonics (Panorama Labs Panomatrix-style)"),
+    "SP-189": ("sound.synthesis.struck_bar", "Physically Modeled Struck-Bar / Chime Instrument — inharmonic modal synthesis (free-free bar mode series), material character (metal/wood/glass/synthetic), decay, detune, velocity controls (VirtualRobot Chime-style)"),
 }
 
 

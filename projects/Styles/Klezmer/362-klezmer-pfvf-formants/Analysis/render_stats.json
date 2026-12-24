@@ -1,0 +1,26 @@
+{
+  "phase1": {
+    "wav": 1781548,
+    "ogg": 79683,
+    "integrated_lufs": -14.0,
+    "true_peak_db": -2.9,
+    "silence_ratio": 0.21495545336973704,
+    "rms": 0.13320164382457733
+  },
+  "perfect": {
+    "wav": 1781548,
+    "ogg": 80825,
+    "integrated_lufs": -14.0,
+    "true_peak_db": -3.57,
+    "silence_ratio": 0.2147443957465153,
+    "rms": 0.13239561021327972
+  },
+  "humanized": {
+    "wav": 1781548,
+    "ogg": 81634,
+    "integrated_lufs": -14.0,
+    "true_peak_db": -3.1,
+    "silence_ratio": 0.21536858744072424,
+    "rms": 0.13372159004211426
+  }
+}

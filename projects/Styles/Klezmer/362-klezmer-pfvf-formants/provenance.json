@@ -1,0 +1,104 @@
+{
+  "project_id": 362,
+  "project_name": "362-klezmer-pfvf-formants",
+  "style": "klezmer",
+  "method_id": 27,
+  "method_name": "Parallel Filterbank Vowel Formations (PFVF)",
+  "layer": "concrete",
+  "generative_signature": "PFVF: 4 vowel formants (a/e/i/o) x 4-bar loop; filter-sweep melody; resonance->note density+velocity; formant degree clusters -> pitch regions",
+  "form": "loop4",
+  "key": "Em",
+  "key_mode": "phrygian_dominant",
+  "bpm": 121,
+  "bars": 4,
+  "time_signature": "4/4",
+  "harmoniser": "method-embedded (formant-region chord regions, i-bVI-bVII-i)",
+  "compose_order": "harmony-first",
+  "voices": {
+    "lead": "Clarinet(71)",
+    "harmony": "Accordion(21)",
+    "bass": "Acoustic Bass(32)",
+    "rhythm": "Violin(40)"
+  },
+  "humanize_seed": 362028,
+  "humanize_stats": {
+    "lead": {
+      "seed": 36564828,
+      "profile": {
+        "timing_sigma_ms": 6.0,
+        "velocity_sigma": 8.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 4.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 34,
+      "mean_abs_shift_ticks": 4.735,
+      "max_abs_shift_ticks": 15,
+      "mean_abs_vel_delta": 6.206,
+      "timing_sigma_ticks": 5.808
+    },
+    "harmony": {
+      "seed": 36564829,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 18,
+      "mean_abs_shift_ticks": 3.278,
+      "max_abs_shift_ticks": 10,
+      "mean_abs_vel_delta": 4.278,
+      "timing_sigma_ticks": 3.872
+    },
+    "bass": {
+      "seed": 36564830,
+      "profile": {
+        "timing_sigma_ms": 3.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 16,
+      "mean_abs_shift_ticks": 8.25,
+      "max_abs_shift_ticks": 13,
+      "mean_abs_vel_delta": 2.938,
+      "timing_sigma_ticks": 2.904
+    },
+    "rhythm": {
+      "seed": 36564831,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 22,
+      "mean_abs_shift_ticks": 3.136,
+      "max_abs_shift_ticks": 7,
+      "mean_abs_vel_delta": 5.273,
+      "timing_sigma_ticks": 4.84
+    }
+  },
+  "date": "2026-12-23T23:04:49.514188",
+  "seed": 362027
+}

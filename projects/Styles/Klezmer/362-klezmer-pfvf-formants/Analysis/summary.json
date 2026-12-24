@@ -1,0 +1,40 @@
+{
+  "project_id": 362,
+  "project_name": "362-klezmer-pfvf-formants",
+  "style": "klezmer",
+  "method_id": 27,
+  "method_name": "Parallel Filterbank Vowel Formations (PFVF)",
+  "layer": "concrete",
+  "key": "Em",
+  "key_mode": "phrygian_dominant",
+  "bpm": 121,
+  "form": "loop4",
+  "bars": 4,
+  "voices": {
+    "lead": {
+      "instrument": "Clarinet",
+      "program": 71
+    },
+    "harmony": {
+      "instrument": "Accordion",
+      "program": 21
+    },
+    "bass": {
+      "instrument": "Acoustic Bass",
+      "program": 32
+    },
+    "rhythm": {
+      "instrument": "Violin",
+      "program": 40
+    }
+  },
+  "note_counts_perfect": {
+    "lead": 34,
+    "harmony": 18,
+    "bass": 16,
+    "rhythm": 22
+  },
+  "grid": "perfect: 0 off-grid | humanized: all off-grid (humanizer ran)",
+  "harmony": "0 out-of-scale for perfect + humanized",
+  "lufs": -14.0
+}

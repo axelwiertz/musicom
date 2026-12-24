@@ -181,7 +181,9 @@ comparable to, and how do I use it in a workflow?*
 ||| `sound/generators/auto_articulations.py` | AutoArticulator, Articulation, NoteContext | orchestration (articulation suggestion) | Orchestral Tools Eclectic | note context (pitch/vel/duration/interval/phrase position) → articulation name (15 built-in, rule-based scoring) |
 |||| `sound/effects/pitch_to_midi.py` | PitchTracker, audio_to_midi, NoteEvent | pitch detection | Akai MPC OS 3.11 | mono audio → MIDI NoteEvent list (YIN autocorrelation, onset/offset segmentation, velocity estimation) |
 |||| `sound/effects/multiband_spatial.py` | MultibandSpatialProcessor, BandConfig, AdvancedSpatialConfig | effects (spatial/multiband) | PhotonDSP 3D WideEngine | stereo audio + per-band pan/Haas/detune/width → spatially processed stereo (5-band LR8, Advanced Spatial mode, transient-aware reduction) |
-|||| `sound/effects/cycle_wavetable.py` | CycleWavetable, CycleFrame | synthesis (wavetable) | VirSyn Tera Pro 3.4 Cycles Mode | waveform → cycle-extracted wavetable → scanned audio at variable rate/offset |
+||||| `sound/effects/cycle_wavetable.py` | CycleWavetable, CycleFrame | synthesis (wavetable) | VirSyn Tera Pro 3.4 Cycles Mode | waveform → cycle-extracted wavetable → scanned audio at variable rate/offset |
+||||| `sound/effects/panomatrix.py` | Panomatrix, BandConfig, CrossoverBank, TransientSustainSplit, DynamicsProcessor, SaturationProcessor | effects (spatial/dynamics/saturation) | Panorama Labs Panomatrix | stereo audio → 5-band LR4 split → M/S decode → T/S split → 2D matrix dynamics + saturation → recombined stereo |
+||||| `sound/synthesis/struck_bar.py` | StruckBar, MATERIALS | synthesis (physical modeling, modal) | VirtualRobot Chime | freq+dur+material+decay+detune → struck-bar modal synthesis audio (inharmonic free-free bar series, 4 material profiles) |
 
 ## 2. Categories at a glance
 
