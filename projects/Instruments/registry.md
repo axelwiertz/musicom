@@ -3475,3 +3475,33 @@ subtle at default settings (coupling_scale=0.30) — increase to 0.45 for more b
 presence; (2) monophonic accent voice — best for single-line melodies or sparse
 intervals; (3) first KB instrument to use the anukari_modal engine; (4) no FluidSynth
 fallback.
+
+**Fulgur Vox added** (2026-12-25): GM124 (stand-in; real audio = noise_resonator engine),
+**Synth-family twenty-second entry** — a plasma-arc aeolian voice where electrical
+discharges ("frying" noise source) excite tuned resonators to produce a singing,
+crackling, continuously-pitched timbre.  Engine: `NoiseResonatorVoice` (two
+resonators: harmonic partial stack for the "singing body" + VA saw for the
+"electrical buzz" character).  Files: `Synth/fulgur_vox/instrument.md` +
+`fulgur_vox.py`.  Verified through noise_resonator synthesis engine (no FluidSynth
+— GM124 is an SFX slot stand-in): `render_note()` produces −0.45 dBFS peak,
+−16.53 dBFS RMS at C5 (523.25 Hz), spectral centroid 5778 Hz, FFT peak at
+522.7 Hz (fundamental confirmed ✓), harmonic structure shows strong odd-harmonic
+emphasis (h3 at 1.25× f0, h5 at 1.69× f0, h7 at 1.39× f0 — the **plasma-arc
+signature** where bandpass filter emphasizes upper harmonics over fundamental),
+noise floor > 8 kHz = 3.7% (frying noise concentrated in 0–5 kHz band).  Seven
+articulations: sing (default), crackle, dark, hollow, breathy, shriek, pulse.
+C4–E4–G4–C5 arpeggio motif WAV rendered — placed in instrument folder.  Range
+48–96 (C3–C7), sweet spot 64–79 (E4–G5).  Registration proof:
+`by_name('fulgur_vox')` → Fulgur Vox ✓, `by_program(124)` → Fulgur Vox ✓,
+`registry_table()` row
+```
+| Synth | Fulgur Vox | 124 | 48–96 | lead, accent, texture, drone |
+```
+convenience constant `FULGUR_VOX`.  No program collision (1 instrument at 124).
+Ninth novel-invention instrument (after Heliotrope, BBD Glass, Volt Arc, Aeolian,
+Cymatic, Aura Chime, Flocksong, Digital Ghost, Anukari Glass) — a timbre that does
+not exist in General MIDI, created entirely through noise-resonator synthesis (no
+SoundFont patch at program 124 produces this sound).  **Quirks**: (1) frying noise
+is inherent — crackle/sizzle is the identity; (2) monophonic lead voice — sparse
+intervals only; (3) 220 Hz AM modulation from the frying noise source; (4) no
+FluidSynth fallback.

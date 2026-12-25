@@ -182,9 +182,10 @@ Classification of active Musicom composition methods categorized by their primar
 | **172** | concrete | Gray Code Binary Hypercube Composition (GCBHC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Weak (Voice-assignment-governed) | Grid-Locked | Local / Step (one hypercube step) | $\mathcal{O}(2^k)$ | Walks a binary-reflected Gray code through a $k$-dimensional hypercube: each bit = one voice's active state, adjacent codewords differ by exactly one bit (maximally parsimonious voice leading). All $2^k$ voice-subset chords appear exactly once per cycle. Feeds `generators/gray_code_hypercube.py`. |
 ||| **173** | concrete | Deep Energy-Based Model Composition (DEBMC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (Energy-guided) | Grid-Locked / Continuous | Macro / Boltzmann-Gibbs | $\mathcal{O}(T \cdot N \cdot d)$ | Deep neural network parameterizes an energy landscape over musical sequences; Langevin MCMC sampling descends from noise to coherent multi-voice composition. AND/OR/NOT composition operators combine concepts for zero-shot controllable generation. Trained via persistent contrastive divergence. |
 ||| **174** | concrete | Information Bottleneck Composition (IBC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (IB-curve-guided, HOME = low-$\\beta$ compression to tonic code, LIFT = $\\beta$ increase / codebook expansion, TENSE = $D_{\\text{KL}}$ spike at code merger, TURN = $\\beta$ return with different prior) | Grid-Locked / Continuous (IB codes decoded to discrete tokens; VIB continuous) | Macro / IB Curve ($\\beta$ schedule = form arc; IB curve knee = tension peak) | $\\mathcal{O}(N \\cdot |X|^2)$ Blahut-Arimoto; $\\mathcal{O}(N \\cdot d)$ VIB | Applies the information bottleneck principle (Tishby 1999): finds the optimal compressed representation $\\tilde X$ of musical source $X$ that preserves maximal information about relevance target $Y$, controlled by trade-off parameter $\\beta$. $\\beta$ schedule = macro-form; per-voice $\\beta_v$ = texture; IB curve = formal tension arc. Feeds generators/information_bottleneck.py. |
-|| **175** | concrete | Queueing Theory Composition (QTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Server-utilization-guided: HOME = low-$\rho$ equilibrium, LIFT = $\rho \to 1$ load buildup, TENSE = queue overflow / transient overload, TURN = service-completion return to idle) | Continuous / Fluid (Poisson arrivals in continuous time; events quantized to tick grid) | Local / Queue State (memoryless exponential; queue-length process $Q(t)$ has Markovian memory of current occupancy) | $\mathcal{O}(N)$ (M/M/c closed-form; M/G/1 Pollaczek–Khinchine; Jackson network $\mathcal{O}(K^3)$ traffic equations) | Models musical event generation as a queueing system: arrivals = note onsets, service = note duration, queue length = active polyphony. Per-section $(\lambda, \mu, c)$ schedules = macro-form; multi-queue Jackson networks = harmonic voice-leading. Feeds generators/queueing_composition.py. |
-||
-||### Source
+||| **175** | concrete | Queueing Theory Composition (QTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Server-utilization-guided: HOME = low-$\rho$ equilibrium, LIFT = $\rho \to 1$ load buildup, TENSE = queue overflow / transient overload, TURN = service-completion return to idle) | Continuous / Fluid (Poisson arrivals in continuous time; events quantized to tick grid) | Local / Queue State (memoryless exponential; queue-length process $Q(t)$ has Markovian memory of current occupancy) | $\mathcal{O}(N)$ (M/M/c closed-form; M/G/1 Pollaczek–Khinchine; Jackson network $\mathcal{O}(K^3)$ traffic equations) | Models musical event generation as a queueing system: arrivals = note onsets, service = note duration, queue length = active polyphony. Per-section $(\lambda, \mu, c)$ schedules = macro-form; multi-queue Jackson networks = harmonic voice-leading. Feeds generators/queueing_composition.py. |
+|| **176** | concrete | Catastrophe Theory / Bifurcation Analysis Composition (CTBAC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Bifurcation-defined: HOME = single minimum / stable branch inside cusp, LIFT = control drift to cusp boundary, TENSE = bistable region / near-fold critical slowing / catastrophe jump, TURN = hysteresis return loop crossing bifurcation set back) | Continuous / Fluid (continuous potential surface; equilibrium trajectories; grid quantization optional) | Macro / Form (control-parameter path across sections; catastrophe events = section seams; hysteresis period = reprise) | $\mathcal{O}(N)$ (closed-form equilibrium via cubic root; bifurcation detection $\mathcal{O}(1)$ per step) | Applies Thom's elementary catastrophe theory (fold/cusp/swallowtail/butterfly/umbilic) to model musical form as a smooth potential landscape with discontinuous jumps. Control parameters = harmonic tension + rhythmic density; catastrophe events = section boundaries, cadences, climaxes. Feeds generators/catastrophe_bifurcation.py. |
+|||
+|||### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
 ### Layer
@@ -417,7 +418,8 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 ||| **SP-172** | Wave Digital Filter (WDF) Physical Modeling of Analog Circuits | **Synthesis Engines / Post-Processing / DSP** | Virtual Analog Circuit Modeling / Saturation / Filtering | Digitizes analog RLC audio circuits into wave-variable scattering networks (Fettweis 1971). Each circuit element becomes a one-port (resistor: $b=0$; capacitor: $b(n)=a(n-1)$; inductor: $b(n)=-a(n-1)$); interconnections are series/parallel adaptors or R-type full scattering matrices. Nonlinear elements (diodes, triodes) solved via Newton-Raphson. Models Moog ladder filters, diode clippers, tube preamps, wah pedals, analog EQs. $\mathcal{O}(K)$ per sample per voice ($K$ = ports, typically 3-20). Deterministic per seed, zero-drift safe. Candidate: `sound/effects/wdf_physical_modeling.py`. |
 ||| **SP-173** | Commuted Piano Synthesis (CPS) | **Synthesis Engines** | Physical Piano String / Hammer / Soundboard Timbre | Pre-convolves soundboard impulse response with a nonlinear velocity-dependent hammer force pulse into an aggregate excitation wavetable (Smith & Van Duyne 1995). Drives a dispersive digital waveguide string (allpass loop filter for stiffness, gain for loss) with the pre-computed table. Produces authentic piano timbre with inharmonic partials, velocity-dependent attack, and body resonance at $\mathcal{O}(N_{\text{allpass}}+2)$ per sample per voice. Candidate: `sound/synthesis/commuted_piano.py`. |
 ||| **SP-174** | Parametric Equalization (PEQ) | **Post-Processing / DSP** | Multi-Band Frequency Shaping / Mix-Stage EQ | Multi-band parametric equalizer with cascaded biquad IIR sections (RBJ cookbook). Five filter types per band: peaking, low-shelf, high-shelf, lowpass, highpass — each with independent $f_0$, $G$ (dB), and $Q$. Bilinear transform with pre-warping ensures accurate analog-prototype matching. Optional dynamic EQ mode with envelope-follower-driven gain per band. $\mathcal{O}(N)$ per sample for $N$ bands. Candidate: `sound/effects/parametric_eq.py`. |
-||||
+||| **SP-175** | Warped Spectral Processing (WSP) | **Post-Processing / DSP** | Allpass-Based Spectral Warping / Perceptual-Scale Resynthesis | Replaces unit delays with first-order allpass filters $A(z)=(z^{-1}-\lambda)/(1-\lambda z^{-1})$ to nonlinearly warp the frequency axis. Enables warped FIR/IIR filtering, warped linear prediction (WLP) with Bark-scale formant resolution, psychoacoustic filter banks, warped reverb with frequency-dependent echo density, and spectral envelope morphing. The warping parameter $\lambda$ controls perceptual vs. linear resolution. $\mathcal{O}(M)$ per sample for an $M$-tap warped FIR; $\mathcal{O}(N \cdot p + p^2)$ for WLP. Candidate: `sound/effects/warped_spectral.py`. |
+|||||
 |||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
@@ -39666,6 +39668,97 @@ def simulate_mm1_queue(lambda_rate, mu_rate, T, base_pitch=60, tick_res=480):
 6. **Overfitting to steady-state**: Real music is non-stationary. Use transient queueing analysis (time-dependent $\lambda(t), \mu(t)$) rather than assuming equilibrium. The per-section parameter schedule is the primary creative control.
 7. **Negative exponential durations**: Pure exponential service produces many very short and some very long notes. Clamp durations to a musical range (min_note_ticks, max_note_ticks) and consider lognormal or deterministic service as alternatives.
 
+### Method 176 — Catastrophe Theory / Bifurcation Analysis Composition (CTBAC)
+
+### Source
+Thom, R. (1972). *Structural Stability and Morphogenesis: An Outline of a General Theory of Models*. Reading, MA: Addison-Wesley. — Zeeman, E. C. (1977). *Catastrophe Theory: Selected Papers 1972–1977*. Reading, MA: Addison-Wesley. — Kosona, F. & Hadjileontiadis, L. (2011). "Catastrophe Theory: An Enhanced Structural and Ontological Space in Music Composition." In *Mathematics and Computation in Music* (MCM 2011, LNCS 6726), pp. 358–361. Springer. — Poston, T. & Stewart, I. (1978). *Catastrophe Theory and Its Applications*. London: Pitman. — Georgescu, C. & Georgescu, M. (1990). "A system approach to music." *Revue Roumaine des Sciences Techniques, Série Électrotechnique et Énergétique* 35(1), 121–132.
+
+### Layer
+**concrete** — the catastrophe surface trajectories and bifurcation schedules generate concrete pitch, rhythm, harmony, and texture events that fill UnitMatrix cells. Bifurcation control parameters map directly to per-voice, per-section musical parameters. Feeds generators/catastrophe_bifurcation.py.
+
+### Description
+**Catastrophe Theory / Bifurcation Analysis Composition (CTBAC)** applies René Thom's elementary catastrophe theory (1972) and dynamical bifurcation analysis to model musical structure as a smooth potential surface punctuated by discontinuous jumps — the musical equivalent of phase transitions.
+
+The core idea: a piece of music is the trajectory of a dynamical system on a potential landscape $V(x; a, b, \ldots)$ where $x$ is the musical state (pitch, density, tension) and $(a,b,\ldots)$ are control parameters (harmonic complexity, rhythmic activity, registral spread). As control parameters drift gradually, the system follows a local minimum of $V$ — until the minimum annihilates at a fold bifurcation, forcing a catastrophic jump to a different branch. This jump is a **section boundary**, **cadence**, or **climax**.
+
+Thom classified seven elementary catastrophes, each with a canonical potential $V$ and a bifurcation set $B$ (the set of control parameters where the catastrophe occurs):
+
+| Catastrophe | Codim | Potential $V(x)$ or $V(x,y)$ | # Minima | Music use |
+|---|---|---|---|---|
+| **Fold** | 1 | $x^3 + ax$ | 0–1 | Cadence (minimum disappears = resolution) |
+| **Cusp** | 2 | $x^4 + ax^2 + bx$ | 1–2 | Bistable tension (HOME vs TENSE); section seam |
+| **Swallowtail** | 3 | $x^5 + ax^3 + bx^2 + cx$ | 0–2 | Multi-stable phrase arc |
+| **Butterfly** | 4 | $x^6 + ax^4 + bx^3 + cx^2 + dx$ | 1–3 | Ternary form with nested subsections |
+| **Hyperbolic Umbilic** | 3 | $x^3 + y^3 + axy + bx + cy$ | 1–4 | 2-voice pitch-time interaction |
+| **Elliptic Umbilic** | 3 | $x^3 - xy^2 + a(x^2+y^2) + bx + cy$ | 0–4 | Circular harmonic space (modulations) |
+| **Parabolic Umbilic** | 4 | $x^2y + y^4 + ax^2 + by^2 + cx + dy$ | 1–3 | Voice-leading bifurcations |
+
+**Cusp catastrophe** (the most musically useful): $V(x) = x^4 + ax^2 + bx$. The equilibrium surface $M = \{(x,a,b): 4x^3 + 2ax + b = 0\}$ is a folded sheet over the $(a,b)$ control plane. The bifurcation set $B = \{(a,b): 8a^3 + 27b^2 = 0\}$ is a cusp-shaped curve in the control plane. Inside the cusp ($a < 0$), the system is bistable — two competing minima coexist, and the system can jump between them. Outside the cusp ($a > 0$), only one minimum exists.
+
+**Compositional mapping**:
+- Control parameter $a$ = harmonic complexity / modal tension (negative = diatonic/consonant, positive = chromatic/dissonant)
+- Control parameter $b$ = rhythmic density / event rate asymmetry
+- State variable $x$ = the current musical output (normalized pitch, onset density, or tension level)
+- $b$ drift + $a$ schedule = the narrative arc
+- Catastrophic jump at $B$ crossing = section boundary, cadence, or climax
+- Hysteresis loop ($a$: negative → positive → negative, $b$ oscillating) = ABA form with a tension arc
+
+**General workflow**:
+1. Design a control-parameter path $(a(t), b(t))$ across sections
+2. At each time step, find the equilibrium $x^*(t)$ on $M$ (the gradient-following branch)
+3. When $(a(t), b(t))$ crosses $B$, the state $x^*$ jumps discontinuously to the other branch
+4. Map $x^*$ to pitch (via scale quantization), onset density (via $|dx/dt|$), and harmony (via $a$)
+5. Repeat per voice with coupled control parameters for harmonic coherence
+
+**Butterfly catastrophe** extends the cusp with three control parameters: $V(x) = x^6 + ax^4 + bx^3 + cx^2 + dx$. The butterfly point is the organising centre where three fold surfaces meet. This models ternary (ABA) form with an optional middle-section bifurcation — the extra control parameter $c$ governs the depth of the middle indentation (development section size).
+
+### Musical Elements Framework
+
+**PITCH**: The state variable $x$ maps to pitch via scale-quantization. Inside the cusp's bistable region, the two minima correspond to tonic (lower branch) and dominant/leading-tone (upper branch) pitch regions. The fold catastrophe at the cusp boundary models the sudden leap from a leading tone to tonic resolution — the cadence as a dynamical bifurcation. Swallowtail catastrophe's three equilibria model tonic, mediant, and dominant pitch regions.
+
+**RHYTHM**: The rate of change of the control parameter $|db/dt|$ governs event density: slow drift = long notes, fast sweep = rhythmic acceleration. The hysteresis loop naturally produces acceleration-deceleration arcs. At the catastrophe point, the system's "hesitation" near the fold (critical slowing down, a catastrophe-theory signature) produces agogic accents (elongated notes at section boundaries). The fold catastrophe's single-variable potential models the binary onset/rest decision.
+
+**HARMONY**: The control parameter $a$ directly models harmonic tension: negative $a$ (inside the cusp) = diatonic/consonant, positive $a$ (outside) = chromatic/dissonant. The butterfly catastrophe's three indentation parameters model tonic-subdominant-dominant harmonic space. Per-voice control parameters $a_v$ coupled by a shared center-of-mass term enforce harmonic coherence: $a_v' = a_v + \gamma(\bar{a} - a_v)$. The bifurcation set $B$ defines the tonal gravity basin boundary.
+
+**STRUCTURE**: The control-parameter path $(a(t), b(t))$ IS the macro-form. Each catastrophe type supplies a formal archetype:
+- **Fold** (one-time jump): simple binary form (A→B, jump at the fold)
+- **Cusp** (two jumps): ternary ABA (jump away at $B_1$, jump back at $B_2$ — hysteresis)
+- **Butterfly** (three jumps): rondo ABACA or sonata-allegro (exposition → development → recapitulation, with nested indentation)
+- **Swallowtail** (four critical points): through-composed arc with multiple climaxes
+Sections are defined by catastrophe events; the time between events is the stable equilibrium phase.
+
+**TEXTURE**: The number of active equilibria (minima of $V$) at a given $(a,b)$ controls texture density: inside the cusp, two minima coexist → two simultaneous pitch centers = polyphonic counterpoint; outside the cusp, one minimum → homophony. The Hessian $V''(x^*)$ at the equilibrium measures the "stiffness" of the attractor — stiff ($V'' \gg 0$) = stable, narrow pitch range; flat ($V'' \approx 0$) near the fold = fluid, wide pitch range = dense texture. Multi-variable catastrophes (umbilics) naturally produce multi-voice textures.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices**: Each voice is a separate dynamical system on the same potential $V(x_v; a_v, b_v)$ with per-voice control parameters $(a_v, b_v)$. A coupling term $\gamma \sum_{v \neq w} (x_v - x_w)^2$ in the total potential enforces harmonic coherence (voices cluster at the same equilibrium). Percussion voices use a separate 2-state fold catastrophe (onset=1, rest=0) with $b$ driven by the primary voice's event rate.
+
+**Sections**: Each section corresponds to a region of the control parameter space $(a_s, b_s)$. Section boundaries are the catastrophe events themselves — when the control path crosses the bifurcation set $B$, the system jumps to a new equilibrium. The section's character is determined by which equilibrium branch the system occupies and by the Hessian $V''(x^*)$ (stiff vs. fluid). Section transitions are either:
+- **Smooth**: control parameters drift without crossing $B$ — gradual evolution within a section
+- **Catastrophic**: control parameters cross $B$ — abrupt section boundary with a perceptual discontinuity
+- **Hysteretic**: $a$ sweeps negative → positive → negative, creating a return loop — the ABA reprise
+
+**Cell filling**: For each cell (voice $v$, section $s$), the equilibrium position $x_v^*$ is computed from the current control parameters $(a_v, b_v)$. The equilibrium is mapped to a MusicUnit via:
+1. Pitch: $x_v^*$ is quantized to the section's scale (diatonic/chromatic subset)
+2. Duration: $|dx_v^*/dt|^{-1}$ scales the note length (slower = longer)
+3. Onset: the equilibrium is sampled at the section's metric grid points
+4. Velocity: $V''(x_v^*)$ maps to dynamic (stiffer = louder)
+5. Catastrophe timing: when $(a_v, b_v)$ crosses $B$, a rest or dramatic leap is inserted
+
+### Pitfalls
+
+1. **Bifurcation set computation**: For catastrophes beyond the cusp, the bifurcation set $B$ is a high-degree algebraic variety. Symbolic discriminant computation (resultants, Gröbner bases) is required. Pre-computed tables for each catastrophe type (fold, cusp, swallowtail, butterfly, umbilic) are provided in generators/catastrophe_bifurcation.py.
+
+2. **Hysteresis vs. reversibility**: The system must track its current branch (upper/lower) to know which equilibrium to follow. The naive approach (pick the nearest equilibrium) fails inside the cusp — the system may "fall through" the wrong branch. Solution: maintain a persistent branch index and only switch on $B$ crossing, validated by checking $x^*$ against the bifurcation diagram.
+
+3. **Parameter sensitivity**: Catastrophe surfaces are steep near the cusp point $(a=0,b=0)$. Tiny $b$ changes near $a=0$ produce huge jumps in $x$. Smooth control-parameter schedules require adaptive step sizing: $\Delta t \propto 1/|\nabla B(a,b)|$.
+
+4. **Voice coupling strength**: Too strong coupling $\gamma$ collapses all voices to the same equilibrium (monophony); too weak allows independent jumps at different times (textural incoherence). $\gamma$ should scale inversely with voice count: $\gamma \approx 1/V$.
+
+5. **Continuous-time discretization**: The dynamical system is continuous; sampling at discrete grid points may miss catastrophe events. Solution: detect $B$ crossing between grid points by checking sign changes of $8a^3 + 27b^2$ (for the cusp) and insert a fractional-time event.
+
+6. **Aesthetic artificiality**: Catastrophe-generated jumps can sound mechanical if the control path is too simple. Add stochastic jitter to control parameters ($a + \varepsilon_a, b + \varepsilon_b$) to create "almost catastrophic" near-misses where the system approaches the bifurcation set but doesn't cross — musical false cadences.
+
 # Sound Production Method SP-174 — Parametric Equalization (PEQ)
 
 ### Source
@@ -39874,3 +39967,104 @@ Each band can be augmented with an envelope follower that modulates the band's g
 5. **Zipper noise on parameter automation**: Changing coefficients per sample (e.g. sweeping frequency) produces clicks. Always interpolate coefficients or state variables over a ramp (typically 1–10 ms) using crossfade or linear parameter smoothing.
 6. **Pre-warping accuracy at high frequencies**: The bilinear transform's frequency warping is most severe near Nyquist. For corner frequencies above $f_s/6$, consider oversampling or IIR filter designs with better high-frequency accuracy (e.g., matched-Z transform).
 7. **Bypass latency**: When bypassing a band, the signal must still pass through the biquad's state variables to maintain sample-accurate timing. Never skip the filter — set $b=[1,0,0], a=[1,0,0]$ for a transparent bypass.
+### **SP-175** | Warped Spectral Processing (WSP)
+
+### Source
+Härmä, A., & Karjalainen, M. (2000). "Frequency-warped signal processing for audio applications." *Journal of the Audio Engineering Society* 48(11), 1011–1031. — Smith, J. O., & Abel, J. S. (1999). "Bilinear transform for Bark and ERB frequency warping." *Journal of the Audio Engineering Society* 47(12), 1052–1069. — Karjalainen, M., Harma, A., & Laine, U. K. (1997). "Realizable warped IIR filters." *Proc. IEEE ICASSP* 3, 2265–2268. — Strube, H. W. (1980). "Linear prediction on a warped frequency scale." *Journal of the Acoustical Society of America* 68(4), 1071–1076.
+
+### Layer
+**absolute** — operates on rendered audio buffers (post-synthesis) by transforming the frequency axis via allpass-based spectral warping. The output is a new time-domain signal with the same sample count, making it zero-drift safe for UnitMatrix integration. Candidate code path: `sound/effects/warped_spectral.py`.
+
+### Description
+**Warped Spectral Processing (WSP)** is a frequency-domain transformation technique that nonlinearly remaps the frequency axis of a signal by replacing every unit delay $z^{-1}$ in a digital filter, delay line, or spectral analysis chain with a first-order allpass filter:
+
+$$A(z) = \frac{z^{-1} - \lambda}{1 - \lambda z^{-1}}$$
+
+where $\lambda \in (-1, 1)$ is the warping parameter. The phase response of $A(z)$ maps the linear frequency $\omega$ to a warped frequency $\tilde{\omega}$ via:
+
+$$\tilde{\omega} = \omega + 2\arctan\left(\frac{\lambda \sin\omega}{1 - \lambda \cos\omega}\right)$$
+
+or equivalently:
+
+$$\tilde{\omega} = \arctan\left(\frac{(1 - \lambda^2)\sin\omega}{(1 + \lambda^2)\cos\omega - 2\lambda}\right)$$
+
+This is a conformal (bilinear) map of the unit circle to itself — order-preserving, stable, and exactly invertible ($\lambda \to -\lambda$). For $\lambda > 0$, the warping expands low frequencies (better resolution) and compresses high frequencies; for $\lambda < 0$, the opposite. The Bark-scale match uses $\lambda \approx 0.8517 \cdot \arctan(0.06583 f_s/1000)^{-0.5}$ (Smith-Abel optimal Chebyshev); for $f_s = 44100$ Hz, $\lambda \approx 0.756$, and for $f_s = 48000$ Hz, $\lambda \approx 0.768$.
+
+WSP is not a single effect but a *framework* that transforms any delay-based DSP operation into its perceptual-scale counterpart. Specific instantiations include:
+
+1. **Warped FIR/IIR filtering**: a conventional FIR filter's taps are replaced by warped taps (allpass-delayed), giving frequency-dependent resolution without increasing filter order.
+2. **Warped Linear Prediction (WLP)**: standard LPC (SP-028) is computed over the warped autocorrelation sequence, concentrating LP model poles in the lower (perceptually critical) frequencies — giving better formant resolution for the same model order $p$.
+3. **Warped filter banks**: uniform filter banks become Bark/ERB-spaced filter banks by warping each channel's delay structure, enabling psychoacoustic frequency analysis without FFT.
+4. **Warped spectral envelope manipulation**: the spectral envelope extracted by LPC or cepstral analysis is warped, modified (formant shifting, spectral tilt adjustment), then inverse-warped back — a formant-preserving timbre morph that avoids the phase distortion of STFT-domain methods.
+5. **Warped delay lines / warped reverb**: replacing the delay line in a reverb (FDN, Schroeder, Dattorro) with a warped allpass chain produces frequency-dependent echo density — early reflections stay sparse, late reverb grows dense, matching psychoacoustic room perception.
+
+### Technical Mechanics
+
+**Core allpass warping equation:**
+
+$$A(z) = \frac{z^{-1} - \lambda}{1 - \lambda z^{-1}}, \quad |\lambda| < 1$$
+
+The frequency mapping between the warped frequency $\tilde{\omega}$ and the original linear frequency $\omega$ (both in radians per sample) is:
+
+$$\tilde{\omega} = \omega + 2\arctan\left(\frac{\lambda \sin\omega}{1 - \lambda \cos\omega}\right)$$
+
+The group delay of the allpass filter (which determines how much each frequency is delayed/stretched) is:
+
+$$\tau(\omega) = \frac{1 - \lambda^2}{1 + \lambda^2 - 2\lambda\cos\omega}$$
+
+At DC ($\omega=0$): $\tau(0) = \frac{1+\lambda}{1-\lambda}$ (maximum delay expansion). At Nyquist ($\omega=\pi$): $\tau(\pi) = \frac{1-\lambda}{1+\lambda}$ (minimum delay compression). The ratio $\tau(0)/\tau(\pi) = ((1+\lambda)/(1-\lambda))^2$ quantifies the warping strength.
+
+**Warped FIR filter** (transversal filter with allpass delay chain):
+
+$$y[n] = \sum_{k=0}^{M-1} h_k \cdot w_k[n]$$
+
+where $w_0[n] = x[n]$, $w_{k+1}[n] = \lambda(w_k[n] - w_{k+1}[n-1]) + w_k[n-1]$, implemented as the recursive structure:
+
+$$w_k[n] = \lambda(w_{k-1}[n] - w_k[n-1]) + w_{k-1}[n-1]$$
+
+This is the tapped allpass chain — $M$ multiplications per sample, same as a conventional $M$-tap FIR, but with non-uniform frequency resolution.
+
+**Warped Linear Prediction (WLP):**
+
+Standard LPC solves the Yule-Walker equations $R\mathbf{a} = \mathbf{r}$ for the autocorrelation $R_{xx}(k) = \sum_n x[n]x[n-k]$. WLP replaces the delay $z^{-k}$ in the autocorrelation with the warped allpass $A^k(z)$, producing a warped autocorrelation:
+
+$$R_w(k) = \sum_n x[n] \cdot w_k[n]$$
+
+where $w_k[n]$ is the $k$-th allpass-filtered version of $x[n]$. The Levinson-Durbin recursion solves the resulting Toeplitz system identically — only the autocorrelation sequence is different. The result is a warped LP spectrum that concentrates poles in the low-frequency region, giving higher formant resolution for the same order $p$.
+
+**Bark-scale warping parameter (Smith-Abel optimal):**
+
+$$\lambda_{\text{Bark}}(f_s) = 0.8517 \cdot \arctan(0.06583 \cdot f_s/1000)^{-0.5}$$
+
+$$\lambda_{\text{ERB}}(f_s) = 0.798 \cdot \arctan(0.097 \cdot f_s/1000)^{-0.5}$$
+
+**Implementation cost:** $O(M)$ per sample for a warped $M$-tap FIR (identical to conventional FIR). For WLP: $O(N \cdot p + p^2)$ analysis, $O(N)$ synthesis — same as conventional LPC. No FFT required.
+
+### Musical Elements Framework
+
+| Element | How WSP Controls It |
+|---------|-------------------|
+| **PITCH** | Pitch is preserved in WSP's primary mode (the warping is a phase-only transformation of the delay structure). However, inverse-warping a modified spectral envelope can produce formant shifts that change perceived vowel/pitch quality without changing fundamental frequency. The $\lambda$ parameter itself does not change pitch. |
+| **RHYTHM** | Warped delay lines in reverb/echo contexts produce frequency-dependent echo density — low-frequency echoes are farther apart, high-frequency echoes crowd together, creating a natural psychoacoustic rhythm that evolves with the spectrum. WLP can shape transient response via pole placement. |
+| **HARMONY** | Warped filter banks can be tuned to critical bands (Bark/ERB), giving harmonic analysis that matches auditory masking. WLP's frequency-dependent resolution means chord voicings with closely spaced low notes remain resolvable while high notes are smoothed — perceptually matched harmonic analysis. |
+| **STRUCTURE** | Per-section $\lambda$ schedule creates a macro-form of changing frequency resolution: narrow $\lambda$ (near 0) = linear, uniform spectrum (analytical/cold); wide $\lambda$ (near 0.8) = Bark-scale resolution (warm/perceptual). A $\lambda$ sweep from 0 → 0.85 across sections is a formal arc from "machine hearing" to "human hearing." |
+| **TEXTURE** | WSP controls texture through three independent knobs: (1) $\lambda$ — warping strength/direction; (2) filter order $M$ — spectral detail granularity; (3) domain — which DSP block is warped (delay line, filter, autocorrelation). Warped reverb tails grow denser over time; warped EQ applies frequency-dependent Q; warped cross-synthesis morphs the spectral envelope scale. |
+
+### UnitMatrix Integration
+
+| Component | Mapping |
+|-----------|---------|
+| **Voices (rows)** | Each voice is processed by an independent WSP instance with per-voice $\lambda_v$ and filter order $M_v$. Voices can share a warped reverb bus or have independent warped filter chains. |
+| **Sections (columns)** | Per-section $\lambda_s$ schedule controls the macro-form arc. $\lambda=0$ = linear frequency resolution (default/neutral). $\lambda=\lambda_{\text{Bark}}$ = psychoacoustic resolution. $\lambda<0$ = high-frequency expansion (detail in the treble). |
+| **Cells (MusicUnit)** | Each cell contains a rendered audio buffer. WSP processes the buffer frame-by-frame: the warped allpass chain is stateful (its internal $w_k[n-1]$ states carry across section boundaries) unless explicitly reset. For zero-drift safety, the output has the exact same sample count as the input. |
+| **Hybridization** | WSP wraps any delay-based DSP: pair with SP-032 (FDN reverb) for warped reverb; with SP-028 (LPC) for warped linear prediction; with SP-026 (phase vocoder) for warped spectral analysis; with SP-013 (FDL) for frequency-dependent feedback delay; with SP-020 (ZDF SVF) for warped resonant filter banks. |
+
+### Pitfalls
+
+1. **Stability**: $|\lambda| < 1$ is required for allpass filter stability. $\lambda \to \pm 1$ approaches instability (infinite group delay at DC or Nyquist). Practical range: $-0.9 < \lambda < 0.9$.
+2. **Phase distortion**: WSP is not a phase-preserving transform — the allpass chain introduces frequency-dependent phase shifts. For applications requiring phase coherence (transients, stereo imaging), use in parallel with the dry signal or apply the inverse warp ($-\lambda$).
+3. **State continuity**: The tapped allpass chain has internal state ($M$ delay elements). When $\lambda$ changes between sections, the state must be smoothly morphed (crossfade the allpass outputs) or reset (creates a transient pop). A $\lambda$ slew rate limit prevents zipper noise.
+4. **Computational cost**: $O(M)$ per sample is fine for moderate $M$ (20–100 taps), but warped FIR filters cannot exploit FFT convolution — the tapped allpass structure is inherently sequential. For very long filters, use warped partitioned convolution.
+5. **Not a standalone synthesizer**: WSP is a processing framework, not a sound generator. It must be applied to an existing audio buffer (from SP-001 through SP-174) to produce effect. Its value is in the perceptual matching it enables.
+6. **Inverse warp accuracy**: The inverse warp ($-\lambda$) is exact only when the forward and inverse warps use the same $\lambda$. Using different $\lambda$ values for analysis and synthesis produces a net frequency distortion. Always pair forward/inverse as $(\lambda, -\lambda)$.
+7. **Bark/ERB approximation**: The first-order allpass is only an approximation to the true Bark/ERB scale — peak bandwidth mapping error is ~20% for Bark and ~60% for ERB (Smith & Abel 1999). For higher accuracy, use Kautz filters or second-order warping sections.

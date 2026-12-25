@@ -1,0 +1,183 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-25",
+  "seed": 20261225,
+  "method": "SP-128",
+  "method_module": "sound.effects.quadra_morph",
+  "method_desc": "Four-Corner XY Morph Multi-Effect \u2014 4 effect chains of up to 4 processors (10 implemented), bilinear morph weights, manual/auto/draw/16-step motion, smoothed weights for click-free gestures (Sample Logic Quadra-style)",
+  "layer": "ABSOLUTE - effect method: XY-morph the whole dry mix between 4 corner effect chains via QuadraMorph (auto Lissajous motion). No source notes changed.",
+  "engine_params": {
+    "corners": [
+      {
+        "corner": 0,
+        "name": "forest",
+        "chain": [
+          [
+            "reverb",
+            {
+              "decay": 0.55,
+              "mix": 0.35
+            }
+          ],
+          [
+            "chorus",
+            {
+              "rate": 0.4,
+              "mix": 0.25
+            }
+          ]
+        ]
+      },
+      {
+        "corner": 1,
+        "name": "minidisco",
+        "chain": [
+          [
+            "delay",
+            {
+              "time_ms": 170.0,
+              "fb": 0.45,
+              "mix": 0.4
+            }
+          ],
+          [
+            "phaser",
+            {
+              "rate": 0.45,
+              "mix": 0.3
+            }
+          ]
+        ]
+      },
+      {
+        "corner": 2,
+        "name": "sunday-crush",
+        "chain": [
+          [
+            "drive",
+            {
+              "gain": 3.0
+            }
+          ],
+          [
+            "chorus",
+            {
+              "rate": 0.6,
+              "mix": 0.5
+            }
+          ]
+        ]
+      },
+      {
+        "corner": 3,
+        "name": "stutter",
+        "chain": [
+          [
+            "gate",
+            {
+              "rate": 8.0,
+              "duty": 0.5
+            }
+          ],
+          [
+            "tremolo",
+            {
+              "rate": 6.0,
+              "depth": 0.5
+            }
+          ]
+        ]
+      }
+    ],
+    "motion_mode": "auto",
+    "morph_cycles": 3.0,
+    "bpm": 110.0,
+    "smoothing_ms": 8.0,
+    "processors_available": [
+      "drive",
+      "crush",
+      "lpf",
+      "hpf",
+      "chorus",
+      "phaser",
+      "delay",
+      "reverb",
+      "gate",
+      "tremolo"
+    ]
+  },
+  "target_lufs": -14.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Hybrid/333-landal-bollo-koos-rework/MIDI/333-landal-bollo-koos-rework-perfect.mid",
+  "source_bpm": 110.0,
+  "source_key": "Bb major",
+  "source_form": "Folk x Minidisco hybrid, 32 bars / 8 sections (Intro, FolkA, FolkA2, DiscoB, DiscoB2, Bridge, HybridD, Outro)",
+  "output_midi": "/opt/data/repos/musicom/projects/Styles/Production/SP128-quadra-morph-333-landal-bollo-koos-rework/MIDI/333-landal-bollo-koos-rework-perfect.mid",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP128-quadra-morph-333-landal-bollo-koos-rework/Audio/SP128-quadra-morph-333-landal-bollo-koos-rework.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP128-quadra-morph-333-landal-bollo-koos-rework/Audio/SP128-quadra-morph-333-landal-bollo-koos-rework.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP128-quadra-morph-333-landal-bollo-koos-rework/Audio/dry_full_mix_sp001_reference.wav",
+  "morph_raw_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP128-quadra-morph-333-landal-bollo-koos-rework/Audio/quadra_morph_raw.wav",
+  "lufs": -14.0,
+  "peak": 0.8640353338494082,
+  "silence_pct": 11.096448486817174,
+  "rms": 0.14693073801311438,
+  "stereo_width_ratio": 0.1494479121973304,
+  "dry_width_ratio": 0.16069431602954865,
+  "pitch_verdict": "PASS",
+  "final_hit_rate": 0.9930555555555556,
+  "final_he": 0.47982963204035006,
+  "dry_hit_rate": 1.0,
+  "dry_he": 0.43517727056812033,
+  "he_retention": 1.1026072924579366,
+  "centroid_spread_hz": 4241.7,
+  "width_spread": 0.286,
+  "max_jump_morph": 0.7005174160003662,
+  "max_jump_dry": 0.375396728515625,
+  "source_preflight": {
+    "grid_off": 0,
+    "out_scale": 0,
+    "out_chord": 0,
+    "total_notes": 1188,
+    "drum_notes": 404,
+    "zero_drift": true,
+    "track_ends": [
+      61440
+    ]
+  },
+  "stems_ok": true,
+  "n_stems": 6,
+  "progression_per_bar": [
+    "I",
+    "I",
+    "I",
+    "I",
+    "I",
+    "IV",
+    "V",
+    "I",
+    "IV",
+    "ii",
+    "V",
+    "I",
+    "vi",
+    "IV",
+    "I",
+    "V",
+    "I",
+    "V",
+    "vi",
+    "IV",
+    "ii",
+    "V",
+    "iii",
+    "vi",
+    "I",
+    "vi",
+    "IV",
+    "V",
+    "V",
+    "V",
+    "I",
+    "I"
+  ]
+}

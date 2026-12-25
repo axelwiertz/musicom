@@ -1,0 +1,45 @@
+{
+  "project": "365-een-klein-meisje-suite",
+  "proj_num": 365,
+  "style": "folk",
+  "method_id": "002",
+  "layer": "concrete",
+  "key": "G",
+  "bpm": 105,
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 20261225,
+  "sections": [
+    "Intro",
+    "A",
+    "B",
+    "A2",
+    "Bridge",
+    "B2",
+    "Coda",
+    "Outro"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "choir"
+    ],
+    [
+      "Harmony",
+      "steel_acoustic"
+    ],
+    [
+      "Counter",
+      "violin"
+    ],
+    [
+      "Bass",
+      "acoustic_bass"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "Markov degree walk @ 8th over the G-major scale degree transition table of the nursery melody 'Een Klein Meisje'. Each 8th slot advances one Markov step on the {1->3->5->3->1, 2->3} transition table estimated from the source tune; degree chooses pitch in a rising register arc, and the realize spine snaps to G major + strength-tiered chord tones per section harmonic region. Choir-aahs lead over a steel-acoustic strum, violin chord-tone counterline (densifying through the second half), acoustic-bass root/fifth, and a gentle 2+4 backbeat."
+}

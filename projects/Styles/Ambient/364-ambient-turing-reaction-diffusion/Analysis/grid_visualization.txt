@@ -1,0 +1,11 @@
+# Grid visualization -- 364-ambient-turing-reaction-diffusion
+D natural minor, 72 BPM, cinematic-build (32 bars, method 030).
+Reaction-Diffusion Gray-Scott: 1-D field, one 8th = one slot.
+  cells=64  slot=240  du=0.2  dv=0.1  v_thresh=0.14  regimes=[[0.04, 0.062], [0.032, 0.06], [0.028, 0.058], [0.028, 0.055], [0.026, 0.05]]
+Onset index per section (8th slots, o = 1):
+
+Intro    ooo..o......o.oo..oo..oS.......o
+Build    ooSS.o.o.oo..o..o..ooS..oo....So.Soo.ooS.o.o....oS...o.So.So....
+Rise     oSSSoSo.S.Soo..S.S.SoSo..So.o.S...o...o..ooo..o.oo.oo.oSo..oo...
+Peak     S.SSSoSSSoSoSSSoSSSoSSoSSoSooSoSSSoSSSSSSSoSSSoSSSSSSSSoSSSSSSS.
+Resolve  ....o.oo.o..oo.o..o.....So.o....

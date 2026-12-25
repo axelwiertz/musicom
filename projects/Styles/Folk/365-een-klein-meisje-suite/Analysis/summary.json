@@ -1,0 +1,478 @@
+{
+  "project": "365-een-klein-meisje-suite",
+  "proj_num": 365,
+  "style": "folk",
+  "method_id": "002",
+  "method": "Markov degree walk",
+  "layer": "concrete",
+  "paradigm": "Stochastic",
+  "signature": "Markov degree walk @ 8th over the G-major scale degree transition table of the nursery melody 'Een Klein Meisje'. Each 8th slot advances one Markov step on the {1->3->5->3->1, 2->3} transition table estimated from the source tune; degree chooses pitch in a rising register arc, and the realize spine snaps to G major + strength-tiered chord tones per section harmonic region. Choir-aahs lead over a steel-acoustic strum, violin chord-tone counterline (densifying through the second half), acoustic-bass root/fifth, and a gentle 2+4 backbeat.",
+  "key": "G",
+  "key_label": "G Major",
+  "bpm": 105,
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 20261225,
+  "hz_seed": 20261225,
+  "bars": 32,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "A",
+      4
+    ],
+    [
+      "B",
+      4
+    ],
+    [
+      "A2",
+      4
+    ],
+    [
+      "Bridge",
+      4
+    ],
+    [
+      "B2",
+      4
+    ],
+    [
+      "Coda",
+      4
+    ],
+    [
+      "Outro",
+      4
+    ]
+  ],
+  "scale_pcs": [
+    7,
+    9,
+    11,
+    0,
+    2,
+    4,
+    6
+  ],
+  "section_density": [
+    0.45,
+    0.65,
+    0.8,
+    0.8,
+    0.6,
+    0.85,
+    0.7,
+    0.4
+  ],
+  "section_start_deg": [
+    1,
+    1,
+    3,
+    1,
+    5,
+    3,
+    1,
+    1
+  ],
+  "counter_densify": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+  ],
+  "chord_progression_pcs": [
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ]
+  ],
+  "chord_progression_degree": [
+    "I",
+    "V",
+    "vi",
+    "IV",
+    "I",
+    "V",
+    "vi",
+    "IV",
+    "I",
+    "V",
+    "vi",
+    "IV",
+    "I",
+    "V",
+    "vi",
+    "IV",
+    "I",
+    "V",
+    "vi",
+    "IV",
+    "I",
+    "V",
+    "vi",
+    "IV",
+    "I",
+    "V",
+    "vi",
+    "IV",
+    "I",
+    "V",
+    "vi",
+    "IV"
+  ],
+  "voices": [
+    "Lead",
+    "Harmony",
+    "Counter",
+    "Bass",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "off_8": 0,
+    "total": 868
+  },
+  "grid_humanized": {
+    "off_16": 691,
+    "off_8": 691,
+    "total": 868
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 148,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Harmony": {
+      "audible": 96,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Counter": {
+      "audible": 176,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 64,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 2046383725,
+      "profile": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 8.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 148,
+      "mean_abs_shift_ticks": 4.662,
+      "max_abs_shift_ticks": 15,
+      "mean_abs_vel_delta": 5.831,
+      "timing_sigma_ticks": 7.56
+    },
+    "Harmony": {
+      "seed": 2046383726,
+      "profile": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 4.552,
+      "max_abs_shift_ticks": 18,
+      "mean_abs_vel_delta": 4.875,
+      "timing_sigma_ticks": 7.56
+    },
+    "Counter": {
+      "seed": 2046383727,
+      "profile": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 176,
+      "mean_abs_shift_ticks": 4.858,
+      "max_abs_shift_ticks": 17,
+      "mean_abs_vel_delta": 4.92,
+      "timing_sigma_ticks": 7.56
+    },
+    "Bass": {
+      "seed": 2046383728,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 64,
+      "mean_abs_shift_ticks": 6.641,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 3.125,
+      "timing_sigma_ticks": 4.2
+    },
+    "Drums": {
+      "seed": 2046383729,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 384,
+      "mean_abs_shift_ticks": 0.945,
+      "max_abs_shift_ticks": 4,
+      "mean_abs_vel_delta": 2.966,
+      "timing_sigma_ticks": 1.68
+    }
+  },
+  "renders": {
+    "365-een-klein-meisje-suite-phase1": {
+      "wav_bytes": 13368364,
+      "ogg_bytes": 587806,
+      "lufs": -16.18,
+      "dbtp": -1.0,
+      "silence_ratio": 0.2549564941593259,
+      "target_lufs": -16.0,
+      "duration": 75.78412698412698
+    },
+    "365-een-klein-meisje-suite-perfect": {
+      "wav_bytes": 13698348,
+      "ogg_bytes": 537536,
+      "lufs": -16.0,
+      "dbtp": -1.0,
+      "silence_ratio": 0.06749682296436113,
+      "target_lufs": -16.0,
+      "duration": 77.65478458049887
+    },
+    "365-een-klein-meisje-suite-humanized": {
+      "wav_bytes": 13892908,
+      "ogg_bytes": 547294,
+      "lufs": -16.0,
+      "dbtp": -1.05,
+      "silence_ratio": 0.08068372367281505,
+      "target_lufs": -16.0,
+      "duration": 78.75773242630386
+    }
+  }
+}

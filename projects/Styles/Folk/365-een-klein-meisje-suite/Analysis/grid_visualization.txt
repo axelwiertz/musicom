@@ -1,0 +1,13 @@
+# Grid visualization -- 365-een-klein-meisje-suite
+G Major, 105 BPM, 32 bars (method 002).
+Markov degree walk @ 8th. Harmoniser functional, order harmony-first.
+Onset density per section (8th slots, o=1 S=2+):
+
+Intro    ....oo..oo......o...o........oo.
+A        S.oooo.o.o..oo..Soo.S..o..oooo.o
+B        oS.ooS.ooo.S..o..Soo.ooo.oo.oo.o
+A2       Soo.o....o.o.S.ooS.S.Soo.S.oSoo.
+Bridge   o....S..o..So..o..o.o.o.o.o..o.o
+B2       S.So.ooo.ooSo.S..ooSo.So.S..o.oo
+Coda     o..o.oooS.oSo.o.oo.So.oo.ooo..o.
+Outro    o......o....oS.............o....

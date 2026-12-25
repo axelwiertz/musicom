@@ -1,0 +1,74 @@
+{
+  "project": "365-een-klein-meisje-suite",
+  "proj_num": 365,
+  "classification": "ai-generated",
+  "generator": "musicom Markov degree walk (method 002)",
+  "sources": [
+    "methods_db:002",
+    "style_registry:folk",
+    "extend:239-een-klein-meisje-rework"
+  ],
+  "parameters": {
+    "style": "folk",
+    "method_id": "002",
+    "method": "Markov degree walk",
+    "layer": "concrete",
+    "paradigm": "Stochastic",
+    "key": "G",
+    "key_label": "G Major",
+    "bpm": 105,
+    "seed": 20261225,
+    "hz_seed": 20261225,
+    "signature": "Markov degree walk @ 8th over the G-major scale degree transition table of the nursery melody 'Een Klein Meisje'. Each 8th slot advances one Markov step on the {1->3->5->3->1, 2->3} transition table estimated from the source tune; degree chooses pitch in a rising register arc, and the realize spine snaps to G major + strength-tiered chord tones per section harmonic region. Choir-aahs lead over a steel-acoustic strum, violin chord-tone counterline (densifying through the second half), acoustic-bass root/fifth, and a gentle 2+4 backbeat.",
+    "source": "extend of 239-een-klein-meisje-rework",
+    "variation": "realize spine style-variation + register arc + density arc + per-section harmonic regions + counterline densification"
+  },
+  "artifacts": {
+    "phase1_midi": "MIDI/365-een-klein-meisje-suite-phase1.mid",
+    "perfect_midi": "MIDI/365-een-klein-meisje-suite-perfect.mid",
+    "humanized_midi": "MIDI/365-een-klein-meisje-suite-humanized.mid"
+  },
+  "verification": {
+    "grid_perfect_off16": 0,
+    "grid_humanized_off16": 691,
+    "zero_drift_distinct": 1,
+    "harmony_audit": {
+      "Lead": {
+        "audible": 148,
+        "passes": true,
+        "channel": 0,
+        "mode": "in-scale-only",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Harmony": {
+        "audible": 96,
+        "passes": true,
+        "channel": 1,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Counter": {
+        "audible": 176,
+        "passes": true,
+        "channel": 2,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Bass": {
+        "audible": 64,
+        "passes": true,
+        "channel": 3,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      }
+    }
+  }
+}

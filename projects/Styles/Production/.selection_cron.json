@@ -1,21 +1,21 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-24",
-  "seed": 20261224,
-  "method": "SP-186",
-  "method_module": "sound.effects.multiband_spatial",
-  "method_desc": "5-Band Multiband Spatial Processor \u2014 LR8 crossovers (150/400/2000/6000 Hz), per-band pan/Haas delay/detune/width, Advanced Spatial mode (asymmetric nonlinear, comb filtering, early reflections, phase decorrelation), transient-aware spatial reduction (PhotonDSP 3D WideEngine-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/Funk/349-funk-contour-rework/MIDI/349-funk-contour-rework-perfect.mid",
-  "source_project": "Funk/349-funk-contour-rework/MIDI/349-funk-contour-rework-perfect.mid",
+  "date": "2026-12-25",
+  "seed": 20261225,
+  "method": "SP-128",
+  "method_module": "sound.effects.quadra_morph",
+  "method_desc": "Four-Corner XY Morph Multi-Effect \u2014 4 effect chains of up to 4 processors (10 implemented), bilinear morph weights, manual/auto/draw/16-step motion, smoothed weights for click-free gestures (Sample Logic Quadra-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Hybrid/333-landal-bollo-koos-rework/MIDI/333-landal-bollo-koos-rework-perfect.mid",
+  "source_project": "Hybrid/333-landal-bollo-koos-rework/MIDI/333-landal-bollo-koos-rework-perfect.mid",
   "registry_size": 126,
   "recent_excluded": [
     "SP-011",
     "SP-083",
     "SP-099",
     "SP-123",
-    "SP-134",
     "SP-162",
-    "SP-178"
+    "SP-178",
+    "SP-186"
   ],
   "already_on_source": [],
   "baseline_excluded": [
@@ -88,6 +88,7 @@
     "SP-131",
     "SP-132",
     "SP-133",
+    "SP-134",
     "SP-135",
     "SP-136",
     "SP-137",
@@ -136,11 +137,10 @@
     "SP-183",
     "SP-184",
     "SP-185",
-    "SP-186",
     "SP-187",
     "SP-188",
     "SP-189"
   ],
-  "n_candidates": 579,
-  "n_well_formed": 465
+  "n_candidates": 583,
+  "n_well_formed": 469
 }

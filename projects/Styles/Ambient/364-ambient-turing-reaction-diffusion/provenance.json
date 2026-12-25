@@ -1,0 +1,117 @@
+{
+  "project": "364-ambient-turing-reaction-diffusion",
+  "proj_num": 364,
+  "classification": "ai-generated",
+  "generator": "musicom Reaction-Diffusion Turing Patterns (method 030)",
+  "created_utc": "",
+  "sources": [
+    "methods_db:030",
+    "style_registry:ambient"
+  ],
+  "parameters": {
+    "style": "ambient",
+    "method_id": "030",
+    "method": "Reaction-Diffusion Turing Patterns",
+    "layer": "concrete",
+    "paradigm": "Nature-Led",
+    "key": "Dm",
+    "key_label": "D natural minor",
+    "bpm": 72,
+    "form": "cinematic-build",
+    "harmonizer": "abstract",
+    "compose_order": "harmony-first",
+    "seed": 20261224,
+    "hz_seed": 20261224,
+    "signature": "Reaction-Diffusion Turing Patterns (Gray-Scott): a 1-D activator/inhibitor field (U feeds, V catalyzes U*V^2) self-organizes into traveling Turing spots, stripes and solitons. One 8th-note slot = one simulation window; each V hotspot emits a note whose CELL POSITION sets pitch height and whose concentration sets velocity. Per-section (feed, kill) parameters trace a narrative arc: emergence -> replication -> stripe transition -> soliton peak -> dissolve. D-natural-minor celesta shimmer @ 8th over a bowed-pad wash and a field-modulated fretless bass.",
+    "rd": {
+      "cells": 64,
+      "slot": 240,
+      "steps_per_slot": 12,
+      "du": 0.2,
+      "dv": 0.1,
+      "v_thresh": 0.14,
+      "section_regime": [
+        [
+          0.04,
+          0.062
+        ],
+        [
+          0.032,
+          0.06
+        ],
+        [
+          0.028,
+          0.058
+        ],
+        [
+          0.028,
+          0.055
+        ],
+        [
+          0.026,
+          0.05
+        ]
+      ],
+      "section_density": [
+        0.45,
+        0.6,
+        0.75,
+        1.0,
+        0.35
+      ],
+      "section_hotspots": [
+        1,
+        2,
+        2,
+        3,
+        1
+      ],
+      "field_activity": [
+        0.03816994808986614,
+        0.03671196287535149,
+        0.03805034351238115,
+        0.17053067097569122,
+        0.24096737686047826
+      ]
+    }
+  },
+  "artifacts": {
+    "phase1_midi": "MIDI/364-ambient-turing-reaction-diffusion-phase1.mid",
+    "perfect_midi": "MIDI/364-ambient-turing-reaction-diffusion-perfect.mid",
+    "humanized_midi": "MIDI/364-ambient-turing-reaction-diffusion-humanized.mid"
+  },
+  "verification": {
+    "grid_perfect_off16": 0,
+    "grid_humanized_off16": 265,
+    "zero_drift_distinct": 1,
+    "harmony_audit": {
+      "Lead": {
+        "audible": 148,
+        "passes": true,
+        "channel": 0,
+        "mode": "in-scale-only",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Pad": {
+        "audible": 96,
+        "passes": true,
+        "channel": 1,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Bass": {
+        "audible": 64,
+        "passes": true,
+        "channel": 2,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      }
+    }
+  }
+}
