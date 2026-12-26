@@ -1,0 +1,36 @@
+{
+  "artifact": "SP120-waveshaper-249-gamelan-mix",
+  "classification": "ai-assisted",
+  "generator": "SP-120 WaveShaperVoice absolute layer over 249-gamelan-parsimonious-subset",
+  "method": "SP-120",
+  "method_module": "sound.synthesis.waveshaper_voice",
+  "source_midi": "249-gamelan-parsimonious-subset-perfect.mid",
+  "source_project": "Styles/Gamelan/249-gamelan-parsimonious-subset",
+  "parameters": {
+    "seed": 120249,
+    "style": "gamelan",
+    "key": "D pentatonic (slendro-like) pcs {2,4,6,9,11}",
+    "bpm": 108,
+    "sample_rate": 44100,
+    "target_lufs": -14.0,
+    "integrated_lufs": -14.09,
+    "true_peak_db": -1.0,
+    "silence_ratio": 0.0357,
+    "harmonic_energy_d_pentatonic": 0.86,
+    "n_notes_rendered": 940
+  },
+  "voices": [
+    {"ch": 0, "name": "Balungan", "wavetable": "sine", "shaper": "cheby3"},
+    {"ch": 1, "name": "Gender", "wavetable": "saw", "shaper": "soft_clip"},
+    {"ch": 2, "name": "Kenong", "wavetable": "saw", "shaper": "tanh"},
+    {"ch": 9, "name": "Kendang", "wavetable": "noise", "shaper": "asym"}
+  ],
+  "files": {
+    "wav": "Audio/SP120-waveshaper-249-gamelan-mix.wav",
+    "wav_sha256": "c5fa940ff6ad2372430e3d300847b952248acfc786b34afb2f4e34f3f01a57b3",
+    "ogg": "Audio/SP120-waveshaper-249-gamelan-mix.ogg",
+    "ogg_sha256": "c177de6ac75d53219472698bf13cc700ccf63be6753b949eb5df1a6188b2791f"
+  },
+  "created_utc": "2026-12-26T22:07:00+00:00",
+  "provenance_version": "1.0"
+}

@@ -1,0 +1,40 @@
+{
+  "method": "SP-120",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Gamelan/249-gamelan-parsimonious-subset/MIDI/249-gamelan-parsimonious-subset-perfect.mid",
+  "n_notes_rendered": 940,
+  "sample_rate": 44100,
+  "total_sec": 72.31,
+  "target_lufs": -14.0,
+  "integrated_lufs": -14.09,
+  "true_peak_db": -1.0,
+  "silence_ratio": 0.0357,
+  "rms_per_sec": [
+    0.14632458977734003,
+    0.11247342908889899,
+    0.1389719379724801,
+    0.11754912977868516,
+    0.14016188990830986,
+    0.11602425673032551,
+    0.13293546146569674,
+    0.11917515271934541
+  ],
+  "mid_track_gap_windows": 0,
+  "harmonic_energy_d_pentatonic": 0.8601,
+  "shapers": [
+    "asym",
+    "cheby2",
+    "cheby3",
+    "cheby4",
+    "cheby6",
+    "soft_clip",
+    "tanh"
+  ],
+  "stem_paths": {
+    "ch0_Balungan": "/opt/data/repos/musicom/projects/Styles/Production/SP120-waveshaper-249-gamelan-parsimonious-subset/Audio/stem_voice_ch0_Balungan.wav",
+    "ch1_Gender": "/opt/data/repos/musicom/projects/Styles/Production/SP120-waveshaper-249-gamelan-parsimonious-subset/Audio/stem_voice_ch1_Gender.wav",
+    "ch2_Kenong": "/opt/data/repos/musicom/projects/Styles/Production/SP120-waveshaper-249-gamelan-parsimonious-subset/Audio/stem_voice_ch2_Kenong.wav",
+    "ch9_Kendang": "/opt/data/repos/musicom/projects/Styles/Production/SP120-waveshaper-249-gamelan-parsimonious-subset/Audio/stem_voice_ch9_Kendang.wav"
+  },
+  "mix_path": "/opt/data/repos/musicom/projects/Styles/Production/SP120-waveshaper-249-gamelan-parsimonious-subset/Audio/SP120-waveshaper-249-gamelan-mix.wav",
+  "elapsed_sec": 205.4
+}
