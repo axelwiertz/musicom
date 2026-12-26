@@ -1,0 +1,37 @@
+{
+  "project": "368-blues-reed-solomon",
+  "proj_num": 368,
+  "style": "blues",
+  "method_id": "167",
+  "layer": "concrete",
+  "form": "blues-12 (3 choruses: Head / Solo / Shout)",
+  "key": "E",
+  "bpm": 108,
+  "harmonizer": "abstract",
+  "compose_order": "harmony-first",
+  "seed": 20261227,
+  "sections": [
+    "Head",
+    "Solo",
+    "Shout"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "harmonica"
+    ],
+    [
+      "Comp",
+      "clean_electric"
+    ],
+    [
+      "Bass",
+      "electric_bass"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "Reed-Solomon GF(13) codeword contour: a low-degree message polynomial (constant term = tonic anchor, evolving skeleton coefficients) evaluated at 12 field points per block -> 12 pitch-class residues per codeword; chained blocks + evaluation-point permutation in the final chorus; E-major harmonica lead @ 16th, register-spread comp + walking bass + shuffle backbeat."
+}

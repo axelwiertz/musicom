@@ -1,0 +1,9 @@
+# Grid visualization -- 368-blues-reed-solomon
+E major, 108 BPM, blues-12 (3 choruses: Head / Solo / Shout) (36 bars, method 167 RSCC).
+RS GF(13) codeword: skeletons {'Head': [0, 5, 3], 'Solo': [0, 11, 2, 7, 4, 1, 9], 'Shout': [0, 8, 1, 6]}, notes/section {'Head': 60, 'Solo': 48, 'Shout': 60}.
+  blues-12-bar=['I', 'I', 'I', 'I', 'IV', 'IV', 'I', 'I', 'V', 'IV', 'I', 'V']
+Onset index per section (16th slots, o = 1, S = 2+):
+
+Head   o..o..o..o..o...o..o..o..o..o..o...o..o..o..o..o...o..o..o..o..o...o..o..o..o..o...o..o..o..o..o...o..o..o..o...o..o..o..o..o..o...o..o..o..o..o...o..o..o..o...o..o..o..o..o...o..o..o..o..o...
+Solo   o..o....o...o..o...o....o..o...o...o...o....o...o..o...o...o...o....o...o...o..o....o..o...o....o..o....o...o...o..o....o...o..o...o...o....o...o..o...o...o...o...o....o..o....o..o...o....o...
+Shout  o..o..o..o..o..o...o..o..o..o..o...o..o..o..o..o...o..o..o..o..o...o..o..o..o..o...o..o..o..o...o..o..o..o..o...o..o..o..o..o..o...o..o..o..o..o...o..o..o..o..o...o..o..o..o..o...o..o..o..o...

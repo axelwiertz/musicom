@@ -1,0 +1,73 @@
+{
+  "artifact": "368-blues-reed-solomon-humanized.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Reed-Solomon Code Composition (method 167)",
+  "sources": [
+    "methods_db:167",
+    "style_registry:blues"
+  ],
+  "parameters": {
+    "style": "blues",
+    "method_id": "167",
+    "method": "Reed-Solomon Code Composition",
+    "acronym": "RSCC",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "E",
+    "key_label": "E major",
+    "bpm": 108,
+    "form": "blues-12 (3 choruses: Head / Solo / Shout)",
+    "harmonizer": "abstract",
+    "compose_order": "harmony-first",
+    "seed": 20261227,
+    "hz_seed": 20261227,
+    "signature": "Reed-Solomon GF(13) codeword contour: a low-degree message polynomial (constant term = tonic anchor, evolving skeleton coefficients) evaluated at 12 field points per block -> 12 pitch-class residues per codeword; chained blocks + evaluation-point permutation in the final chorus; E-major harmonica lead @ 16th, register-spread comp + walking bass + shuffle backbeat.",
+    "gf_prime": 13,
+    "rs_skeleton_per_section": {
+      "Head": [
+        0,
+        5,
+        3
+      ],
+      "Solo": [
+        0,
+        11,
+        2,
+        7,
+        4,
+        1,
+        9
+      ],
+      "Shout": [
+        0,
+        8,
+        1,
+        6
+      ]
+    },
+    "rs_notes_per_section": {
+      "Head": 60,
+      "Solo": 48,
+      "Shout": 60
+    },
+    "blues_12_bar": [
+      "I",
+      "I",
+      "I",
+      "I",
+      "IV",
+      "IV",
+      "I",
+      "I",
+      "V",
+      "IV",
+      "I",
+      "V"
+    ]
+  },
+  "notes": "",
+  "sha256": "54b354321745b202d439d1547e3516663d726c760acef523b3d466be784badb9",
+  "bytes": 6863,
+  "created_utc": "2026-12-26T23:19:32.964133+00:00",
+  "provenance_version": "1.0"
+}

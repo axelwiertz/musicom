@@ -1,0 +1,468 @@
+{
+  "project": "368-blues-reed-solomon",
+  "proj_num": 368,
+  "style": "blues",
+  "method_id": "167",
+  "method": "Reed-Solomon Code Composition",
+  "acronym": "RSCC",
+  "layer": "concrete",
+  "paradigm": "Rules-Based",
+  "signature": "Reed-Solomon GF(13) codeword contour: a low-degree message polynomial (constant term = tonic anchor, evolving skeleton coefficients) evaluated at 12 field points per block -> 12 pitch-class residues per codeword; chained blocks + evaluation-point permutation in the final chorus; E-major harmonica lead @ 16th, register-spread comp + walking bass + shuffle backbeat.",
+  "key": "E",
+  "key_label": "E major",
+  "bpm": 108,
+  "form": "blues-12 (3 choruses: Head / Solo / Shout)",
+  "harmonizer": "abstract",
+  "compose_order": "harmony-first",
+  "seed": 20261227,
+  "hz_seed": 20261227,
+  "bars": 36,
+  "sections": [
+    [
+      "Head",
+      12
+    ],
+    [
+      "Solo",
+      12
+    ],
+    [
+      "Shout",
+      12
+    ]
+  ],
+  "scale_pcs": [
+    4,
+    6,
+    8,
+    9,
+    11,
+    1,
+    3
+  ],
+  "rs": {
+    "gf_prime": 13,
+    "skeleton": {
+      "Head": [
+        0,
+        5,
+        3
+      ],
+      "Solo": [
+        0,
+        11,
+        2,
+        7,
+        4,
+        1,
+        9
+      ],
+      "Shout": [
+        0,
+        8,
+        1,
+        6
+      ]
+    },
+    "notes_per_section": {
+      "Head": 60,
+      "Solo": 48,
+      "Shout": 60
+    },
+    "shout_permutation": [
+      3,
+      8,
+      1,
+      10,
+      6,
+      11,
+      2,
+      9,
+      5,
+      12,
+      4,
+      7
+    ]
+  },
+  "chord_progression_degree": [
+    "I",
+    "I",
+    "I",
+    "I",
+    "IV",
+    "IV",
+    "I",
+    "I",
+    "V",
+    "IV",
+    "I",
+    "V",
+    "I",
+    "I",
+    "I",
+    "I",
+    "IV",
+    "IV",
+    "I",
+    "I",
+    "V",
+    "IV",
+    "I",
+    "V",
+    "I",
+    "I",
+    "I",
+    "I",
+    "IV",
+    "IV",
+    "I",
+    "I",
+    "V",
+    "IV",
+    "I",
+    "V"
+  ],
+  "chord_progression_pcs": [
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      3,
+      6,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      3,
+      6,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      3,
+      6,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      3,
+      6,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      3,
+      6,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      4,
+      8,
+      11
+    ],
+    [
+      3,
+      6,
+      11
+    ]
+  ],
+  "voices": [
+    "Lead",
+    "Comp",
+    "Bass",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "off_8": 236,
+    "total": 837
+  },
+  "grid_humanized": {
+    "off_16": 711,
+    "off_8": 749,
+    "total": 837
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      69120,
+      69120,
+      69120,
+      69120
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 153,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Comp": {
+      "audible": 108,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 144,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 2046383927,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 3.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 153,
+      "mean_abs_shift_ticks": 6.719,
+      "max_abs_shift_ticks": 25,
+      "mean_abs_vel_delta": 6.046,
+      "timing_sigma_ticks": 8.64
+    },
+    "Comp": {
+      "seed": 2046383928,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 3.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 108,
+      "mean_abs_shift_ticks": 8.583,
+      "max_abs_shift_ticks": 21,
+      "mean_abs_vel_delta": 4.704,
+      "timing_sigma_ticks": 8.64
+    },
+    "Bass": {
+      "seed": 2046383929,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 144,
+      "mean_abs_shift_ticks": 6.91,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 3.285,
+      "timing_sigma_ticks": 4.32
+    },
+    "Drums": {
+      "seed": 2046383930,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.55,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 432,
+      "mean_abs_shift_ticks": 1.178,
+      "max_abs_shift_ticks": 4,
+      "mean_abs_vel_delta": 3.113,
+      "timing_sigma_ticks": 1.728
+    }
+  },
+  "renders": {
+    "368-blues-reed-solomon-phase1": {
+      "wav_bytes": 14465324,
+      "ogg_bytes": 748949,
+      "lufs": -14.03,
+      "dbtp": -1.0,
+      "silence_ratio": 0.4798040549508893,
+      "target_lufs": -14.0,
+      "duration": 82.00272108843538
+    },
+    "368-blues-reed-solomon-perfect": {
+      "wav_bytes": 14570284,
+      "ogg_bytes": 646605,
+      "lufs": -14.04,
+      "dbtp": -1.0,
+      "silence_ratio": 0.04350127382939471,
+      "target_lufs": -14.0,
+      "duration": 82.59773242630385
+    },
+    "368-blues-reed-solomon-humanized": {
+      "wav_bytes": 14566956,
+      "ogg_bytes": 645960,
+      "lufs": -14.03,
+      "dbtp": -1.0,
+      "silence_ratio": 0.04233951574637095,
+      "target_lufs": -14.0,
+      "duration": 82.57886621315193
+    }
+  }
+}
