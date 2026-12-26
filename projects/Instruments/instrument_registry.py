@@ -151,6 +151,7 @@ _INSTRUMENT_MODULES = {
     "Synth.anukari_glass.anukari_glass": "anukari_glass",
     "Synth.vortex_fm.vortex_fm": "vortex_fm",
     "Synth.fulgur_vox.fulgur_vox": "fulgur_vox",
+    "Percussion.crystal_marimba.crystal_marimba": "crystal_marimba",
 }
 
 _FIELDS = (
@@ -160,6 +161,7 @@ _FIELDS = (
     "polysynth_defaults",
     "bowed_defaults", "drum606_defaults", "tzfm_defaults", "synthesis_defaults",
     "noise_resonator_defaults",
+    "struck_bar_defaults",
     "motor_defaults", "string_ensemble_defaults",
     "xylophone_modes", "celesta_modes",
     "agogo_modes",
@@ -456,6 +458,8 @@ ANUKARI_GLASS = ALL_INSTRUMENTS["anukari_glass"]
 VORTEX_FM = ALL_INSTRUMENTS["vortex_fm"]
 FULGUR_VOX = ALL_INSTRUMENTS["fulgur_vox"]
 
+
+CRYSTAL_MARIMBA = ALL_INSTRUMENTS["crystal_marimba"]
 #: Registry keys whose audio must come from VoiceLikeInstrument, not FluidSynth.
 VOICE_LIKE_KEYS = (
     "voice_like", "vox_humana", "kazoo", "jaw_harp",

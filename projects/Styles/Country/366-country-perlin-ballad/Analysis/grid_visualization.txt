@@ -1,0 +1,9 @@
+# Grid visualization -- 366-country-perlin-ballad
+D Major, 96 BPM, 32 bars (method 040 Perlin).
+Perlin smoothed contour @ 16th. Harmoniser chordarp, order harmony-first.
+Onset density per section (16th slots, o=1 S=2+):
+
+A        ....o..o.oSo........o..S..o.oo....o...oo.o.o.o.Soo.oo.o.o....o.o.oo.....o.oo.S.o.oo.o.o.So.S.o....o.ooo..o.o..o..ooo.o.ooo..ooS.
+A'       oooooo..ooo..So..S...oooo.o...oooooS.o.S.ooo.S.oo.oS.o...ooo.ooo...o.ooS.ooS.oS.oo.oSo.o.So.o.S.o...ooo.ooS.o.oooS.o....S.So.o..
+B        So.o.S..ooo.o.o..o.S.So.S.ooSo..S..oooSo..ooo.oo.....S..So..oooS...Soo.o.ooooo..ooooS.S.oooo.oSo.oS.o.oo..S.o..oSoo.oo.oS.o.S.S.
+B'       .oo..S..o..o..o.ooS.S.S.o.o..ooS.o..o..o.o.ooS...o.ooo.o..oo.o..S..S.ooS.o..o.o...o..S..oS.o.o..ooo.ooo.ooo..o..o.o.o...o..o..o.

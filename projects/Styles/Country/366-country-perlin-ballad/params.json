@@ -1,0 +1,48 @@
+{
+  "project": "366-country-perlin-ballad",
+  "proj_num": 366,
+  "style": "country",
+  "method_id": "040",
+  "layer": "concrete",
+  "key": "D",
+  "bpm": 96,
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 20261226,
+  "form": "aabb",
+  "sections": [
+    "A",
+    "A'",
+    "B",
+    "B'"
+  ],
+  "bars": [
+    8,
+    8,
+    8,
+    8
+  ],
+  "voices": [
+    [
+      "Lead",
+      "violin"
+    ],
+    [
+      "Harmony",
+      "steel_acoustic"
+    ],
+    [
+      "Counter",
+      "piano"
+    ],
+    [
+      "Bass",
+      "acoustic_bass"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "Perlin smoothed contour @ 16th: multi-octave fBm gradient noise sampled one 16th slot at a time produces a continuous, organic pitch_index in [0,1]; the realize spine snaps the contour to D major + strength-tiered chord tones, yielding a legato 'lonesome fiddle' line that slides through the changes rather than leaping. Violin leads over a steel-acoustic strum, piano chord-tone counterline (densifying in the B strains), acoustic-bass root/fifth, and a gentle 2+4 backbeat."
+}

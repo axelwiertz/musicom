@@ -1,0 +1,29 @@
+{
+  "artifact": "366-country-perlin-ballad-phase1.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Perlin Noise Composition (method 040)",
+  "sources": [
+    "methods_db:040",
+    "style_registry:country"
+  ],
+  "parameters": {
+    "style": "country",
+    "method_id": "040",
+    "method": "Perlin Noise Composition",
+    "layer": "concrete",
+    "paradigm": "Nature-Led",
+    "key": "D",
+    "key_label": "D Major",
+    "bpm": 96,
+    "seed": 20261226,
+    "hz_seed": 20261226,
+    "signature": "Perlin smoothed contour @ 16th: multi-octave fBm gradient noise sampled one 16th slot at a time produces a continuous, organic pitch_index in [0,1]; the realize spine snaps the contour to D major + strength-tiered chord tones, yielding a legato 'lonesome fiddle' line that slides through the changes rather than leaping. Violin leads over a steel-acoustic strum, piano chord-tone counterline (densifying in the B strains), acoustic-bass root/fifth, and a gentle 2+4 backbeat.",
+    "source": "fresh standalone (method 040 Perlin Noise Composition)",
+    "variation": "realize spine style-variation + register arc + density arc + per-section harmonic regions + counterline densification"
+  },
+  "notes": "",
+  "sha256": "bfe096fb885f7b1b1a1aae5d275b3d649313e98cf72fed31eb4e36630a2e8013",
+  "bytes": 2641,
+  "created_utc": "2026-12-25T23:15:24.896566+00:00",
+  "provenance_version": "1.0"
+}

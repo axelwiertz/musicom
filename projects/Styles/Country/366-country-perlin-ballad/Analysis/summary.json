@@ -1,0 +1,463 @@
+{
+  "project": "366-country-perlin-ballad",
+  "proj_num": 366,
+  "style": "country",
+  "method_id": "040",
+  "method": "Perlin Noise Composition",
+  "layer": "concrete",
+  "paradigm": "Nature-Led",
+  "signature": "Perlin smoothed contour @ 16th: multi-octave fBm gradient noise sampled one 16th slot at a time produces a continuous, organic pitch_index in [0,1]; the realize spine snaps the contour to D major + strength-tiered chord tones, yielding a legato 'lonesome fiddle' line that slides through the changes rather than leaping. Violin leads over a steel-acoustic strum, piano chord-tone counterline (densifying in the B strains), acoustic-bass root/fifth, and a gentle 2+4 backbeat.",
+  "key": "D",
+  "key_label": "D Major",
+  "bpm": 96,
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 20261226,
+  "hz_seed": 20261226,
+  "form": "aabb",
+  "bars": 32,
+  "sections": [
+    [
+      "A",
+      8
+    ],
+    [
+      "A'",
+      8
+    ],
+    [
+      "B",
+      8
+    ],
+    [
+      "B'",
+      8
+    ]
+  ],
+  "scale_pcs": [
+    2,
+    4,
+    6,
+    7,
+    9,
+    11,
+    1
+  ],
+  "section_density": [
+    0.48,
+    0.75,
+    0.75,
+    0.48
+  ],
+  "registers": [
+    [
+      64,
+      84
+    ],
+    [
+      65,
+      85
+    ],
+    [
+      65,
+      85
+    ],
+    [
+      64,
+      84
+    ]
+  ],
+  "counter_densify": [
+    false,
+    false,
+    true,
+    true
+  ],
+  "chord_progression_pcs": [
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      1,
+      4,
+      9
+    ],
+    [
+      2,
+      6,
+      9
+    ]
+  ],
+  "chord_progression_degree": [
+    "I",
+    "IV",
+    "V",
+    "I",
+    "I",
+    "IV",
+    "V",
+    "I",
+    "I",
+    "IV",
+    "V",
+    "I",
+    "I",
+    "IV",
+    "V",
+    "I",
+    "I",
+    "IV",
+    "V",
+    "I",
+    "I",
+    "IV",
+    "V",
+    "I",
+    "I",
+    "IV",
+    "V",
+    "I",
+    "I",
+    "IV",
+    "V",
+    "I"
+  ],
+  "voices": [
+    "Lead",
+    "Harmony",
+    "Counter",
+    "Bass",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "off_8": 432,
+    "total": 1429
+  },
+  "grid_humanized": {
+    "off_16": 1303,
+    "off_8": 1326,
+    "total": 1429
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 325,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Harmony": {
+      "audible": 624,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Counter": {
+      "audible": 160,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 64,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 2046383826,
+      "profile": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 325,
+      "mean_abs_shift_ticks": 4.649,
+      "max_abs_shift_ticks": 18,
+      "mean_abs_vel_delta": 4.769,
+      "timing_sigma_ticks": 6.912
+    },
+    "Harmony": {
+      "seed": 2046383827,
+      "profile": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 624,
+      "mean_abs_shift_ticks": 5.792,
+      "max_abs_shift_ticks": 21,
+      "mean_abs_vel_delta": 4.901,
+      "timing_sigma_ticks": 6.912
+    },
+    "Counter": {
+      "seed": 2046383828,
+      "profile": {
+        "timing_sigma_ms": 9.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 2.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 160,
+      "mean_abs_shift_ticks": 4.831,
+      "max_abs_shift_ticks": 16,
+      "mean_abs_vel_delta": 4.219,
+      "timing_sigma_ticks": 6.912
+    },
+    "Bass": {
+      "seed": 2046383829,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 64,
+      "mean_abs_shift_ticks": 6.328,
+      "max_abs_shift_ticks": 11,
+      "mean_abs_vel_delta": 3.484,
+      "timing_sigma_ticks": 3.84
+    },
+    "Drums": {
+      "seed": 2046383830,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 256,
+      "mean_abs_shift_ticks": 1.012,
+      "max_abs_shift_ticks": 4,
+      "mean_abs_vel_delta": 3.199,
+      "timing_sigma_ticks": 1.536
+    }
+  },
+  "renders": {
+    "366-country-perlin-ballad-phase1": {
+      "wav_bytes": 14571308,
+      "ogg_bytes": 699158,
+      "lufs": -14.05,
+      "dbtp": -1.0,
+      "silence_ratio": 0.16696753280978233,
+      "target_lufs": -14.0,
+      "duration": 82.60353741496598
+    },
+    "366-country-perlin-ballad-perfect": {
+      "wav_bytes": 15344172,
+      "ogg_bytes": 602834,
+      "lufs": -14.31,
+      "dbtp": -1.0,
+      "silence_ratio": 0.08872293036137342,
+      "target_lufs": -14.0,
+      "duration": 86.98485260770975
+    },
+    "366-country-perlin-ballad-humanized": {
+      "wav_bytes": 15681068,
+      "ogg_bytes": 619287,
+      "lufs": -14.24,
+      "dbtp": -1.0,
+      "silence_ratio": 0.10796335749502073,
+      "target_lufs": -14.0,
+      "duration": 88.89469387755102
+    }
+  }
+}

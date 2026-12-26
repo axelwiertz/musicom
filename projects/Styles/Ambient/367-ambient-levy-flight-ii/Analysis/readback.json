@@ -1,0 +1,46 @@
+{
+  "phase1": {
+    "size": 2212,
+    "ticks_per_beat": 480,
+    "n_tracks": 2,
+    "track_lengths": [
+      0,
+      61440
+    ],
+    "note_ons": 256,
+    "offgrid_16": 251,
+    "offgrid_8": 251
+  },
+  "perfect": {
+    "size": 6150,
+    "ticks_per_beat": 480,
+    "n_tracks": 6,
+    "track_lengths": [
+      0,
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "note_ons": 714,
+    "offgrid_16": 0,
+    "offgrid_8": 0
+  },
+  "humanized": {
+    "size": 6144,
+    "ticks_per_beat": 480,
+    "n_tracks": 6,
+    "track_lengths": [
+      0,
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "note_ons": 714,
+    "offgrid_16": 583,
+    "offgrid_8": 583
+  }
+}

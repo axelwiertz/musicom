@@ -1,0 +1,73 @@
+{
+  "project": "366-country-perlin-ballad",
+  "proj_num": 366,
+  "classification": "ai-generated",
+  "generator": "musicom Perlin Noise Composition (method 040)",
+  "sources": [
+    "methods_db:040",
+    "style_registry:country"
+  ],
+  "parameters": {
+    "style": "country",
+    "method_id": "040",
+    "method": "Perlin Noise Composition",
+    "layer": "concrete",
+    "paradigm": "Nature-Led",
+    "key": "D",
+    "key_label": "D Major",
+    "bpm": 96,
+    "seed": 20261226,
+    "hz_seed": 20261226,
+    "signature": "Perlin smoothed contour @ 16th: multi-octave fBm gradient noise sampled one 16th slot at a time produces a continuous, organic pitch_index in [0,1]; the realize spine snaps the contour to D major + strength-tiered chord tones, yielding a legato 'lonesome fiddle' line that slides through the changes rather than leaping. Violin leads over a steel-acoustic strum, piano chord-tone counterline (densifying in the B strains), acoustic-bass root/fifth, and a gentle 2+4 backbeat.",
+    "source": "fresh standalone (method 040 Perlin Noise Composition)",
+    "variation": "realize spine style-variation + register arc + density arc + per-section harmonic regions + counterline densification"
+  },
+  "artifacts": {
+    "phase1_midi": "MIDI/366-country-perlin-ballad-phase1.mid",
+    "perfect_midi": "MIDI/366-country-perlin-ballad-perfect.mid",
+    "humanized_midi": "MIDI/366-country-perlin-ballad-humanized.mid"
+  },
+  "verification": {
+    "grid_perfect_off16": 0,
+    "grid_humanized_off16": 1303,
+    "zero_drift_distinct": 1,
+    "harmony_audit": {
+      "Lead": {
+        "audible": 325,
+        "passes": true,
+        "channel": 0,
+        "mode": "in-scale-only",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Harmony": {
+        "audible": 624,
+        "passes": true,
+        "channel": 1,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Counter": {
+        "audible": 160,
+        "passes": true,
+        "channel": 2,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Bass": {
+        "audible": 64,
+        "passes": true,
+        "channel": 3,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      }
+    }
+  }
+}

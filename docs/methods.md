@@ -184,6 +184,7 @@ Classification of active Musicom composition methods categorized by their primar
 ||| **174** | concrete | Information Bottleneck Composition (IBC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (IB-curve-guided, HOME = low-$\\beta$ compression to tonic code, LIFT = $\\beta$ increase / codebook expansion, TENSE = $D_{\\text{KL}}$ spike at code merger, TURN = $\\beta$ return with different prior) | Grid-Locked / Continuous (IB codes decoded to discrete tokens; VIB continuous) | Macro / IB Curve ($\\beta$ schedule = form arc; IB curve knee = tension peak) | $\\mathcal{O}(N \\cdot |X|^2)$ Blahut-Arimoto; $\\mathcal{O}(N \\cdot d)$ VIB | Applies the information bottleneck principle (Tishby 1999): finds the optimal compressed representation $\\tilde X$ of musical source $X$ that preserves maximal information about relevance target $Y$, controlled by trade-off parameter $\\beta$. $\\beta$ schedule = macro-form; per-voice $\\beta_v$ = texture; IB curve = formal tension arc. Feeds generators/information_bottleneck.py. |
 ||| **175** | concrete | Queueing Theory Composition (QTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Server-utilization-guided: HOME = low-$\rho$ equilibrium, LIFT = $\rho \to 1$ load buildup, TENSE = queue overflow / transient overload, TURN = service-completion return to idle) | Continuous / Fluid (Poisson arrivals in continuous time; events quantized to tick grid) | Local / Queue State (memoryless exponential; queue-length process $Q(t)$ has Markovian memory of current occupancy) | $\mathcal{O}(N)$ (M/M/c closed-form; M/G/1 Pollaczek–Khinchine; Jackson network $\mathcal{O}(K^3)$ traffic equations) | Models musical event generation as a queueing system: arrivals = note onsets, service = note duration, queue length = active polyphony. Per-section $(\lambda, \mu, c)$ schedules = macro-form; multi-queue Jackson networks = harmonic voice-leading. Feeds generators/queueing_composition.py. |
 || **176** | concrete | Catastrophe Theory / Bifurcation Analysis Composition (CTBAC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Bifurcation-defined: HOME = single minimum / stable branch inside cusp, LIFT = control drift to cusp boundary, TENSE = bistable region / near-fold critical slowing / catastrophe jump, TURN = hysteresis return loop crossing bifurcation set back) | Continuous / Fluid (continuous potential surface; equilibrium trajectories; grid quantization optional) | Macro / Form (control-parameter path across sections; catastrophe events = section seams; hysteresis period = reprise) | $\mathcal{O}(N)$ (closed-form equilibrium via cubic root; bifurcation detection $\mathcal{O}(1)$ per step) | Applies Thom's elementary catastrophe theory (fold/cusp/swallowtail/butterfly/umbilic) to model musical form as a smooth potential landscape with discontinuous jumps. Control parameters = harmonic tension + rhythmic density; catastrophe events = section boundaries, cadences, climaxes. Feeds generators/catastrophe_bifurcation.py. |
+| **177** | concrete | Barabási-Albert Preferential Attachment Composition (BAPAC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Hub-degree-guided: HOME = highest-degree hub/tonic, LIFT = fitness-driven hub emergence, TENSE = degree-rank oscillation/hub competition, TURN = kernel reset/recapitulation) | Grid-Locked / Continuous (growth steps quantize to tick grid; m edges per step = simultaneous onsets) | Macro / Growth Horizon (full network trajectory; section = growth phase) | $\mathcal{O}(N^2)$ naive, $\mathcal{O}(N \log N)$ Batagelj-Brandes | Generates musical sequences from a growing scale-free network via preferential attachment. New events (nodes) connect to existing events with probability proportional to their degree, creating power-law degree distributions where tonic/dominant emerge as hubs. Growth = temporal unfolding; m = polyphonic density; attachment exponent α = tonal hierarchy steepness. Feeds generators/barabasi_preferential.py. |
 |||
 |||### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
@@ -249,6 +250,91 @@ The model is a **Potts model** (multi-state generalization of the Ising model) o
 5. **Stationarity assumption**: Standard MaxEnt assumes the same $h, J_k$ for all positions — music is non-stationary. Section-specific parameters mitigate this but increase data requirements per section. The pseudo-likelihood approach with section-wise regularization helps.
 6. **Corpus dependency (style mode)**: When learning from a corpus, the model faithfully reproduces the corpus's statistics — including its clichés and defects. Overly rigid corpus matching risks plagiarism (the compression-based plagiarism test in Sakellariou et al. 2017 is the recommended gate).
 
+
+### Method 177 — Barabási-Albert Preferential Attachment Composition (BAPAC)
+
+### Source
+Barabási, A.-L. & Albert, R. (1999). "Emergence of scaling in random networks." *Science* 286(5439), 509–512. arXiv:cond-mat/9910332. — The original BA model paper defining growth + preferential attachment as the mechanism for scale-free network emergence.
+
+Albert, R. & Barabási, A.-L. (2002). "Statistical mechanics of complex networks." *Reviews of Modern Physics* 74(1), 47–97. arXiv:cond-mat/0106096. — Comprehensive review of network models including the BA model, degree distribution derivations, and scaling properties.
+
+Barabási, A.-L. (2016). *Network Science*. Cambridge University Press. — Textbook treatment of the BA model (Ch. 5), growth and preferential attachment, degree distribution P(k) ~ k^{-3}, master equation derivation.
+
+Simon, H. A. (1955). "On a class of skew distribution functions." *Biometrika* 42(3–4), 425–440. — Predecessor "cumulative advantage" model; the master equation approach to power-law distributions.
+
+Price, D. J. de S. (1976). "A general theory of bibliometric and other cumulative advantage processes." *Journal of the American Society for Information Science* 27(5), 292–306. — Price's model of cumulative advantage in citation networks; directed-graph predecessor of the BA model.
+
+Krapivsky, P. L., Redner, S. & Leyvraz, F. (2000). "Connectivity of growing random networks." *Physical Review Letters* 85(21), 4629–4632. — Non-linear preferential attachment (NLPA) generalization with exponent α.
+
+Bollobás, B. & Riordan, O. M. (2004). "The diameter of a scale-free random graph." *Combinatorica* 24, 5–34. — Rigorous mathematical results on BA model diameter (~log N / log log N).
+
+### Layer
+**concrete** — generates concrete pitch, rhythm, harmony, and texture events that fill UnitMatrix cells. Each musical event is a node in the growing network; edges represent transitions. The preferential attachment mechanism directly produces the event stream (onset times, pitch classes, velocities) with power-law statistics matching real music. Feeds generators/barabasi_preferential.py.
+
+### Paradigm
+**Nature-Led** — the Barabási-Albert model describes the growth mechanism of real networks (WWW, citation, social, protein interaction) where new nodes preferentially attach to well-connected hubs. This natural growth dynamic is repurposed as a generative musical process. The rich-get-richer mechanism is the same positive feedback loop found in autocatalytic chemical systems, economic concentration, and ecosystem dominance hierarchies — all Nature-Led phenomena.
+
+### Description
+**Barabási-Albert Preferential Attachment Composition (BAPAC)** generates musical sequences by simulating a growing scale-free network where each new node (musical event) connects to m existing nodes with probability proportional to their degree. Two mechanisms — **growth** (the network expands one node at a time) and **preferential attachment** (new nodes prefer well-connected destinations) — jointly produce a power-law degree distribution P(k) ~ k^{-3}, meaning a few hub events (tonic, dominant) receive the majority of connections while most events are peripheral.
+
+**Musical mapping**: Nodes = musical events (pitch-class + onset + duration + velocity). Edges = sequential transitions between events. Degree k_i = total number of times event i has been used/transitioned to. The preferential attachment probability Π(k_i) = k_i / Σ_j k_j means that once a pitch class or chord becomes established (high degree), new events are more likely to transition to it — this is the network formulation of **tonal gravity**. The tonic emerges as the highest-degree hub; the dominant as the second hub; other scale degrees fill the power-law tail.
+
+**Growth** = temporal unfolding. The network grows by adding one node at each time step, which maps directly to note-by-note composition. The m parameter (number of edges per new node) controls polyphonic density: m = 1 produces a tree (monophonic melody), m > 1 produces multi-voice connections (chordal/homophonic texture).
+
+**Key properties**:
+1. **Power-law degree distribution**: P(k) ~ k^{-3} — matches the Zipfian pitch-class usage distribution found in real tonal music (Aarden 2003; Temperley 2007).
+2. **Hub emergence**: The highest-degree node(s) automatically become the tonal center(s) — no explicit key signature needed.
+3. **Small diameter**: d ~ log N / log log N — any two events are connected by a short path, corresponding to the cognitive proximity of any two notes in a well-formed tonal piece.
+4. **Assortative degree correlations**: Hubs connect preferentially to other hubs (rich-club phenomenon), mirroring the tonic-dominant axis in tonal harmony.
+5. **Bose-Einstein condensation (fitness model)**: The Bianconi-Barabási extension introduces a fitness parameter η_i that allows late-arriving nodes to overtake early hubs — corresponding to modulation to a new key where a new tonic "fitness" overcomes the established hierarchy.
+
+### Musical Elements Framework
+
+| Element | How BAPAC Controls It |
+|---------|----------------------|
+| **PITCH** | Each node carries a pitch class (0–11). Preferential attachment to high-degree pitch classes creates tonal centers. The hub pitch class = tonic; the second-hub = dominant. Peripheral low-degree nodes = chromatic passing tones and non-chord tones. Non-linear attachment exponent α controls the steepness of the tonal hierarchy (α > 1 = extreme centrality, α < 1 = flatter distribution). |
+| **RHYTHM** | Inter-onset intervals are derived from the growth process: the step index n maps to onset time via a tempo map (t_n = n · δ, or Poisson-distributed gaps). The m parameter controls simultaneous events: m > 1 edges from a new node are distributed across its m target nodes, creating chordal density. The clustering coefficient C(k) ~ k^{-1} creates local rhythmic groupings. |
+| **HARMONY** | The degree distribution IS the harmonic hierarchy. The hub set (top ~3 nodes by degree) forms the tonic triad; the second-tier hubs form the dominant chord. Edge bundling (multiple new-node edges targeting the same existing node) creates chord voicings. The Bianconi-Barabási fitness parameter η models key modulation: a new node with high fitness can become a new hub, shifting the tonal center. |
+| **STRUCTURE** | The network's growth trajectory defines macro-form. Early nodes (low step index) = exposition/statement of tonal centers. Mid-growth nodes = development (hub competition). Late nodes = recapitulation (re-attachment to established hubs). Section boundaries can be inserted by resetting the attachment kernel or introducing a fitness shock. The rich-club coefficient φ(k) provides a quantitative form measure. |
+| **TEXTURE** | The m parameter controls voice density (m = 1 = monophony, m = 2–3 = two/three-voice counterpoint, m = 4+ = chordal texture). Node degree k maps to event duration (higher-degree nodes sustain longer) and velocity (higher-degree nodes are louder). Peripheral low-degree nodes = ornamental figuration. |
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices**: Each voice is an independent BA network with its own seed nodes and m parameter. Voice coupling is achieved through shared hub nodes — the tonic pitch class is shared across all voice networks, creating harmonic coherence. Per-voice m_v controls independent texture density. Voice-leading emerges from the degree correlation structure: when two voice networks share hub nodes, their degree distributions co-evolve, producing correlated voice-leading motion.
+
+For m > 1 per voice, the m edges from a new node are partitioned across target nodes by a coupling kernel: intra-voice edges go to nodes in the same voice (melodic continuity), inter-voice edges go to nodes in other voices (harmonic alignment). The inter-voice edge fraction γ controls voice independence (γ = 0 = independent monodies, γ = 1 = fully synchronized chordal texture).
+
+**Sections**: Each section corresponds to a growth phase of the network. A section boundary is created by one of:
+1. **Kernel reset**: Clear the degree list and restart with fresh seed nodes → new tonal center (modulation).
+2. **Fitness shock**: Introduce a node with anomalously high fitness η_i that rapidly accumulates degree, shifting the hub hierarchy → key change.
+3. **Attachment exponent schedule**: Vary α across sections (α < 1 = flat/floating tonality, α = 1 = standard tonal, α > 1 = extreme/monotonal).
+4. **Edge rewiring**: Rewire a fraction p of existing edges at section boundaries, creating a "modulatory pivot" — the same node now connects to a different set of neighbors.
+
+**Cell filling**: For each cell (voice v, section s):
+1. Run the BA growth process for n_vs steps (one step = one event).
+2. The degree sequence {k_1, ..., k_n} after n steps is the event stream.
+3. Pitch = node index mapped through a pitch-class assignment function (degree-ranked selection: highest-degree node → tonic, second → dominant, etc.).
+4. Onset = step index scaled by the section's tempo: t_i = t_{i-1} + δ_s.
+5. Duration = function of node degree: d_i = d_min + (d_max - d_min) · (k_i / k_max).
+6. Velocity = function of node degree: v_i = v_min + (v_max - v_min) · (k_i / k_max).
+
+**Candidate code path**: generators/barabasi_preferential.py — a standalone generator class that takes (n_steps, m, α, seed_pitches, coupling_kernel) and returns a list of MusicEvents per voice per section.
+
+### Pitfalls
+
+1. **Seed sensitivity**: The first m_0 seed nodes and their initial connections determine which pitch classes become hubs. A poor seed choice (e.g., all seeds on the same pitch class) produces a monotonous single-hub network. Solution: seed each pitch class of the tonic triad exactly once to guarantee triadic emergence. Multiple random seed trials with degree-distribution comparison select the most balanced hierarchy.
+
+2. **Parameter coupling**: The m parameter controls both polyphonic density AND the degree distribution's tail exponent. Higher m flattens the hierarchy (more edges → more nodes share connections). For m > 5, the power law weakens and the distribution approaches exponential. Keep m ≤ 4 for clear tonal hierarchy.
+
+3. **Non-linear attachment (α ≠ 1)**: Sub-linear attachment (α < 1) produces stretched-exponential degree distributions with weaker tonal centers — suitable for atonal/ambient textures. Super-linear attachment (α > 1) produces extreme winner-take-all networks where a single node hogs all connections — suitable for drone/pedal-point compositions but dangerous for multi-voice music (all voices converge to the same pitch). Use α = 1.0 for standard tonal music.
+
+4. **Temporal resolution**: The BA model is intrinsically sequential (one node added per step). For polyphonic textures where multiple events occur simultaneously, the m edges of a single new node are distributed across the same time step — but this creates a "burst" of simultaneous events rather than staggered polyphony. Solution: spread the m edges across multiple sub-steps with micro-timing offsets (swing/groove).
+
+5. **Modulation**: Simple kernel reset at section boundaries produces abrupt key changes with no pivot. Solution: use the fitness model (Bianconi-Barabási) where the new tonic node has high fitness η, allowing it to gradually accumulate degree and overtake the old hubs over several steps — a smooth modulation arc.
+
+6. **Form length**: The BA model's degree distribution converges to the power law only after many steps (N >> m_0). Very short sections (< 20 events) will not exhibit stable hub structure. Minimum section length of n ≥ 50 events is recommended for tonal clarity.
+
+7. **Computational cost**: Naive preferential attachment (recomputing Π(k) = k_i / Σ k_j at each step by iterating all nodes) is O(N^2) for N events. Use the Batagelj-Brandes algorithm (O(N log N)) or the exact linear-time algorithm (Bollobás & Riordan, arXiv:2110.00287). For typical sections of 50–200 events, the naive O(N^2) is acceptable (200² = 40,000 operations).
 # Sound Production Methods Framework
 
 Sound production translates symbolic MIDI UnitMatrix data into final acoustic air pressure. Methods are categorized by execution layer: **Hardware/Acoustic Integration**, **Synthesis Engines**, or **Post-Processing / DSP**.
@@ -418,9 +504,10 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 ||| **SP-172** | Wave Digital Filter (WDF) Physical Modeling of Analog Circuits | **Synthesis Engines / Post-Processing / DSP** | Virtual Analog Circuit Modeling / Saturation / Filtering | Digitizes analog RLC audio circuits into wave-variable scattering networks (Fettweis 1971). Each circuit element becomes a one-port (resistor: $b=0$; capacitor: $b(n)=a(n-1)$; inductor: $b(n)=-a(n-1)$); interconnections are series/parallel adaptors or R-type full scattering matrices. Nonlinear elements (diodes, triodes) solved via Newton-Raphson. Models Moog ladder filters, diode clippers, tube preamps, wah pedals, analog EQs. $\mathcal{O}(K)$ per sample per voice ($K$ = ports, typically 3-20). Deterministic per seed, zero-drift safe. Candidate: `sound/effects/wdf_physical_modeling.py`. |
 ||| **SP-173** | Commuted Piano Synthesis (CPS) | **Synthesis Engines** | Physical Piano String / Hammer / Soundboard Timbre | Pre-convolves soundboard impulse response with a nonlinear velocity-dependent hammer force pulse into an aggregate excitation wavetable (Smith & Van Duyne 1995). Drives a dispersive digital waveguide string (allpass loop filter for stiffness, gain for loss) with the pre-computed table. Produces authentic piano timbre with inharmonic partials, velocity-dependent attack, and body resonance at $\mathcal{O}(N_{\text{allpass}}+2)$ per sample per voice. Candidate: `sound/synthesis/commuted_piano.py`. |
 ||| **SP-174** | Parametric Equalization (PEQ) | **Post-Processing / DSP** | Multi-Band Frequency Shaping / Mix-Stage EQ | Multi-band parametric equalizer with cascaded biquad IIR sections (RBJ cookbook). Five filter types per band: peaking, low-shelf, high-shelf, lowpass, highpass — each with independent $f_0$, $G$ (dB), and $Q$. Bilinear transform with pre-warping ensures accurate analog-prototype matching. Optional dynamic EQ mode with envelope-follower-driven gain per band. $\mathcal{O}(N)$ per sample for $N$ bands. Candidate: `sound/effects/parametric_eq.py`. |
-||| **SP-175** | Warped Spectral Processing (WSP) | **Post-Processing / DSP** | Allpass-Based Spectral Warping / Perceptual-Scale Resynthesis | Replaces unit delays with first-order allpass filters $A(z)=(z^{-1}-\lambda)/(1-\lambda z^{-1})$ to nonlinearly warp the frequency axis. Enables warped FIR/IIR filtering, warped linear prediction (WLP) with Bark-scale formant resolution, psychoacoustic filter banks, warped reverb with frequency-dependent echo density, and spectral envelope morphing. The warping parameter $\lambda$ controls perceptual vs. linear resolution. $\mathcal{O}(M)$ per sample for an $M$-tap warped FIR; $\mathcal{O}(N \cdot p + p^2)$ for WLP. Candidate: `sound/effects/warped_spectral.py`. |
-|||||
-|||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
+|||| **SP-175** | Warped Spectral Processing (WSP) | **Post-Processing / DSP** | Allpass-Based Spectral Warping / Perceptual-Scale Resynthesis | Replaces unit delays with first-order allpass filters $A(z)=(z^{-1}-\lambda)/(1-\lambda z^{-1})$ to nonlinearly warp the frequency axis. Enables warped FIR/IIR filtering, warped linear prediction (WLP) with Bark-scale formant resolution, psychoacoustic filter banks, warped reverb with frequency-dependent echo density, and spectral envelope morphing. The warping parameter $\lambda$ controls perceptual vs. linear resolution. $\mathcal{O}(M)$ per sample for an $M$-tap warped FIR; $\mathcal{O}(N \cdot p + p^2)$ for WLP. Candidate: `sound/effects/warped_spectral.py`. |
+|||| **SP-176** | Constant-Q Non-Stationary Gabor Transform Synthesis (CQ-NSGT) | **Synthesis Engines** | Log-Frequency Spectral Analysis/Resynthesis / Perfect-Reconstruction CQT | Invertible constant-Q spectral analysis/resynthesis using non-stationary Gabor frames with perfect reconstruction. Each bin $k$ uses a distinct window $g_k$ of length $N_k=Q f_s/f_k$ and its canonical dual $\gamma_k$, giving logarithmic frequency resolution ($Q=f_k/\Delta f_k$ constant, $n$ bins/octave). Enables log-frequency pitch shifting (harmonic-aligned), time stretching without phase unwrapping, formant-preserving transposition, harmonic filtering, and spectral morph — all in a musically-aligned frequency grid. $\mathcal{O}(K N \log N)$ direct; $\mathcal{O}(N \log N + N n_{\text{bpo}})$ sliced CQT. Candidate: `sound/synthesis/cqt_nsgt_synthesis.py`. |
+||||||
+||||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
 
@@ -40068,3 +40155,158 @@ $$\lambda_{\text{ERB}}(f_s) = 0.798 \cdot \arctan(0.097 \cdot f_s/1000)^{-0.5}$$
 5. **Not a standalone synthesizer**: WSP is a processing framework, not a sound generator. It must be applied to an existing audio buffer (from SP-001 through SP-174) to produce effect. Its value is in the perceptual matching it enables.
 6. **Inverse warp accuracy**: The inverse warp ($-\lambda$) is exact only when the forward and inverse warps use the same $\lambda$. Using different $\lambda$ values for analysis and synthesis produces a net frequency distortion. Always pair forward/inverse as $(\lambda, -\lambda)$.
 7. **Bark/ERB approximation**: The first-order allpass is only an approximation to the true Bark/ERB scale — peak bandwidth mapping error is ~20% for Bark and ~60% for ERB (Smith & Abel 1999). For higher accuracy, use Kautz filters or second-order warping sections.
+
+### **SP-176** | Constant-Q Non-Stationary Gabor Transform Synthesis (CQ-NSGT)
+
+### Source
+
+[1] Velasco, G. A., Holighaus, N., Dörfler, M., & Grill, T. (2011). "Constructing an invertible constant-Q transform with nonstationary Gabor frames." *Proc. 14th Int. Conf. on Digital Audio Effects (DAFx-11)*, Paris.
+
+[2] Balazs, P., Dörfler, M., Jaillet, F., Holighaus, N., & Velasco, G. (2011). "Theory, implementation and applications of nonstationary Gabor frames." *Journal of Computational and Applied Mathematics* 236(6), 1481–1496.
+
+[3] Holighaus, N., Dörfler, M., Velasco, G. A., & Grill, T. (2013). "A framework for invertible, real-time constant-Q transforms." *IEEE Trans. Audio, Speech, Lang. Process.* 21(4), 775–785.
+
+[4] Brown, J. C. (1991). "Calculation of a constant Q spectral transform." *J. Acoust. Soc. Am.* 89(1), 425–434.
+
+[5] Schörkhuber, C., Klapuri, A., Holighaus, N., & Dörfler, M. (2013). "A Matlab toolbox for efficient perfect reconstruction time-frequency transforms with log-frequency resolution." *Proc. 53rd AES Int. Conf.*, London.
+
+### Layer
+
+**absolute** — Spectral Analysis / Resynthesis Engine
+Code path: `sound/synthesis/cqt_nsgt_synthesis.py`
+
+### Description
+
+**Constant-Q Non-Stationary Gabor Transform Synthesis (CQ-NSGT)** is a spectral analysis-modification-resynthesis framework that operates in a logarithmically spaced (constant-Q) frequency domain instead of the linearly spaced FFT bins used by the conventional STFT phase vocoder (SP-026). Unlike the STFT, where every frequency bin has the same bandwidth $\Delta f = f_s / W$ (where $W$ is the window size), the CQT assigns each bin a bandwidth proportional to its center frequency:
+
+$$Q = \frac{f_k}{\Delta f_k} = \text{constant}, \quad \Delta f_k = f_k \cdot (2^{1/n} - 1)$$
+
+where $f_k$ is the $k$-th bin center frequency and $n$ is the number of bins per octave (typically 12, 24, 36, or 48). This matches the human auditory system's logarithmic frequency resolution — low frequencies get narrow bandwidths (high resolution) and high frequencies get wide bandwidths (fast time response) — making it ideal for music processing where harmonic structure is logarithmically spaced.
+
+The key innovation of the **Non-Stationary Gabor Transform (NSGT)** framework is that it achieves **perfect reconstruction** despite non-uniform frequency spacing. Each frequency bin $k$ uses its own analysis window $g_k$ (length proportional to $1/f_k$) and synthesis window $\gamma_k$ (the canonical dual frame of $g_k$). The frame operator is constructed explicitly via the frame theory of non-stationary Gabor frames, ensuring that the synthesis windows $\{\gamma_k\}$ are a **stable dual frame** satisfying:
+
+$$x[n] = \sum_k \sum_m \langle x, g_{k,m} \rangle \, \gamma_{k,m}[n]$$
+
+where $g_{k,m}[n] = g_k[n - m a_k]$ are the time-shifted analysis atoms with hop size $a_k$ per band, and $\gamma_{k,m}$ are the corresponding synthesis atoms.
+
+**Distinction from related methods:**
+- **SP-026 (Phase Vocoder / STFT)**: linear frequency resolution (equal bin width $\Delta f$). CQT-NSGT has logarithmic resolution — the window length changes per band.
+- **SP-069 (Wavelet Packet Spectral Synthesis / WPSS)**: octave-spaced via dyadic QMF filter banks. CQT-NSGT supports arbitrary bins-per-octave (12, 24, 36, 48, 96) — any rational $Q$, not just powers of 2.
+- **SP-027 (SMS)**: separates harmonic sinusoids from stochastic residual. CQT-NSGT is a general invertible transform that can feed SMS or any spectral modification.
+- **SP-108 (McAulay-Quatieri Sinusoidal Modeling)**: tracks individual partials as trajectories. CQT-NSGT operates on the full TF grid, not partial tracks.
+- **SP-114 (Spectral Dynamics / SDCX)**: operates on linear STFT bins grouped into perceptual bands. CQT-NSGT's bins *are already* logarithmically spaced — no grouping needed.
+- **SP-031 (Spectral Cross-Synthesis)**: operates on linear STFT. CQT-NSGT replaces the linear domain with a log-frequency domain for cross-synthesis, preserving harmonic alignment across the spectrum.
+
+CQ-NSGT fills the gap between the linear-resolution STFT methods (SP-026/SP-031/SP-050/SP-114) and the octave-only wavelet methods (SP-069). It is the first SP method to provide **perfect reconstruction from a constant-Q filter bank with arbitrary bins-per-octave resolution**, making it the natural spectral representation for music.
+
+### Technical Mechanics
+
+#### Constant-Q Filter Bank Design
+
+The CQ-NSGT is implemented as a filter bank of $K$ logarithmically spaced bandpass filters. The center frequencies span from $f_{\min}$ to $f_{\max}$ (typically $f_{\min} = 27.5$ Hz / A0 and $f_{\max} = f_s/2$):
+
+$$f_k = f_{\min} \cdot 2^{k/n}, \quad k = 0, 1, \dots, K-1$$
+
+where $n$ = bins per octave (BPO). The total number of bins is:
+
+$$K = n \cdot \left\lceil \log_2(f_{\max} / f_{\min}) \right\rceil + 1$$
+
+Each bin's quality factor is constant:
+
+$$Q = \frac{f_k}{\Delta f_k} = \frac{1}{2^{1/n} - 1}$$
+
+For $n=12$ BPO: $Q \approx 16.8$ (about 17 cycles per bin). For $n=48$ BPO: $Q \approx 68.6$.
+
+#### Analysis Window Design
+
+Each bin $k$ uses a Hann window of length $N_k$ (in samples):
+
+$$N_k = Q \cdot \frac{f_s}{f_k} = \frac{f_s}{\Delta f_k}$$
+
+The analysis atom for bin $k$ at time shift $m$ is:
+
+$$g_{k,m}[n] = g_k[n - m a_k] \cdot e^{j 2\pi f_k n / f_s}$$
+
+where $a_k$ is the hop size for bin $k$ (typically $a_k = N_k / 2$ for 50% overlap, or $a_k = N_k / 4$ for 75% overlap). The hop size varies per bin — low bins have large hops, high bins have small hops.
+
+The CQT coefficient at bin $k$, time frame $m$ is:
+
+$$X[k, m] = \sum_{n=0}^{N_k-1} x[n + m a_k] \, g_k[n] \, e^{-j 2\pi f_k n / f_s}$$
+
+#### Perfect Reconstruction via Dual Frame
+
+The key theoretical result (Balazs et al. 2011): for a non-stationary Gabor frame $\{g_{k,m}\}$ with compactly supported windows whose lengths vary smoothly, the **canonical dual frame** $\{\gamma_{k,m}\}$ exists and can be precomputed. The synthesis windows $\gamma_k$ are obtained by solving:
+
+$$\hat{\gamma}_k(\omega) = \frac{\hat{g}_k(\omega)}{\sum_{k'} \sum_m |\hat{g}_{k'}(\omega - 2\pi m / a_{k'})|^2}$$
+
+This is the non-stationary generalization of the standard Gabor dual-window formula. In practice, the dual is computed offline by iterating the frame operator and its inverse (the **conjugate gradient method** or direct matrix inversion for small frames).
+
+#### Resynthesis (Inverse CQ-NSGT)
+
+Given modified CQT coefficients $\tilde{X}[k, m]$, the resynthesis is:
+
+$$y[n] = \sum_{k=0}^{K-1} \sum_{m=0}^{M_k-1} \tilde{X}[k, m] \, \gamma_k[n - m a_k] \, e^{j 2\pi f_k n / f_s}$$
+
+This is an **overlap-add of bandpass signals**, one per CQT bin. Each bandpass signal is reconstructed by:
+
+$$y_k[n] = \sum_m \tilde{X}[k, m] \, \gamma_k[n - m a_k] \, e^{j 2\pi f_k n / f_s}$$
+
+and the final output is the sum of all bands: $y[n] = \sum_k y_k[n]$.
+
+#### Sliced CQT (for Real-Time)
+
+The full CQ-NSGT is computationally expensive for long signals. The **Sliced CQT (SCQT)** variant (Holighaus et al. 2013) splits the signal into octave-band slices, processes each octave at a decimated sample rate (dyadic downsampling), and reconstructs via upsampling and sum:
+
+```
+x[n] → [QMF halfband split into octaves] → [per-octave CQT at decimated rate] → [modify coefficients] → [per-octave inverse CQT] → [upsample + QMF merge] → y[n]
+```
+
+This reduces the computational cost from $\mathcal{O}(K \cdot N \cdot \log N)$ (direct) to $\mathcal{O}(N \cdot \log N + N \cdot n_{\text{bpo}})$ (sliced), making real-time operation feasible.
+
+#### Spectral Modifications Enabled
+
+With the CQT domain representation $X[k, m]$, the following operations become natural:
+
+1. **Log-frequency pitch shifting**: shift coefficients along the $k$ axis (integer $\Delta k$ = transposition in semitones; fractional via interpolation). Preserves the harmonic structure exactly.
+2. **Time stretching**: resample along the $m$ axis with interpolation. Unlike STFT phase vocoder, no phase unwrapping is needed — the CQT magnitude is time-scale invariant for harmonic signals.
+3. **Harmonic filter / formant preservation**: per-bin gain $G[k, m]$ applied as a mask. Formant shifting is a *multiplicative* warp of the $k$ axis.
+4. **Pitch-invariant spectral morph**: interpolate between two CQT magnitude spectra while keeping the log-frequency grid fixed — the timbre changes without pitch artifacts.
+5. **Spectral editing**: paint out or boost specific harmonic partials directly (each harmonic falls in exactly one bin for integer $n$ BPO).
+6. **Multi-resolution analysis**: different $n$ (BPO) per octave region — higher resolution in the bass, faster response in the treble.
+
+### Musical Elements Framework
+
+| Element | How CQ-NSGT Controls It |
+|---------|------------------------|
+| **PITCH** | Pitch is the fundamental of the harmonic series. In the CQT domain, a harmonic series appears as a stack of bins at integer multiples of the fundamental's bin index — the log-frequency grid aligns partials vertically, making pitch manipulation a simple $k$-axis shift. Pitch detection via spectral peak picking is trivial in CQT because partials are equally spaced. |
+| **RHYTHM** | The time axis $m$ in each bin has a hop size $a_k$ proportional to the bin's period. Low bins have coarse time resolution (slow onsets), high bins have fine time resolution (transient details). The per-bin temporal envelope $|X[k, m]|$ encodes the onset sharpness and decay shape of each frequency region. |
+| **HARMONY** | Chords appear as simultaneous spectral peaks across bins. The constant-Q spacing means that any chord's intervals are invariant to transposition — a major triad has the same CQT pattern shifted along $k$ regardless of root. Intervals are multiplicative in frequency, additive in the CQT bin index: a perfect fifth = $7/n$ octaves on the $k$ axis. |
+| **STRUCTURE** | Per-section parameters: $n$ (BPO) sets the spectral detail (low = 12 for melodic clarity, high = 48 for microtonal detail); $f_{\min}$ shifts the analysis range; the modification schedule (pitch shift per section, time stretch factor) creates macro-form. A section with $n=12$ and pitch shift $0$ is "neutral analysis"; $n=48$ with formant warp $1.2$ is "microtonal resynthesis." |
+| **TEXTURE** | CQT-NSGT controls texture through: (1) per-bin magnitude envelope shaping (boost odd harmonics = brassy, dampen highs = warm); (2) aperiodicity — adding noise to the CQT phase creates breathy/scratchy texture; (3) bandwidth expansion — dilating the magnitude envelope along $k$ spreads harmonic energy (simulates overdrive/distortion in the log domain); (4) sparse CQT — zeroing bins below a threshold creates a spectral-comb texture. |
+
+### UnitMatrix Integration
+
+| Component | Mapping |
+|-----------|---------|
+| **Voices (rows)** | Each voice is analyzed by an independent CQ-NSGT instance with per-voice parameters: $n_v$ (bins per octave), $f_{\min,v}$ (analysis range bottom), and modification schedule (pitch shift $s_v$, time stretch $\alpha_v$, formant warp $\rho_v$). Voices with different $n_v$ have different $K$ — they are summed at the final mix stage after resynthesis to a common sample rate. |
+| **Sections (columns)** | Per-section parameters: $n_s$ (coarse/fine spectral detail), modification mask $G_s[k, m]$ (per-section spectral filter), and the pitch/time/formant automation curve across the section. The CQT frame structure means that modifying $G_s$ per section is a frame-level operation — no transient smearing across section boundaries. |
+| **Cells (MusicUnit)** | Each cell contains a rendered audio buffer. CQ-NSGT processes the buffer as a whole (or streaming via sliced CQT): analysis → CQT coefficients → modification → resynthesis. The output has the exact same sample count as the input (zero-drift safe). For pitch shifting, the time axis is resampled so output length = input length × stretch factor. |
+| **Hybridization** | CQ-NSGT can wrap any STFT-domain SP method by porting it to the log-frequency domain: pair with SP-031 (cross-synthesis in log-frequency = harmonic-aligned morph), SP-114 (per-band dynamics on CQT bins = psychoacoustic compression), SP-050 (spectral delay with log-spaced delays), SP-027 (SMS partial tracking on CQT peaks), SP-072 (HPSS on CQT — harmonic ridges are horizontal, percussive ridges are vertical in log-frequency too). |
+
+### Pitfalls
+
+1. **Computational cost**: The direct CQ-NSGT is $\mathcal{O}(K \cdot N \cdot \log N)$ — significantly more expensive than the $\mathcal{O}(N \log N)$ STFT for the same signal length, because each bin has a different window length. The sliced CQT variant reduces this to $\mathcal{O}(N \log N + N \cdot n_{\text{bpo}})$ but adds latency from the QMF octave split/merge.
+
+2. **Latency**: The lowest-frequency bin has the longest window ($N_{\min} = Q \cdot f_s / f_{\min}$). For $f_{\min}=27.5$ Hz, $Q=16.8$, $f_s=44100$ Hz: $N_{\min} \approx 26930$ samples = 611 ms. This makes CQ-NSGT unsuitable for real-time low-latency monitoring without the sliced variant.
+
+3. **Dual frame stability**: The canonical dual frame exists only if the frame is tight enough. For very sparse BPO (e.g., $n=6$) or wide gaps, the frame operator becomes ill-conditioned and the dual amplifies noise. A conditioning threshold $\lambda_{\min} > 0$ on the frame operator eigenvalues must be enforced — typically $\lambda_{\min} > 10^{-6}$.
+
+4. **Phase preservation**: Unlike the STFT phase vocoder (SP-026), the CQT does not have a natural phase propagation scheme. For pitch shifting, the phase must be reconstructed from the modified magnitude via Griffin-Lim iteration (SP-166 approach) or by propagating instantaneous frequency along the time axis of each bin. Without phase coherence, transients smear.
+
+5. **Not a standalone synthesizer**: CQ-NSGT is a spectral modification framework, not a sound generator. It must be applied to an existing audio buffer (from SP-001 through SP-175) to produce effect. Its value is in the musically-aligned spectral representation it provides.
+
+6. **Oversampling at high frequencies**: The highest CQT bins at $f_{\max} \approx f_s/2$ have very short windows ($N_{\min} \approx 3$ samples for $n=12$, $f_s=44100$). This undersamples the analysis at the top end — in practice, a minimum window length $N_k \ge 4$ is enforced, capping $f_{\max}$ below Nyquist.
+
+7. **Perfect reconstruction vs. modification**: Perfect reconstruction holds only when coefficients are unmodified. Any modification (pitch shift, time stretch, masking) breaks the frame's perfect reconstruction property. The resynthesis quality depends on the modification type and the redundancy of the frame. Time-domain aliasing from modification is masked by using high overlap (75%+) and smooth modification envelopes.
+
+8. **Memory**: The full CQT coefficient array is $K \times M_k$ (where each band has a different number of frames $M_k$). For a 30-second signal at $f_s=44100$, $n=48$ BPO: $K \approx 672$ bins, $M_k \approx 2N_k / a_k$ frames per bin → total storage ~100 million complex coefficients (1.6 GB in double precision). The sliced CQT reduces this by processing each octave independently.

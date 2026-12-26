@@ -1,0 +1,31 @@
+{
+  "audit_date": "2026-12-26",
+  "chosen": "/opt/data/projects/Styles/Ambient/299-ambient-levy-flight",
+  "genre": "Ambient",
+  "source_midi": "MIDI/299-ambient-levy-flight-perfect.mid",
+  "standard_failures": [],
+  "redesign_required": false,
+  "rework_mode": "extension",
+  "source_identity": {
+    "style": "Ambient",
+    "method": "053 Levy Flight Composition (LFC)",
+    "paradigm": "stochastic",
+    "layer": "concrete",
+    "key": "A natural minor {0,2,4,5,7,9,11}",
+    "tonic": 57,
+    "bpm": 72,
+    "time_sig": "4/4",
+    "form": "through-composed (6 sections x 4 bars = 24 bars)",
+    "progression": "i-VI-III-VII (Am-F-C-G, minor-aeolian flavor)",
+    "voices": ["Lead=Flute(73)", "Pad=WarmPad(89)", "Bass=SynthBass1(38)", "Arp=Vibraphone(11)", "Drums=ch9"],
+    "motif": "Pareto heavy-tailed Levy pitch walk; per-section alpha drives macro-form"
+  },
+  "audit_details": {
+    "engine_ok": true,
+    "zero_drift": {"voice_tracks": 5, "all_equal_len": 46080, "pass": true},
+    "grid_sync": {"pitched_onsets": 511, "off_16th": 0, "off_8th": 0, "pass": true},
+    "track_setup": {"voice_tracks": 5, "pass": true},
+    "two_phase": {"phase1": true, "perfect": true, "humanized": true, "pass": true},
+    "sidecars": {"provenance": true, "index_html": true, "pass": true}
+  }
+}
