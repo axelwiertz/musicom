@@ -94,10 +94,13 @@ def test_level_counts_match_plan():
     # (+4 → 122); 166/169 at L1 (+2 → 21). ABS-168 (MTC) is abstract-layer,
     # routed to rules.subset_network. Numeric concrete methods are spec-only
     # (SCALE only); HC methods spec-only (SCALE + GENERATOR_REGISTRY).
-    assert len(methods_by_level("L4")) == 112
-    assert len(methods_by_level("L3")) == 122
+    # Weekly registration (2026-12-27) added 171/173/174/176/177 at L4 and
+    # HC-122/124/127 at L4 (+8 → 120); HC-123/125/126/128 at L3 (+4 → 126);
+    # 172/175 at L1 (+2 → 23). All spec-only (no generator modules yet).
+    assert len(methods_by_level("L4")) == 120
+    assert len(methods_by_level("L3")) == 126
     assert len(methods_by_level("L2")) == 22
-    assert len(methods_by_level("L1")) == 21
+    assert len(methods_by_level("L1")) == 23
 
 
 def test_level_of_known_and_unknown():

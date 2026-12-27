@@ -175,6 +175,14 @@ GENERATOR_REGISTRY = {
     "HC-119": (None, None, "Cajun / Zydeco — Diatonic-Accordion Dance-Tune & Frottoir Craft (spec in human_methods_db.md)"),
     "HC-120": (None, None, "Samul Nori (Korean Percussion Quartet) — Changdan Cycle Sequence (spec in human_methods_db.md)"),
     "HC-121": (None, None, "Punjabi Bhangra — Dhol Chaal & Boliyan Call-and-Response Craft (spec in human_methods_db.md)"),
+    # --- Human methods weekly promotion 2026-12-27 (reports HC-122..HC-128) ---
+    "HC-122": (None, None, "Opera Buffa Ensemble Finale — Rossini Crescendo Chain Form & Voice-Layering (spec in human_methods_db.md)"),
+    "HC-123": (None, None, "Tintinnabuli — Arvo Pärt M-Voice/T-Voice Two-Part Counterpoint (spec in human_methods_db.md)"),
+    "HC-124": (None, None, "Kumi-Daiko — Japanese Ensemble Taiko Layered Rhythm Architecture (spec in human_methods_db.md)"),
+    "HC-125": (None, None, "Flamenco Cante y Toque — Palo/Compás Guitar-Voice Architecture (spec in human_methods_db.md)"),
+    "HC-126": (None, None, "Himene Tarava — Polynesian Choral Stratification & Spontaneous Ornament (spec in human_methods_db.md)"),
+    "HC-127": (None, None, "Conduction / Comprovisation — Butch Morris Gesture-Vocabulary Real-Time Form (spec in human_methods_db.md)"),
+    "HC-128": (None, None, "Alpine Naturjodel — Register-Break Multi-Voice Vocal Yodel (spec in human_methods_db.md)"),
 }
 
 

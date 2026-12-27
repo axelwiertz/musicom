@@ -337,6 +337,21 @@ METHOD_LEVELS = {
     "HC-119": ("L3", False),  # Cajun / Zydeco Composition & Arrangement Craft (spec)
     "HC-120": ("L4", False),  # Samul Nori (Korean Percussion Quartet) Composition (spec)
     "HC-121": ("L3", False),  # Punjabi Bhangra Composition & Folk Dance Arrangement (spec)
+    # REGISTERED 2026-12-27 (weekly prose->code promotion, reports 171..177, HC-122..128)
+    "171": ("L4", False),   # Differential Privacy Composition (DPC) (spec)
+    "172": ("L1", False),   # Gray Code Binary Hypercube Composition (GCBHC) (spec)
+    "173": ("L4", False),   # Deep Energy-Based Model Composition (DEBMC) (spec)
+    "174": ("L4", False),   # Information Bottleneck Composition (IBC) (spec)
+    "175": ("L1", False),   # Queueing Theory Composition (QTC) (spec)
+    "176": ("L4", False),   # Catastrophe Theory / Bifurcation Analysis Composition (CTBAC) (spec)
+    "177": ("L4", False),   # Barabási-Albert Preferential Attachment Composition (BAPAC) (spec)
+    "HC-122": ("L4", False),  # Opera Buffa Ensemble Finale (Rossini Crescendo) (spec)
+    "HC-123": ("L3", False),  # Tintinnabuli (Arvo Pärt M/T-voice) (spec)
+    "HC-124": ("L4", False),  # Kumi-Daiko Ensemble Taiko (spec)
+    "HC-125": ("L3", False),  # Flamenco Cante y Toque (spec)
+    "HC-126": ("L3", False),  # Himene Tarava Polynesian Choral Stratification (spec)
+    "HC-127": ("L4", False),  # Conduction / Comprovisation (Butch Morris) (spec)
+    "HC-128": ("L3", False),  # Alpine Naturjodel (spec)
     # --- L1 MICRO ---
     "002": ("L1", True),   # Markov Transitions
     "011": ("L1", False),  # Voice-Leading Graph Search
