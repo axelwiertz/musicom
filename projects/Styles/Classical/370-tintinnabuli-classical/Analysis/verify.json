@@ -1,0 +1,20 @@
+{
+  "perfect": {
+    "n_onsets": 500,
+    "off16": 0,
+    "off8": 0,
+    "distinct_track_lengths": 1
+  },
+  "humanized": {
+    "n_onsets": 500,
+    "off16": 436,
+    "off8": 436,
+    "distinct_track_lengths": 1
+  },
+  "phase1": {
+    "n_onsets": 160,
+    "off16": 153,
+    "off8": 153,
+    "distinct_track_lengths": 1
+  }
+}

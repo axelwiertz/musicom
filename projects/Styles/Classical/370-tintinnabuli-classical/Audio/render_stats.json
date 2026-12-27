@@ -1,0 +1,29 @@
+{
+  "phase1": {
+    "lufs": -18.0,
+    "dbtp": -4.1,
+    "target": -18.0,
+    "silence_ratio_pct": 11.4,
+    "duration_sec": 75.0,
+    "wav_bytes": 13235244,
+    "ogg_bytes": 672750
+  },
+  "perfect": {
+    "lufs": -18.0,
+    "dbtp": -4.18,
+    "target": -18.0,
+    "silence_ratio_pct": 6.7,
+    "duration_sec": 77.6,
+    "wav_bytes": 13691436,
+    "ogg_bytes": 581033
+  },
+  "humanized": {
+    "lufs": -18.0,
+    "dbtp": -3.68,
+    "target": -18.0,
+    "silence_ratio_pct": 6.8,
+    "duration_sec": 77.6,
+    "wav_bytes": 13694252,
+    "ogg_bytes": 581183
+  }
+}

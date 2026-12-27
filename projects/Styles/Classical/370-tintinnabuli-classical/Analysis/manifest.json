@@ -1,0 +1,115 @@
+{
+  "project": "370-tintinnabuli-classical",
+  "genre": "Classical",
+  "method": "Tintinnabuli Composition",
+  "method_id": "079",
+  "paradigm": "Rules-Based",
+  "layer": "concrete",
+  "form": "rondo",
+  "key": "C major",
+  "key_pcs": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
+  ],
+  "bpm": 66,
+  "bars": 20,
+  "sections": [
+    "A",
+    "B",
+    "A",
+    "C",
+    "A"
+  ],
+  "bars_per_section": [
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "harmonizer": "satb",
+  "compose_order": "lead-first",
+  "generative_signature": "tintinnabuli stepwise walk @ 8th",
+  "degrees": [
+    0,
+    5,
+    3,
+    4,
+    3,
+    5,
+    1,
+    4,
+    0,
+    5,
+    3,
+    4,
+    4,
+    0,
+    4,
+    5,
+    0,
+    5,
+    3,
+    4
+  ],
+  "seed": 32948991,
+  "hz_seed": 48712561,
+  "phase1_midi": "/opt/data/projects/Styles/Classical/370-tintinnabuli-classical/MIDI/370-tintinnabuli-classical-phase1.mid",
+  "perfect_midi": "/opt/data/projects/Styles/Classical/370-tintinnabuli-classical/MIDI/370-tintinnabuli-classical-perfect.mid",
+  "humanized_midi": "/opt/data/projects/Styles/Classical/370-tintinnabuli-classical/MIDI/370-tintinnabuli-classical-humanized.mid",
+  "phase1_offgrid": 153,
+  "grid_audit": {
+    "LeadM:16th": "0/160",
+    "LeadM:8th": "0/160",
+    "LeadT:16th": "0/160",
+    "LeadT:8th": "0/160",
+    "Pad:16th": "0/60",
+    "Pad:8th": "0/60",
+    "Bass:16th": "0/40",
+    "Bass:8th": "0/40",
+    "Arp:16th": "0/80",
+    "Arp:8th": "0/80"
+  },
+  "harmony_audit": {
+    "LeadM": {
+      "passes": true,
+      "audible": 160,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "LeadT": {
+      "passes": true,
+      "audible": 160,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Pad": {
+      "passes": true,
+      "audible": 60,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "passes": true,
+      "audible": 40,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Arp": {
+      "passes": true,
+      "audible": 80,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  }
+}

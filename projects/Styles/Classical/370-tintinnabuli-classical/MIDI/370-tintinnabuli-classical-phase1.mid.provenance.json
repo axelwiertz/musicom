@@ -1,0 +1,22 @@
+{
+  "artifact": "370-tintinnabuli-classical-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "Tintinnabuli 079 raw M-voice draft",
+  "sources": [],
+  "parameters": {
+    "phase": "1",
+    "layer": "raw",
+    "style": "classical",
+    "key": "C major",
+    "bpm": 66,
+    "seed": 32948991,
+    "method": "079",
+    "form": "rondo",
+    "harmonizer": "satb"
+  },
+  "notes": "",
+  "sha256": "d6b98177496d7c8922374a91ad543c3f025131bbfd8497e8c5e3727f8859fb03",
+  "bytes": 1457,
+  "created_utc": "2026-12-27T23:08:14.731430+00:00",
+  "provenance_version": "1.0"
+}

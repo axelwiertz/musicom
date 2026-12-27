@@ -1,0 +1,17 @@
+{
+  "project": "370-tintinnabuli-classical",
+  "project_number": 370,
+  "genre": "Classical",
+  "style": "classical",
+  "method_id": "079",
+  "method_name": "Tintinnabuli Composition",
+  "acronym": "TINC",
+  "paradigm": "Rules-Based",
+  "layer": "concrete",
+  "form": "rondo",
+  "key": "C major",
+  "bpm": 66,
+  "sections": ["A", "B", "A", "C", "A"],
+  "bars_per_section": [4, 4, 4, 4, 4],
+  "total_bars": 20
+}

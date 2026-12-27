@@ -1,0 +1,23 @@
+{
+  "artifact": "370-tintinnabuli-classical-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "Tintinnabuli 079 + rules + humanize (phase 2)",
+  "sources": [],
+  "parameters": {
+    "phase": "2",
+    "layer": "humanized",
+    "style": "classical",
+    "key": "C major",
+    "bpm": 66,
+    "seed": 32948991,
+    "humanize_seed": 48712561,
+    "method": "079",
+    "form": "rondo",
+    "harmonizer": "satb"
+  },
+  "notes": "",
+  "sha256": "b01d43571ba2bf98bbf8460976b325d1e037d555c24a26a89bd2c94b4b21685c",
+  "bytes": 5241,
+  "created_utc": "2026-12-27T23:08:14.731954+00:00",
+  "provenance_version": "1.0"
+}

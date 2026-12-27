@@ -1,0 +1,18 @@
+{
+  "project": "370-tintinnabuli-classical",
+  "method": "079 Tintinnabuli Composition (concrete, Rules-Based)",
+  "form": "rondo (A-B-A-C-A), 20 bars",
+  "key": "C major",
+  "bpm": 66,
+  "grid_perfect_off16": "0/500",
+  "grid_humanized_off16": "436/500",
+  "grid_phase1_off16": "153/160",
+  "zero_drift_track_lengths": 1,
+  "harmony": "all PASS (0 untagged / 0 non-resolving / 0 strong-violations)",
+  "humanize_seed": 48712561,
+  "audio": {
+    "phase1": "LUFS -18.0 dBTP -4.1 silence 11.4% 75.0s",
+    "perfect": "LUFS -18.0 dBTP -4.18 silence 6.7% 77.6s",
+    "humanized": "LUFS -18.0 dBTP -3.68 silence 6.8% 77.6s"
+  }
+}

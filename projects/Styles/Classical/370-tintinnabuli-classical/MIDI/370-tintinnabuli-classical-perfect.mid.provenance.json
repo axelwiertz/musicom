@@ -1,0 +1,24 @@
+{
+  "artifact": "370-tintinnabuli-classical-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "Tintinnabuli 079 + rules (phase 2, grid-locked)",
+  "sources": [],
+  "parameters": {
+    "phase": "2",
+    "layer": "perfect",
+    "style": "classical",
+    "key": "C major",
+    "bpm": 66,
+    "seed": 32948991,
+    "humanize_seed": 48712561,
+    "method": "079",
+    "form": "rondo",
+    "harmonizer": "satb",
+    "compose_order": "lead-first"
+  },
+  "notes": "",
+  "sha256": "15e7cd8282706c0eea0cb631b0b750c8134bfd1a5627ba7e84c44a061ba70145",
+  "bytes": 5321,
+  "created_utc": "2026-12-27T23:08:14.731770+00:00",
+  "provenance_version": "1.0"
+}
