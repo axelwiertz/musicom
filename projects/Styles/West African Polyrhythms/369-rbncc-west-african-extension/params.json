@@ -1,0 +1,51 @@
+{
+  "project": "369-rbncc-west-african-extension",
+  "proj_num": 369,
+  "style": "west african polyrhythms",
+  "method_id": "082",
+  "layer": "concrete",
+  "form": "12/42",
+  "key": "G",
+  "bpm": 112,
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 20260928,
+  "hz_seed": 369,
+  "sections": [
+    "Intro",
+    "Verse A",
+    "Verse A'",
+    "Chorus",
+    "Verse B",
+    "Break",
+    "Chorus'",
+    "Bridge",
+    "Verse C",
+    "Chorus''",
+    "Bridge'",
+    "Outro"
+  ],
+  "voices": [
+    [
+      "Gankogui",
+      "marimba"
+    ],
+    [
+      "LeadKora",
+      "kalimba"
+    ],
+    [
+      "BassDunun",
+      "double_bass"
+    ],
+    [
+      "Balafon",
+      "xylophone"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "Kauffman RBN (N=16,K=2,p=0.5) at the edge of chaos: 12-state attractor cycle decoded per-16th -> kalimba lead, cycled against the 16-sixteenth bar = 3:4 cross-rhythm; G-major scale+chord snap @ 16th, per-section register/density arcs + octave displacement (Chorus') / doubling (Chorus''), marimba bell + double-bass dunun (3+3+2) + djembe/shaker kit."
+}

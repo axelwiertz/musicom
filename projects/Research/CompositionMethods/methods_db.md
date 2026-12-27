@@ -185,6 +185,7 @@ Classification of active Musicom composition methods categorized by their primar
 ||| **175** | concrete | Queueing Theory Composition (QTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Server-utilization-guided: HOME = low-$\rho$ equilibrium, LIFT = $\rho \to 1$ load buildup, TENSE = queue overflow / transient overload, TURN = service-completion return to idle) | Continuous / Fluid (Poisson arrivals in continuous time; events quantized to tick grid) | Local / Queue State (memoryless exponential; queue-length process $Q(t)$ has Markovian memory of current occupancy) | $\mathcal{O}(N)$ (M/M/c closed-form; M/G/1 Pollaczek–Khinchine; Jackson network $\mathcal{O}(K^3)$ traffic equations) | Models musical event generation as a queueing system: arrivals = note onsets, service = note duration, queue length = active polyphony. Per-section $(\lambda, \mu, c)$ schedules = macro-form; multi-queue Jackson networks = harmonic voice-leading. Feeds generators/queueing_composition.py. |
 || **176** | concrete | Catastrophe Theory / Bifurcation Analysis Composition (CTBAC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Bifurcation-defined: HOME = single minimum / stable branch inside cusp, LIFT = control drift to cusp boundary, TENSE = bistable region / near-fold critical slowing / catastrophe jump, TURN = hysteresis return loop crossing bifurcation set back) | Continuous / Fluid (continuous potential surface; equilibrium trajectories; grid quantization optional) | Macro / Form (control-parameter path across sections; catastrophe events = section seams; hysteresis period = reprise) | $\mathcal{O}(N)$ (closed-form equilibrium via cubic root; bifurcation detection $\mathcal{O}(1)$ per step) | Applies Thom's elementary catastrophe theory (fold/cusp/swallowtail/butterfly/umbilic) to model musical form as a smooth potential landscape with discontinuous jumps. Control parameters = harmonic tension + rhythmic density; catastrophe events = section boundaries, cadences, climaxes. Feeds generators/catastrophe_bifurcation.py. |
 | **177** | concrete | Barabási-Albert Preferential Attachment Composition (BAPAC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Hub-degree-guided: HOME = highest-degree hub/tonic, LIFT = fitness-driven hub emergence, TENSE = degree-rank oscillation/hub competition, TURN = kernel reset/recapitulation) | Grid-Locked / Continuous (growth steps quantize to tick grid; m edges per step = simultaneous onsets) | Macro / Growth Horizon (full network trajectory; section = growth phase) | $\mathcal{O}(N^2)$ naive, $\mathcal{O}(N \log N)$ Batagelj-Brandes | Generates musical sequences from a growing scale-free network via preferential attachment. New events (nodes) connect to existing events with probability proportional to their degree, creating power-law degree distributions where tonic/dominant emerge as hubs. Growth = temporal unfolding; m = polyphonic density; attachment exponent α = tonal hierarchy steepness. Feeds generators/barabasi_preferential.py. |
+|| **178** | concrete | Wang Tile Aperiodic Tiling Composition (WTATC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Edge-color-constrained: HOME = tile-set equilibrium/seed tile, LIFT = tile-type expansion, TENSE = forced-color mismatch/tile-set exhaustion, TURN = periodic return via tile-set closure) | Grid-Locked (tiles align to grid cells; tile dimensions = section bar count) | Macro / Tiling Schedule (full tiling plan; section = tile row) | $\mathcal{O}(|T| \cdot C^2)$ tile-set build, $\mathcal{O}(R \cdot C \cdot |T|)$ tiling | Composes from a Wang tile set: each tile = a musical cell with colored-edge constraints encoding harmonic/melodic/rhythmic compatibility. Tiling the voice×section plane enforces local voice-leading and global aperiodic structure. Aperiodic tile sets (Jeandel-Rao 11-tile) guarantee non-repeating form. Feeds generators/wang_tile.py. |
 |||
 |||### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
@@ -505,8 +506,9 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 ||| **SP-173** | Commuted Piano Synthesis (CPS) | **Synthesis Engines** | Physical Piano String / Hammer / Soundboard Timbre | Pre-convolves soundboard impulse response with a nonlinear velocity-dependent hammer force pulse into an aggregate excitation wavetable (Smith & Van Duyne 1995). Drives a dispersive digital waveguide string (allpass loop filter for stiffness, gain for loss) with the pre-computed table. Produces authentic piano timbre with inharmonic partials, velocity-dependent attack, and body resonance at $\mathcal{O}(N_{\text{allpass}}+2)$ per sample per voice. Candidate: `sound/synthesis/commuted_piano.py`. |
 ||| **SP-174** | Parametric Equalization (PEQ) | **Post-Processing / DSP** | Multi-Band Frequency Shaping / Mix-Stage EQ | Multi-band parametric equalizer with cascaded biquad IIR sections (RBJ cookbook). Five filter types per band: peaking, low-shelf, high-shelf, lowpass, highpass — each with independent $f_0$, $G$ (dB), and $Q$. Bilinear transform with pre-warping ensures accurate analog-prototype matching. Optional dynamic EQ mode with envelope-follower-driven gain per band. $\mathcal{O}(N)$ per sample for $N$ bands. Candidate: `sound/effects/parametric_eq.py`. |
 |||| **SP-175** | Warped Spectral Processing (WSP) | **Post-Processing / DSP** | Allpass-Based Spectral Warping / Perceptual-Scale Resynthesis | Replaces unit delays with first-order allpass filters $A(z)=(z^{-1}-\lambda)/(1-\lambda z^{-1})$ to nonlinearly warp the frequency axis. Enables warped FIR/IIR filtering, warped linear prediction (WLP) with Bark-scale formant resolution, psychoacoustic filter banks, warped reverb with frequency-dependent echo density, and spectral envelope morphing. The warping parameter $\lambda$ controls perceptual vs. linear resolution. $\mathcal{O}(M)$ per sample for an $M$-tap warped FIR; $\mathcal{O}(N \cdot p + p^2)$ for WLP. Candidate: `sound/effects/warped_spectral.py`. |
-|||| **SP-176** | Constant-Q Non-Stationary Gabor Transform Synthesis (CQ-NSGT) | **Synthesis Engines** | Log-Frequency Spectral Analysis/Resynthesis / Perfect-Reconstruction CQT | Invertible constant-Q spectral analysis/resynthesis using non-stationary Gabor frames with perfect reconstruction. Each bin $k$ uses a distinct window $g_k$ of length $N_k=Q f_s/f_k$ and its canonical dual $\gamma_k$, giving logarithmic frequency resolution ($Q=f_k/\Delta f_k$ constant, $n$ bins/octave). Enables log-frequency pitch shifting (harmonic-aligned), time stretching without phase unwrapping, formant-preserving transposition, harmonic filtering, and spectral morph — all in a musically-aligned frequency grid. $\mathcal{O}(K N \log N)$ direct; $\mathcal{O}(N \log N + N n_{\text{bpo}})$ sliced CQT. Candidate: `sound/synthesis/cqt_nsgt_synthesis.py`. |
-||||||
+||||| **SP-176** | Constant-Q Non-Stationary Gabor Transform Synthesis (CQ-NSGT) | **Synthesis Engines** | Log-Frequency Spectral Analysis/Resynthesis / Perfect-Reconstruction CQT | Invertible constant-Q spectral analysis/resynthesis using non-stationary Gabor frames with perfect reconstruction. Each bin $k$ uses a distinct window $g_k$ of length $N_k=Q f_s/f_k$ and its canonical dual $\gamma_k$, giving logarithmic frequency resolution ($Q=f_k/\Delta f_k$ constant, $n$ bins/octave). Enables log-frequency pitch shifting (harmonic-aligned), time stretching without phase unwrapping, formant-preserving transposition, harmonic filtering, and spectral morph — all in a musically-aligned frequency grid. $\mathcal{O}(K N \log N)$ direct; $\mathcal{O}(N \log N + N n_{\text{bpo}})$ sliced CQT. Candidate: `sound/synthesis/cqt_nsgt_synthesis.py`. |
+|||||| **SP-177** | Granular Synthesis Framework (GSF) | **Synthesis Engines** | Grain-Cloud Texture / Time-Stretch & Pitch-Shift | Decomposes audio into short overlapping grains (1–100 ms) with synchronous (pitched), quasi-synchronous (evolving), or asynchronous (Poisson cloud) scheduling. Per-grain resampling enables decoupled pitch/time control; grain density automates texture from sparse clicks to fused masses. $\mathcal{O}(N \cdot \rho \cdot L_g / f_s)$. Candidate: `sound/synthesis/granular_synthesis.py`. |
+|||||||
 ||||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
@@ -40310,3 +40312,273 @@ With the CQT domain representation $X[k, m]$, the following operations become na
 7. **Perfect reconstruction vs. modification**: Perfect reconstruction holds only when coefficients are unmodified. Any modification (pitch shift, time stretch, masking) breaks the frame's perfect reconstruction property. The resynthesis quality depends on the modification type and the redundancy of the frame. Time-domain aliasing from modification is masked by using high overlap (75%+) and smooth modification envelopes.
 
 8. **Memory**: The full CQT coefficient array is $K \times M_k$ (where each band has a different number of frames $M_k$). For a 30-second signal at $f_s=44100$, $n=48$ BPO: $K \approx 672$ bins, $M_k \approx 2N_k / a_k$ frames per bin → total storage ~100 million complex coefficients (1.6 GB in double precision). The sliced CQT reduces this by processing each octave independently.
+### Source
+Wang, H. (1961). "Proving theorems by pattern recognition II." *Bell System Technical Journal* 40(1), 1–41. — Berger, R. (1966). "The undecidability of the domino problem." *Memoirs of the American Mathematical Society* 66, 1–72. — Jeandel, E. & Rao, M. (2015/2021). "An aperiodic set of 11 Wang tiles." *Advances in Combinatorics* (2021), 18614. arXiv:1506.06492. — Cohen, M. F., Shade, J., Hiller, S. & Deussen, O. (2003). "Wang Tiles for Image and Texture Generation." *ACM Transactions on Graphics (SIGGRAPH 2003)* 22(3), 287–294. — Culik, K. (1996). "An aperiodic set of 13 Wang tiles." *Discrete Mathematics* 160, 245–251. — Stam, J. (1997). "Aperiodic texture mapping." Technical Report R046, European Research Consortium for Informatics and Mathematics (ERCIM).
+
+### Layer
+**concrete** — generates concrete pitch, rhythm, and harmonic events that fill UnitMatrix cells. The tile set defines per-cell musical content; edge colors encode compatibility constraints that govern voice-leading, harmonic progression, and textural continuity across adjacent cells. The tiling plan maps directly to the UnitMatrix grid (voices × sections). Feeds generators/wang_tile.py.
+
+### Description
+**Wang Tile Aperiodic Tiling Composition (WTATC)** composes music by tiling the UnitMatrix (voices = rows, sections = columns) with Wang tiles — unit squares whose edges carry colors that must match adjacent tiles.
+
+A Wang tile is a unit square with four colored edges (north, east, south, west). A tiling of the plane is a placement of copies of tiles from a finite set $T$ such that every adjacent pair of tiles shares the same color on their abutting edges. The set $T$ is a *Wang tile set*; the *domino problem* (Berger 1966) asks whether a given $T$ can tile the plane — proved undecidable by translating any Turing machine into a tile set whose tiling exists iff the machine does not halt.
+
+**Aperiodic tile sets** are finite sets $T$ that tile the plane but only non-periodically — no translation vector leaves the tiling invariant. The smallest known aperiodic Wang tile set (Jeandel–Rao 2015/2021) has 11 tiles with 4 colors. Aperiodic tilings combine local determinism (edges must match) with global non-repetition (no two sections are ever identical), providing a formal foundation for through-composed form.
+
+**Musical interpretation.** Each tile $t \\in T$ encodes a *musical cell*: a small block of events occupying one (voice, section) cell of the UnitMatrix. The tile's four edge colors are *compatibility labels* that constrain:
+- **South/North edges** (vertical, inter-voice): the harmonic interval between two voices in the same section. A north color $c_N(t)$ and a south color $c_S(t')$ must match when $t'$ sits above $t$ — this enforces consonant/dissonant interval constraints (e.g., prohibit parallel fifths).
+- **West/East edges** (horizontal, inter-section): the voice-leading interval or rhythmic density change from one section to the next. A west color $c_W(t)$ and an east color $c_E(t')$ must match — this enforces smooth voice-leading or cadential resolution across section seams.
+
+The tiling is constructed row-by-row (voice-by-voice), left-to-right (section-by-section). At each position $(v, s)$, the tile placed must satisfy:
+1. $c_S(t_{v,s}) = c_N(t_{v+1,s})$ — vertical edge match (harmonic constraint)
+2. $c_W(t_{v,s}) = c_E(t_{v,s+1})$ — horizontal edge match (melodic/voice-leading constraint)
+
+These are exactly the Wang tiling rules, applied to the UnitMatrix grid.
+
+**Tile content design.** A tile $t$ contains a small set of MusicEvents (pitch, onset, duration, velocity) occupying its cell. The content can be:
+- A single note or chord (homophonic tile)
+- A short melodic gesture (melodic tile)
+- A rest (silent tile, all edge colors = a special null color)
+- A rhythmic pattern (rhythm tile, no pitch)
+
+The tile set $T$ is designed or learned to cover the desired musical vocabulary. A minimal tile set forces aperiodicity; a larger tile set with multiple color options for each edge pair allows stochastic choice (Cohen et al. 2003's stochastic tiling algorithm).
+
+**Tiling algorithms.** Three approaches:
+1. **Backtracking** (exact, NP-hard in general): treat tiling as a CSP over the $V \\times S$ grid. For a pre-validated aperiodic tile set (e.g., Jeandel–Rao 11-tile), backtracking with forward checking finds a tiling efficiently for any finite grid because the set is known to tile the infinite plane — the finite sub-tiling always extends.
+2. **Stochastic greedy** (Cohen et al. 2003): for each position, collect all tiles whose west edge matches the east edge of the tile to the left and whose south edge matches the north edge of the tile below; pick uniformly at random. With a well-designed tile set, this always succeeds and produces aperiodic tilings with controllable randomness.
+3. **Precomputed scanline** (fastest): precompute a row of east-west-compatible tile sequences for each voice, then stack rows checking north-south compatibility. Uses a lookup table of valid tile pairs.
+
+**Macro-form from tile-set properties.** The aperiodic tile set's structure governs form:
+- **Tile-set size $|T|$** = vocabulary richness. Larger $|T|$ = more diverse cells.
+- **Number of colors $k$** = harmonic/melodic constraint tightness. Fewer colors = more constrained (stricter voice-leading); more colors = freer.
+- **Aperiodic tile sets** (Jeandel–Rao 11-tile, Culik 13-tile) guarantee non-repeating form — the piece never repeats a section verbatim, yet every local transition is valid.
+- **Periodic tile sets** (Wang's original conjecture) produce repeating patterns — useful for strophic forms, rondo, or loop-based composition.
+- **Stochastic tile sets** (Cohen-style) with multiple tile choices per edge pair give controllable randomness while maintaining local coherence.
+
+### Musical Elements Framework
+
+**PITCH**: Each tile contains a pitch set (one note for monophonic voices, multiple notes for chords). The tile's north/south edge colors encode the harmonic interval(s) between voices: e.g., color 0 = unison/octave, 1 = third/sixth (consonant), 2 = fourth/fifth (perfect), 3 = second/seventh/tritone (dissonant). The horizontal (west/east) edge colors encode the voice-leading interval: e.g., color 0 = same pitch (common tone), 1 = stepwise motion, 2 = leap ≤ 5th, 3 = leap > 5th. The tiling rules thus enforce a counterpoint of intervals at every seam. Pitch vocabulary per tile is quantized to the section's scale/key.
+
+**RHYTHM**: Tiles contain a rhythmic profile: the number of attacks, the inter-onset intervals, and the duration distribution within the cell. Edge colors encode rhythmic density: south/north colors = simultaneity density between voices (e.g., color 0 = same rhythm, 1 = offset/hocket, 2 = independent), west/east colors = density change across sections (e.g., color 0 = same density, 1 = increase, 2 = decrease). The rhythmic tile content determines the micro-rhythm; the edge-matching constraint ensures cross-voice rhythmic coherence and controlled evolution.
+
+**HARMONY**: Harmony arises from the vertical (north-south) edge matching. When tile $t_{v,s}$ and $t_{v+1,s}$ share a matching color on their abutting edges, the harmonic interval between the voices is fixed by the color code. A chord across $V$ voices in section $s$ is the vertical stack of $V$ tiles whose north-south edge chain is valid. The chord quality (major, minor, diminished, etc.) emerges from the interval stack. Section-to-section harmonic progression is governed by horizontal edge matching: the color between tile $t_{v,s}$ (east edge) and $t_{v,s+1}$ (west edge) constrains how voice $v$ moves from chord $s$ to chord $s+1$. Thus, the tile set implicitly defines a harmonic grammar.
+
+**STRUCTURE**: The tiling plan IS the macro-form. The grid dimensions ($V$ voices × $S$ sections) are the form. Aperiodic tile sets guarantee through-composed form with no literal repetition. Periodic tile sets produce strophic/cyclic forms. The tile set's color-graph connectivity determines which formal transitions are allowed. A section boundary where the tiling algorithm hits a dead end (no valid tile) can be turned into a structural seam (a "cut" or "break") — the form's articulation points are the tiling's forced-choice moments. Multi-movement works use different tile sets per movement.
+
+**TEXTURE**: Texture is controlled by the tile content and the vertical edge constraints. Tiles with many simultaneous events per cell produce dense textures; tiles with sparse events produce thin textures. The vertical (north-south) color chain encodes the coordination between voices: tightly constrained colors = homophonic/correlated texture (all voices move similarly), loosely constrained colors = polyphonic/independent texture (voices move freely). The number of active voices at any section is the number of tile rows that have non-silent tiles. Tile sets with null-colored edges (silent tiles) allow voice entries and exits for textural contrast.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices**: Each voice is a row in the tiling grid. Voice $v$'s material is the sequence of tiles $t_{v,1}, t_{v,2}, \\ldots, t_{v,S}$. The vertical compatibility constraints (north-south edge matches) between adjacent rows enforce harmonic relationships between voices in the same section. Voice count = number of tile rows. Independent voices use separate tile sets or independent tile placement within the same grid, with vertical constraints coupling them. Percussion can be a dedicated voice row using rhythm-only tiles (no pitch, just onset/duration events).
+
+**Sections**: Each section is a column in the tiling grid. Section $s$'s chord is the vertical stack of tile contents from all voices at column $s$, constrained by north-south edge matches. The horizontal edge constraints (west-east) between columns enforce voice-leading continuity from section to section. Section length in bars = the tile's temporal span (typically 1 bar, but can be 2 or 4 bars with multi-bar tiles). The tiling algorithm fills the grid left-to-right, top-to-bottom.
+
+**Cell filling**: Each cell (voice $v$, section $s$) contains the content of tile $t_{v,s}$. The cell's MusicEvents (pitch, onset, duration, velocity) are decoded from the tile's precomputed content. For each voice, the sequence of tiles maps to a sequence of MusicUnits. The standard `UnitMatrixComposer` fills cells with `create_note_unit` or `create_chord_unit` from each tile's decoded events. Validation (zero-drift gate) passes by construction because every cell occupies exactly one tile slot of fixed duration.
+
+### Pitfalls
+
+1. **Tiling algorithm termination**: Backtracking tiling can explore exponentially many configurations before finding a solution or failing. For aperiodic tile sets (Jeandel–Rao 11-tile), finite sub-tilings always exist but may require search. Mitigation: use the Cohen stochastic greedy algorithm (which always places a tile when one exists) with a tile set designed to have at least one valid tile per position; or pre-verify the tile set's tiling density.
+
+2. **Musical coherence vs. edge-matching determinism**: A valid tiling satisfies all edge constraints but may produce musically dull or random-sounding content if the tile set is poorly designed. Each tile must encode musically meaningful material, not just color-valid noise. Mitigation: design tiles with careful attention to the musical content (melodic contour, rhythmic interest, harmonic function) within each cell, not just the edge colors.
+
+3. **Tile-set design complexity**: Creating a tile set whose edge constraints produce the desired harmonic grammar is nontrivial. The mapping from edge colors to musical intervals must be consistent across all tiles. A mismatch between color semantics and musical function produces jarring transitions. Mitigation: start from a small set of hand-crafted tiles with well-defined interval semantics; verify edge-match consistency with automated audits.
+
+4. **Grid size constraints**: The tiling grid ($V \\times S$) must be fully determined before tiling begins. The number of voices and sections cannot change mid-piece without introducing special "boundary" tiles or null sections. Mitigation: include silent/rest tiles (null content, null color) that allow voice entries/exits at section boundaries; or use separate tile sets per movement with different grid sizes.
+
+5. **Aperiodicity vs. form repetition**: Aperiodic tile sets guarantee no exact repetition, which conflicts with traditional strophic forms (verse-chorus) that require literal repeats. Mitigation: use periodic tile sets for strophic sections and aperiodic sets for developmental sections; or use a hybrid approach where the chorus uses a fixed periodic tiling and the verse uses an aperiodic one.
+
+6. **Computational cost for real-time use**: Backtracking search is NP-hard in general, though small grids ($V \\le 8$, $S \\le 16$) are solvable in milliseconds. For real-time or interactive composition, the stochastic greedy algorithm (Cohen et al. 2003) with a precomputed compatibility table runs in $\\mathcal{O}(V \\cdot S)$ and is suitable for live performance.
+### **SP-177** | Granular Synthesis Framework (GSF)
+
+### Source
+
+[1] Roads, C. (2001). *Microsound*. MIT Press. — The canonical text on granular synthesis theory, history, and composition.
+
+[2] Roads, C. (1978). "Automated granular synthesis of sound." *Computer Music Journal* 2(2), 61–62. — First digital implementation of granular synthesis.
+
+[3] Xenakis, I. (1971). *Formalized Music*. Indiana University Press. — Original theoretical proposal of granular/cloud composition (Chapter 8: "Screens").
+
+[4] Truax, B. (1988). "Real-time granular synthesis with a digital signal processor." *Computer Music Journal* 12(2), 14–26. — Early real-time implementation and the PODX system.
+
+[5] Roads, C., Kilgore, J., & DuPlessis, R. (2021). "Architecture for real-time granular synthesis with per-grain processing: EmissionControl2." *Computer Music Journal* 45(3), 20–38.
+
+[6] De Poli, G., Piccialli, A., & Roads, C. (1991). *Representations of Musical Signals*. MIT Press. — Grain representation theory.
+
+### Layer
+
+**absolute** — operates on sampled audio buffers (synthetic oscillator output, sampled waveforms, or rendered audio) by decomposing them into short overlapping grains, optionally transforming each grain independently, and resynthesizing via overlap-add. The grain-level processing pipeline is sample-count preserving when time stretching is 1:1; time stretching changes output length proportionally. Candidate code path: `sound/synthesis/granular_synthesis.py`.
+
+### Description
+
+**Granular Synthesis Framework (GSF)** is a general-purpose sound production method that decomposes an audio signal into thousands of micro-sonic particles called *grains* (typically 1–100 ms in duration), processes them individually, and reassembles them into a new output. The framework subsumes three canonical granular models:
+
+1. **Synchronous Granular Synthesis (SGS)**: grains are emitted at a regular periodic rate, producing pitched tones whose fundamental frequency equals the grain rate. Grain duration, envelope shape, and internal waveform are constant or slowly varying. Used for formant synthesis, pitch-synchronous processing, and additive-like textures.
+
+2. **Quasi-Synchronous Granular Synthesis (QSGS)**: grains are emitted at a nominal rate with controlled jitter (random deviation) applied to inter-onset intervals, grain duration, and grain parameters. Produces evolving textures that retain a sense of pitch/periodicity while introducing organic variation. The dominant model in most granular synthesizers.
+
+3. **Asynchronous Granular Synthesis (AGS)**: grains are emitted according to a stochastic (Poisson) process with a specified grain density $\rho$ (grains per second). Each grain's parameters (start position in source, duration, pitch shift, amplitude, spatial position) are randomly chosen from independent probability distributions. Produces cloud-like, statistical textures where individual grains fuse into a perceptually emergent whole — Xenakis's *sound clouds* and *screens*.
+
+The grain is the atomic unit. A grain is defined by:
+- **Source**: a segment of an audio buffer (sampled waveform, oscillator output, or rendered mix) of length $L_g$ samples
+- **Envelope**: an amplitude window $w[n]$ applied to the grain to eliminate click artifacts at grain boundaries
+- **Pitch shift**: a resampling factor $r$ that transposes the grain's internal frequencies
+- **Spatial position**: per-grain pan/azimuth for multichannel output
+- **Start position**: the offset $t_s$ into the source buffer from which the grain is extracted
+
+The framework operates in three modes with increasing generality, from source-driven to fully generative.
+
+### Technical Mechanics
+
+#### Grain Definition
+
+A grain $g$ is a tuple of parameters:
+
+$$g = (t_s, L_g, r, A, p, w, \phi)$$
+
+where:
+- $t_s$ = start position in the source buffer (samples)
+- $L_g$ = grain length (samples), typically 44–4410 samples (1–100 ms at 44.1 kHz)
+- $r$ = pitch shift ratio (1.0 = original; >1 = higher; <1 = lower)
+- $A$ = amplitude scalar (0–1)
+- $p$ = spatial pan (0–1, left to right)
+- $w$ = envelope window function
+- $\phi$ = phase offset (radians, for synthetic grains)
+
+#### Grain Extraction and Windowing
+
+The raw grain $x_g[n]$ is extracted from source buffer $S$:
+
+$$x_g[n] = S[t_s + n], \quad n = 0, 1, \dots, L_g - 1$$
+
+The windowed grain $y_g[n]$ is:
+
+$$y_g[n] = A \cdot w[n] \cdot \text{resample}(x_g, r)[n]$$
+
+where $\text{resample}(x_g, r)$ is a bandlimited resampling of the grain by ratio $r$.
+
+**Grain envelope windows** (canonical forms):
+
+| Window | Function $w[n]$, $0 \le n < L$ | Properties |
+|--------|--------------------------------|------------|
+| Hann | $0.5 - 0.5\cos(2\pi n / L)$ | Smooth, zero at endpoints, default choice |
+| Hamming | $0.54 - 0.46\cos(2\pi n / L)$ | Non-zero at endpoints, better sideband rejection |
+| Blackman | $0.42 - 0.5\cos(2\pi n/L) + 0.08\cos(4\pi n/L)$ | Very low sidelobes, wider main lobe |
+| Gaussian | $\exp(-(n - L/2)^2 / 2\sigma^2)$, $\sigma = L/6$ | Smooth attack/decay, no hard edges |
+| Trapezoidal | Linear attack $\to$ sustain $\to$ linear decay | Variable flat-top duration |
+| Welch | $1 - ((n - L/2)/(L/2))^2$ | Parabolic, smooth endpoints |
+
+#### Overlap-Add Resynthesis
+
+The output $y[n]$ is the sum of all overlapping windowed grains:
+
+$$y[n] = \sum_{k=0}^{N_g-1} y_{g_k}[n - n_k]$$
+
+where $n_k$ is the onset sample of grain $g_k$ and $N_g$ is the total number of grains.
+
+For **constant-power overlap-add** with a Hann window and 50% overlap, the reconstruction is perfect (flat summation) because:
+
+$$\sum_{m=-\infty}^{\infty} w^2[n - m\cdot L/2] = 1, \quad \forall n$$
+
+where $w$ is a Hann window of length $L$. This property extends to any $w$ with $w^2$ summing to unity at the chosen hop size.
+
+#### Synchronous Mode
+
+Grains are emitted at a fixed rate $R_g$ (grains per second). The inter-onset interval is:
+
+$$\Delta t = \frac{f_s}{R_g}$$
+
+If $R_g$ exceeds the threshold of pitch perception (~20 Hz), the grain rate is heard as a fundamental frequency $f_0 = R_g$. The grain duration $L_g$ must satisfy $L_g \ge f_s / R_g$ to avoid silence between grains.
+
+The output in synchronous mode with no pitch shift is:
+
+$$y[n] = \sum_{m=0}^{M-1} w[n - m\Delta t] \cdot S[t_s + n - m\Delta t]$$
+
+#### Asynchronous Mode (Poisson Process)
+
+Grain onsets follow a Poisson process with rate $\rho$ (grains per second). The inter-onset intervals are exponentially distributed:
+
+$$P(\tau) = \rho e^{-\rho \tau}, \quad \tau \ge 0$$
+
+where $\tau$ is the time between successive grain onsets. The expected number of grains in a duration $T$ is $\mathbb{E}[N_g] = \rho T$.
+
+Each grain's parameters are drawn from independent probability distributions:
+
+$$t_s \sim \mathcal{U}[0, L_{\text{source}} - L_g] \quad \text{(uniform source position)}$$
+$$r \sim \mathcal{N}(\mu_r, \sigma_r^2) \quad \text{(Gaussian pitch shift)}$$
+$$A \sim \mathcal{U}[A_{\min}, A_{\max}] \quad \text{(uniform amplitude)}$$
+$$L_g \sim \mathcal{U}[L_{\min}, L_{\max}] \quad \text{(uniform grain length)}$$
+
+#### Pitch Shifting via Grain Resampling
+
+A grain is pitch-shifted by resampling its waveform at ratio $r$:
+
+$$y_g[n] = x_g\left(\frac{n}{r}\right)$$
+
+Implemented via bandlimited interpolation (sinc kernel, 4–8 point Lagrange, or linear with anti-aliasing). The resampled grain length becomes $L_g' = L_g / r$ samples. When combined with overlap-add, this enables **decoupled pitch and time control** (the fundamental granular synthesis capability):
+
+- **Time stretch only**: $r=1$, change grain spacing $\Delta t$
+- **Pitch shift only**: $r \neq 1$, adjust $\Delta t$ to keep output length constant ($\Delta t' = \Delta t / r$)
+- **Both**: $r \neq 1$, independent $\Delta t$
+
+#### Grain Cloud Parameters (Roads 2001)
+
+A *sound cloud* is a collection of grains forming a perceptual whole, controlled by:
+
+| Parameter | Symbol | Description |
+|-----------|--------|-------------|
+| Grain density | $\rho$ | Grains per second (1–10000+) |
+| Grain duration | $L_g$ | Length of each grain (ms) |
+| Pitch range | $[f_{\min}, f_{\max}]$ | Frequency limits for grain pitch shift |
+| Amplitude range | $[A_{\min}, A_{\max}]$ | Dynamic range of grain amplitudes |
+| Spatial spread | $\sigma_p$ | Standard deviation of random pan |
+| Jitter | $\sigma_t$ | Standard deviation of onset jitter (QSGS) |
+| Source window | $[t_{\text{start}}, t_{\text{end}}]$ | Range of source positions to sample |
+
+A *stream* is a sequence of grains with correlated parameters (same source region, pitch contour, amplitude envelope) — perceived as a single evolving line. A *spray* is a dense burst of grains within a short time window.
+
+#### Complexity
+
+| Operation | Cost | Notes |
+|-----------|------|-------|
+| Grain extraction | $\mathcal{O}(L_g)$ per grain | Simple memory read |
+| Resampling | $\mathcal{O}(L_g \cdot K)$ per grain | $K$ = interpolation kernel taps (4–8) |
+| Overlap-add | $\mathcal{O}(N)$ total | Scalar add per output sample |
+| Poisson scheduling | $\mathcal{O}(1)$ per grain | Log transform of uniform sample |
+| Full pipeline (dense cloud) | $\mathcal{O}(N \cdot \rho \cdot L_g / f_s)$ | Typically $< 10\times$ real-time |
+
+### Musical Elements Framework
+
+| Element | How GSF Controls It |
+|---------|-------------------|
+| **PITCH** | Pitch emerges from two sources: (1) the internal pitch of each grain via resampling ratio $r$ — grains resampled up sound higher; (2) the grain repetition rate $R_g$ in synchronous mode — a stream of grains at 100 Hz produces a 100 Hz fundamental. Asynchronous clouds produce pitch as a statistical distribution (the centroid of the grain pitch histogram). Per-grain pitch randomization creates spectral smearing; correlated pitch trajectories across grains produce melodic lines. Formant preservation: small grains (< 50 ms) retain spectral envelope shape during resampling. |
+| **RHYTHM** | Rhythm is the grain onset schedule. Synchronous mode produces isochronous pulse streams. Asynchronous Poisson processes produce stochastic rhythm with controllable density — sparse clouds (< 10 g/s) are heard as individual events (granular percussion); dense clouds (> 100 g/s) fuse into continuous texture. Grain density automation creates rhythmic arcs (sparse → dense → sparse). Grain duration also contributes: short grains (1–10 ms) are heard as clicks/impulses; medium grains (10–50 ms) retain transient character; long grains (> 50 ms) are heard as pitched events. |
+| **HARMONY** | Harmony emerges from the distribution of grain pitches across a cloud. Multi-voice clouds with distinct pitch centers create chord-like aggregates. Per-grain pitch distributions centered on scale degrees produce harmonic clouds. The statistical pitch histogram of a cloud is a harmonic signature — major/minor clouds, cluster clouds, atonal clouds — controlled by the pitch range and distribution parameters. Two or more simultaneous clouds with different pitch centers create harmonic intervals. |
+| **STRUCTURE** | Macro-form is the trajectory of grain cloud parameters over time. A section is defined by a stable set of cloud parameters ($\rho$, $L_g$, pitch range, amplitude, source region). Formal transitions are parameter sweeps: density sweep (sparse → dense → sparse), pitch sweep (low → high), source region shift (bass → treble). The cloud model supports any form: strophic (repeat same cloud), through-composed (evolving parameters), sectional (discrete parameter jumps). Xenakis's *screen* model: each section is a statistical distribution of grains; form is a sequence of screens. |
+| **TEXTURE** | Texture is the primary output of granular synthesis. Grain density determines textural density: sparse = pointillistic, moderate = granular, dense = fused/continuous. Grain duration controls granularity: short grains = gritty/crunchy, long grains = smooth/washy. Pitch randomization width controls spectral diffusion. Spatial spread controls stereo/ambisonic width. Per-grain amplitude randomization controls dynamic micro-variation. The envelope window shape affects the grain's perceived attack/release — Gaussian = smooth, trapezoidal = percussive. The result spans the full texture continuum from individual clicks to massive evolving sound masses. |
+
+### UnitMatrix Integration
+
+| Component | Mapping |
+|-----------|---------|
+| **Voices (rows)** | Each voice is an independent granular synthesis stream or cloud with per-voice parameters: source buffer $S_v$, grain density $\rho_v$, pitch range $[f_{\min,v}, f_{\max,v}]$, grain duration range $[L_{\min,v}, L_{\max,v}]$, spatial position $p_v$, and amplitude $A_v$. Each voice runs its own grain scheduler (synchronous, quasi-synchronous, or asynchronous) producing a stream of grains that overlap in time and sum into the output bus. Voices can share a common source buffer (different regions) or have independent sources. |
+| **Sections (columns)** | Per-section parameter automation defines the macro-form. Each section $s$ specifies a trajectory for: grain density $\rho_s(t)$ (e.g., 10 → 500 g/s), pitch centroid $f_{c,s}(t)$, grain duration $L_{g,s}(t)$, spatial width $\sigma_{p,s}(t)$, and source window $[t_{\text{start},s}, t_{\text{end},s}]$. Parameter interpolation between sections creates smooth transitions; discrete jumps create sectional boundaries. The grain-level parameters are constant within a section or follow a section-specific automation curve. |
+| **Cells (MusicUnit)** | Each cell $(v, s)$ in the UnitMatrix defines the parameter set for voice $v$ in section $s$: grain density, pitch range, grain duration range, amplitude range, spatial position, source window, and mode (sync/async). The cell does NOT contain explicit MusicEvents — grains are generated algorithmically from the parameter set and source buffer. The cell's output is the summed waveform of all grains generated during the section's time span. For zero-drift safety, the grain scheduler's output length is sample-count exact: the section length in samples determines when grain generation stops. |
+| **Hybridization** | GSF wraps any source: (1) pair with SP-001 through SP-176 as source buffers — granularize any synthesized or processed audio; (2) pair with SP-028 (CMCG) for chaotic grain parameter modulation instead of random distributions; (3) pair with SP-120 (PPPM) as the grain excitation source for hybrid particle-granular percussion; (4) pair with SP-142 (WSOLA) for alternative grain-to-grain correlation matching; (5) pair with SP-021 (Spatialization) for per-grain spatial placement in ambisonic/HOA fields; (6) pair with SP-114 (Spectral Dynamics) for per-grain spectral filtering. |
+
+### Pitfalls
+
+1. **Grain boundary clicks**: Rectangular windowing (no envelope) produces audible clicks at grain boundaries due to waveform discontinuity. Always apply a smooth envelope window (Hann minimum). The Hann window with 50% overlap gives perfect reconstruction (flat sum); any other overlap ratio or window produces amplitude modulation at the grain rate.
+
+2. **Density-latency tradeoff**: High grain densities (> 1000 g/s) require real-time scheduling of thousands of concurrent grains. Each grain must be pre-computed or generated on-the-fly with memory management. The maximum number of simultaneously active grains is the product of grain density and grain duration ($N_{\text{active}} = \rho \cdot L_g / f_s$). For $\rho = 2000$ g/s, $L_g = 50$ ms: $N_{\text{active}} = 100$ simultaneous grains. Design the scheduler to cap active grain count.
+
+3. **Pitch shift artifacts at high ratios**: Large pitch shift ratios ($r > 4$ or $r < 0.25$) stretch/squeeze the grain spectrum, producing audible artifacts (granular chirping for upward shifts, hollow/buzzy tones for downward shifts). The grain duration limits the lowest frequency that can be represented ($f_{\min} \approx f_s / L_g$). Use bandlimited interpolation (sinc kernel with Kaiser window, 8 taps minimum) to suppress aliasing.
+
+4. **Source selection and grain stealing**: When the source window covers a large range and grains are sampled uniformly, the output is a statistical texture of the source. Short repetitive source windows produce looping artifacts (the same grain repeating at different pitch shifts). To avoid this, randomize the source position per grain or use a sliding window that advances the source position with time.
+
+5. **Phase incoherence**: Grains extracted at arbitrary source positions have arbitrary phase relationships. When overlapping, phase cancellation creates unpredictable spectral notches. This is often desirable (cloud texture) but problematic for pitched synchronous streams. For synchronous mode, align grain extraction phase: extract at zero-crossings or enforce consistent phase offset.
+
+6. **Real-time CPU cost**: The per-grain resampling cost dominates in dense clouds. At 48 kHz, a cloud of 500 g/s with 4-tap interpolation costs ~2 MFLOPS per grain, totaling 1 GFLOPS — feasible on modern CPUs but not mobile. Mitigations: (a) pre-resample grains at common pitch shifts (wavetable granular), (b) use linear interpolation for high densities, (c) reduce grain rate for background layers.
+
+7. **Latency from overlap-add buffer**: The output buffer accumulates overlapping grains, so the total output length is input length $\times$ time-stretch factor. For long time stretches ($\alpha > 4$), the output buffer can exceed available memory. Use streaming (ring buffer overlap-add) for real-time operation.
+
+8. **Distinction from SP-028 (CMCG)**: SP-028 CMCG is a *specific* granular variant where grain parameters (timing, spray, envelope vectors) are modulated by cross-coupled chaotic maps (Henon, Ikeda). GSF is the *general* granular framework — synchronous/async/QSGS modes with arbitrary parameter distributions, of which CMCG's chaotic modulation is one possible source for the randomization distributions. GSF does not duplicate CMCG; it provides the foundational pipeline that CMCG (and any other granular variant) builds upon.

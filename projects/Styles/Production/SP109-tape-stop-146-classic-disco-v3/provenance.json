@@ -1,0 +1,72 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-27",
+  "seed": 20261227,
+  "method": "SP-109",
+  "method_module": "sound.effects.tape_stop",
+  "method_desc": "Tape-Stop / Turntable-Stop Processor \u2014 Classic (rate-ramp resample: pitch+time drop together), Modern (granular pitch-only drop, time-locked), Loop (capture+retrigger stutter) modes; automatable speed curve (Cableguys TimeStop-style)",
+  "layer": "ABSOLUTE - effect method: run the whole dry mix through the TapeStop processor (classic rate-ramp resample). No source notes changed by the effect.",
+  "rework": {
+    "preflight_grid_off": 488,
+    "preflight_out_scale": 0,
+    "preflight_out_chord": 64,
+    "fix": "snapped 488 off-grid DPSM arpeggio phase-offset onsets (residue 40/80 mod 120) to the nearest 16th grid (120 ticks); raw draft preserved in -phase1.mid",
+    "postfix_grid_off": 0,
+    "postfix_out_scale": 0,
+    "postfix_out_chord": 64
+  },
+  "engine_params": {
+    "mode": "classic",
+    "stop_sec": 2.5,
+    "stop_final_rate": 0.02,
+    "gain_comp": true,
+    "alternates": [
+      "modern",
+      "loop"
+    ]
+  },
+  "target_lufs": -11.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Disco/classic/v3/classic_disco_v3.mid",
+  "source_bpm": 120.0,
+  "source_key": "D minor",
+  "source_form": "Classic Disco (Euclidean + DPSM phase-shift), 32 bars (8 x 4-bar sections), Dm7/Gm7 static harmony",
+  "output_midi": "/opt/data/repos/musicom/projects/Styles/Production/SP109-tape-stop-146-classic-disco-v3/MIDI/classic_disco_v3.mid",
+  "phase1_midi": "/opt/data/repos/musicom/projects/Styles/Production/SP109-tape-stop-146-classic-disco-v3/MIDI/classic_disco_v3-phase1.mid",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP109-tape-stop-146-classic-disco-v3/Audio/SP109-tape-stop-146-classic-disco-v3.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP109-tape-stop-146-classic-disco-v3/Audio/SP109-tape-stop-146-classic-disco-v3.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP109-tape-stop-146-classic-disco-v3/Audio/dry_full_mix_sp001_reference.wav",
+  "lufs": -11.082429122557159,
+  "peak": 0.8912509083747864,
+  "silence_pct": 0.5078473818350722,
+  "rms": 0.17025598883628845,
+  "stereo_width_ratio": 0.6377679109573364,
+  "pitch_verdict": "PASS",
+  "final_hit_rate": 0.9772727272727273,
+  "final_he": 0.37866401605260347,
+  "dry_hit_rate": 1.0,
+  "dry_he": 0.3606530900882226,
+  "he_retention": 1.0499397522421756,
+  "source_preflight": {
+    "grid_off": 488,
+    "out_scale": 0,
+    "out_chord": 64,
+    "total_notes": 1184,
+    "zero_drift": true,
+    "track_ends": [
+      61440
+    ]
+  },
+  "reworked_audit": {
+    "grid_off": 0,
+    "out_scale": 0,
+    "out_chord": 64,
+    "total_notes": 1184,
+    "zero_drift": true,
+    "track_ends": [
+      61440
+    ]
+  },
+  "stems_ok": true,
+  "n_stems": 5
+}

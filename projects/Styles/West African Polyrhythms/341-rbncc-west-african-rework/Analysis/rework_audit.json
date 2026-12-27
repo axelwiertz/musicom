@@ -1,0 +1,51 @@
+{
+  "chosen": "West African Polyrhythms/341-rbncc-west-african-rework",
+  "genre": "West African Polyrhythms",
+  "source_midi": "/opt/data/projects/Styles/West African Polyrhythms/341-rbncc-west-african-rework/MIDI/341-rbncc-west-african-rework-perfect.mid",
+  "audit_date": "2026-12-27",
+  "standards": {
+    "std1_engine": "PASS",
+    "std2_zero_drift": "PASS",
+    "std3_grid_sync": "PASS",
+    "std4_track_setup": "PASS",
+    "std5_two_phase": "PASS",
+    "std6_sidecars": "PASS"
+  },
+  "standard_failures": [],
+  "redesign_required": false,
+  "zero_drift": {
+    "track_max_ticks": [
+      65280,
+      65280,
+      65280,
+      65280,
+      65280
+    ],
+    "distinct": 1
+  },
+  "grid": {
+    "off_grid": 0,
+    "total_pitched": 879
+  },
+  "n_voice_tracks": 5,
+  "source_identity": {
+    "method": "082 Random Boolean Network Criticality Composition (RBNCC)",
+    "key": "G major",
+    "tempo": 112,
+    "meter": "4/4",
+    "voices": [
+      "Gankogui(marimba)",
+      "LeadKora(kalimba)",
+      "BassDunun(double_bass)",
+      "Balafon(xylophone)",
+      "Drums(ch9)"
+    ],
+    "rbn": {
+      "n": 16,
+      "k": 2,
+      "p": 0.5,
+      "seed": 20260928
+    },
+    "form": "10 sections / 34 bars"
+  }
+}

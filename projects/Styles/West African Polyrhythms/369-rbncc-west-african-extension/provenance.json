@@ -1,0 +1,149 @@
+{
+  "project": "369-rbncc-west-african-extension",
+  "proj_num": 369,
+  "genre": "West African Polyrhythms",
+  "source": "341-rbncc-west-african-rework",
+  "decision": "EXTENSION (source passed all 6 standards)",
+  "classification": "ai-assisted",
+  "generator": "musicom Random Boolean Network Criticality Composition (method 082)",
+  "sources": [
+    "methods_db:082",
+    "style_registry:west african polyrhythms"
+  ],
+  "parameters": {
+    "style": "west african polyrhythms",
+    "method_id": "082",
+    "method": "Random Boolean Network Criticality Composition",
+    "acronym": "RBNCC",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "G",
+    "key_label": "G major",
+    "bpm": 112,
+    "form": "12 sections / 42 bars",
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "seed": 20260928,
+    "init_seed": 20260935,
+    "hz_seed": 369,
+    "signature": "Kauffman RBN (N=16,K=2,p=0.5) at the edge of chaos: 12-state attractor cycle decoded per-16th -> kalimba lead, cycled against the 16-sixteenth bar = 3:4 cross-rhythm; G-major scale+chord snap @ 16th, per-section register/density arcs + octave displacement (Chorus') / doubling (Chorus''), marimba bell + double-bass dunun (3+3+2) + djembe/shaker kit.",
+    "rbn": {
+      "n": 16,
+      "k": 2,
+      "p": 0.5,
+      "transient": 1,
+      "cycle": 12,
+      "frozen": [
+        5
+      ]
+    },
+    "source": "West African Polyrhythms/341-rbncc-west-african-rework",
+    "decision": "EXTENSION (source passed all 6 standards)",
+    "sections": [
+      [
+        "Intro",
+        2
+      ],
+      [
+        "Verse A",
+        4
+      ],
+      [
+        "Verse A'",
+        4
+      ],
+      [
+        "Chorus",
+        4
+      ],
+      [
+        "Verse B",
+        4
+      ],
+      [
+        "Break",
+        2
+      ],
+      [
+        "Chorus'",
+        4
+      ],
+      [
+        "Bridge",
+        4
+      ],
+      [
+        "Verse C",
+        4
+      ],
+      [
+        "Chorus''",
+        4
+      ],
+      [
+        "Bridge'",
+        4
+      ],
+      [
+        "Outro",
+        2
+      ]
+    ],
+    "variation": [
+      "register arc",
+      "density gate",
+      "RBN attractor evolution",
+      "octave displacement +12 (Chorus')",
+      "octave doubling -12 (Chorus'')",
+      "harmonic regions (iii-vi-ii-V Verse C, IV-V-iii-vi Bridge')"
+    ]
+  },
+  "artifacts": {
+    "phase1_midi": "MIDI/369-rbncc-west-african-extension-phase1.mid",
+    "perfect_midi": "MIDI/369-rbncc-west-african-extension-perfect.mid",
+    "humanized_midi": "MIDI/369-rbncc-west-african-extension-humanized.mid"
+  },
+  "verification": {
+    "grid_perfect_off16": 0,
+    "grid_humanized_off16": 2193,
+    "zero_drift_distinct": 1,
+    "harmony_audit": {
+      "Gankogui": {
+        "audible": 224,
+        "passes": true,
+        "channel": 0,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "LeadKora": {
+        "audible": 545,
+        "passes": true,
+        "channel": 1,
+        "mode": "in-scale-only",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "BassDunun": {
+        "audible": 126,
+        "passes": true,
+        "channel": 2,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Balafon": {
+        "audible": 969,
+        "passes": true,
+        "channel": 3,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Grid visualization -- 369-rbncc-west-african-extension
+G major, 112 BPM, 12 sections / 42 bars (method 082 RBNCC).
+RBN cycle 12, frozen [5]; gate map {'intro': 10, 'verse': 13, 'chorus': 14, 'break': 11, 'bridge': 13, 'outro': 10}.
+Onset index per section (16th slots, o = 1, S = 2+):
+
+Intro      oo..o.o..o.o.o..o.o...ooo...o..o
+Verse A    o.oSo..oo.So.o.ooo..ooSo..oSo...oSo.oo.S.o.ooo.S.o.So..oo.oS.o.o
+Verse A'   S...oSo.o.So.o..ooS.ooo.S...S.So..Soo..o.oSo.oo.oo..Sooo.oo.S...
+Chorus     oSooo.Soo...S.oS.Soo.o.o.S.So.Soo..o.S.S.So.S..oo.S.oS.ooo..oS.o
+Verse B    oo.So..oo.S.o.oS.o.oo.S.oo.oS..oo.S.oo.oS..o.ooS.o.So..ooo.S.oo.
+Break      oo.o...S.o..oo.o..oo.o.o.o..o.o.
+Chorus'    Soooo..o.S.oS.ooS...S.oS.oSo.o..oooS.oS.oo..oS.oSoo.oo..Sooo.oS.
+Bridge     oo.o.Soo.o.ooo..ooooo.oS.o..S.ooooo.oo..oS.oo.ooS..o.oooo.Soo...
+Verse C    S.So.oo.oo.ooooo..oSo...oSoo..oS.o.o.ooooooo.o..oooooo.So..oo.S.
+Chorus''   So.So..oo.ooSooo.o..oooSo.oooo.o.S.ooS.So...S.Soo.S.S..o.ooS.oS.
+Bridge'    S..o.Soo.o.oS...ooS.o.So.o..Sooo.o.oS..oo.So..ooS..ooo.oo.oS.o..
+Outro      o..o..ooo..o...o..o.S..o..o..o..

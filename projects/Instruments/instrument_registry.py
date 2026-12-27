@@ -152,6 +152,7 @@ _INSTRUMENT_MODULES = {
     "Synth.vortex_fm.vortex_fm": "vortex_fm",
     "Synth.fulgur_vox.fulgur_vox": "fulgur_vox",
     "Percussion.crystal_marimba.crystal_marimba": "crystal_marimba",
+    "Synth.aetherphone.aetherphone": "aetherphone",
 }
 
 _FIELDS = (
@@ -460,6 +461,10 @@ FULGUR_VOX = ALL_INSTRUMENTS["fulgur_vox"]
 
 
 CRYSTAL_MARIMBA = ALL_INSTRUMENTS["crystal_marimba"]
+
+# Novel PM-synthesis shimmer pad
+AETHERPHONE = ALL_INSTRUMENTS["aetherphone"]
+
 #: Registry keys whose audio must come from VoiceLikeInstrument, not FluidSynth.
 VOICE_LIKE_KEYS = (
     "voice_like", "vox_humana", "kazoo", "jaw_harp",
