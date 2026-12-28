@@ -215,6 +215,9 @@ Status: `implemented` = in sound/ package · `partial` = some pieces exist · `r
 ||||||| SP-187 | Time-Domain Cycle Slicer / Wavetable Scanner — zero-crossing cycle extraction, frame-interpolated scanning (VirSyn Tera Pro 3.4 Cycles Mode-style) | implemented | sound/effects/cycle_wavetable.py |
 ||||||| SP-188 | 5-Band M/S + Transient/Sustain Matrix Processor — per-band dynamics and saturation with continuous 2D matrix targeting (Mid↔Side × Transient↔Sustain), LR4 crossover, comp/expand, odd/even/both harmonics (Panorama Labs Panomatrix-style) | implemented | sound/effects/panomatrix.py |
 ||||||| SP-189 | Physically Modeled Struck-Bar / Chime Instrument — inharmonic modal synthesis (free-free bar mode series), material character (metal/wood/glass/synthetic), decay, detune, velocity controls (VirtualRobot Chime-style) | implemented | sound/synthesis/struck_bar.py |
+| SP-190 | FFT Spectral Gate — per-frequency threshold gating with manual/auto modes, M/S detection, tilt slope, sharpness, attack/release smoothing, freeze/delta modes, energy compensation (BLEASS Spectral Gate-style) | implemented | sound/effects/bleass_spectral_gate.py |
+| SP-191 | 4-Voice Chorus/Harmonizer — per-voice offset delay + HP/LP filters + 12 selectable effects + ±12 st pitch shift with key/scale harmonization + Vintage Character mode; randomisers; dry/wet (Instant Audio Tetrasonic-style) | implemented | sound/effects/multivoice_chorus.py |
+| SP-192 | 8-Pattern Long-Form Euclidean Sequencer — Björklund N-pulse/M-step distribution, up to 100 steps/pattern, per-pattern rotation, interlocking polyrhythmic cycles, MIDI export (Chronologies Max-for-Live-style) | implemented | sound/generators/longform_euclidean.py |
 |
 ## Mastering (from MusicTech workflow)
 

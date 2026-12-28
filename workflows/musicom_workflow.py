@@ -385,6 +385,10 @@ SP_METHODS = {
     # 2026-12-24 surveillance scan
     "SP-188": ("sound.effects.panomatrix", "5-Band M/S + Transient/Sustain Matrix Processor — per-band dynamics and saturation with continuous 2D matrix targeting (Mid↔Side × Transient↔Sustain), LR4 crossover, comp/expand, odd/even/both harmonics (Panorama Labs Panomatrix-style)"),
     "SP-189": ("sound.synthesis.struck_bar", "Physically Modeled Struck-Bar / Chime Instrument — inharmonic modal synthesis (free-free bar mode series), material character (metal/wood/glass/synthetic), decay, detune, velocity controls (VirtualRobot Chime-style)"),
+    # 2026-12-28 surveillance scan
+    "SP-190": ("sound.effects.bleass_spectral_gate", "FFT Spectral Gate — per-frequency threshold gating with manual/auto modes, M/S detection, tilt slope, sharpness, attack/release smoothing, freeze/delta modes, energy compensation (BLEASS Spectral Gate-style)"),
+    "SP-191": ("sound.effects.multivoice_chorus", "4-Voice Chorus/Harmonizer — per-voice offset delay + HP/LP filters + 12 selectable effects + ±12 st pitch shift with key/scale harmonization + Vintage Character mode; randomisers; dry/wet (Instant Audio Tetrasonic-style)"),
+    "SP-192": ("sound.generators.longform_euclidean", "8-Pattern Long-Form Euclidean Sequencer — Björklund N-pulse/M-step distribution, up to 100 steps/pattern, per-pattern rotation, interlocking polyrhythmic cycles, MIDI export (Chronologies Max-for-Live-style)"),
 }
 
 

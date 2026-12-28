@@ -184,6 +184,9 @@ comparable to, and how do I use it in a workflow?*
 ||||| `sound/effects/cycle_wavetable.py` | CycleWavetable, CycleFrame | synthesis (wavetable) | VirSyn Tera Pro 3.4 Cycles Mode | waveform → cycle-extracted wavetable → scanned audio at variable rate/offset |
 ||||| `sound/effects/panomatrix.py` | Panomatrix, BandConfig, CrossoverBank, TransientSustainSplit, DynamicsProcessor, SaturationProcessor | effects (spatial/dynamics/saturation) | Panorama Labs Panomatrix | stereo audio → 5-band LR4 split → M/S decode → T/S split → 2D matrix dynamics + saturation → recombined stereo |
 ||||| `sound/synthesis/struck_bar.py` | StruckBar, MATERIALS | synthesis (physical modeling, modal) | VirtualRobot Chime | freq+dur+material+decay+detune → struck-bar modal synthesis audio (inharmonic free-free bar series, 4 material profiles) |
+| `sound/effects/bleass_spectral_gate.py` | BleassSpectralGate | effects (spectral gate) | BLEASS Spectral Gate | audio + threshold/mode/tilt/sharpness/attack/release → FFT per-frequency gated audio (manual/auto, M/S, freeze/delta, energy compensation) |
+| `sound/effects/multivoice_chorus.py` | MultivoiceChorus, VoiceConfig | effects (chorus/harmonizer) | Instant Audio Tetrasonic | mono + 4 voice configs (offset/filter/pitch/effect) → 4-voice chorus/harmonizer mix (12 effects, key/scale harmonize, vintage) |
+| `sound/generators/longform_euclidean.py` | LongformEuclidean, EuclideanPattern, RhythmEvent, bjorklund | sequencing (long-form Euclidean) | Chronologies (Max for Live) | 8 patterns × ≤100 steps (pulses/steps/rotation) → interlocking Euclidean events + MIDI (LCM cycle analysis) |
 
 ## 2. Categories at a glance
 
