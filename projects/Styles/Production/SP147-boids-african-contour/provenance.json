@@ -1,0 +1,69 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2026-12-28",
+  "method": "SP-147",
+  "method_module": "sound.synthesis.boids_wavetable",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/African/105-african-contour/MIDI/105-african-contour.mid",
+  "source_project": "African/105-african-contour/105-african-contour.mid",
+  "source_style": "african",
+  "bpm": 112.00005973336519,
+  "tpb": 480,
+  "sample_rate": 44100,
+  "target_lufs": -14.0,
+  "mastered_lufs": -14.09,
+  "mastered_true_peak": -1.0,
+  "silence_ratio": 0.042624923338024596,
+  "rms_min": 0.08367251604795456,
+  "rms_max": 0.1618082970380783,
+  "pitch_detection_frames": "104/104",
+  "harmonic_energy": 0.01279502173271222,
+  "voice_params": {
+    "0": {
+      "n_boids": 16,
+      "detune_cents": 12.0,
+      "fm_depth": 0.25,
+      "attractor": "lissajous",
+      "n_predators": 0,
+      "separation": 0.55,
+      "alignment": 0.35,
+      "cohesion": 0.45,
+      "level": 0.65
+    },
+    "1": {
+      "n_boids": 10,
+      "detune_cents": 10.0,
+      "fm_depth": 0.1,
+      "attractor": "orbit_cw",
+      "n_predators": 0,
+      "separation": 0.4,
+      "alignment": 0.55,
+      "cohesion": 0.3,
+      "level": 0.55
+    },
+    "2": {
+      "n_boids": 12,
+      "detune_cents": 8.0,
+      "fm_depth": 0.15,
+      "attractor": "point",
+      "n_predators": 0,
+      "separation": 0.6,
+      "alignment": 0.5,
+      "cohesion": 0.4,
+      "level": 0.6
+    },
+    "3": {
+      "n_boids": 20,
+      "detune_cents": 6.0,
+      "fm_depth": 0.05,
+      "attractor": "drift",
+      "n_predators": 0,
+      "separation": 0.3,
+      "alignment": 0.6,
+      "cohesion": 0.5,
+      "level": 0.7
+    }
+  },
+  "drums_via": "fluidsynth",
+  "n_pitched_notes": 415,
+  "n_drum_notes": 432
+}

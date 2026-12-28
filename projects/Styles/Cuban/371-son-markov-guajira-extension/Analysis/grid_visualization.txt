@@ -1,0 +1,15 @@
+# Grid visualization -- 371-son-markov-guajira-extension
+A minor (aeolian), 104 BPM, 10 sections / 36 bars (method 002 MARKOV).
+Density map {'intro': 0.5, 'verse': 0.62, 'montuno': 0.72, 'descarga': 0.8, 'outro': 0.45}; variation tags [('ClaveIntro', None), ('SonA', None), ('Montuno', None), ("SonA'", 'double'), ('Montuno2', 'octave'), ('SonB', None), ('Descarga', 'double'), ("SonA''", 'octave'), ('Montuno3', None), ('Coda', None)].
+Lead onset index per section (8th slots, o = 1, S = 2+):
+
+ClaveIntro ..o...o.o..o..o..........o......
+SonA       oo.o..oo.........o......oo.......o..o..o..o...o...oo..o...o.o...
+Montuno    ..o.oo..o.oo...o..oo..o..o....oo.o.o...o.o..oo..o..o..o..o..o.o.
+SonA'      o.o...oo.o..oo..........oo..oo....oo.o.o.o.....o........o....o..
+Montuno2   .o.o..oo....o.o.oo..o...oo..o.oo..o.....oo...o..o.o..o.o.o......
+SonB       o.......o.o.oo.o...o..o.oo.o...o..o........o.o......oo......oo..
+Descarga   o..o...o..o.o.o.o.oo..o.oo.o.o...o.o..oo..oo..oo.o.o...o......o.
+SonA''     o.......oo.....o........o...o...o...oo..o.o.o...o.o...o...oo.o..
+Montuno3   o.....o..o.o.o....oo.o....o....o.o..oo...o..oo.o....o.o.o...o.o.
+Coda       .o...o......o...o.oo..o.oo....o.

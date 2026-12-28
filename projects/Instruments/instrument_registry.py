@@ -153,6 +153,7 @@ _INSTRUMENT_MODULES = {
     "Synth.fulgur_vox.fulgur_vox": "fulgur_vox",
     "Percussion.crystal_marimba.crystal_marimba": "crystal_marimba",
     "Synth.aetherphone.aetherphone": "aetherphone",
+    "Synth.nova_glint.nova_glint": "nova_glint",
 }
 
 _FIELDS = (
@@ -464,6 +465,9 @@ CRYSTAL_MARIMBA = ALL_INSTRUMENTS["crystal_marimba"]
 
 # Novel PM-synthesis shimmer pad
 AETHERPHONE = ALL_INSTRUMENTS["aetherphone"]
+
+# First TZFM instrument — golden-ratio through-zero FM shimmer lead/pad
+NOVA_GLINT = ALL_INSTRUMENTS["nova_glint"]
 
 #: Registry keys whose audio must come from VoiceLikeInstrument, not FluidSynth.
 VOICE_LIKE_KEYS = (

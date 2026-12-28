@@ -1,0 +1,90 @@
+{
+  "artifact": "371-son-markov-guajira-extension-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom Markov Probabilistic Transitions (method 002)",
+  "sources": [
+    "methods_db:002",
+    "style_registry:cuban"
+  ],
+  "parameters": {
+    "style": "cuban",
+    "method_id": "002",
+    "method": "Markov Probabilistic Transitions",
+    "acronym": "MARKOV",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "A",
+    "key_label": "A minor (aeolian)",
+    "bpm": 104,
+    "form": "10 sections / 36 bars",
+    "harmonizer": "satb",
+    "compose_order": "lead-first",
+    "seed": 20260904,
+    "init_seed": 20260915,
+    "hz_seed": 371,
+    "signature": "Tonic-biased first-order Markov walk over 7 scale degrees @ 8th granularity -> chord-tone/scale snapping on a 16th grid; tres (nylon guitar) lead answered by trumpet, piano montuno harmony block, steel-guitar comp, double-bass tumbao (root-5th-root), 3-2 son clave woodblock + tresillo kick. Per-section register arc + density gate + octave displacement/doubling.",
+    "markov": {
+      "n_states": 7,
+      "tonic_biased": true,
+      "base": "8th"
+    },
+    "source": "Cuban/086-son-markov-guajira",
+    "decision": "EXTENSION (source failed only std6 sidecars; identity preserved)",
+    "sections": [
+      [
+        "ClaveIntro",
+        2
+      ],
+      [
+        "SonA",
+        4
+      ],
+      [
+        "Montuno",
+        4
+      ],
+      [
+        "SonA'",
+        4
+      ],
+      [
+        "Montuno2",
+        4
+      ],
+      [
+        "SonB",
+        4
+      ],
+      [
+        "Descarga",
+        4
+      ],
+      [
+        "SonA''",
+        4
+      ],
+      [
+        "Montuno3",
+        4
+      ],
+      [
+        "Coda",
+        2
+      ]
+    ],
+    "variation": [
+      "register arc",
+      "density gate",
+      "Markov degree-walk evolution",
+      "octave displacement +12 (Montuno2/SonB/SonA'')",
+      "octave doubling -12 (SonA'/Descarga)",
+      "new harmonic regions (SonB iv-VII-v-i, Descarga VI-ii-v-i)"
+    ],
+    "note": "source harmonic-minor V7 (E7/G#) relaxed to pure-aeolian v (Em) for a provably-clean tiered-pitch audit (bass/harmony zero chromatic)."
+  },
+  "notes": "",
+  "sha256": "d8afed49398e276394a76b31320180096933c8db70d40ae3a46b65c9dcf5f74e",
+  "bytes": 12637,
+  "created_utc": "2026-12-28T01:29:51.891665+00:00",
+  "provenance_version": "1.0"
+}

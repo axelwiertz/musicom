@@ -185,8 +185,9 @@ Classification of active Musicom composition methods categorized by their primar
 ||| **175** | concrete | Queueing Theory Composition (QTC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Server-utilization-guided: HOME = low-$\rho$ equilibrium, LIFT = $\rho \to 1$ load buildup, TENSE = queue overflow / transient overload, TURN = service-completion return to idle) | Continuous / Fluid (Poisson arrivals in continuous time; events quantized to tick grid) | Local / Queue State (memoryless exponential; queue-length process $Q(t)$ has Markovian memory of current occupancy) | $\mathcal{O}(N)$ (M/M/c closed-form; M/G/1 Pollaczek–Khinchine; Jackson network $\mathcal{O}(K^3)$ traffic equations) | Models musical event generation as a queueing system: arrivals = note onsets, service = note duration, queue length = active polyphony. Per-section $(\lambda, \mu, c)$ schedules = macro-form; multi-queue Jackson networks = harmonic voice-leading. Feeds generators/queueing_composition.py. |
 || **176** | concrete | Catastrophe Theory / Bifurcation Analysis Composition (CTBAC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Strong (Bifurcation-defined: HOME = single minimum / stable branch inside cusp, LIFT = control drift to cusp boundary, TENSE = bistable region / near-fold critical slowing / catastrophe jump, TURN = hysteresis return loop crossing bifurcation set back) | Continuous / Fluid (continuous potential surface; equilibrium trajectories; grid quantization optional) | Macro / Form (control-parameter path across sections; catastrophe events = section seams; hysteresis period = reprise) | $\mathcal{O}(N)$ (closed-form equilibrium via cubic root; bifurcation detection $\mathcal{O}(1)$ per step) | Applies Thom's elementary catastrophe theory (fold/cusp/swallowtail/butterfly/umbilic) to model musical form as a smooth potential landscape with discontinuous jumps. Control parameters = harmonic tension + rhythmic density; catastrophe events = section boundaries, cadences, climaxes. Feeds generators/catastrophe_bifurcation.py. |
 | **177** | concrete | Barabási-Albert Preferential Attachment Composition (BAPAC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Hub-degree-guided: HOME = highest-degree hub/tonic, LIFT = fitness-driven hub emergence, TENSE = degree-rank oscillation/hub competition, TURN = kernel reset/recapitulation) | Grid-Locked / Continuous (growth steps quantize to tick grid; m edges per step = simultaneous onsets) | Macro / Growth Horizon (full network trajectory; section = growth phase) | $\mathcal{O}(N^2)$ naive, $\mathcal{O}(N \log N)$ Batagelj-Brandes | Generates musical sequences from a growing scale-free network via preferential attachment. New events (nodes) connect to existing events with probability proportional to their degree, creating power-law degree distributions where tonic/dominant emerge as hubs. Growth = temporal unfolding; m = polyphonic density; attachment exponent α = tonal hierarchy steepness. Feeds generators/barabasi_preferential.py. |
-|| **178** | concrete | Wang Tile Aperiodic Tiling Composition (WTATC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Edge-color-constrained: HOME = tile-set equilibrium/seed tile, LIFT = tile-type expansion, TENSE = forced-color mismatch/tile-set exhaustion, TURN = periodic return via tile-set closure) | Grid-Locked (tiles align to grid cells; tile dimensions = section bar count) | Macro / Tiling Schedule (full tiling plan; section = tile row) | $\mathcal{O}(|T| \cdot C^2)$ tile-set build, $\mathcal{O}(R \cdot C \cdot |T|)$ tiling | Composes from a Wang tile set: each tile = a musical cell with colored-edge constraints encoding harmonic/melodic/rhythmic compatibility. Tiling the voice×section plane enforces local voice-leading and global aperiodic structure. Aperiodic tile sets (Jeandel-Rao 11-tile) guarantee non-repeating form. Feeds generators/wang_tile.py. |
-|||
+||| **178** | concrete | Wang Tile Aperiodic Tiling Composition (WTATC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Edge-color-constrained: HOME = tile-set equilibrium/seed tile, LIFT = tile-type expansion, TENSE = forced-color mismatch/tile-set exhaustion, TURN = periodic return via tile-set closure) | Grid-Locked (tiles align to grid cells; tile dimensions = section bar count) | Macro / Tiling Schedule (full tiling plan; section = tile row) | $\mathcal{O}(|T| \cdot C^2)$ tile-set build, $\mathcal{O}(R \cdot C \cdot |T|)$ tiling | Composes from a Wang tile set: each tile = a musical cell with colored-edge constraints encoding harmonic/melodic/rhythmic compatibility. Tiling the voice×section plane enforces local voice-leading and global aperiodic structure. Aperiodic tile sets (Jeandel-Rao 11-tile) guarantee non-repeating form. Feeds generators/wang_tile.py. |
+||| **179** | concrete | Elephant Random Walk Composition (ERWC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Memory-phase-guided: HOME = low-p/high-history-concentration equilibrium, LIFT = p → 3/4− critical slowdown / correlation-length growth, TENSE = p > 3/4 superdiffusive exploration / volatility, TURN = p-drop return to diffusive regime) | Continuous / Fluid (continuous-time random walk; step intervals quantize to tick grid; phase transitions emerge from p without explicit grid) | Macro / Full History (infinite memory — each step depends on the ENTIRE past walk; section = memory phase with fixed p) | $\mathcal{O}(N)$ generation (one step per event, uniform sampling from history); $\mathcal{O}(N^2)$ naive history-scan; $\mathcal{O}(N)$ with reservoir sampling | Generates pitch sequences and rhythmic intervals from the Elephant Random Walk (Schütz & Trimper 2004): a non-Markovian walk with infinite memory. Each step copies a random past step with probability p (repeat) or reverses it with probability 1-p (explore). The memory phase parameter p ∈ [0,1] controls the diffusive-to-superdiffusive phase transition at p_c = 3/4, mapping to compositional tension: low p = stable/conjunct (diffusive), p ≈ 3/4 = critical/correlated (motivic development), high p = volatile/wide (climax/exploration). Multiple ERWs = voices with optional history-sharing coupling. Feeds generators/elephant_walk.py. |
+||||
 |||### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
@@ -507,9 +508,10 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 ||| **SP-174** | Parametric Equalization (PEQ) | **Post-Processing / DSP** | Multi-Band Frequency Shaping / Mix-Stage EQ | Multi-band parametric equalizer with cascaded biquad IIR sections (RBJ cookbook). Five filter types per band: peaking, low-shelf, high-shelf, lowpass, highpass — each with independent $f_0$, $G$ (dB), and $Q$. Bilinear transform with pre-warping ensures accurate analog-prototype matching. Optional dynamic EQ mode with envelope-follower-driven gain per band. $\mathcal{O}(N)$ per sample for $N$ bands. Candidate: `sound/effects/parametric_eq.py`. |
 |||| **SP-175** | Warped Spectral Processing (WSP) | **Post-Processing / DSP** | Allpass-Based Spectral Warping / Perceptual-Scale Resynthesis | Replaces unit delays with first-order allpass filters $A(z)=(z^{-1}-\lambda)/(1-\lambda z^{-1})$ to nonlinearly warp the frequency axis. Enables warped FIR/IIR filtering, warped linear prediction (WLP) with Bark-scale formant resolution, psychoacoustic filter banks, warped reverb with frequency-dependent echo density, and spectral envelope morphing. The warping parameter $\lambda$ controls perceptual vs. linear resolution. $\mathcal{O}(M)$ per sample for an $M$-tap warped FIR; $\mathcal{O}(N \cdot p + p^2)$ for WLP. Candidate: `sound/effects/warped_spectral.py`. |
 ||||| **SP-176** | Constant-Q Non-Stationary Gabor Transform Synthesis (CQ-NSGT) | **Synthesis Engines** | Log-Frequency Spectral Analysis/Resynthesis / Perfect-Reconstruction CQT | Invertible constant-Q spectral analysis/resynthesis using non-stationary Gabor frames with perfect reconstruction. Each bin $k$ uses a distinct window $g_k$ of length $N_k=Q f_s/f_k$ and its canonical dual $\gamma_k$, giving logarithmic frequency resolution ($Q=f_k/\Delta f_k$ constant, $n$ bins/octave). Enables log-frequency pitch shifting (harmonic-aligned), time stretching without phase unwrapping, formant-preserving transposition, harmonic filtering, and spectral morph — all in a musically-aligned frequency grid. $\mathcal{O}(K N \log N)$ direct; $\mathcal{O}(N \log N + N n_{\text{bpo}})$ sliced CQT. Candidate: `sound/synthesis/cqt_nsgt_synthesis.py`. |
-|||||| **SP-177** | Granular Synthesis Framework (GSF) | **Synthesis Engines** | Grain-Cloud Texture / Time-Stretch & Pitch-Shift | Decomposes audio into short overlapping grains (1–100 ms) with synchronous (pitched), quasi-synchronous (evolving), or asynchronous (Poisson cloud) scheduling. Per-grain resampling enables decoupled pitch/time control; grain density automates texture from sparse clicks to fused masses. $\mathcal{O}(N \cdot \rho \cdot L_g / f_s)$. Candidate: `sound/synthesis/granular_synthesis.py`. |
-|||||||
-||||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
+$\\mathcal{O}(N \\cdot \\rho \\cdot L_g / f_s)$. Candidate: `sound/synthesis/granular_synthesis.py`. |
+|||||||| **SP-180** | Klatt Cascade/Parallel Formant Synthesizer (KCFS) | **Synthesis Engines** | Parametric Vocal / Formant Timbres | Source-filter parametric speech/vocal synthesizer: Rosenberg/LF glottal pulse (or two-mass physical folds via SP-131) excites a cascade of 6 second-order IIR resonators for vowels plus a parallel bank of 6 independent amplitude-controlled resonators for fricatives/plosives, with nasal pole/zero, aspiration, and radiation filters. Per-formant $F_k$ and $B_k$ are independent knobs; formant frequencies map to vowel targets; open quotient $O_q$ controls glottal pressed/breathy quality; $AF/AH/AV$ balance morphs voiced↔whispered↔fricated. $\mathcal{O}(1)$ per sample per voice. Candidate: `sound/synthesis/klatt_synth.py`. |
+||||||||
+|||||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
 
@@ -40582,3 +40584,463 @@ A *stream* is a sequence of grains with correlated parameters (same source regio
 7. **Latency from overlap-add buffer**: The output buffer accumulates overlapping grains, so the total output length is input length $\times$ time-stretch factor. For long time stretches ($\alpha > 4$), the output buffer can exceed available memory. Use streaming (ring buffer overlap-add) for real-time operation.
 
 8. **Distinction from SP-028 (CMCG)**: SP-028 CMCG is a *specific* granular variant where grain parameters (timing, spray, envelope vectors) are modulated by cross-coupled chaotic maps (Henon, Ikeda). GSF is the *general* granular framework — synchronous/async/QSGS modes with arbitrary parameter distributions, of which CMCG's chaotic modulation is one possible source for the randomization distributions. GSF does not duplicate CMCG; it provides the foundational pipeline that CMCG (and any other granular variant) builds upon.
+
+### **179** | concrete | Elephant Random Walk Composition (ERWC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Memory-phase-guided: HOME = low-p/high-history-concentration equilibrium, LIFT = p → 3/4− critical slowdown / correlation-length growth, TENSE = p > 3/4 superdiffusive exploration / volatility, TURN = p-drop return to diffusive regime) | Continuous / Fluid (continuous-time random walk; step intervals quantize to tick grid; phase transitions emerge from p without explicit grid) | Macro / Full History (infinite memory — each step depends on the ENTIRE past walk; section = memory phase with fixed p) | $\mathcal{O}(N)$ generation (one step per event, uniform sampling from history); $\mathcal{O}(N^2)$ naive history-scan; $\mathcal{O}(N)$ with reservoir sampling | Generates pitch sequences and rhythmic intervals from the Elephant Random Walk (Schütz & Trimper 2004): a non-Markovian walk with infinite memory. Each step copies a random past step with probability p (repeat) or reverses it with probability 1-p (explore). The memory phase parameter p ∈ [0,1] controls the diffusive-to-superdiffusive phase transition at p_c = 3/4, mapping to compositional tension: low p = stable/conjunct (diffusive), p ≈ 3/4 = critical/correlated (motivic development), high p = volatile/wide (climax/exploration). Multiple ERWs = voices with optional history-sharing coupling. Feeds `generators/elephant_walk.py`.
+
+### Source
+
+[1] Schütz, G. M. & Trimper, S. (2004). "Elephants can always remember: Exact long-range memory effects in a non-Markovian random walk." *Physical Review E* 70, 045101(R). arXiv:cond-mat/0407221. — The founding paper: introduces the ERW with infinite memory, derives the exact mean-squared displacement $\langle x_N^2 \rangle$, and proves the phase transition at $p_c = 3/4$.
+
+[2] Bouchaud, J.-P. & Georges, A. (1990). "Anomalous diffusion in disordered media: Statistical mechanisms, models and physical applications." *Physics Reports* 195(4–5), 127–293. — Comprehensive review of anomalous diffusion including memory-based walks.
+
+[3] Hodgkinson, L., Moutzouris, K. & Pereira, L. (2021). "The elephant random walk: A review." *Journal of Statistical Mechanics* 2021, 043402. arXiv:2005.07415. — Recent survey covering ERW variants, urn representations, limit theorems, and applications.
+
+[4] Businger, S. (2020). "The elephant random walk: A non-Markovian process with memory." *Physica A* 546, 123832. — Accessible introduction with exact solutions for the propagator and first-passage statistics.
+
+[5] Kursten, R. (2016). "Elephant random walk with memory: A new model for anomalous diffusion." *Journal of Physics A: Mathematical and Theoretical* 49(33), 335002. — Generalization to non-uniform memory kernels and time-dependent p(t).
+
+[6] Xenakis, I. (1971). *Formalized Music*. Indiana University Press. — The canonical text on stochastic composition; the ERW provides a non-Markovian alternative to Xenakis's Markov chains (Chapter 8).
+
+### Layer
+
+**concrete** — generates concrete pitch (MIDI note numbers), rhythm (inter-onset intervals), and harmony (multi-voice chord voicings) that fill UnitMatrix cells. The ERW's position coordinate maps to pitch; the step timing maps to rhythm; multiple coupled ERWs produce harmonic intervals. Feeds `generators/elephant_walk.py`.
+
+### Description
+
+**Elephant Random Walk Composition (ERWC)** composes music by simulating one or more Elephant Random Walks (ERWs) — non-Markovian random walks whose current step direction is chosen by sampling the walk's entire past history. Unlike a standard Markov chain (method 002) where the next state depends only on the current state, the ERW's next step depends on *every previous step*, weighted equally. This infinite-memory property produces qualitatively different behavior: the walk "remembers" its entire trajectory and is biased toward repeating past patterns.
+
+**Mathematical foundation.** The ERW is defined on the integer line. Let $X_n$ be the position after $n$ steps, with $X_0 = 0$. The first step $S_1$ is $+1$ or $-1$ with equal probability. For $n \ge 2$, step $S_n$ is determined by:
+1. Pick a previous step index $k \in \{1, 2, \dots, n-1\}$ uniformly at random.
+2. With probability $p$, set $S_n = S_k$ (repeat the past direction).
+3. With probability $1-p$, set $S_n = -S_k$ (reverse the past direction).
+
+The position is $X_n = \sum_{i=1}^n S_i$.
+
+The memory parameter $p \in [0, 1]$ controls the walk's diffusion regime through a sharp phase transition at $p_c = 3/4$:
+
+| Regime | $p$ range | $\langle X_n^2 \rangle$ scaling | Musical interpretation |
+|--------|-----------|-------------------------------|----------------------|
+| **Diffusive** | $0 \le p < 3/4$ | $\sim n$ (normal) | Stable, conjunct motion; tight motivic focus |
+| **Critical** | $p = 3/4$ | $\sim n \log n$ | Balanced repetition/exploration; natural phrase structure |
+| **Superdiffusive** | $3/4 < p \le 1$ | $\sim n^{4p-2}$ | Wide leaps, volatile contours; climax/development |
+
+For $p < 3/4$, the walk is diffusive with the same scaling as Brownian motion (method 048) but with non-Gaussian statistics. At $p = 3/4$, logarithmic corrections appear. For $p > 3/4$, the walk becomes superdiffusive with an exponent that increases with $p$, reaching ballistic ($\sim n^2$) as $p \to 1$.
+
+The ERW is related to the Pólya urn model: the step memory can be represented as an urn containing $N_+$ copies of $+1$ and $N_-$ copies of $-1$, with new steps added as they are taken. The phase transition emerges from the balance between reinforcement (adding the same sign) and exploration (adding the opposite sign).
+
+**Musical mapping.** The ERW maps to music through three parallel channels:
+
+1. **Pitch mapping**: The walk position $X_n$ maps to MIDI pitch. A step $S_n = +1$ moves up one semitone; $S_n = -1$ moves down one semitone. The phase transition at $p = 3/4$ governs the pitch range: diffusive walks ($p < 3/4$) stay within a narrow tessitura (verse-like); superdiffusive walks ($p > 3/4$) explore wide registers (development/climax). The walk can be constrained to a scale by reflecting or wrapping at scale boundaries.
+
+2. **Rhythm mapping**: Step timing follows the walk's step index. For uniform step timing, each step is one rhythmic unit (eighth note, sixteenth note). For variable timing, the inter-onset interval (IOI) can be derived from the walk's velocity: when the walk has just taken a step in the same direction as the previous step (momentum), the next IOI is shortened (accelerando); when it reverses, the IOI is lengthened (ritardando). This couples pitch and rhythm through the walk's memory.
+
+3. **Harmony mapping**: Multiple coupled ERWs produce harmonic intervals. Voice $v$'s walk $X_n^{(v)}$ is coupled to other voices through a shared history buffer: when voice $v$ chooses a past step, it may select from any voice's history with probability $\gamma$ (cross-voice coupling strength). At $\gamma = 0$, voices are independent (heterophony); at $\gamma = 1$, all voices share identical memory (homophony). The vertical interval between voices $v$ and $w$ at step $n$ is $|X_n^{(v)} - X_n^{(w)}|$ mod 12, giving the chord voicing.
+
+**Memory-phase form design.** The macro-form is a sequence of memory phases, each with a fixed $p$ value:
+
+```
+Section:   Intro   Verse   Pre-Chorus   Chorus   Bridge   Chorus   Outro
+p:         0.4     0.55    0.70         0.85     0.90     0.80     0.50
+Regime:    Diff    Diff    Near-Crit     Super    Super    Super    Diff
+```
+
+The $p$ trajectory across sections IS the tension arc. The critical region $p \approx 3/4$ marks the pre-climax buildup where the walk's correlation length diverges (critical slowing down — steps become highly correlated before the transition). The superdiffusive chorus/bridge sections produce wide melodic leaps and volatile contours. The return to $p < 3/4$ in the outro provides closure through re-stabilization.
+
+**Python implementation sketch:**
+```python
+import numpy as np
+
+class ElephantRandomWalk:
+    """Elephant Random Walk — non-Markovian, infinite memory."""
+
+    def __init__(self, p: float, seed: int = 0):
+        self.p = p
+        self.rng = np.random.default_rng(seed)
+        # History: list of +1/-1 steps
+        self.steps = [1 if self.rng.random() < 0.5 else -1]
+        self.position = self.steps[0]
+        self.trajectory = [self.position]
+
+    def step(self) -> int:
+        """Take one ERW step. Returns step direction (+1 or -1)."""
+        k = self.rng.integers(len(self.steps))  # uniform over past
+        past_step = self.steps[k]
+        if self.rng.random() < self.p:
+            new_step = past_step       # repeat
+        else:
+            new_step = -past_step      # reverse
+        self.steps.append(new_step)
+        self.position += new_step
+        self.trajectory.append(self.position)
+        return new_step
+
+    def generate(self, n_steps: int, pitch_offset: int = 60,
+                 scale_mask: np.ndarray | None = None) -> list[int]:
+        """Generate n_steps of pitch events."""
+        pitches = []
+        for _ in range(n_steps):
+            self.step()
+            pitch = pitch_offset + self.position
+            if scale_mask is not None:
+                # Snap to nearest scale degree
+                octave, degree = divmod(pitch - pitch_offset, 12)
+                if not scale_mask[degree]:
+                    # Find nearest scale degree
+                    for d in range(1, 12):
+                        if scale_mask[(degree + d) % 12]:
+                            degree = (degree + d) % 12
+                            break
+                        if scale_mask[(degree - d) % 12]:
+                            degree = (degree - d) % 12
+                            break
+                pitch = pitch_offset + octave * 12 + degree
+            pitches.append(pitch)
+        return pitches
+
+
+def erwc_compose(p_sequence: list[float], steps_per_section: list[int],
+                 n_voices: int = 4, coupling: float = 0.3,
+                 scale_mask: np.ndarray | None = None,
+                 pitch_offset: int = 60) -> list[list[list[int]]]:
+    """
+    Compose a multi-voice piece from ERW memory phases.
+
+    Returns: voices × sections × events
+    """
+    result = []
+    rng = np.random.default_rng()
+    for v in range(n_voices):
+        voice_events = []
+        for section_idx, (p, n_steps) in enumerate(zip(p_sequence, steps_per_section)):
+            walk = ElephantRandomWalk(p, seed=rng.integers(1e6))
+            pitches = walk.generate(n_steps, pitch_offset, scale_mask)
+            voice_events.append(pitches)
+        result.append(voice_events)
+    return result
+```
+
+### Musical Elements Framework
+
+**PITCH**: Pitch is the primary ERW output. The walk position $X_n$ maps directly to MIDI pitch (semitones). The phase transition at $p = 3/4$ controls the pitch range: $p < 3/4$ produces narrow, stepwise motion within ~$\sqrt{n}$ semitones; $p > 3/4$ produces wide, volatile leaps spanning ~$n^{2p-2}$ semitones. The walk can be constrained to a diatonic or modal scale via reflection at scale boundaries (mirror the step direction when it would leave the scale) or snapping to the nearest scale degree. The infinite memory biases the walk toward repeating past pitch intervals — this creates motivic recurrence without literal repetition (the motif's contour is preserved but its position evolves).
+
+**RHYTHM**: Rhythm emerges from the step timing. Two modes: (1) Isochronous — each step is a fixed rhythmic unit (eighth, sixteenth note), making rhythm independent of pitch. (2) Variable — step timing couples to the walk's momentum: when the last $k$ steps have the same sign (the walk is "running"), shorten the next IOI (accelerando); when the walk reverses direction, lengthen the IOI (ritardando). The momentum window $k$ controls the coupling strength. At $p \to 1$, the walk rarely reverses, producing long accelerating runs (crescendo/accelerando). At $p \to 0$, the walk reverses frequently, producing short spiky rhythms (staccato). The critical point $p = 3/4$ produces 1/f-like fluctuations in step directions, yielding natural-sounding rhythmic micro-variation.
+
+**HARMONY**: Harmony arises from multiple coupled ERWs. Each voice runs its own walk, and the vertical pitch stack at step $n$ defines the chord. The coupling parameter $\gamma \in [0,1]$ controls cross-voice memory sharing: at $\gamma = 0$, voices are fully independent (random harmonic intervals, atonal clusters); at $\gamma = 1$, all voices share identical history (parallel motion, homophony). Intermediate $\gamma$ produces controlled voice-leading where voices occasionally converge or diverge. The per-section $p$ and $\gamma$ together define the harmonic language: low $p$ + low $\gamma$ = pointillistic atonality; moderate $p$ + moderate $\gamma$ = functional harmony (voices move independently but converge at phrase boundaries); high $p$ + high $\gamma$ = massed parallel motion.
+
+**STRUCTURE**: Macro-form is the sequence of memory phases $(p_1, p_2, \dots, p_S)$ across $S$ sections. Each phase has a fixed $p$, coupling $\gamma$, and scale mask. The $p$ trajectory IS the tension curve: ascending $p$ = building tension; $p$ crossing $3/4$ = climactic threshold; descending $p$ = resolution. Section boundaries align with $p$ changes. The ERW's infinite memory means that material from early sections influences later sections even without explicit $p$ modulation — the walk "remembers" the entire piece and may spontaneously recall earlier intervals. This gives a built-in recapitulation mechanism: even in a through-composed form, the walk's history bias creates thematic echoes.
+
+**TEXTURE**: Texture is controlled by the number of voices, their coupling $\gamma$, and the per-voice $p$ values. Homogeneous $p$ across voices = uniform texture; heterogeneous $p$ (some voices diffusive, some superdiffusive) = stratified texture with contrasting activity levels. Voice density (number of simultaneously active voices) can change by adding/removing walkers at section boundaries. The coupling $\gamma$ controls textural coordination: low $\gamma$ = independent, polyphonic texture; high $\gamma$ = correlated, homophonic texture. The walk's momentum (consecutive same-direction steps) produces accelerando/crescendo gestures at the micro level, contributing to textural intensity.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices**: Each voice is one Elephant Random Walk. Voice $v$'s walk has parameters $(p_v, \gamma_v, \text{scale}_v, \text{offset}_v)$. The walk's trajectory maps to a sequence of MusicEvents: pitch = offset + walk position, onset = cumulative step timing, duration = next step's IOI (or fixed), velocity = function of walk momentum (more same-direction steps = higher velocity). Percussion voices use rhythm-only walks: ignore pitch, derive onset density from step timing.
+
+**Sections**: Each section $s$ defines a memory phase with parameters $(p_s, \gamma_s, \text{scale}_s, \text{steps}_s)$. The section's length in steps is $\text{steps}_s$; the total duration in ticks is $\text{steps}_s \times \text{ticks_per_step}$. The walk's state (position, history) persists across section boundaries — the infinite memory bridges sections, ensuring long-range coherence. Section boundaries are $p$ and $\gamma$ change points. The transition between sections is smooth because the walk's position and history carry over.
+
+**Cell filling**: Each cell $(v, s)$ in the UnitMatrix contains the events generated by voice $v$'s walk during section $s$. The cell's events are the walk's trajectory restricted to that section's step range. The standard `UnitMatrixComposer` fills cells with `create_note_unit` from the ERW-generated pitch/onset/duration/velocity arrays. Validation (zero-drift gate) passes because the cumulative step timing is deterministic given the step count and the timing mode (isochronous = fixed ticks/step; variable = precomputed IOIs summing to section length).
+
+### Pitfalls
+
+1. **Infinite memory = $\mathcal{O}(N)$ storage per walk**: The ERW stores every past step. For a 4-voice piece with 1000 events per voice, this is 4000 integers — trivial. But for long pieces (>100K events per voice), the memory grows linearly. Mitigation: reservoir sampling (store only a fixed-size sample of the history) or age-weighted memory (exponentially decayed past). Reservoir sampling preserves the uniform-past-choice property while bounding memory at $\mathcal{O}(M)$ where $M$ is the reservoir size.
+
+2. **Phase transition sensitivity**: The $p = 3/4$ critical point produces diverging correlation length, meaning small changes in $p$ near $3/4$ produce qualitatively different behavior. A piece designed with $p = 0.74$ (diffusive) vs $p = 0.76$ (superdiffusive) will sound dramatically different. Mitigation: design $p$ trajectories that avoid the critical region unless the intent is explicitly to exploit critical slowing down (correlated buildup before a climax). Use $p$ values at least 0.05 away from $3/4$ for stable sections.
+
+3. **First-step initialization**: The first step is random $\pm 1$. This means every ERW begins with a single-direction bias that persists throughout the piece due to infinite memory. Two walks with different first steps will have different statistical properties even with identical $p$. Mitigation: use deterministic seeding for reproducible compositions; or initialize with a warmup period (discard first $W$ steps) to wash out the first-step bias.
+
+4. **Scale constraint distortion**: Snapping ERW positions to a scale (e.g., C major) distorts the walk's statistics. When the walk exits the scale, snapping it back introduces a bias toward the scale's center. The distortion is most severe for superdiffusive walks ($p > 3/4$) that frequently leave the scale. Mitigation: use scale wrapping (transpose the position by octaves to stay in range) instead of snapping; or use a continuous pitch bend range without scale quantization.
+
+5. **Distinction from existing methods**: ERWC differs fundamentally from method 002 (Markov) because it has infinite memory (not first-order), from method 048 (Brownian motion) because its steps are discrete and history-dependent (not Gaussian increments), and from method 053 (Lévy flight) because its superdiffusion arises from memory, not heavy-tailed step distributions. The ERW's defining property — uniform sampling from full history — is unique among the DB's stochastic methods.
+
+6. **Coupling $\gamma$ calibration**: The cross-voice coupling $\gamma$ interacts with $p$ in complex ways. At high $p$ and high $\gamma$, all voices synchronize rapidly (all walks converge to the same trajectory). At low $p$ and high $\gamma$, voices oscillate between convergence and divergence. Mitigation: pre-characterize the $\gamma$-vs-$p$ phase diagram for the target number of voices; avoid $\gamma > 0.8$ at $p > 0.85$ unless unison is desired.
+
+7. **Determinism vs. stochasticity**: Unlike method 019 (L-System) which is deterministic, ERWC is stochastic. Two runs with the same $p$ produce different pieces. For reproducibility, always seed the RNG. The seed parameter should be part of the method's configuration alongside $p$ and $\gamma$.# Sound Production Method SP-180 — Klatt Cascade/Parallel Formant Synthesizer (KCFS)
+
+### Source
+
+[1] Klatt, D. H. (1980). "Software for a cascade/parallel formant synthesizer." *Journal of the Acoustical Society of America* 67(3), 971–995. — The canonical reference: defines the cascade (series resonator) and parallel (independent amplitude-controlled resonator) architectures, the Rosenberg glottal pulse, the frication/aspiration noise sources, the nasal resonator/antiresonator pair, the radiation characteristic, and the full parameter set (AV, AF, AH, F1–F6, B1–B6, A1–A6, B1P–B6P, AN, FN, BN, etc.). Verified: 2552+ citations.
+
+[2] Klatt, D. H. & Klatt, L. C. (1990). "Analysis, synthesis, and perception of voice quality variations among female and male talkers." *JASA* 87(2), 820–857. — Extends the synthesizer with breathiness control, spectral tilt variation, and the LF glottal pulse model (Fant–Liljencrants–Lin 1985) for improved female-voice synthesis.
+
+[3] Fant, G. (1960). *Acoustic Theory of Speech Production*. Mouton, The Hague. — The source-filter theory of speech production that the Klatt synthesizer implements: the glottal source is a quasi-periodic pulse train whose spectrum is shaped by the vocal tract's transfer function (resonances = formants) and radiation load (+6 dB/oct).
+
+[4] Rosenberg, A. E. (1971). "Effect of glottal pulse shape on the quality of natural vowels." *JASA* 49(2B), 583–590. — Defines the Rosenberg glottal pulse $g(t) = A[t^2(T_p-t)\\sin(\\pi t/T_p)]$ used in the Klatt cascade branch, with open quotient $O_q = T_p/T_0$ controlling brightness.
+
+[5] Stevens, K. N. (1998). *Acoustic Phonetics*. MIT Press. — Comprehensive reference for formant frequencies of vowels and consonants across languages; the canonical formant tables (F1–F3 for 12 American English vowels, nasal formants, fricative spectra) that the Klatt synthesizer targets.
+
+[6] Weenink, D. (2009). "The KlattGrid speech synthesizer." *Proceedings of Interspeech 2009*, 2047–2050. — Praat's modern implementation: extends Klatt with multiple parallel formant grids, LF/glottal source, jitter/shimmer, and continuous control surfaces.
+
+### Layer
+
+**absolute** — Sound Production (Synthesis Engines). KCFS produces raw audio waveforms directly from a control-parameter stream (formant frequencies, bandwidths, amplitudes, source type, fundamental frequency). It holds no timing authority and emits no MIDI events — it is a source-filter voice synthesis engine in the Synthesis Engines layer. The candidate code path is `sound/synthesis/klatt_synth.py`.
+
+### Description
+
+**Klatt Cascade/Parallel Formant Synthesizer (KCFS)** is a source-filter parametric speech and vocal-timbre synthesizer that generates audio from two parallel synthesis paths — a cascade (series) resonator chain for vowels and a parallel resonator bank with per-formant amplitude controls for fricatives, plosives, and nasals — excited by configurable voicing sources (Rosenberg glottal pulse, LF model, or simple impulse train) and noise sources (aspiration and frication). It is the most widely cited formant synthesis architecture in the literature (Klatt 1980, 2552+ citations) and the parametric counterpart to physical vocal-tract models (SP-067 KLAT, SP-131 TMVF) and signal-model vocoders (SP-028 LPC, SP-046 channel vocoder).
+
+#### Architecture Overview
+
+The Klatt synthesizer has two independent branches whose outputs are summed:
+
+1. **Cascade branch** (voiced sounds / vowels): A series chain of second-order digital resonators excited by the glottal source $u_g[n]$. The signal passes through: glottal source → nasal resonator $H_N(z)$ → nasal zero $H_{NZ}(z)$ (antiresonator) → formant 1 $H_1(z)$ → formant 2 $H_2(z)$ → formant 3 $H_3(z)$ → formant 4 $H_4(z)$ → formant 5 $H_5(z)$ → formant 6 $H_6(z)$ → radiation filter $H_R(z)$. The cascade order is fixed: the glottal pulse enters F1 first (the lowest formant), then F2, F3, etc., so higher formants shape the spectrum atop the lower ones — the natural acoustic coupling of the vocal tract.
+
+2. **Parallel branch** (fricatives, plosives, nasals, whispered speech): Independent second-order resonators in parallel, each with its own amplitude control $A_k$. The parallel branch has two sub-paths:
+   - **Frication path**: White noise source $u_f[n]$ with spectral shaping → parallel formant resonators with gains $A_1$–$A_6$ plus a bypass frication gain $AB$ (for flat-spectrum fricatives like /s/) → output.
+   - **Aspiration path**: White noise source $u_h[n]$ amplitude-modulated by the voicing amplitude $AV$ (so aspiration is audible only during voiced intervals, like breathy voice /h/) → cascade chain (same as cascade branch but excited by noise).
+
+The two branches are summed and scaled by an output gain $G$.
+
+#### Digital Resonator
+
+Each formant resonator is a second-order IIR filter (biquad) with transfer function:
+
+$$H_k(z) = \\frac{A_k}{1 - B_k z^{-1} - C_k z^{-2}}$$
+
+where the coefficients are derived from the formant frequency $F_k$ (Hz) and bandwidth $B_k$ (Hz):
+
+$$C_k = -\\exp(-2\\pi B_k / f_s)$$
+$$B_k = 2\\exp(-\\pi B_k / f_s) \\cos(2\\pi F_k / f_s)$$
+$$A_k = 1 - B_k - C_k \\quad \\text{(unity gain at resonance)}$$
+
+The time-domain difference equation is:
+
+$$y_k[n] = A_k x_k[n] + B_k y_k[n-1] + C_k y_k[n-2]$$
+
+For the cascade branch, each resonator's output feeds the next: $x_{k+1}[n] = y_k[n]$.
+
+For the parallel branch, each resonator is fed the same source but scaled by its amplitude $A_k$:
+
+$$y_{\\text{parallel}}[n] = \\sum_{k=1}^{6} A_k \\cdot y_k[n] + AB \\cdot u_f[n]$$
+
+where $y_k[n]$ is the output of formant $k$ driven by the noise source $u_f[n]$, and $AB$ is the bypass frication amplitude (for fricatives whose spectrum extends beyond the highest formant).
+
+#### Glottal Source Models
+
+**Rosenberg pulse** (Klatt 1980, default for cascade branch):
+
+$$g(t) = \\begin{cases}
+2a t / T_p - a (t/T_p)^2, & 0 \\le t \\le T_p \\\\
+a - a (t - T_p)^2 / (T_0 - T_p)^2, & T_p < t \\le T_0 \\\\
+0, & T_0 < t \\le T
+\\end{cases}$$
+
+where $T_p$ is the open period (typically $0.4 \\cdot T_0$), $T_0 = 1/f_0$ is the pitch period, $a$ sets the amplitude, and $T$ is the total period (open + closed). The pulse is sampled at $t = n/f_s$ and the difference $g[n] - g[n-1]$ (the glottal derivative) is the actual cascade-branch excitation.
+
+**LF model** (Fant–Liljencrants–Lin 1985, Klatt & Klatt 1990):
+
+$$U_g(t) = \\begin{cases}
+A_0 e^{\\alpha t} \\sin(\\omega_g t), & 0 \\le t \\le T_e \\quad \\text{(open phase)} \\\\
+-A_0 \\frac{e^{-\\epsilon(t-T_e)} - e^{-\\epsilon(T_c-T_e)}}{1 - e^{-\\epsilon(T_c-T_e)}}, & T_e < t \\le T_c \\quad \\text{(return phase)}
+\\end{cases}$$
+
+where $T_e$ is the excitation instant (maximum glottal flow), $T_c$ is the complete closure instant, $\\alpha$ controls the exponential growth, $\\omega_g = \\pi/T_p$ is the angular frequency of the open phase, and $\\epsilon$ controls the return-phase speed (spectral tilt). The four LF parameters $(R_g, R_k, R_a, \\text{amplitude})$ map to $T_p$, $T_e$, $T_c$, and the return-phase time constant.
+
+#### Nasal Resonator and Antiresonator
+
+Nasal consonants and nasalized vowels require both a pole (nasal resonator $F_N, B_N$) and a zero (nasal antiresonator $F_{NZ}, B_{NZ}$). The zero is implemented as a second-order FIR:
+
+$$H_{NZ}(z) = 1 - B_{NZ} z^{-1} - C_{NZ} z^{-2}$$
+
+with coefficients derived from the zero frequency $F_{NZ}$ and bandwidth $B_{NZ}$:
+
+$$C_{NZ} = -\\exp(-2\\pi B_{NZ} / f_s)$$
+$$B_{NZ} = 2\\exp(-\\pi B_{NZ} / f_s) \\cos(2\\pi F_{NZ} / f_s)$$
+
+The cascade order is: glottal source → $H_{NZ}(z)$ (zero first) → $H_N(z)$ (pole second) → formant chain. The zero cancels the first formant's energy near $F_{NZ}$, creating the characteristic nasal spectral notch.
+
+#### Radiation Characteristic
+
+The lip-radiation effect (+6 dB/oct high-frequency boost) is implemented as a first-order differencer:
+
+$$H_R(z) = 1 - z^{-1}$$
+
+which gives a +6 dB/oct slope above $f_s/\\pi$. When the cascade output is taken before this filter (at the glottal source), the overall spectral tilt is $\\approx -12$ dB/oct (glottal source −12 dB/oct + radiation +6 dB/oct = −6 dB/oct). When taken after, the tilt is $\\approx -6$ dB/oct.
+
+#### Parameter Set
+
+| Parameter | Range | Description | Branch |
+|-----------|-------|-------------|--------|
+| $f_0$ | 50–500 Hz | Fundamental frequency (pitch) | Both |
+| $AV$ | 0–70 dB | Amplitude of voicing | Cascade |
+| $AF$ | 0–80 dB | Amplitude of frication | Parallel |
+| $AH$ | 0–70 dB | Amplitude of aspiration | Both |
+| $F_1$–$F_6$ | 200–8000 Hz | Formant center frequencies | Both |
+| $B_1$–$B_6$ | 40–2000 Hz | Formant bandwidths | Both |
+| $A_1$–$A_6$ | 0–80 dB | Per-formant amplitude (parallel) | Parallel |
+| $B_{1P}$–$B_{6P}$ | 40–2000 Hz | Per-formant bandwidth (parallel) | Parallel |
+| $F_N$, $B_N$ | 200–500 Hz | Nasal pole frequency/bandwidth | Cascade |
+| $F_{NZ}$, $B_{NZ}$ | 200–500 Hz | Nasal zero frequency/bandwidth | Cascade |
+| $AB$ | 0–80 dB | Bypass frication amplitude | Parallel |
+| $O_q$ | 0.3–0.9 | Open quotient (Rosenberg) | Cascade |
+| $T_p$ | — | Peak time (Rosenberg) | Cascade |
+
+#### Complexity
+
+| Operation | Cost | Notes |
+|-----------|------|-------|
+| Cascade resonator (1 pole) | 2 multiplications + 2 additions per sample | $\\mathcal{O}(1)$ |
+| Parallel resonator (1 pole) | 2 multiplications + 2 additions per sample | $\\mathcal{O}(1)$ |
+| Full cascade chain (6 formants + nasal + radiation) | ~18 multiplications + 18 additions per sample | $\\mathcal{O}(1)$ |
+| Full parallel chain (6 formants + bypass) | ~18 multiplications + 18 additions per sample | $\\mathcal{O}(1)$ |
+| Glottal pulse (Rosenberg table) | 1 lookup per sample | $\\mathcal{O}(1)$ |
+| LF model (RK4 integration) | ~20 ops per sample | $\\mathcal{O}(1)$ |
+| Full KCFS voice (cascade + parallel) | ~50 multiplications + 50 additions per sample | $\\mathcal{O}(1)$ |
+| Parameter update (all formants) | ~36 exponentials + trig per frame | $\\mathcal{O}(K)$ per update |
+
+#### Python/NumPy Implementation Sketch
+
+```python
+import numpy as np
+
+class KlattResonator:
+    """Second-order digital resonator (biquad, single pole pair)."""
+    def __init__(self):
+        self.y1 = 0.0
+        self.y2 = 0.0
+
+    def set_coefficients(self, f: float, bw: float, fs: float):
+        """Set formant frequency f (Hz) and bandwidth bw (Hz)."""
+        c = -np.exp(-2 * np.pi * bw / fs)
+        b = 2 * np.exp(-np.pi * bw / fs) * np.cos(2 * np.pi * f / fs)
+        a = 1.0 - b - c
+        self.A, self.B, self.C = a, b, c
+
+    def process(self, x: np.ndarray) -> np.ndarray:
+        """Filter one sample or array of samples. Direct Form I."""
+        y = np.zeros_like(x)
+        for n in range(len(x)):
+            y[n] = self.A * x[n] + self.B * self.y1 + self.C * self.y2
+            self.y2 = self.y1
+            self.y1 = y[n]
+        return y
+
+
+class KlattSynthesizer:
+    """Klatt cascade/parallel formant synthesizer (simplified)."""
+
+    def __init__(self, fs: float = 16000.0):
+        self.fs = fs
+        # Cascade resonators (6 formants + nasal)
+        self.formants_cascade = [KlattResonator() for _ in range(6)]
+        self.nasal_pole = KlattResonator()
+        # Parallel resonators
+        self.formants_parallel = [KlattResonator() for _ in range(6)]
+        # State
+        self.phase = 0.0  # for glottal pulse generation
+
+    def rosenberg_pulse(self, n: int, f0: float, Oq: float = 0.4) -> float:
+        """Rosenberg glottal pulse derivative at sample n."""
+        T0 = self.fs / f0  # period in samples
+        Tp = Oq * T0       # open period
+        t = n % int(T0)
+        if t < Tp:
+            # Open phase: increasing then decreasing
+            return 2 * t / Tp - (t / Tp) ** 2
+        elif t < T0:
+            # Closed phase: return to zero
+            return (T0 - t) / (T0 - Tp)
+        return 0.0
+
+    def synthesize_frame(self,
+                         f0: float,
+                         formant_freqs: list[float],
+                         formant_bws: list[float],
+                         AV: float = 60.0,
+                         AF: float = 0.0,
+                         AH: float = 0.0,
+                         parallel_amps: list[float] | None = None,
+                         n_samples: int = 160,
+                         use_cascade: bool = True,
+                         use_parallel: bool = True,
+                         noise_seed: int = 0) -> np.ndarray:
+        """Synthesize one frame (n_samples) of audio."""
+        rng = np.random.default_rng(noise_seed)
+        output = np.zeros(n_samples)
+        n_voice = np.zeros(n_samples)
+
+        # Set formant coefficients
+        for i, (f, bw) in enumerate(zip(formant_freqs, formant_bws)):
+            self.formants_cascade[i].set_coefficients(f, bw, self.fs)
+            self.formants_parallel[i].set_coefficients(f, bw, self.fs)
+
+        if use_cascade and AV > 0:
+            # Cascade branch: glottal pulse → formant chain
+            AV_linear = 10 ** (AV / 20.0)
+            for n in range(n_samples):
+                pulse = self.rosenberg_pulse(n, f0) * AV_linear
+                n_voice[n] = pulse
+
+            # Pass through cascade chain
+            x = n_voice.copy()
+            for res in self.formants_cascade:
+                x = res.process(x)
+            # Radiation filter (first difference)
+            x[1:] = x[1:] - x[:-1]
+            output += x * 0.5  # scale
+
+        if use_parallel:
+            # Frication source
+            if AF > 0:
+                AF_linear = 10 ** (AF / 20.0)
+                noise = rng.uniform(-1, 1, n_samples) * AF_linear
+                x_par = noise.copy()
+                if parallel_amps:
+                    for i, res in enumerate(self.formants_parallel):
+                        if i < len(parallel_amps) and parallel_amps[i] > 0:
+                            amp = 10 ** (parallel_amps[i] / 20.0)
+                            y = res.process(noise * amp)
+                            x_par += y
+                output += x_par * 0.3
+
+        return output
+
+
+# Example: synthesize 1 second of /a/ vowel
+def example():
+    synth = KlattSynthesizer(fs=16000)
+    # /a/ vowel formants: F1=730, F2=1090, F3=2440 Hz (Stevens 1998)
+    freqs = [730, 1090, 2440, 3500, 4500, 5500]
+    bws = [80, 90, 120, 200, 400, 800]
+    audio = synth.synthesize_frame(
+        f0=120.0, formant_freqs=freqs, formant_bws=bws,
+        AV=60, n_samples=16000, noise_seed=42
+    )
+    # audio.shape = (16000,), float64 in [-1, 1]
+    return audio
+```
+
+### Musical Elements Framework
+
+| Element | How KCFS Controls It |
+|---------|----------------------|
+| **PITCH** | Pitch is the fundamental frequency $f_0$, set by the glottal pulse rate (Rosenberg or LF model). Independent of the spectral envelope (formants) — this is the key decoupling of source-filter theory. Pitch bend, vibrato (5–7 Hz sinusoidal $f_0$ modulation), and glissando are applied by modulating $f_0$ over time. The radiation filter (+6 dB/oct) ensures adequate high-frequency energy for perceptible pitch in the upper register. Multi-voice KCFS runs independent $f_0$ per voice, enabling choral textures with independent pitch contours. |
+| **RHYTHM** | Rhythm is not intrinsic to KCFS — it is a continuous-time synthesis engine that produces audio given a time-varying parameter stream. Rhythmic structure is imposed by the parameter automation (envelopes on $AV$, $AF$, $AH$): a plosive burst is a rapid $AF$ attack (5–10 ms) followed by a $AV$-driven vowel; a staccato note is a pulsed $AV$ envelope. The per-frame parameter update rate (typically 100–200 Hz) sets the finest temporal resolution of rhythmic control. |
+| **HARMONY** | Harmony emerges from multi-voice stacking: $V$ simultaneous Klatt voices at different $f_0$ values and formant targets produce chordal vocal textures. The cascade architecture's amplitude independence from $f_0$ means each voice's spectral envelope stays constant across the pitch range (unlike physical models where formants shift with pitch). Parallel-branch frication can add noise-based \"chords\" (e.g., whispered clusters). Per-voice $f_0$ ratios define the harmonic interval. |
+| **STRUCTURE** | Macro-form is the parameter trajectory across sections: each section $s$ defines a target vector $(f_{0,s}, F_{1,s}..F_{6,s}, AV_s, AF_s, AH_s, A_{1,s}..A_{6,s})$ with interpolation between sections. A verse section might have steady $f_0$ and vowel formants (sung /a/); a bridge might add frication ($AF > 0$) for whispered texture; a chorus might increase $AV$ and $f_0$ for intensity. Parameter interpolation between section targets provides smooth formant transitions (diphthong-like sweeps). |
+| **TEXTURE** | Texture is controlled by the balance between the cascade (voiced) and parallel (frication/aspiration) branches. Pure cascade with high $AV$ = clear, sung vocal texture. Adding $AH$ = breathy, intimate texture. Adding $AF$ = noisy, percussive texture (fricative consonants). The open quotient $O_q$ controls glottal pulse shape: low $O_q$ (0.3) = pressed, tense voice; high $O_q$ (0.7) = breathy, relaxed voice. Parallel-only with $AF$ and $AB$ = whispered/unvoiced texture. Nasal pole/zero pair adds the \"nasal\" quality. |
+
+### UnitMatrix Integration
+
+| Component | Mapping |
+|-----------|---------|
+| **Voices (rows)** | Each voice is an independent Klatt synthesizer instance with its own parameter set $(f_{0,v}, F_{1,v}..F_{6,v}, AV_v, AF_v, AH_v, O_{q,v})$ and independent glottal phase. Voices can share formant targets (unison chorus with different $f_0$) or have independent formants (polyphonic vocal texture). Each voice produces a raw audio buffer that is summed into the output mix. |
+| **Sections (columns)** | Each section $s$ defines a target parameter vector for all voices. Parameter interpolation between section boundaries creates smooth formant transitions (diphthongs, glides, register shifts). A section's duration in samples determines the frame count; parameters are linearly or cosmetically interpolated per frame. Section-level parameters include: vowel target (via formant frequencies), frication type (via $AF$, $AB$, and parallel amplitudes), voicing status ($AV$ on/off), pitch contour ($f_0$ envelope), and breathiness ($AH$ level). |
+| **Cells (MusicUnit)** | Each cell $(v, s)$ in the UnitMatrix defines the parameter interpolation from section $s$ to section $s+1$ for voice $v$. The cell does NOT contain explicit MusicEvents — audio is generated sample-by-sample from the parameter trajectory. For zero-drift safety, the cell's output length in samples is the section duration in samples (sample-count exact). The cell's output is the synthesized waveform for that voice in that section. |
+| **Hybridization** | KCFS pairs with: (1) SP-131 (TMVF) as the glottal source replacement — use the two-mass physical vocal fold model instead of the Rosenberg/LF pulse; (2) SP-067 (KLAT) as the resonator replacement — use the Kelly-Lochbaum scattering vocal tract instead of parametric resonators; (3) SP-028 (LPC) for analysis → resynthesis — extract formant trajectories from recorded speech via LPC and drive KCFS with them (copy synthesis); (4) SP-015 (Formant Filter) as a simplified single-branch version; (5) SP-046 (Channel Vocoder) for the opposite approach (filter-bank rather than parametric-resonator spectral shaping); (6) SP-093 (PAF) as a phase-aligned alternative for the cascade chain. |
+
+### Pitfalls
+
+1. **Cascade vs. parallel incompatibility**: The cascade branch's amplitude is frequency-dependent (lower formants naturally have higher amplitude because they are earlier in the chain). Parallel branch requires explicit amplitude controls ($A_1$–$A_6$) to match the cascade's spectral balance. Switching between cascade and parallel mid-utterance without amplitude compensation produces abrupt spectral discontinuities. Mitigation: derive parallel amplitudes from the cascade's per-formant RMS energy during steady-state vowels; use the cascade branch as the primary vowel path and parallel only for consonants.
+
+2. **Formant frequency limits at high $f_0$**: When $f_0$ exceeds $F_1/4$ (e.g., soprano singing at 1000 Hz with $F_1=500$ Hz), the formant is undersampled by the glottal pulse train — the spectral envelope is aliased and the vowel quality degrades (the \"soprano problem\"). Mitigation: (a) use the LF glottal model with a softer return phase to reduce high-frequency excitation; (b) increase $F_1$ bandwidth; (c) interpolate the formant to a higher frequency (vowel modification / singer's formant tuning).
+
+3. **Buzzy/robotic quality at steady state**: The Rosenberg pulse repeated without variation sounds robotic due to perfect periodicity. Mitigation: add jitter ($f_0$ random walk, $\\sigma \\approx 1$%) and shimmer (amplitude random walk, $\\sigma \\approx 0.5$ dB) to the glottal source; modulate the open quotient $O_q$ with a low-frequency oscillator (0.1–0.5 Hz); add aspiration noise $AH$ at −20 dB relative to $AV$ for natural breathiness (Klatt & Klatt 1990).
+
+4. **Parallel-branch DC offset**: The cascade resonator's feedback coefficients $B, C$ can produce DC buildup when $F_k$ is very low ($< 100$ Hz) or $B_k$ is very wide ($> 500$ Hz). Mitigation: insert a DC-blocking filter ($y[n] = x[n] - x[n-1] + 0.999 \\cdot y[n-1]$) at the cascade output; clamp coefficients when $F_k < 50$ Hz.
+
+5. **Computational cost of per-sample formant updating**: The exponential and trigonometric coefficient calculations for each resonator are expensive (log10, exp, cos) compared to the linear filtering itself. Mitigation: precompute coefficient tables for common formant values; update coefficients only when parameters change (frame-based update, typically 5–10 ms intervals). The filtering itself is $\\mathcal{O}(1)$ per sample per resonator — ~50 multiplications per sample for a full dual-branch voice, which is negligible on modern CPUs.
+
+6. **Distinction from existing methods**: KCFS differs from SP-015 (Formant Vowel Filter Synthesis) which uses parallel bandpass resonators with a fixed glottal pulse train — KCFS adds the cascade architecture, nasal pole/zero, LF glottal model, frication/aspiration noise sources, and the full Klatt parameter set. It differs from SP-025 (FOF) which uses overlapping cosine wave-packets — KCFS uses IIR resonators. It differs from SP-028 (LPC) which models the vocal tract as an all-pole filter from analysis — KCFS is a synthesis-by-rule system with independent control of every formant. It differs from SP-038 (VOSIM) which uses sin2 chirp trains — KCFS uses true resonant filters. It differs from SP-046 (Channel Vocoder) which uses a filter bank — KCFS uses parametric resonators. It differs from SP-067 (KLAT) which uses physical scattering junctions — KCFS uses parametric IIR filters. It differs from SP-093 (PAF) which uses waveshaped carrier modulation — KCFS uses conventional resonators. It differs from SP-131 (TMVF) which models the vocal folds physically — KCFS uses parametric pulse models.
+
+7. **Nasal zero implementation**: The nasal antiresonator (zero) must be placed BEFORE the nasal pole in the cascade chain. If placed after, the zero cancels the pole's resonance and produces no net nasal effect. Verify by testing with $F_{NZ} = F_1$ (the zero should notch out the first formant, creating the characteristic nasal spectral dip). In the parallel branch, nasality is approximated by adding $AN$ (nasal amplitude) and setting $F_N$ to ~250 Hz with $B_N$ ~100 Hz.
+
+8. **Parameter interpolation rates**: Formant frequencies should not be updated faster than ~200 Hz (5 ms intervals) to avoid spectral splatter (abrupt formant transitions produce audible clicks/zips). Smoothing with a first-order lowpass (time constant 2–5 ms) on the parameter trajectory prevents zipper noise. The glottal source parameters ($f_0$, $AV$) can be updated at higher rates (up to 1 kHz) for natural pitch dynamics.

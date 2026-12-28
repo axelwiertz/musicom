@@ -1,16 +1,16 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-27",
-  "seed": 20261227,
-  "method": "SP-109",
-  "method_module": "sound.effects.tape_stop",
-  "method_desc": "Tape-Stop / Turntable-Stop Processor \u2014 Classic (rate-ramp resample: pitch+time drop together), Modern (granular pitch-only drop, time-locked), Loop (capture+retrigger stutter) modes; automatable speed curve (Cableguys TimeStop-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/Disco/classic/v3/classic_disco_v3.mid",
-  "source_project": "Disco/classic/v3/classic_disco_v3.mid",
-  "registry_size": 126,
+  "date": "2026-12-28",
+  "seed": 20261228,
+  "method": "SP-147",
+  "method_module": "sound.synthesis.boids_wavetable",
+  "method_desc": "Boid-Flock Wavetable Synthesis \u2014 1..24 wavetable oscillators per note flying over an nxn grid of single-cycle frames with Reynolds flocking (separation/alignment/cohesion), 12 attractor trajectories, up to 9 predators, tempo-synced motion, per-boid detune + own FM modulator, flock metrics as modulation sources (Morpheral Machines The Swarm-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/African/105-african-contour/MIDI/105-african-contour.mid",
+  "source_project": "African/105-african-contour/MIDI/105-african-contour.mid",
+  "registry_size": 129,
   "recent_excluded": [
     "SP-011",
-    "SP-099",
+    "SP-109",
     "SP-120",
     "SP-123",
     "SP-128",
@@ -58,6 +58,7 @@
     "SP-096",
     "SP-097",
     "SP-098",
+    "SP-099",
     "SP-100",
     "SP-101",
     "SP-102",
@@ -67,7 +68,6 @@
     "SP-106",
     "SP-107",
     "SP-108",
-    "SP-109",
     "SP-110",
     "SP-111",
     "SP-112",
@@ -139,8 +139,11 @@
     "SP-185",
     "SP-187",
     "SP-188",
-    "SP-189"
+    "SP-189",
+    "SP-190",
+    "SP-191",
+    "SP-192"
   ],
-  "n_candidates": 591,
-  "n_well_formed": 477
+  "n_candidates": 595,
+  "n_well_formed": 481
 }

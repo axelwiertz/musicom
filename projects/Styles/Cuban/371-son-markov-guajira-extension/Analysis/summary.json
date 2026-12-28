@@ -1,0 +1,578 @@
+{
+  "project": "371-son-markov-guajira-extension",
+  "proj_num": 371,
+  "style": "cuban",
+  "method_id": "002",
+  "method": "Markov Probabilistic Transitions",
+  "acronym": "MARKOV",
+  "layer": "concrete",
+  "paradigm": "Rules-Based",
+  "signature": "Tonic-biased first-order Markov walk over 7 scale degrees @ 8th granularity -> chord-tone/scale snapping on a 16th grid; tres (nylon guitar) lead answered by trumpet, piano montuno harmony block, steel-guitar comp, double-bass tumbao (root-5th-root), 3-2 son clave woodblock + tresillo kick. Per-section register arc + density gate + octave displacement/doubling.",
+  "key": "A",
+  "key_label": "A minor (aeolian)",
+  "bpm": 104,
+  "form": "10/36",
+  "harmonizer": "satb",
+  "compose_order": "lead-first",
+  "seed": 20260904,
+  "hz_seed": 371,
+  "bars": 36,
+  "sections": [
+    [
+      "ClaveIntro",
+      2,
+      [
+        0,
+        0
+      ],
+      null
+    ],
+    [
+      "SonA",
+      4,
+      [
+        0,
+        6,
+        5,
+        0
+      ],
+      null
+    ],
+    [
+      "Montuno",
+      4,
+      [
+        1,
+        0,
+        4,
+        0
+      ],
+      null
+    ],
+    [
+      "SonA'",
+      4,
+      [
+        0,
+        6,
+        5,
+        0
+      ],
+      "double"
+    ],
+    [
+      "Montuno2",
+      4,
+      [
+        5,
+        3,
+        6,
+        0
+      ],
+      "octave"
+    ],
+    [
+      "SonB",
+      4,
+      [
+        3,
+        6,
+        4,
+        0
+      ],
+      null
+    ],
+    [
+      "Descarga",
+      4,
+      [
+        5,
+        1,
+        4,
+        0
+      ],
+      "double"
+    ],
+    [
+      "SonA''",
+      4,
+      [
+        0,
+        6,
+        5,
+        0
+      ],
+      "octave"
+    ],
+    [
+      "Montuno3",
+      4,
+      [
+        1,
+        0,
+        4,
+        0
+      ],
+      null
+    ],
+    [
+      "Coda",
+      2,
+      [
+        0,
+        4
+      ],
+      null
+    ]
+  ],
+  "scale_pcs": [
+    9,
+    11,
+    0,
+    2,
+    4,
+    5,
+    7
+  ],
+  "chord_progression_degree": [
+    "i",
+    "i",
+    "i",
+    "VII",
+    "VI",
+    "i",
+    "ii\u00b0",
+    "i",
+    "v",
+    "i",
+    "i",
+    "VII",
+    "VI",
+    "i",
+    "VI",
+    "iv",
+    "VII",
+    "i",
+    "iv",
+    "VII",
+    "v",
+    "i",
+    "VI",
+    "ii\u00b0",
+    "v",
+    "i",
+    "i",
+    "VII",
+    "VI",
+    "i",
+    "ii\u00b0",
+    "i",
+    "v",
+    "i",
+    "i",
+    "v"
+  ],
+  "chord_progression_pcs": [
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ]
+  ],
+  "voices": [
+    "Lead",
+    "Montuno",
+    "Comp",
+    "Bass",
+    "Trumpet",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "off_8": 68,
+    "total": 1667
+  },
+  "grid_humanized": {
+    "off_16": 1388,
+    "off_8": 1413,
+    "total": 1667
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      69120,
+      69120,
+      69120,
+      69120,
+      69120,
+      69120
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 231,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Montuno": {
+      "audible": 430,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Comp": {
+      "audible": 216,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 108,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Trumpet": {
+      "audible": 18,
+      "passes": true,
+      "channel": 4,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 37471,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 231,
+      "mean_abs_shift_ticks": 4.048,
+      "max_abs_shift_ticks": 15,
+      "mean_abs_vel_delta": 4.836,
+      "timing_sigma_ticks": 5.824
+    },
+    "Montuno": {
+      "seed": 37472,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 430,
+      "mean_abs_shift_ticks": 3.658,
+      "max_abs_shift_ticks": 16,
+      "mean_abs_vel_delta": 3.988,
+      "timing_sigma_ticks": 5.824
+    },
+    "Comp": {
+      "seed": 37473,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 216,
+      "mean_abs_shift_ticks": 4.444,
+      "max_abs_shift_ticks": 13,
+      "mean_abs_vel_delta": 5.032,
+      "timing_sigma_ticks": 5.824
+    },
+    "Bass": {
+      "seed": 37474,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 108,
+      "mean_abs_shift_ticks": 7.898,
+      "max_abs_shift_ticks": 20,
+      "mean_abs_vel_delta": 4.815,
+      "timing_sigma_ticks": 8.32
+    },
+    "Trumpet": {
+      "seed": 37475,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 8.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 18,
+      "mean_abs_shift_ticks": 2.556,
+      "max_abs_shift_ticks": 8,
+      "mean_abs_vel_delta": 5.833,
+      "timing_sigma_ticks": 5.824
+    },
+    "Drums": {
+      "seed": 37476,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 664,
+      "mean_abs_shift_ticks": 1.1,
+      "max_abs_shift_ticks": 6,
+      "mean_abs_vel_delta": 3.372,
+      "timing_sigma_ticks": 1.664
+    }
+  },
+  "renders": {
+    "371-son-markov-guajira-extension-phase1": {
+      "wav_bytes": 15213100,
+      "ogg_bytes": 797030,
+      "lufs": -14.07,
+      "dbtp": -2.41,
+      "silence_ratio": 0.24811425133779827,
+      "target_lufs": -14.0,
+      "duration": 86.24181405895692
+    },
+    "371-son-markov-guajira-extension-perfect": {
+      "wav_bytes": 15569196,
+      "ogg_bytes": 614653,
+      "lufs": -14.52,
+      "dbtp": -1.0,
+      "silence_ratio": 0.08631581219067037,
+      "target_lufs": -14.0,
+      "duration": 88.26049886621315
+    },
+    "371-son-markov-guajira-extension-humanized": {
+      "wav_bytes": 15851820,
+      "ogg_bytes": 625055,
+      "lufs": -14.52,
+      "dbtp": -1.0,
+      "silence_ratio": 0.10321064340046188,
+      "target_lufs": -14.0,
+      "duration": 89.86267573696145
+    }
+  }
+}

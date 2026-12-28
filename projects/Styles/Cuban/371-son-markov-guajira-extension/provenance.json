@@ -1,0 +1,147 @@
+{
+  "project": "371-son-markov-guajira-extension",
+  "proj_num": 371,
+  "genre": "Cuban",
+  "source": "086-son-markov-guajira",
+  "decision": "EXTENSION (source failed only std6 sidecars)",
+  "classification": "ai-assisted",
+  "generator": "musicom Markov Probabilistic Transitions (method 002)",
+  "sources": [
+    "methods_db:002",
+    "style_registry:cuban"
+  ],
+  "parameters": {
+    "style": "cuban",
+    "method_id": "002",
+    "method": "Markov Probabilistic Transitions",
+    "acronym": "MARKOV",
+    "layer": "concrete",
+    "paradigm": "Rules-Based",
+    "key": "A",
+    "key_label": "A minor (aeolian)",
+    "bpm": 104,
+    "form": "10 sections / 36 bars",
+    "harmonizer": "satb",
+    "compose_order": "lead-first",
+    "seed": 20260904,
+    "init_seed": 20260915,
+    "hz_seed": 371,
+    "signature": "Tonic-biased first-order Markov walk over 7 scale degrees @ 8th granularity -> chord-tone/scale snapping on a 16th grid; tres (nylon guitar) lead answered by trumpet, piano montuno harmony block, steel-guitar comp, double-bass tumbao (root-5th-root), 3-2 son clave woodblock + tresillo kick. Per-section register arc + density gate + octave displacement/doubling.",
+    "markov": {
+      "n_states": 7,
+      "tonic_biased": true,
+      "base": "8th"
+    },
+    "source": "Cuban/086-son-markov-guajira",
+    "decision": "EXTENSION (source failed only std6 sidecars; identity preserved)",
+    "sections": [
+      [
+        "ClaveIntro",
+        2
+      ],
+      [
+        "SonA",
+        4
+      ],
+      [
+        "Montuno",
+        4
+      ],
+      [
+        "SonA'",
+        4
+      ],
+      [
+        "Montuno2",
+        4
+      ],
+      [
+        "SonB",
+        4
+      ],
+      [
+        "Descarga",
+        4
+      ],
+      [
+        "SonA''",
+        4
+      ],
+      [
+        "Montuno3",
+        4
+      ],
+      [
+        "Coda",
+        2
+      ]
+    ],
+    "variation": [
+      "register arc",
+      "density gate",
+      "Markov degree-walk evolution",
+      "octave displacement +12 (Montuno2/SonB/SonA'')",
+      "octave doubling -12 (SonA'/Descarga)",
+      "new harmonic regions (SonB iv-VII-v-i, Descarga VI-ii-v-i)"
+    ],
+    "note": "source harmonic-minor V7 (E7/G#) relaxed to pure-aeolian v (Em) for a provably-clean tiered-pitch audit (bass/harmony zero chromatic)."
+  },
+  "artifacts": {
+    "phase1_midi": "MIDI/371-son-markov-guajira-extension-phase1.mid",
+    "perfect_midi": "MIDI/371-son-markov-guajira-extension-perfect.mid",
+    "humanized_midi": "MIDI/371-son-markov-guajira-extension-humanized.mid"
+  },
+  "verification": {
+    "grid_perfect_off16": 0,
+    "grid_humanized_off16": 1388,
+    "zero_drift_distinct": 1,
+    "harmony_audit": {
+      "Lead": {
+        "audible": 231,
+        "passes": true,
+        "channel": 0,
+        "mode": "in-scale-only",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Montuno": {
+        "audible": 430,
+        "passes": true,
+        "channel": 1,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Comp": {
+        "audible": 216,
+        "passes": true,
+        "channel": 2,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Bass": {
+        "audible": 108,
+        "passes": true,
+        "channel": 3,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Trumpet": {
+        "audible": 18,
+        "passes": true,
+        "channel": 4,
+        "mode": "in-scale-only",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      }
+    }
+  },
+  "note": "source harmonic-minor V7 (E7/G#) relaxed to pure-aeolian v (Em) for a provably-clean tiered-pitch audit (bass/harmony zero chromatic)."
+}

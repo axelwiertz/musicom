@@ -1,0 +1,53 @@
+{
+  "project": "371-son-markov-guajira-extension",
+  "proj_num": 371,
+  "style": "cuban",
+  "method_id": "002",
+  "layer": "concrete",
+  "form": "10/36",
+  "key": "A",
+  "bpm": 104,
+  "harmonizer": "satb",
+  "compose_order": "lead-first",
+  "seed": 20260904,
+  "hz_seed": 371,
+  "sections": [
+    "ClaveIntro",
+    "SonA",
+    "Montuno",
+    "SonA'",
+    "Montuno2",
+    "SonB",
+    "Descarga",
+    "SonA''",
+    "Montuno3",
+    "Coda"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "acoustic_guitar"
+    ],
+    [
+      "Montuno",
+      "piano"
+    ],
+    [
+      "Comp",
+      "steel_acoustic"
+    ],
+    [
+      "Bass",
+      "double_bass"
+    ],
+    [
+      "Trumpet",
+      "trumpet"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "Tonic-biased first-order Markov walk over 7 scale degrees @ 8th granularity -> chord-tone/scale snapping on a 16th grid; tres (nylon guitar) lead answered by trumpet, piano montuno harmony block, steel-guitar comp, double-bass tumbao (root-5th-root), 3-2 son clave woodblock + tresillo kick. Per-section register arc + density gate + octave displacement/doubling."
+}
