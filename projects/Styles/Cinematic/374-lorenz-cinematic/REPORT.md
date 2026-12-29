@@ -10,7 +10,7 @@
 - **Seed:** 20261230 | **Hz seed:** 374
 
 ## Method 043 -- Strange Attractor Trajectory Mapping
-- Lorenz attractor (sigma=10, rho=28, beta=8/3, dt=0.05) integrated over the whole piece; one 16th-slot = one orbit sample (after a 60-step transient warmup). z-height -> pitch_index, orbit speed (|dx|+|dy|) -> velocity; wing switches (sign of x) drive macro register + density contrast, so the two-winged attractor becomes the piece's tension arc.
+- Lorenz attractor (sigma=10, rho=28, beta=8/3, dt=0.01) integrated over the whole piece with 6 Euler sub-steps per 16th slot (decimated after a 120-step transient warmup), so each 16th-slot = one orbit sample. z-height -> pitch_index, orbit speed (|dx|+|dy|) -> velocity; wing switches (sign of x) drive macro register + density contrast, so the two-winged attractor becomes the piece's tension arc.
 - Phase 2 snaps strong beats to D-minor chord tones and weak beats to the D-minor scale on a 16th grid; style variation resolves per section (octave lift / octave displace; pitch-class-preserving).
 - Register arc {'Intro': (55, 72), 'Build': (58, 77), 'Rise': (62, 82), 'Peak': (62, 81), 'Resolve': (55, 72)}; density gate {'Intro': 0.36, 'Build': 0.537, 'Rise': 0.714, 'Peak': 0.689, 'Resolve': 0.36}.
 

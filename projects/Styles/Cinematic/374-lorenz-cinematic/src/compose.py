@@ -746,10 +746,11 @@ def _write_report(full_plan, grid_perfect, grid_humanized, drift, harm_result,
         f"- **Seed:** {SEED} | **Hz seed:** {HZ_SEED}",
         "",
         f"## Method {METHOD_ID} -- {METHOD_NAME}",
-        "- Lorenz attractor (sigma=10, rho=28, beta=8/3, dt=0.05) integrated over "
-        "the whole piece; one 16th-slot = one orbit sample (after a 60-step "
-        "transient warmup). z-height -> pitch_index, orbit speed (|dx|+|dy|) -> "
-        "velocity; wing switches (sign of x) drive macro register + density "
+        "- Lorenz attractor (sigma=10, rho=28, beta=8/3, dt=0.01) integrated over "
+        "the whole piece with 6 Euler sub-steps per 16th slot (decimated after a "
+        "120-step transient warmup), so each 16th-slot = one orbit sample. "
+        "z-height -> pitch_index, orbit speed (|dx|+|dy|) -> velocity; wing "
+        "switches (sign of x) drive macro register + density "
         "contrast, so the two-winged attractor becomes the piece's tension arc.",
         "- Phase 2 snaps strong beats to D-minor chord tones and weak beats to the "
         "D-minor scale on a 16th grid; style variation resolves per section "
