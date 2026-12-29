@@ -1,0 +1,130 @@
+{
+  "project": "374-lorenz-cinematic",
+  "proj_num": 374,
+  "genre": "Cinematic",
+  "classification": "ai-assisted",
+  "generator": "musicom Strange Attractor Trajectory Mapping (method 043)",
+  "sources": [
+    "methods_db:043",
+    "style_registry:cinematic"
+  ],
+  "parameters": {
+    "style": "cinematic",
+    "method_id": "043",
+    "method": "Strange Attractor Trajectory Mapping",
+    "acronym": "SATM",
+    "layer": "concrete",
+    "paradigm": "Nature-Led (chaotic dynamical system)",
+    "key": "D minor (aeolian)",
+    "key_label": "D minor (aeolian)",
+    "bpm": 78,
+    "form": "cinematic-build (5 sections / 32 bars)",
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "seed": 20261230,
+    "hz_seed": 374,
+    "signature": "Lorenz strange attractor (sigma=10, rho=28, beta=8/3): a bounded aperiodic two-winged orbit integrated one 16th-slot at a time; z height -> pitch_index, orbit speed |dx|+|dy| -> velocity. Wing switches create macro-sectional register contrast. Phase 2 snaps the D-minor scale+chord on a 16th grid and applies style variation (octave lift). Violin lead over a tremolo-strings pad, double bass, celesta shimmer, sparse cinematic kit.",
+    "variation": [
+      {
+        "section": "Intro",
+        "ops": [
+          "transpose"
+        ]
+      },
+      {
+        "section": "Build",
+        "ops": [
+          "octave_displace"
+        ]
+      },
+      {
+        "section": "Rise",
+        "ops": [
+          "transpose"
+        ]
+      },
+      {
+        "section": "Peak",
+        "ops": [
+          "transpose"
+        ]
+      },
+      {
+        "section": "Resolve",
+        "ops": [
+          "octave_displace"
+        ]
+      }
+    ],
+    "sections": [
+      [
+        "Intro",
+        4
+      ],
+      [
+        "Build",
+        8
+      ],
+      [
+        "Rise",
+        8
+      ],
+      [
+        "Peak",
+        8
+      ],
+      [
+        "Resolve",
+        4
+      ]
+    ]
+  },
+  "artifacts": {
+    "phase1_midi": "MIDI/374-lorenz-cinematic-phase1.mid",
+    "perfect_midi": "MIDI/374-lorenz-cinematic-perfect.mid",
+    "humanized_midi": "MIDI/374-lorenz-cinematic-humanized.mid"
+  },
+  "verification": {
+    "grid_perfect_off16": 0,
+    "grid_humanized_off16": 1317,
+    "zero_drift_distinct": 1,
+    "harmony_audit": {
+      "Lead": {
+        "audible": 310,
+        "passes": true,
+        "channel": 0,
+        "mode": "in-scale-only",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Pad": {
+        "audible": 932,
+        "passes": true,
+        "channel": 1,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Bass": {
+        "audible": 50,
+        "passes": true,
+        "channel": 2,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Counter": {
+        "audible": 100,
+        "passes": true,
+        "channel": 3,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      }
+    }
+  }
+}

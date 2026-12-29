@@ -1,0 +1,10 @@
+# Grid visualization -- 374-lorenz-cinematic
+D minor (aeolian), 78 BPM, cinematic-build (5 sections / 32 bars).
+Method 043 SATM (Lorenz orbit @ 16th). Register arc {'Intro': (55, 72), 'Build': (58, 77), 'Rise': (62, 82), 'Peak': (62, 81), 'Resolve': (55, 72)}.
+Lead onset index per section (16th slots, o = 1, S = 2+):
+
+Intro    o...o.o.o.oo...ooo...o..o........ooo.o...o.o.oo...o.......o.o.o.
+Build    oo...oooo.o..ooo.o.S..So.S..ooS....oS.o.Soo...o..oo..oo.S.o...o.S.ooo..oo..S..S.o.o....o.o...Soo.oo....S.oo.oo.oo.o..S..oo..oo..
+Rise     .Sooo.oSo.oo.oS.oo.S.oo.Soo..Soo..oS..o...S.oS.o.oS..o.S.oS..oooSoooooo.oS.o.ooo.oo..o.oSo.S..o.S.oSo.ooo.o.o.S.S.o.oS.oo.S.oS..
+Peak     So.o.o.oS..o.oo.ooS..Sooo.oooo.o.o.ooo..oooooo.S...oo.o....o.S..oooooooo..S.ooS.oo.oo..oo.oo.oSoo.ooo..o..oo.S.oo.oSo.oooooo.S.o
+Resolve  oo.o.o.....o....o..o.o.o...o.........o.....ooo..oo..o........o..

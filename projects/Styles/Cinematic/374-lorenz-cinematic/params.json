@@ -1,0 +1,76 @@
+{
+  "project": "374-lorenz-cinematic",
+  "proj_num": 374,
+  "style": "cinematic",
+  "method_id": "043",
+  "layer": "concrete",
+  "form": "cinematic-build",
+  "key": "D minor (aeolian)",
+  "bpm": 78,
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 20261230,
+  "hz_seed": 374,
+  "sections": [
+    "Intro",
+    "Build",
+    "Rise",
+    "Peak",
+    "Resolve"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "violin"
+    ],
+    [
+      "Pad",
+      "tremolo_strings"
+    ],
+    [
+      "Bass",
+      "double_bass"
+    ],
+    [
+      "Counter",
+      "celesta"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "Lorenz strange attractor (sigma=10, rho=28, beta=8/3): a bounded aperiodic two-winged orbit integrated one 16th-slot at a time; z height -> pitch_index, orbit speed |dx|+|dy| -> velocity. Wing switches create macro-sectional register contrast. Phase 2 snaps the D-minor scale+chord on a 16th grid and applies style variation (octave lift). Violin lead over a tremolo-strings pad, double bass, celesta shimmer, sparse cinematic kit.",
+  "variation": [
+    {
+      "section": "Intro",
+      "ops": [
+        "transpose"
+      ]
+    },
+    {
+      "section": "Build",
+      "ops": [
+        "octave_displace"
+      ]
+    },
+    {
+      "section": "Rise",
+      "ops": [
+        "transpose"
+      ]
+    },
+    {
+      "section": "Peak",
+      "ops": [
+        "transpose"
+      ]
+    },
+    {
+      "section": "Resolve",
+      "ops": [
+        "octave_displace"
+      ]
+    }
+  ]
+}

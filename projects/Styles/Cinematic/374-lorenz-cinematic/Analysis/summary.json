@@ -1,0 +1,491 @@
+{
+  "project": "374-lorenz-cinematic",
+  "proj_num": 374,
+  "style": "cinematic",
+  "method_id": "043",
+  "method": "Strange Attractor Trajectory Mapping",
+  "acronym": "SATM",
+  "layer": "concrete",
+  "paradigm": "Nature-Led (chaotic dynamical system)",
+  "signature": "Lorenz strange attractor (sigma=10, rho=28, beta=8/3): a bounded aperiodic two-winged orbit integrated one 16th-slot at a time; z height -> pitch_index, orbit speed |dx|+|dy| -> velocity. Wing switches create macro-sectional register contrast. Phase 2 snaps the D-minor scale+chord on a 16th grid and applies style variation (octave lift). Violin lead over a tremolo-strings pad, double bass, celesta shimmer, sparse cinematic kit.",
+  "gen_signature": "strange-attractor (Lorenz) orbit @ 16th",
+  "key": "D minor (aeolian)",
+  "key_label": "D minor (aeolian)",
+  "bpm": 78,
+  "form": "cinematic-build",
+  "form_sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Build",
+      8
+    ],
+    [
+      "Rise",
+      8
+    ],
+    [
+      "Peak",
+      8
+    ],
+    [
+      "Resolve",
+      4
+    ]
+  ],
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "seed": 20261230,
+  "hz_seed": 374,
+  "bars": 32,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Build",
+      8
+    ],
+    [
+      "Rise",
+      8
+    ],
+    [
+      "Peak",
+      8
+    ],
+    [
+      "Resolve",
+      4
+    ]
+  ],
+  "scale_pcs": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10
+  ],
+  "chord_progression_degree": [
+    "i",
+    "VI",
+    "III",
+    "VII",
+    "i",
+    "VI",
+    "III",
+    "VII",
+    "i",
+    "VI",
+    "III",
+    "VII",
+    "i",
+    "VI",
+    "III",
+    "VII",
+    "i",
+    "VI",
+    "III",
+    "VII",
+    "i",
+    "VI",
+    "III",
+    "VII",
+    "i",
+    "VI",
+    "III",
+    "VII",
+    "i",
+    "VI",
+    "III",
+    "VII"
+  ],
+  "chord_progression_pcs": [
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      10
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ]
+  ],
+  "voices": [
+    "Lead",
+    "Pad",
+    "Bass",
+    "Counter",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 1451
+  },
+  "grid_humanized": {
+    "off_16": 1317,
+    "total": 1451
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 310,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Pad": {
+      "audible": 932,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 50,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Counter": {
+      "audible": 100,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 37774,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 310,
+      "mean_abs_shift_ticks": 3.058,
+      "max_abs_shift_ticks": 13,
+      "mean_abs_vel_delta": 4.707,
+      "timing_sigma_ticks": 4.368
+    },
+    "Pad": {
+      "seed": 37775,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 932,
+      "mean_abs_shift_ticks": 3.547,
+      "max_abs_shift_ticks": 12,
+      "mean_abs_vel_delta": 4.756,
+      "timing_sigma_ticks": 4.368
+    },
+    "Bass": {
+      "seed": 37776,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 50,
+      "mean_abs_shift_ticks": 5.96,
+      "max_abs_shift_ticks": 16,
+      "mean_abs_vel_delta": 4.78,
+      "timing_sigma_ticks": 6.24
+    },
+    "Counter": {
+      "seed": 37777,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 100,
+      "mean_abs_shift_ticks": 3.2,
+      "max_abs_shift_ticks": 12,
+      "mean_abs_vel_delta": 3.96,
+      "timing_sigma_ticks": 4.368
+    },
+    "Drums": {
+      "seed": 37778,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 59,
+      "mean_abs_shift_ticks": 0.763,
+      "max_abs_shift_ticks": 3,
+      "mean_abs_vel_delta": 3.373,
+      "timing_sigma_ticks": 1.248
+    }
+  },
+  "renders": {
+    "374-lorenz-cinematic-phase1": {
+      "wav_bytes": 17892652,
+      "ogg_bytes": 926432,
+      "lufs": -14.01,
+      "dbtp": -2.16,
+      "silence_ratio": 0.1900867665574521,
+      "target_lufs": -14.0,
+      "duration": 101.43201814058956
+    },
+    "374-lorenz-cinematic-perfect": {
+      "wav_bytes": 17952044,
+      "ogg_bytes": 668112,
+      "lufs": -14.0,
+      "dbtp": -1.0,
+      "silence_ratio": 0.0439572192513369,
+      "target_lufs": -14.0,
+      "duration": 101.7687074829932
+    },
+    "374-lorenz-cinematic-humanized": {
+      "wav_bytes": 18066732,
+      "ogg_bytes": 674151,
+      "lufs": -14.0,
+      "dbtp": -1.0,
+      "silence_ratio": 0.04973794864891672,
+      "target_lufs": -14.0,
+      "duration": 102.41886621315193
+    }
+  },
+  "variation": [
+    {
+      "section": "Intro",
+      "ops": [
+        "transpose"
+      ]
+    },
+    {
+      "section": "Build",
+      "ops": [
+        "octave_displace"
+      ]
+    },
+    {
+      "section": "Rise",
+      "ops": [
+        "transpose"
+      ]
+    },
+    {
+      "section": "Peak",
+      "ops": [
+        "transpose"
+      ]
+    },
+    {
+      "section": "Resolve",
+      "ops": [
+        "octave_displace"
+      ]
+    }
+  ]
+}
