@@ -1,0 +1,386 @@
+{
+  "project": "372-hiphop-fhn-spiking",
+  "proj_num": 372,
+  "style": "hiphop",
+  "method_id": "037",
+  "method": "FitzHugh-Nagumo Neural Spiking",
+  "acronym": "FHN",
+  "layer": "concrete",
+  "paradigm": "Nature-Led",
+  "signature": "Noisy FitzHugh-Nagumo neuron -> bursty spike train -> inter-spike interval rank-normalized into a [0,1] pitch contour (shorter ISI = higher pitch); phase 2 snaps to A minor + 16th grid + per-bar chord tones, then octave-displacement variation (nature paradigm). Sawtooth lead over a warm pad harmony block, synth sub-bass, offbeat Rhodes keys, boom-bap drum kit (kick 1&3, snare 2&4, 8th/16th hats).",
+  "key": "Am",
+  "key_label": "A minor (aeolian)",
+  "bpm": 92,
+  "form": "4/24",
+  "harmonizer": "abstract",
+  "compose_order": "harmony-first",
+  "seed": 20261228,
+  "hz_seed": 372,
+  "bars": 24,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "Break",
+      8
+    ],
+    [
+      "Drop",
+      8
+    ],
+    [
+      "Outro",
+      4
+    ]
+  ],
+  "scale_pcs": [
+    9,
+    11,
+    0,
+    2,
+    4,
+    5,
+    7
+  ],
+  "chord_progression_degree": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "chord_progression_pcs": [
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ]
+  ],
+  "voices": [
+    "Lead",
+    "Pad",
+    "Bass",
+    "Keys",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "off_8": 64,
+    "total": 854
+  },
+  "grid_humanized": {
+    "off_16": 731,
+    "off_8": 755,
+    "total": 854
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      46080,
+      46080,
+      46080,
+      46080,
+      46080
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 118,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Pad": {
+      "audible": 72,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 48,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Keys": {
+      "audible": 288,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 37572,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.3,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 118,
+      "mean_abs_shift_ticks": 4.746,
+      "max_abs_shift_ticks": 11,
+      "mean_abs_vel_delta": 2.814,
+      "timing_sigma_ticks": 2.944
+    },
+    "Pad": {
+      "seed": 37573,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.3,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 72,
+      "mean_abs_shift_ticks": 5.583,
+      "max_abs_shift_ticks": 9,
+      "mean_abs_vel_delta": 3.222,
+      "timing_sigma_ticks": 2.944
+    },
+    "Bass": {
+      "seed": 37574,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.3,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 48,
+      "mean_abs_shift_ticks": 6.062,
+      "max_abs_shift_ticks": 11,
+      "mean_abs_vel_delta": 3.146,
+      "timing_sigma_ticks": 3.68
+    },
+    "Keys": {
+      "seed": 37575,
+      "profile": {
+        "timing_sigma_ms": 4.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 6.0,
+        "phrase_corr": 0.3,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 288,
+      "mean_abs_shift_ticks": 5.858,
+      "max_abs_shift_ticks": 12,
+      "mean_abs_vel_delta": 4.035,
+      "timing_sigma_ticks": 2.944
+    },
+    "Drums": {
+      "seed": 37576,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.3,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 328,
+      "mean_abs_shift_ticks": 0.853,
+      "max_abs_shift_ticks": 4,
+      "mean_abs_vel_delta": 3.046,
+      "timing_sigma_ticks": 1.472
+    }
+  },
+  "renders": {
+    "372-hiphop-fhn-spiking-phase1": {
+      "wav_bytes": 11565356,
+      "ogg_bytes": 587800,
+      "lufs": -9.83,
+      "dbtp": -1.0,
+      "silence_ratio": 0.3328169616176373,
+      "target_lufs": -9.0,
+      "duration": 65.56299319727891
+    },
+    "372-hiphop-fhn-spiking-perfect": {
+      "wav_bytes": 11926828,
+      "ogg_bytes": 486239,
+      "lufs": -9.89,
+      "dbtp": -1.0,
+      "silence_ratio": 0.06808910096803966,
+      "target_lufs": -9.0,
+      "duration": 67.61215419501134
+    },
+    "372-hiphop-fhn-spiking-humanized": {
+      "wav_bytes": 11468844,
+      "ogg_bytes": 474683,
+      "lufs": -9.87,
+      "dbtp": -1.0,
+      "silence_ratio": 0.04491594587053571,
+      "target_lufs": -9.0,
+      "duration": 65.01587301587301
+    }
+  }
+}

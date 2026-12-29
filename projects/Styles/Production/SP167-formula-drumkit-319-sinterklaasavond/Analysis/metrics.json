@@ -1,0 +1,12 @@
+{
+  "master_lufs": -16.0,
+  "true_peak_db": -1.57,
+  "rms": 0.1308,
+  "silence_ratio": 0.0344,
+  "harmonic_energy_pct": 30.6,
+  "dominant_peak_hz": 220.0,
+  "duration_seconds": 59.1,
+  "mix_wav_bytes": 10425284,
+  "master_wav_bytes": 10425284,
+  "ogg_bytes": 538727
+}

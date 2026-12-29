@@ -1,0 +1,9 @@
+# Grid visualization -- 372-hiphop-fhn-spiking
+A minor (aeolian), 92 BPM, 4 sections / 24 bars (method 037 FHN).
+Density map {'intro': 0.45, 'verse': 0.62, 'drop': 0.8, 'outro': 0.4}; register arc {'Intro': (57, 76), 'Break': (60, 81), 'Drop': (64, 84), 'Outro': (57, 76)}.
+Lead onset index per section (16th slots, o = 1, S = 2+):
+
+Intro    ......o.....oo.......o...o.o.o....o.o......o.o........o.........
+Break    ...o..o.o.......o....o..oo.o..o.o.o.o.o........o.....o.o.o.o.o..o...oo..oo........o.o....o...o..o......o.o...o...o.o.o..o...oo..
+Drop     o.o.oo..o.o.oo..o..o.o.o..o..o.o..o.o.o...o.o..o.o.o.o.o..o.o.o.oo.o..o.oo..oo...o...o..oo.o.o....o.o.oo...o.o.o..oo.o...o..oo..
+Outro    o.o.......o....o...o..o.....o...o..o.o....o..o..............o...

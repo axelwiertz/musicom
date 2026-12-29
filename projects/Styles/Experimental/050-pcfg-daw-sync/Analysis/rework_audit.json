@@ -1,0 +1,26 @@
+{
+  "chosen": "Experimental/050-pcfg-daw-sync",
+  "genre": "Experimental",
+  "primary_midi": "MIDI/050-pcfg-daw-sync.mid",
+  "standard_failures": [
+    "standard_4_valid_track_setup: 3 voice tracks (<4 required)",
+    "standard_5_two_phase_artifacts: missing -phase1.mid"
+  ],
+  "standards_passed": [
+    "1_engine_authorship: UnitMatrixComposer (not hand-rolled mido)",
+    "2_zero_drift: 3 voice tracks all len 15360",
+    "3_rhythm_grid_sync: 0 off-grid pitched onsets",
+    "6_sidecars: provenance.json + index.html present"
+  ],
+  "redesign_required": true,
+  "source_identity": {
+    "genre": "Experimental",
+    "key": "D Dorian",
+    "bpm": 100,
+    "method": "034 PCFG recursion",
+    "core_motif": "PCFG grammar Bar->Phrase->Motif->16 sixteenths",
+    "instruments": ["flute lead (73)", "synth pad (89)", "acoustic bass (32)"],
+    "progression": "Dm7 G7 Cmaj7 Am7 (dorian i-IV-VII-v flavor)"
+  },
+  "rework_target": "Experimental/373-pcfg-dorian-extension"
+}

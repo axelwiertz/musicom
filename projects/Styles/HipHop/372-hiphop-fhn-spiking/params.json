@@ -1,0 +1,43 @@
+{
+  "project": "372-hiphop-fhn-spiking",
+  "proj_num": 372,
+  "style": "hiphop",
+  "method_id": "037",
+  "layer": "concrete",
+  "form": "4/24",
+  "key": "Am",
+  "bpm": 92,
+  "harmonizer": "abstract",
+  "compose_order": "harmony-first",
+  "seed": 20261228,
+  "hz_seed": 372,
+  "sections": [
+    "Intro",
+    "Break",
+    "Drop",
+    "Outro"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "lead_2_sawtooth"
+    ],
+    [
+      "Pad",
+      "warm_pad"
+    ],
+    [
+      "Bass",
+      "synth_bass_1"
+    ],
+    [
+      "Keys",
+      "rhodes"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "Noisy FitzHugh-Nagumo neuron -> bursty spike train -> inter-spike interval rank-normalized into a [0,1] pitch contour (shorter ISI = higher pitch); phase 2 snaps to A minor + 16th grid + per-bar chord tones, then octave-displacement variation (nature paradigm). Sawtooth lead over a warm pad harmony block, synth sub-bass, offbeat Rhodes keys, boom-bap drum kit (kick 1&3, snare 2&4, 8th/16th hats)."
+}

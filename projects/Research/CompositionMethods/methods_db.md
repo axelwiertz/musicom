@@ -187,6 +187,7 @@ Classification of active Musicom composition methods categorized by their primar
 | **177** | concrete | Barabási-Albert Preferential Attachment Composition (BAPAC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Hub-degree-guided: HOME = highest-degree hub/tonic, LIFT = fitness-driven hub emergence, TENSE = degree-rank oscillation/hub competition, TURN = kernel reset/recapitulation) | Grid-Locked / Continuous (growth steps quantize to tick grid; m edges per step = simultaneous onsets) | Macro / Growth Horizon (full network trajectory; section = growth phase) | $\mathcal{O}(N^2)$ naive, $\mathcal{O}(N \log N)$ Batagelj-Brandes | Generates musical sequences from a growing scale-free network via preferential attachment. New events (nodes) connect to existing events with probability proportional to their degree, creating power-law degree distributions where tonic/dominant emerge as hubs. Growth = temporal unfolding; m = polyphonic density; attachment exponent α = tonal hierarchy steepness. Feeds generators/barabasi_preferential.py. |
 ||| **178** | concrete | Wang Tile Aperiodic Tiling Composition (WTATC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Edge-color-constrained: HOME = tile-set equilibrium/seed tile, LIFT = tile-type expansion, TENSE = forced-color mismatch/tile-set exhaustion, TURN = periodic return via tile-set closure) | Grid-Locked (tiles align to grid cells; tile dimensions = section bar count) | Macro / Tiling Schedule (full tiling plan; section = tile row) | $\mathcal{O}(|T| \cdot C^2)$ tile-set build, $\mathcal{O}(R \cdot C \cdot |T|)$ tiling | Composes from a Wang tile set: each tile = a musical cell with colored-edge constraints encoding harmonic/melodic/rhythmic compatibility. Tiling the voice×section plane enforces local voice-leading and global aperiodic structure. Aperiodic tile sets (Jeandel-Rao 11-tile) guarantee non-repeating form. Feeds generators/wang_tile.py. |
 ||| **179** | concrete | Elephant Random Walk Composition (ERWC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Memory-phase-guided: HOME = low-p/high-history-concentration equilibrium, LIFT = p → 3/4− critical slowdown / correlation-length growth, TENSE = p > 3/4 superdiffusive exploration / volatility, TURN = p-drop return to diffusive regime) | Continuous / Fluid (continuous-time random walk; step intervals quantize to tick grid; phase transitions emerge from p without explicit grid) | Macro / Full History (infinite memory — each step depends on the ENTIRE past walk; section = memory phase with fixed p) | $\mathcal{O}(N)$ generation (one step per event, uniform sampling from history); $\mathcal{O}(N^2)$ naive history-scan; $\mathcal{O}(N)$ with reservoir sampling | Generates pitch sequences and rhythmic intervals from the Elephant Random Walk (Schütz & Trimper 2004): a non-Markovian walk with infinite memory. Each step copies a random past step with probability p (repeat) or reverses it with probability 1-p (explore). The memory phase parameter p ∈ [0,1] controls the diffusive-to-superdiffusive phase transition at p_c = 3/4, mapping to compositional tension: low p = stable/conjunct (diffusive), p ≈ 3/4 = critical/correlated (motivic development), high p = volatile/wide (climax/exploration). Multiple ERWs = voices with optional history-sharing coupling. Feeds generators/elephant_walk.py. |
+|| **180** | abstract | Spiral Array Center-of-Effect Composition (SACEC) | **Rules-Based** | Pitch, Harmony, Structure, Texture | Strong (CEG-centroid-guided: HOME = key-spiral anchor region, LIFT = spiral traversal upward in fifths, TENSE = centroid displacement from target key, TURN = return to key-spiral anchor) | Grid-Agnostic (abstract, tick-free; the spiral-array geometry is continuous; concrete instantiation is Grid-Locked) | Meso / CEG Trajectory (per-section key-spiral waypoints; CEG real-time centroid tracking) | $\mathcal{O}(N)$ per CEG step, $\mathcal{O}(N \cdot K)$ full composition | Designs tonally coherent pitch pools, chord progressions, and key-area trajectories using Chew's Spiral Array (2000) — a 3D geometric model of tonality with nested helices for pitch classes, major/minor chords, and major/minor keys. The Center of Effect Generator (CEG) computes the real-time tonal centroid of generated material, enabling closed-loop tonality verification. Each section targets a key-spiral region; chord progressions are paths through chord-space points in the spiral array. Feeds `rules/subset_network.py`. |
 ||||
 |||### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
@@ -511,6 +512,7 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 $\\mathcal{O}(N \\cdot \\rho \\cdot L_g / f_s)$. Candidate: `sound/synthesis/granular_synthesis.py`. |
 |||||||| **SP-180** | Klatt Cascade/Parallel Formant Synthesizer (KCFS) | **Synthesis Engines** | Parametric Vocal / Formant Timbres | Source-filter parametric speech/vocal synthesizer: Rosenberg/LF glottal pulse (or two-mass physical folds via SP-131) excites a cascade of 6 second-order IIR resonators for vowels plus a parallel bank of 6 independent amplitude-controlled resonators for fricatives/plosives, with nasal pole/zero, aspiration, and radiation filters. Per-formant $F_k$ and $B_k$ are independent knobs; formant frequencies map to vowel targets; open quotient $O_q$ controls glottal pressed/breathy quality; $AF/AH/AV$ balance morphs voiced↔whispered↔fricated. $\mathcal{O}(1)$ per sample per voice. Candidate: `sound/synthesis/klatt_synth.py`. |
 ||||||||
+|||||||| **SP-181** | Spectral Dynamics Processor / Frequency-Selective Compander (SDP-FSC) | **Post-Processing / DSP** | Per-Bin Spectral Dynamics / Gate-Expand-Compress / De-Esser | STFT-domain frequency-selective dynamics: per-bin gain computed from threshold, ratio, attack, and release with envelope-follower smoothing. Three unified modes: spectral gate (noise reduction), spectral compander (per-bin compression/expansion with soft knee), and de-esser (sibilance-band compression). Noise floor estimation via minimum statistics (Martin 2001). Preserves original phase for zero phase distortion; overlap-add perfect reconstruction. $\mathcal{O}(L \log L)$ per frame. Candidate: `sound/effects/spectral_dynamics.py`. |
 |||||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
@@ -41044,3 +41046,659 @@ def example():
 7. **Nasal zero implementation**: The nasal antiresonator (zero) must be placed BEFORE the nasal pole in the cascade chain. If placed after, the zero cancels the pole's resonance and produces no net nasal effect. Verify by testing with $F_{NZ} = F_1$ (the zero should notch out the first formant, creating the characteristic nasal spectral dip). In the parallel branch, nasality is approximated by adding $AN$ (nasal amplitude) and setting $F_N$ to ~250 Hz with $B_N$ ~100 Hz.
 
 8. **Parameter interpolation rates**: Formant frequencies should not be updated faster than ~200 Hz (5 ms intervals) to avoid spectral splatter (abrupt formant transitions produce audible clicks/zips). Smoothing with a first-order lowpass (time constant 2–5 ms) on the parameter trajectory prevents zipper noise. The glottal source parameters ($f_0$, $AV$) can be updated at higher rates (up to 1 kHz) for natural pitch dynamics.
+### **180** | abstract | Spiral Array Center-of-Effect Composition (SACEC) | **Rules-Based** | Pitch, Harmony, Structure, Texture | Strong (CEG-centroid-guided: HOME = key-spiral anchor region, LIFT = spiral traversal upward in fifths, TENSE = centroid displacement from target key, TURN = return to key-spiral anchor) | Grid-Agnostic (abstract, tick-free; the spiral-array geometry is continuous; concrete instantiation is Grid-Locked) | Meso / CEG Trajectory (per-section key-spiral waypoints; CEG real-time centroid tracking) | $\mathcal{O}(N)$ per CEG step, $\mathcal{O}(N \cdot K)$ full composition | Designs tonally coherent pitch pools, chord progressions, and key-area trajectories using Chew's Spiral Array (2000) — a 3D geometric model of tonality with nested helices for pitch classes, major/minor chords, and major/minor keys. The Center of Effect Generator (CEG) computes the real-time tonal centroid of generated material, enabling closed-loop tonality verification. Each section targets a key-spiral region; chord progressions are paths through chord-space points in the spiral array. Feeds `rules/subset_network.py`. |
+
+### Source
+
+[1] Chew, E. (2000). *Towards a Mathematical Model of Tonality*. PhD thesis, Massachusetts Institute of Technology. hdl:1721.1/9139. — The founding document: defines the Spiral Array model with nested helices for pitch classes, major/minor chords, and major/minor keys; introduces the Center of Effect Generator (CEG) algorithm for key finding and chord tracking.
+
+[2] Chew, E. (2014). *Mathematical and Computational Modeling of Tonality: Theory and Applications*. International Series on Operations Research and Management Science, Vol. 204. Springer. ISBN 978-1-4614-9474-4. — Comprehensive monograph extending the model with pitch spelling, tonal segmentation, real-time visualization (MuSA.RT), and the MorpheuS tension-driven composition system.
+
+[3] Herremans, D. & Chew, E. (2017). "MorpheuS: Generating Structured Music with Constrained Patterns and Tension." *IEEE Transactions on Affective Computing* 10(4): 510–523. doi:10.1109/TAFFC.2017.2737984. — Extends the spiral array with harmonic tension ribbons; uses constraint satisfaction + pattern mining to generate music with controlled tension profiles.
+
+[4] Chuan, C.-H. & Chew, E. (2005). "Polyphonic Audio Key Finding Using the Spiral Array CEG Algorithm." *IEEE International Conference on Multimedia and Expo (ICME)*, Amsterdam, 21–24. doi:10.1109/ICME.2005.1521350. — Adapts the CEG algorithm for polyphonic audio input, demonstrating real-time tonality tracking.
+
+[5] Chew, E. & Chen, Y.-C. (2005). "Real-Time Pitch Spelling Using the Spiral Array." *Computer Music Journal* 29(2): 61–76. doi:10.1162/0148926054094378. — Uses the spiral array for pitch spelling (determining correct enharmonic spellings), a key component for notation output.
+
+[6] Krumhansl, C. L. (1990). *Cognitive Foundations of Musical Pitch*. Oxford University Press. — The psychological foundation: probe-tone profiles and tonal hierarchies that the spiral array's distances correlate with.
+
+### Layer
+
+**abstract** — Spiral Array Center-of-Effect Composition operates at the composition-plan layer: it designs tonally coherent pitch pools (key-constrained subsets of $\mathbb{Z}_{12}$), chord progressions (paths through chord-space points in the spiral array), and key-area trajectories (per-section key-spiral waypoints with CEG verification). It does NOT generate concrete pitch/rhythm events — those are filled by a downstream concrete generator (e.g., 001 Skeleton-First for form realization, or 012 Euclidean for rhythmic scaffolding). It feeds `rules/subset_network.py` (the abstract-layer PatternNetwork that chains into concrete generators).
+
+### Description
+
+**Spiral Array Center-of-Effect Composition (SACEC)** applies Elaine Chew's Spiral Array model (2000) — a 3D geometric representation of tonality with nested helices for pitch classes, chords, and keys — to design tonally coherent pitch pools, chord progressions, and key-area trajectories for the UnitMatrix. The model's key innovation is representing higher-level tonal structures as **convex combinations** (centers of effect) of lower-level components, so that distances in the model correspond to perceived tonal distances. The Center of Effect Generator (CEG) algorithm computes the real-time tonal centroid of a set of pitches, enabling closed-loop tonality verification during composition.
+
+#### Mathematical Foundation
+
+**Pitch class helix** $P$: Each pitch class $k$ (where $k$ is the integer distance from C along the line of fifths: C=0, G=1, D=2, ..., F=-1, Bb=-2, ...) is represented as a point on a 3D helix:
+
+$$P(k) = \begin{bmatrix} r\sin(k \cdot \pi/2) \\ r\cos(k \cdot \pi/2) \\ k \cdot h \end{bmatrix}$$
+
+where $r$ is the spiral radius and $h$ is the vertical rise per pitch class. Neighbors along the helix are a perfect fifth apart ($\pi/2$ rotation); vertical neighbors are a major third apart.
+
+**Major chord helix** $C_M$: A major chord rooted at pitch class $k$ is the convex combination (center of effect) of its three constituent pitches:
+
+$$C_M(k) = w_1 \cdot P(k) + w_2 \cdot P(k+1) + w_3 \cdot P(k+4)$$
+
+where $w_1 \ge w_2 \ge w_3 > 0$ and $\sum w_i = 1$. The weights reflect perceptual salience: the root ($w_1$) is most important, then the fifth ($w_2$), then the third ($w_3$). Default values: $w_1 = 0.5$, $w_2 = 0.3$, $w_3 = 0.2$.
+
+**Minor chord helix** $C_m$: A minor chord rooted at pitch class $k$:
+
+$$C_m(k) = u_1 \cdot P(k) + u_2 \cdot P(k+1) + u_3 \cdot P(k-3)$$
+
+where $u_1 \ge u_2 \ge u_3 > 0$ and $\sum u_i = 1$. The minor third is $k-3$ (three steps backward along the line of fifths). Default values: $u_1 = 0.5$, $u_2 = 0.3$, $u_3 = 0.2$.
+
+**Major key helix** $T_M$: A major key (tonality) is the center of effect of its I, IV, and V chords:
+
+$$T_M(k) = \omega_1 \cdot C_M(k) + \omega_2 \cdot C_M(k+1) + \omega_3 \cdot C_M(k-1)$$
+
+where $\omega_1 \ge \omega_2 \ge \omega_3 > 0$ and $\sum \omega_i = 1$. The tonic chord ($C_M(k)$) has highest weight, followed by the dominant ($C_M(k+1)$) and subdominant ($C_M(k-1)$). Default values: $\omega_1 = 0.5$, $\omega_2 = 0.3$, $\omega_3 = 0.2$.
+
+**Minor key helix** $T_m$: A minor key is the center of effect of its i, iv/IV, and V/v chords with additional mode-mixture flexibility.
+
+**Center of Effect Generator (CEG)** algorithm: Given a multiset of pitch events $(p_1, p_2, \dots, p_N)$ over a time window, the CEG computes their aggregate center of effect:
+
+$$CE = \frac{\sum_{i=1}^N a_i \cdot P(p_i)}{\sum_{i=1}^N a_i}$$
+
+where $a_i$ is the weight (e.g., duration, velocity, or salience) of pitch $p_i$, and $P(p_i)$ is the pitch's spiral coordinates. The CEG output is a point in the spiral array space; its nearest key-spiral point determines the current tonal center. The **distance** $d(CE, T_K)$ from the CEG to a target key $T_K$ measures tonal coherence: $d=0$ means perfect alignment, $d > d_\text{threshold}$ indicates a modulation or tonal ambiguity.
+
+#### Tension Model (Herremans & Chew 2017)
+
+The spiral array supports a **harmonic tension** model based on the distances between successive chord representations:
+
+$$\tau(s_t, s_{t+1}) = \frac{\|C(s_t) - C(s_{t+1})\|}{d_\text{max}}$$
+
+where $C(s_t)$ is the chord representation at time $t$ and $d_\text{max}$ normalizes to $[0,1]$. Tension arcs across sections define the macro-form: rising tension = LIFT, peak = TENSE, resolution = TURN, stability = HOME.
+
+#### Generation Algorithm
+
+```
+Input:  Section count S, voice count V
+        Key trajectory K = (k_1, k_2, ..., k_S)  [key-spiral indices per section]
+        Chord vocabulary per section (set of chord indices per key)
+        Tension target profile τ*[1..S] (optional)
+
+1. KEY SPIRAL SETUP: For each section s:
+   a. Compute the key center T(k_s) from the key helix
+   b. Derive the pitch pool P_s = {P(k) for k in diatonic scale of key k_s}
+   c. Compute chord candidates C_j = C_M(k_s + δ_j) for each chord degree δ_j
+
+2. CHORD PROGRESSION DESIGN: Walk a path through chord-space points:
+   For section s, select chord sequence (C_1, C_2, ..., C_m) such that:
+   - Each chord C_j is in the diatonic chord set of key k_s
+   - The path minimizes cumulative tension Στ(C_j, C_{j+1})
+     subject to tension target τ*[s] (if specified)
+   - The final chord of the section is a cadential chord (V→I or equivalent)
+
+3. CEG VERIFICATION: After designing the chord sequence:
+   a. Compute the CEG of the chord pitches over each section
+   b. Verify d(CE_s, T(k_s)) < tolerance
+   c. If not, adjust chord weights or re-route the chord path
+
+4. PITCH POOL ASSIGNMENT: For each section s:
+   Assign the pitch pool P_s to the section
+   (concrete generators draw from this pool when filling UnitMatrix cells)
+
+5. MACRO-FORM TENSION CHECK: Compute the tension trajectory
+   τ(s) = d(T(k_s), T(k_{s+1})) between section key-centers
+   Verify it matches the desired tension arc (HOME→LIFT→TENSE→TURN)
+
+6. OUTPUT: Abstract PatternNetwork with:
+   - Per-section key center T(k_s)
+   - Per-section pitch pool P_s
+   - Per-section chord progression (C_1, ..., C_m)
+   - Per-section CEG verification distances
+   - Inter-section tension trajectory τ(s)
+```
+
+#### Python Implementation Sketch
+
+```python
+import numpy as np
+
+class SpiralArray:
+    """Chew's Spiral Array model — geometric tonality representation."""
+
+    def __init__(self, r: float = 1.0, h: float = 1.0):
+        self.r = r  # spiral radius
+        self.h = h  # vertical rise per pitch class
+
+    def pitch(self, k: int) -> np.ndarray:
+        """Pitch class k on the line of fifths → 3D coordinate."""
+        return np.array([
+            self.r * np.sin(k * np.pi / 2),
+            self.r * np.cos(k * np.pi / 2),
+            k * self.h
+        ])
+
+    def major_chord(self, k: int, w=(0.5, 0.3, 0.2)) -> np.ndarray:
+        """Major chord rooted at pitch class k."""
+        w1, w2, w3 = w
+        return (w1 * self.pitch(k) + w2 * self.pitch(k + 1)
+                + w3 * self.pitch(k + 4))
+
+    def minor_chord(self, k: int, u=(0.5, 0.3, 0.2)) -> np.ndarray:
+        """Minor chord rooted at pitch class k."""
+        u1, u2, u3 = u
+        return (u1 * self.pitch(k) + u2 * self.pitch(k + 1)
+                + u3 * self.pitch(k - 3))
+
+    def major_key(self, k: int, omega=(0.5, 0.3, 0.2)) -> np.ndarray:
+        """Major key centered on pitch class k."""
+        o1, o2, o3 = omega
+        return (o1 * self.major_chord(k) + o2 * self.major_chord(k + 1)
+                + o3 * self.major_chord(k - 1))
+
+    def ceg(self, pitches: list[tuple[int, float]]) -> np.ndarray:
+        """Center of Effect Generator.
+        
+        Args:
+            pitches: list of (pitch_class, weight) pairs
+        Returns:
+            3D coordinate of the tonal centroid
+        """
+        total_weight = sum(w for _, w in pitches)
+        if total_weight == 0:
+            return np.zeros(3)
+        return sum(w * self.pitch(pc) for pc, w in pitches) / total_weight
+
+    def ceg_distance(self, pitches: list[tuple[int, float]],
+                     key_center: np.ndarray) -> float:
+        """Distance from CEG to target key center (tonal coherence)."""
+        return np.linalg.norm(self.ceg(pitches) - key_center)
+
+
+def compose_key_trajectory(
+    spiral: SpiralArray,
+    section_keys: list[int],
+    chords_per_section: list[list[int]],
+    tension_target: list[float] | None = None
+) -> dict:
+    """Design an abstract composition plan using the Spiral Array.
+    
+    Args:
+        spiral: SpiralArray instance
+        section_keys: key-spiral index per section [k_1, ..., k_S]
+        chords_per_section: chord degree indices per section
+        tension_target: optional target tension per section
+    
+    Returns:
+        dict with per-section key centers, pitch pools, chord progressions,
+        CEG distances, and tension trajectory
+    """
+    plan = {}
+    plan['key_centers'] = [spiral.major_key(k) for k in section_keys]
+    plan['pitch_pools'] = []
+    plan['chord_sequences'] = []
+    plan['ceg_distances'] = []
+    plan['tension'] = []
+
+    for s, (k, chord_degs) in enumerate(zip(section_keys, chords_per_section)):
+        # Pitch pool: diatonic scale of key k
+        # On the line of fifths, C major = {0, 2, 4, -1, 1, 3, 5}
+        diatonic = {k + offset for offset in [0, 2, 4, -1, 1, 3, 5]}
+        plan['pitch_pools'].append(diatonic)
+
+        # Chord sequence for this section
+        chords = []
+        for deg in chord_degs:
+            if deg >= 0:  # major chord
+                chord = spiral.major_chord(k + deg)
+            else:  # minor chord
+                chord = spiral.minor_chord(k + deg)
+            chords.append(chord)
+        plan['chord_sequences'].append(chords)
+
+        # CEG verification
+        if chords:
+            chord_pitches = []
+            for deg in chord_degs:
+                base = k + deg
+                if deg >= 0:
+                    chord_pitches.extend([base, base + 1, base + 4])
+                else:
+                    chord_pitches.extend([base, base + 1, base - 3])
+            weighted = [(pc, 1.0) for pc in set(pc % 12 for pc in chord_pitches)]
+            ceg_dist = spiral.ceg_distance(weighted, plan['key_centers'][s])
+            plan['ceg_distances'].append(ceg_dist)
+
+    # Tension trajectory between section key centers
+    for s in range(len(section_keys) - 1):
+        tension = np.linalg.norm(
+            plan['key_centers'][s] - plan['key_centers'][s + 1])
+        plan['tension'].append(tension)
+
+    return plan
+```
+
+### Musical Elements Framework
+
+**PITCH**: The Spiral Array directly models pitch relationships. Each pitch class has a unique 3D coordinate on the helix; distances between pitch coordinates correlate with perceived tonal distance (Krumhansl 1990). The pitch pool for each section is the diatonic set derived from the section's key-spiral waypoint $T(k_s)$. Non-diatonic pitches (chromatic passing tones, secondary dominants) are represented by their spiral coordinates and their distance from the key center measures their "tension contribution." The CEG provides real-time pitch centroid tracking: as pitches are generated, their aggregate center of effect is computed and compared to the target key center.
+
+**RHYTHM**: Rhythm is not intrinsic to the Spiral Array model. SACEC delegates rhythm to downstream concrete generators (e.g., 012 Euclidean Groove Locking for rhythmic scaffolding, or 026 DPSM for phase-shifting textures). The abstract output includes per-section duration (in bars/ticks) as a parameter for the concrete layer, but the Spiral Array itself is a pitch-harmony-space model. The CEG operates over a time-weighted window: longer-duration pitches contribute more to the tonal centroid, so rhythmic weighting influences tonality perception indirectly.
+
+**HARMONY**: Harmony is SACEC's primary domain. The spiral array models chords as convex combinations of pitch coordinates, and keys as convex combinations of chord coordinates. The composition method designs chord progressions by walking paths through chord-space points in the spiral array:
+- **Home (HOME)**: Stay near the tonic chord $C_M(k_s)$ within the key center $T(k_s)$.
+- **Departure (LIFT)**: Move to the dominant $C_M(k_s+1)$ or subdominant $C_M(k_s-1)$ — these are the nearest chord neighbors in spiral space.
+- **Tension (TENSE)**: Move to chromatic chords (e.g., $C_M(k_s+4)$ for the supertonic major, or diminished chords) whose spiral coordinates are farther from the key center.
+- **Return (TURN)**: Return to the tonic through a cadential progression (e.g., $C_M(k_s+1) \to C_M(k_s)$ for authentic cadence).
+
+The CEG verifies harmonic coherence: if the chord progression's CEG drifts too far from the target key center, the method adjusts chord choices or weights.
+
+**STRUCTURE**: Macro-form is the sequence of key-spiral waypoints $(k_1, k_2, \dots, k_S)$ across sections. The tension trajectory $\tau(s) = \|T(k_s) - T(k_{s+1})\|$ between successive key centers IS the formal tension arc:
+- Exposition: $\tau$ small (stay in or near tonic key) = HOME
+- Development: $\tau$ large (modulate to distant keys on the spiral) = LIFT/TENSE
+- Recapitulation: $\tau \to 0$ (return to tonic key) = TURN
+
+A typical sonata-form trajectory in spiral space: C major (k=0) → G major (k=+1) → E minor (k=+1 minor) → C major (k=0). The spiral distance between C major and G major is small (adjacent fifths); the distance to E minor is larger; the return to C major completes the formal arc.
+
+**TEXTURE**: Texture is not directly modeled by the spiral array, but the CEG's spread (variance of pitch coordinates around the centroid) provides a texture metric. A tight cluster of pitches around the centroid (low variance) = homophonic, chordal texture. A wide spread (high variance) = polyphonic, contrapuntal texture. The number of simultaneous chord tones (from the chord progression design) also controls texture density. SACEC outputs per-section texture targets (density, spread) as parameters for the concrete layer.
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices (rows)**: SACEC operates at the abstract layer and does not assign specific voices. However, the chord progression design implies vertical sonorities (stacks of pitch classes) that the concrete layer distributes across voices. The CEG operates on the aggregate pitch set across all voices; individual voice assignments are delegated to concrete generators (e.g., 050 OTVL for optimal-transport voice leading, or 011 Voice-Leading Graph Search for Neo-Riemannian voice leading). SACEC outputs the per-section chord vocabulary and pitch pool; the concrete layer resolves these into per-voice pitch trajectories.
+
+**Sections (columns)**: Each section $s$ has:
+- A key-spiral index $k_s$ (integer on the line of fifths)
+- A key center $T(k_s)$ (3D coordinate in spiral space)
+- A pitch pool $P_s$ (diatonic set of key $k_s$)
+- A chord progression $(C_1, C_2, \dots, C_m)$ (sequence of chord-space points)
+- A CEG verification distance $d_s = \|CE_s - T(k_s)\|$ (tonal coherence measure)
+- A section duration (bars/ticks, passed to concrete layer)
+
+Section boundaries are key-change points. The distance $\|T(k_s) - T(k_{s+1})\|$ determines the modulation magnitude: $d < 0.5$ = smooth modulation (closely related keys), $d > 1.0$ = abrupt modulation (distant keys).
+
+**Cells (MusicUnit)**: Each cell $(v, s)$ receives from SACEC:
+- The pitch pool $P_s$ (which pitch classes are available)
+- The section's harmonic function (tonic/dominant/subdominant/chromatic)
+- The target chord at the cell's temporal position within the section
+- The CEG-verified tonal centroid constraint
+
+The concrete generator fills each cell with specific `MusicEvent`s drawn from the pitch pool, respecting the harmonic function and CEG constraint. The zero-drift invariant is maintained by the concrete generator's tick-accurate timing.
+
+### Pitfalls
+
+1. **Enharmonic equivalence not assumed**: The spiral array does NOT collapse enharmonic equivalents (A# ≠ Bb). Each enharmonic spelling has a different position on the line of fifths. This is musically correct but requires pitch spelling logic (Chew & Chen 2005) to determine the correct enharmonic spelling for notation output. The CEG must operate on spelled pitch classes, not MIDI note numbers.
+
+2. **Key profile vs. spiral distance correlation**: The spiral array's distances correlate with Krumhansl probe-tone profiles but are not identical. A section's pitch pool derived purely from spiral distances may not match empirical tonal hierarchies. Mitigation: blend spiral-derived pools with Krumhansl-Kessler profile weighting for psychologically valid tonal hierarchies.
+
+3. **Weight sensitivity**: The convex weights $(w_i, u_i, \omega_i)$ significantly affect chord and key positions. Default values (0.5, 0.3, 0.2) reflect Western common-practice tonality but may not suit all styles. For atonal or modal music, adjust weights or use equal weighting. The CEG is sensitive to weight choice: wrong weights produce centroids that don't match perceived tonality.
+
+4. **CEG window size**: The CEG operates over a time window; the window length determines the temporal resolution of tonality tracking. A window too short (< 2 chords) produces noisy centroid estimates; a window too long (> 16 bars) blurs modulations. Mitigation: use adaptive windowing (expand during stable passages, contract near modulation points) or exponential decay weighting (recent events weighted more heavily).
+
+5. **Abstract-to-concrete gap**: SACEC outputs pitch pools and harmonic targets, NOT concrete events. The downstream concrete generator must respect the spiral-derived constraints. If the concrete generator introduces non-pool pitches or violates CEG constraints, the tonal coherence is lost. Mitigation: implement the CEG as a real-time validation check that the concrete generator calls after each section fill, flagging violations.
+
+6. **Distinction from 011 Voice-Leading Graph Search**: 011 operates on a discrete graph of Neo-Riemannian transformations between triads. SACEC operates in continuous 3D space and models ALL levels (pitch, chord, key) in the same geometry. SACEC's CEG provides closed-loop tonality feedback that 011 lacks. SACEC can model non-triadic chords (sevenths, extended chords) via convex combinations of more than three pitches; 011 is restricted to triadic transformations.
+
+7. **Distinction from 066 GTTM-HC**: GTTM-HC uses Lerdahl's prolongational trees and well-formedness rules. SACEC uses geometric distances in the spiral array. GTTM-HC's tension is derived from tree depth and branch type; SACEC's tension is derived from spiral distances between successive chord/key representations. They are complementary: GTTM-HC provides hierarchical elaboration rules, SACEC provides geometric tonal verification.
+
+8. **Distinction from 104 PSSC**: PSSC generalizes parsimonious voice leading to n-subsets of any p-scale via set-theoretic relations. SACEC uses a continuous geometric space rather than discrete subset relations. SACEC's CEG is a real-time tonality monitor; PSSC has no equivalent feedback mechanism. Both are abstract methods but SACEC is geometry-based while PSSC is set-theory-based.
+
+9. **Distinction from 113 PCFSC**: PCFSC uses DFT over $\mathbb{Z}_{12}$ to analyze chord/scale quality via Fourier magnitudes and phases. SACEC uses 3D spiral coordinates rather than Fourier coefficients. PCFSC is better at capturing symmetric properties (whole-tone, octatonic); SACEC is better at capturing functional tonal relationships (fifth-driven, triadic). They are complementary: PCFSC for symmetric/atonal spaces, SACEC for functional tonal spaces.
+
+10. **Computational cost**: The CEG computation is $\mathcal{O}(N)$ per step ($N$ = active pitches in the window). The full composition plan for $S$ sections with $M$ chords each is $\mathcal{O}(S \cdot M \cdot N)$. For typical values ($S=8$, $M=16$, $N=48$), this is ~6K operations — negligible. The spiral array coordinates can be precomputed for all 12 pitch classes and all chord/key combinations.
+# Sound Production Method SP-181 — Spectral Dynamics Processor / Frequency-Selective Compander (SDP-FSC)
+
+### Source
+
+[1] Zölzer, U. (2008). *Digital Audio Signal Processing*, 2nd ed. Wiley. — Chapter 8: Dynamic Range Control; Chapter 9: Spectral Processing. Defines the STFT-domain dynamics processing framework with per-bin gain computation, attack/release envelope followers, and overlap-add resynthesis. The canonical textbook reference for spectral gate/compander design.
+
+[2] Driedger, J. & Müller, M. (2014). "A spectral compression scheme for audio signals." *Proc. of the 17th International Conference on Digital Audio Effects (DAFx-14)*, Erlangen, Germany, 1–8. — Formalizes spectral compression with frequency-dependent ratio and knee width, with evaluation on noise reduction and timbral reshaping tasks.
+
+[3] Godsill, S. J. & Rayner, P. J. W. (1998). *Digital Audio Restoration*. Springer. — Chapters 5–6: Spectral subtraction noise reduction using STFT-domain magnitude modification, noise estimation via minimum statistics, and the decision-directed approach for gain smoothing.
+
+[4] Boll, S. F. (1979). "Suppression of acoustic noise in speech using spectral subtraction." *IEEE Trans. Acoustics, Speech, and Signal Processing* 27(2), 113–120. — The foundational spectral subtraction algorithm: $\hat{X}(f) = [|Y(f)| - \alpha \hat{N}(f)] e^{j\angle Y(f)}$ with half-wave rectification.
+
+[5] Martin, R. (2001). "Noise power spectral density estimation based on optimal smoothing and minimum statistics." *IEEE Trans. Speech and Audio Processing* 9(5), 504–512. — The minimum-statistics noise estimation algorithm used for automatic threshold setting in spectral gating applications.
+
+[6] Lu, L., Jiang, H., & Zhang, H. J. (2001). "A robust audio classification and segmentation method." *Proc. ACM Multimedia*, 203–211. — Voice activity detection (VAD) and audio event detection for automatic noise-floor estimation and gating threshold adaptation.
+
+### Layer
+
+**absolute** — sound production (Post-Processing / DSP). SDP-FSC operates on a rendered mono or stereo audio buffer as a sample-count-preserving insert effect. Applied per-voice, per-bus, or on the master mix. The candidate code path is `sound/effects/spectral_dynamics.py`, pluggable into `workflows.musicom_workflow.produce(method="SP-181")`.
+
+### Description
+
+**Spectral Dynamics Processor / Frequency-Selective Compander (SDP-FSC)** is a unified STFT-domain dynamics processing framework that independently applies compression, expansion, and gating to individual frequency bins or perceptually grouped critical bands. Unlike time-domain dynamics processors (SP-008 multiband DRC, SP-073 TSDE transient shaping, SP-107 LBL look-ahead limiter) that operate on the full-band or split-band amplitude envelope, SDP-FSC operates on the short-time Fourier transform magnitude, computing a per-bin gain curve with independent threshold, ratio, attack, and release per frequency region.
+
+The SDP-FSC framework unifies three spectral dynamics modes:
+
+1. **Spectral Gate (Noise Gate)**: Per-bin binary or soft-knee gating. Bins whose magnitude falls below a frequency-dependent threshold are attenuated or muted. Used for broadband noise reduction, hum removal, and creative spectral muting (e.g., gated reverb effect in the spectral domain).
+
+2. **Spectral Compander**: Per-bin continuous gain curve with adjustable ratio (compression: ratio > 1, expansion: ratio < 1, gate: ratio → ∞ below threshold). Spectral compression tames resonant peaks and flattens the spectral envelope; spectral expansion enhances dynamic contrast between partials.
+
+3. **De-Esser Mode**: A special case of spectral compression targeting the sibilance band (4–8 kHz). A single-band or multi-band spectral compressor with fast attack (1–5 ms) and medium release (10–50 ms) applied only to the sibilance region, with frequency-dependent threshold and ratio.
+
+All three modes share a common STFT analysis-modification-resynthesis pipeline with overlap-add perfect reconstruction.
+
+#### Algorithm Overview
+
+```
+Input:   x[n]                (mono audio buffer, N samples)
+Output:  y[n]                (processed audio buffer, N samples)
+
+1. STFT ANALYSIS
+   For each frame m = 0, 1, ..., M-1:
+     a. Extract windowed frame: x_m[n] = x[mH + n] · w[n]
+        where w[n] = Hanning window, length L, hop H = L/4 (75% overlap)
+     b. FFT: X[k,m] = Σ_{n=0}^{L-1} x_m[n] · e^{-j2πkn/L}
+     c. Magnitude: |X[k,m]| = √(Re² + Im²)
+     d. Phase: φ[k,m] = atan2(Im, Re)
+
+2. NOISE FLOOR ESTIMATION (automatic or manual)
+   Estimate per-bin noise floor N[k] from:
+   - First K frames (assumed noise-only)
+   - Minimum statistics (Martin 2001) over a sliding window
+   - Manual threshold curve T[k] (user-specified)
+
+3. PER-BIN GAIN COMPUTATION
+   For each bin k and frame m:
+     a. Compute bin SNR: SNR[k,m] = |X[k,m]| / N[k]
+     b. Compute raw gain from threshold T[k], ratio R[k], knee W[k]:
+        If in gate mode:
+          G_raw[k,m] = 1 if |X[k,m]| > T[k], else G_floor
+        If in compander mode:
+          G_raw[k,m] = soft_knee(|X[k,m]|, T[k], R[k], W[k])
+     c. Smooth gain with envelope followers:
+        if G_raw[k,m] < G[k,m-1]:  (attack phase)
+          G[k,m] = α_a · G[k,m-1] + (1-α_a) · G_raw[k,m]
+        else:  (release phase)
+          G[k,m] = α_r · G[k,m-1] + (1-α_r) · G_raw[k,m]
+        where α_a = exp(-H / (τ_a · f_s)), α_r = exp(-H / (τ_r · f_s))
+
+4. CRITICAL-BAND GROUPING (optional)
+   Group bins into perceptual bands (Bark or ERB scale):
+     G_b[b,m] = min or average of G[k,m] for k in band b
+   Apply same G_b to all bins in the band for musical-noise suppression.
+
+5. APPLY GAIN
+   Y[k,m] = G[k,m] · X[k,m]
+
+6. ISTFT RESYNTHESIS (overlap-add)
+   For each frame m:
+     a. IFFT: y_m[n] = (1/L) · Σ_{k=0}^{L-1} Y[k,m] · e^{j2πkn/L}
+     b. Window and overlap-add: y[mH + n] += y_m[n] · w[n]
+   Normalize by overlap-add gain (Σ w²[n] for power-complementary windows).
+
+Output: y[n] (processed audio, same length as input)
+```
+
+#### Key Equations
+
+**Soft-knee gain curve** (compander mode):
+
+$$G_{\text{raw}}(|X|) = \begin{cases}
+1, & |X| \leq T - W/2 \\
+\left(\frac{|X|}{T}\right)^{1/R - 1}, & T - W/2 < |X| \leq T + W/2 \\
+\left(\frac{T}{|X|}\right)^{1 - 1/R}, & |X| > T + W/2
+\end{cases}$$
+
+where $T$ is the threshold (linear magnitude), $R$ is the compression/expansion ratio ($R > 1$ = compression, $R < 1$ = expansion), and $W$ is the knee width. For gate mode, $R \to \infty$ below threshold yields $G \to 0$ (or $G_{\text{floor}}$).
+
+**Spectral subtraction** (special case, gate mode with half-wave rectification):
+
+$$|\hat{X}[k,m]| = \max\left(|Y[k,m]| - \alpha \hat{N}[k], \beta |Y[k,m]|\right)$$
+
+where $\alpha$ is the oversubtraction factor (1–3) and $\beta$ is the spectral floor (0–0.1) to prevent musical noise.
+
+**Envelope follower** (per-bin attack/release):
+
+$$G[k,m] = \begin{cases}
+\alpha_a G[k,m-1] + (1-\alpha_a) G_{\text{raw}}[k,m], & G_{\text{raw}} < G[k,m-1] \\
+\alpha_r G[k,m-1] + (1-\alpha_r) G_{\text{raw}}[k,m], & G_{\text{raw}} \geq G[k,m-1]
+\end{cases}$$
+
+$$\alpha_a = \exp\left(-\frac{H}{\tau_a f_s}\right), \quad \alpha_r = \exp\left(-\frac{H}{\tau_r f_s}\right)$$
+
+**Noise estimation via minimum statistics** (Martin 2001):
+
+$$\hat{N}[k,m] = \min_{\tau \in [m-L_m, m]} P[k,\tau]$$
+
+where $P[k,m] = \alpha_s P[k,m-1] + (1-\alpha_s)|X[k,m]|^2$ is the smoothed periodogram and $L_m$ is the search window length (typically 0.5–2 seconds).
+
+#### Complexity
+
+| Operation | Cost | Notes |
+|-----------|------|-------|
+| STFT (FFT) | $\mathcal{O}(L \log L)$ per frame | $L$ = FFT size (1024–4096) |
+| Per-bin gain (all bins) | $\mathcal{O}(L)$ per frame | Linear in FFT size |
+| Envelope follower | $\mathcal{O}(L)$ per frame | 2 multiplies + 1 compare per bin |
+| Noise estimation | $\mathcal{O}(L \cdot L_m)$ per frame | With minimum statistics sliding window |
+| ISTFT (IFFT) | $\mathcal{O}(L \log L)$ per frame | Same as analysis |
+| **Total** | $\mathcal{O}(L \log L \cdot M)$ | $M = N/H$ frames |
+
+For real-time operation at $f_s = 44100$ Hz, $L = 2048$, $H = 512$, $M \approx 86$ frames/sec: ~2–5% CPU on a modern core.
+
+#### Python/NumPy Implementation Sketch
+
+```python
+import numpy as np
+from scipy.signal import stft, istft
+from typing import Optional
+
+class SpectralDynamicsProcessor:
+    """STFT-domain frequency-selective dynamics processor."""
+
+    def __init__(
+        self,
+        fft_size: int = 2048,
+        hop_size: int = 512,
+        window: str = "hann",
+        fs: float = 44100.0,
+    ):
+        self.fft_size = fft_size
+        self.hop_size = hop_size
+        self.window = window
+        self.fs = fs
+        self.num_bins = fft_size // 2 + 1
+
+    def estimate_noise_floor(
+        self, X_mag: np.ndarray, method: str = "first_frames", n_frames: int = 10
+    ) -> np.ndarray:
+        """Estimate per-bin noise floor from STFT magnitude.
+
+        Args:
+            X_mag: magnitude STFT, shape (num_bins, num_frames)
+            method: 'first_frames' | 'min_statistics' | 'manual'
+            n_frames: number of initial frames for noise estimation
+
+        Returns:
+            N: per-bin noise floor estimate, shape (num_bins,)
+        """
+        if method == "first_frames":
+            # Assume first n_frames are noise-only
+            return np.mean(X_mag[:, :n_frames], axis=1)
+        elif method == "min_statistics":
+            # Minimum statistics over sliding window
+            # Simplified: min over all frames
+            return np.min(X_mag, axis=1)
+        else:
+            raise ValueError(f"Unknown noise estimation method: {method}")
+
+    def compute_gain(
+        self,
+        X_mag: np.ndarray,
+        threshold: np.ndarray | float,
+        ratio: np.ndarray | float = 1.0,
+        knee: float = 1.0,
+        mode: str = "gate",
+        floor_gain: float = 0.0,
+    ) -> np.ndarray:
+        """Compute per-bin raw gain from threshold and ratio.
+
+        Args:
+            X_mag: magnitude STFT, shape (num_bins, num_frames)
+            threshold: per-bin threshold (linear), shape (num_bins,) or scalar
+            ratio: compression (>1) or expansion (<1) ratio
+            knee: knee width (linear)
+            mode: 'gate' | 'compander' | 'expander'
+            floor_gain: minimum gain for gate mode (linear)
+
+        Returns:
+            G_raw: raw per-bin gain, shape (num_bins, num_frames)
+        """
+        T = np.asarray(threshold)[:, np.newaxis]  # (num_bins, 1)
+        G = np.ones_like(X_mag)
+
+        if mode == "gate":
+            mask = X_mag <= T
+            G[mask] = floor_gain
+        else:  # compander / expander
+            # Soft knee region
+            lower_knee = T - knee / 2
+            upper_knee = T + knee / 2
+
+            # Below knee: gain = 1 (no change) or expansion
+            below = X_mag <= lower_knee
+            if ratio < 1.0:  # expansion
+                G[below] = (X_mag[below] / T_broadcast[below]) ** (1.0 / ratio - 1.0)
+            else:  # compression: no gain change below threshold
+                G[below] = 1.0
+
+            # In knee
+            in_knee = (X_mag > lower_knee) & (X_mag <= upper_knee)
+            if ratio != 1.0:
+                # Linear interpolation in knee
+                x_norm = (X_mag[in_knee] - lower_knee_bcast[in_knee]) / knee
+                G_knee_lo = 1.0
+                G_knee_hi = (T_broadcast[in_knee] / X_mag[in_knee]) ** (1.0 - 1.0 / ratio)
+                G[in_knee] = G_knee_lo + x_norm * (G_knee_hi - G_knee_lo)
+
+            # Above knee: apply compression/expansion
+            above = X_mag > upper_knee
+            if ratio > 1.0:  # compression
+                G[above] = (T_broadcast[above] / X_mag[above]) ** (1.0 - 1.0 / ratio)
+            else:  # expansion
+                G[above] = 1.0
+
+        return G
+
+    def smooth_gain(
+        self,
+        G_raw: np.ndarray,
+        attack_ms: float = 10.0,
+        release_ms: float = 100.0,
+    ) -> np.ndarray:
+        """Apply per-bin attack/release envelope followers.
+
+        Args:
+            G_raw: raw per-bin gain, shape (num_bins, num_frames)
+            attack_ms: attack time in milliseconds
+            release_ms: release time in milliseconds
+
+        Returns:
+            G: smoothed per-bin gain, shape (num_bins, num_frames)
+        """
+        alpha_a = np.exp(-self.hop_size / (attack_ms * 1e-3 * self.fs))
+        alpha_r = np.exp(-self.hop_size / (release_ms * 1e-3 * self.fs))
+
+        G = np.zeros_like(G_raw)
+        G[:, 0] = G_raw[:, 0]
+
+        for m in range(1, G_raw.shape[1]):
+            is_attack = G_raw[:, m] < G[:, m - 1]
+            G[:, m] = np.where(
+                is_attack,
+                alpha_a * G[:, m - 1] + (1 - alpha_a) * G_raw[:, m],
+                alpha_r * G[:, m - 1] + (1 - alpha_r) * G_raw[:, m],
+            )
+
+        return G
+
+    def process(
+        self,
+        x: np.ndarray,
+        threshold: np.ndarray | float,
+        ratio: np.ndarray | float = 1.0,
+        knee: float = 1.0,
+        mode: str = "gate",
+        attack_ms: float = 10.0,
+        release_ms: float = 100.0,
+        noise_floor: Optional[np.ndarray] = None,
+        floor_gain: float = 0.0,
+    ) -> np.ndarray:
+        """Process audio through spectral dynamics pipeline.
+
+        Args:
+            x: mono audio array, shape (N,)
+            threshold: per-bin threshold (linear) or scalar
+            ratio: compression/expansion ratio
+            knee: knee width (linear)
+            mode: 'gate' | 'compander'
+            attack_ms: attack time in ms
+            release_ms: release time in ms
+            noise_floor: optional pre-computed noise floor
+            floor_gain: minimum gain for gate mode
+
+        Returns:
+            y: processed audio, same shape as x
+        """
+        # STFT analysis
+        f, t, X = stft(x, fs=self.fs, window=self.window,
+                       nperseg=self.fft_size, noverlap=self.fft_size - self.hop_size)
+        X_mag = np.abs(X)
+        X_phase = np.angle(X)
+
+        # Noise floor estimation
+        if noise_floor is None:
+            noise_floor = self.estimate_noise_floor(X_mag)
+
+        # Set threshold from noise floor if not provided
+        if np.isscalar(threshold) and threshold <= 0:
+            # Auto-threshold: noise floor + margin
+            threshold = noise_floor * 1.5  # 50% above noise floor
+
+        # Gain computation
+        G_raw = self.compute_gain(X_mag, threshold, ratio, knee, mode, floor_gain)
+
+        # Gain smoothing
+        G = self.smooth_gain(G_raw, attack_ms, release_ms)
+
+        # Apply gain (preserve original phase)
+        Y = G * X_mag * np.exp(1j * X_phase)
+
+        # ISTFT resynthesis
+        _, y = istft(Y, fs=self.fs, window=self.window,
+                     nperseg=self.fft_size, noverlap=self.fft_size - self.hop_size)
+
+        return y[:len(x)]  # Trim to original length
+```
+
+### Musical Elements Framework
+
+| Element | How SDP-FSC Controls It |
+|---------|-------------------------|
+| **PITCH** | SDP-FSC does not generate or modify pitch directly; pitch is preserved by using the original STFT phase in resynthesis. However, spectral compression/expansion alters the perceived pitch *timbre* by reshaping the spectral envelope: compressing the upper harmonics reduces brightness, expanding them enhances brilliance. Spectral gating can selectively remove or emphasize specific harmonic partials, effectively changing the perceived overtone structure without shifting fundamental frequency. |
+| **RHYTHM** | Rhythm is preserved sample-for-sample — SDP-FSC is a sample-count-preserving insert effect with zero latency (when using causal envelope followers) or look-ahead latency (when using minimum-statistics noise estimation). The attack/release times of the spectral gate directly shape the rhythmic feel: fast attack (1 ms) + fast release (10 ms) = percussive, staccato gating; slow attack (50 ms) + slow release (500 ms) = smooth, pad-like dynamics. Tempo-synced gate modulation (LFO-driven threshold oscillation) creates rhythmic spectral gating patterns. |
+| **HARMONY** | Harmony is preserved through the original phase. Spectral compression can reduce the dynamic range between chord tones (making all chord members equally prominent) or spectral expansion can emphasize the strongest partial (typically the fundamental or the loudest chord tone). In de-esser mode, only the sibilance band (4–8 kHz) is compressed, preserving full harmonic content below. Spectral gating at a frequency-dependent threshold can selectively pass only the strongest harmonics, effectively acting as a dynamic harmonic filter. |
+| **STRUCTURE** | Macro-form is controlled by per-section parameter trajectories: each section $s$ defines a threshold profile $T_s[k]$, ratio $R_s$, attack $\tau_{a,s}$, release $\tau_{r,s}$, and mode $m_s$. Section transitions are interpolated over a crossfade region (10–50 ms). A typical form: intro (gate mode, high threshold → sparse, only loudest partials pass) → verse (light compression, 2:1 ratio → subtle evening) → chorus (gate mode, low threshold → full bandwidth) → bridge (expansion, 0.5:1 → enhanced dynamics, accentuated transients) → outro (gate mode, rising threshold → fade-out by spectral sparsification). |
+| **TEXTURE** | Texture is the primary output dimension. Spectral gating creates textural sparseness/density by controlling which frequency regions are audible at any moment. Fast spectral gating at note-onset rate produces a "spectral stutter" effect. Spectral compression flattens the texture (all harmonics equally loud) creating a homogeneous, synthesized quality. Spectral expansion roughens the texture by emphasizing the strongest partials and suppressing weaker ones, creating a more articulated, detailed sound. Frequency-dependent gate thresholds create textures where some bands are gated (sparse, noise-reduced) while others are compressed (dense, even). |
+
+### UnitMatrix Integration
+
+| Component | Mapping |
+|-----------|---------|
+| **Voices (rows)** | Each voice $v$ receives independent SDP-FSC processing with its own parameter set $(\mathbf{T}_v, R_v, \tau_{a,v}, \tau_{r,v}, m_v, \text{floor}_v)$. The STFT analysis is per-voice, so voices with different spectral content are gated/compressed independently. For bus/master processing, all voices are summed before a single SDP-FSC instance. |
+| **Sections (columns)** | Each section $s$ defines a parameter vector for all voices. The threshold profile $\mathbf{T}_{v,s}[k]$ is the primary section-varying parameter: a low threshold (broadband pass) in chorus sections, a high threshold (only loudest partials) in breakdown/intro sections. The threshold can be shaped to follow the spectral envelope of a target instrument (e.g., piano-shaped threshold for verse, brass-shaped for chorus) by using a learn function on a reference recording. Attack/release times can vary by section: fast for rhythmic sections, slow for ambient sections. |
+| **Cells (MusicUnit)** | Each cell $(v, s)$ receives the section's SDP-FSC parameters interpolated to the cell's temporal position within the section. The cell does NOT contain explicit MusicEvents — audio is processed sample-by-sample through the STFT pipeline. For zero-drift safety, the cell's output length in samples equals the section duration in samples (sample-count exact). |
+| **Hybridization** | SDP-FSC pairs with: (1) SP-072 (HPSS) — split into harmonic and percussive stems, gate/compress each independently; (2) SP-008 (DRC) — time-domain compression on the SDP-FSC output for combined spectral + broadband dynamics; (3) SP-073 (TSDE) — transient shaping before or after spectral processing; (4) SP-026 (Phase Vocoder) — share the STFT analysis for combined spectral dynamics + time-stretch/pitch-shift; (5) SP-031 (Spectral Cross-Synthesis) — use the noise-reduced output as the source for cross-synthesis; (6) SP-007 (Spectral Masking EQ) — EQ after spectral dynamics for final spectral balance; (7) SP-107 (LBL) — look-ahead brickwall limiter on the SDP-FSC output for peak protection. |
+
+### Pitfalls
+
+1. **Musical noise / spectral artifacts**: Spectral gating with hard thresholds and no smoothing produces "musical noise" — isolated tonal artifacts at random frequencies that sound like short sine tones. Mitigation: (a) use soft-knee gain curves instead of hard thresholds; (b) apply gain smoothing with appropriate attack/release times (τ > 20 ms); (c) use spectral floor β = 0.01–0.1 (never fully mute any bin); (d) group bins into perceptual bands (Bark/ERB) before gain application so adjacent bins move together.
+
+2. **Phase inconsistency**: Applying magnitude-only gain (leaving original phase untouched) is standard and avoids phase distortion, but the phase is then inconsistent with the modified magnitude. This causes smearing in the overlap-add reconstruction, particularly for transient signals. Mitigation: (a) use shorter FFT sizes (256–512) for percussive material; (b) increase overlap (75% → 87.5%) for denser frame grid; (c) use Griffin-Lim iterative phase reconstruction when phase quality is critical (at 10× computational cost).
+
+3. **Latency from look-ahead**: Minimum-statistics noise estimation (Martin 2001) requires a look-ahead window of 0.5–2 seconds to estimate the noise floor, introducing latency. Mitigation: (a) estimate noise floor from a pre-roll (first 0.5–2 seconds of the buffer assumed noise-only); (b) use the simpler "first_frames" method for real-time operation; (c) accept latency for non-real-time production renders.
+
+4. **Transient smearing**: The STFT analysis window smears transients across the FFT length. A 2048-sample window at 44.1 kHz smears a transient across ~46 ms, causing pre-echo (audible artifact before the transient). Mitigation: (a) use adaptive FFT size (short for transient detection, long for steady-state); (b) use transient detection to bypass spectral processing around onsets; (c) use SP-072 HPSS to separate transients and process only the harmonic stem spectrally.
+
+5. **Not a standalone synthesizer**: SDP-FSC is a processing framework, not a sound generator. It must be applied to an existing audio buffer (from any SP-001 through SP-180) to produce effect. Its value is in the frequency-selective dynamic control it provides.
+
+6. **Distinction from existing methods**: SDP-FSC differs from SP-008 (multiband DRC) which operates on time-domain crossover bands with band-level envelope followers — SDP-FSC operates on the STFT magnitude with per-bin resolution (hundreds of bands). It differs from SP-073 (TSDE) which reshapes the temporal envelope of transients — SDP-FSC reshapes the spectral envelope over time. It differs from SP-107 (LBL) which enforces a hard sample ceiling — SDP-FSC applies continuous gain curves per frequency. It differs from SP-026 (Phase Vocoder) which modifies time/frequency scaling — SDP-FSC only modifies magnitude, leaving time scaling unchanged. It differs from SP-031 (Spectral Cross-Synthesis) which replaces the spectral envelope from another signal — SDP-FSC modifies the existing envelope via dynamics curves. It differs from SP-072 (HPSS) which separates sources — SDP-FSC processes each bin independently.
+
+7. **Frequency resolution vs. time resolution trade-off**: Large FFT size (4096) gives fine frequency resolution but poor time resolution (transient smearing). Small FFT size (256) gives good time resolution but coarse frequency resolution (bins are 172 Hz wide at 44.1 kHz). The choice depends on material: percussive → small FFT; sustained/pad → large FFT. Mitigation: use a mid-size FFT (1024–2048) with high overlap (75–87.5%) as a compromise, or implement frequency-dependent FFT size (low frequencies: large FFT, high frequencies: small FFT).
+
+8. **Threshold calibration**: The threshold parameter is highly material-dependent. A threshold that works for a loud, dense mix will be completely wrong for a quiet, sparse arrangement. Mitigation: (a) always auto-calibrate threshold from the noise floor + margin; (b) provide a "learn" function that sets the threshold from a sample of the audio; (c) normalize threshold relative to the RMS level of the input (dBFS).

@@ -1,0 +1,57 @@
+{
+  "artifact": "372-hiphop-fhn-spiking-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom FitzHugh-Nagumo Neural Spiking (method 037)",
+  "sources": [
+    "methods_db:037",
+    "style_registry:hiphop"
+  ],
+  "parameters": {
+    "style": "hiphop",
+    "method_id": "037",
+    "method": "FitzHugh-Nagumo Neural Spiking",
+    "acronym": "FHN",
+    "layer": "concrete",
+    "paradigm": "Nature-Led",
+    "key": "Am",
+    "key_label": "A minor (aeolian)",
+    "bpm": 92,
+    "form": "4 sections / 24 bars (intro-break-drop-outro)",
+    "harmonizer": "abstract",
+    "compose_order": "harmony-first",
+    "seed": 20261228,
+    "hz_seed": 372,
+    "signature": "Noisy FitzHugh-Nagumo neuron -> bursty spike train -> inter-spike interval rank-normalized into a [0,1] pitch contour (shorter ISI = higher pitch); phase 2 snaps to A minor + 16th grid + per-bar chord tones, then octave-displacement variation (nature paradigm). Sawtooth lead over a warm pad harmony block, synth sub-bass, offbeat Rhodes keys, boom-bap drum kit (kick 1&3, snare 2&4, 8th/16th hats).",
+    "fhn": {
+      "n_steps": 20000,
+      "noise_std": 0.15,
+      "isi_to_pitch": "rank-normalized"
+    },
+    "sections": [
+      [
+        "Intro",
+        4
+      ],
+      [
+        "Break",
+        8
+      ],
+      [
+        "Drop",
+        8
+      ],
+      [
+        "Outro",
+        4
+      ]
+    ],
+    "variation": [
+      "style/method auto-variation (nature paradigm -> octave transpose / displace +12)"
+    ]
+  },
+  "notes": "",
+  "sha256": "29c563ea408c7bb9d11a8e41788b078b0ce074b9684f6d74021ccdcdc26250d6",
+  "bytes": 6782,
+  "created_utc": "2026-12-28T23:15:13.350635+00:00",
+  "provenance_version": "1.0"
+}

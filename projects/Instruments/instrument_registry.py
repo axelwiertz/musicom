@@ -154,6 +154,7 @@ _INSTRUMENT_MODULES = {
     "Percussion.crystal_marimba.crystal_marimba": "crystal_marimba",
     "Synth.aetherphone.aetherphone": "aetherphone",
     "Synth.nova_glint.nova_glint": "nova_glint",
+    "Synth.ferroflux.ferroflux": "ferroflux",
 }
 
 _FIELDS = (
@@ -170,6 +171,7 @@ _FIELDS = (
     "woodblock_modes",
     "melodic_tom_modes",
     "electric_grand_modes",
+    "west_coast_defaults",
     "reverb_tail", "eq_body", "eq_presence", "eq_air", "pan",
     "stem_label",
 )
@@ -468,6 +470,9 @@ AETHERPHONE = ALL_INSTRUMENTS["aetherphone"]
 
 # First TZFM instrument — golden-ratio through-zero FM shimmer lead/pad
 NOVA_GLINT = ALL_INSTRUMENTS["nova_glint"]
+
+# West Coast wavefolded bass/pad — Ferroflux
+FERROFLUX = ALL_INSTRUMENTS["ferroflux"]
 
 #: Registry keys whose audio must come from VoiceLikeInstrument, not FluidSynth.
 VOICE_LIKE_KEYS = (

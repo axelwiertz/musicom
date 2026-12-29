@@ -1,0 +1,46 @@
+{
+  "project": "373-pcfg-dorian-extension",
+  "proj_num": 373,
+  "style": "experimental",
+  "method_id": "034",
+  "layer": "concrete",
+  "form": "6/20",
+  "key": "D Dorian",
+  "bpm": 100,
+  "harmonizer": "abstract",
+  "compose_order": "harmony-first",
+  "seed": 20261229,
+  "hz_seed": 373,
+  "sections": [
+    "Intro",
+    "A",
+    "B",
+    "Aprime",
+    "C",
+    "Outro"
+  ],
+  "voices": [
+    [
+      "Lead",
+      "flute"
+    ],
+    [
+      "Pad",
+      "warm_pad"
+    ],
+    [
+      "Bass",
+      "acoustic_bass"
+    ],
+    [
+      "Keys",
+      "rhodes"
+    ],
+    [
+      "Drums",
+      "drum_kit"
+    ]
+  ],
+  "signature": "PCFG stochastic grammar recursion -> terminal stream of 16th-note steps; each terminal maps to a D-dorian scale degree (pitch_class) with a register-height bias (pitch_index). Phase 2 snaps strong beats to dorian chord tones and weak beats to the dorian scale on a 16th grid. Flute lead over warm pad + acoustic bass + rhodes offbeat stabs + light kit. Section C lead contour retrograde for contrast.",
+  "rework_of": "Experimental/050-pcfg-daw-sync"
+}

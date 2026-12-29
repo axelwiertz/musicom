@@ -1,0 +1,110 @@
+{
+  "project": "373-pcfg-dorian-extension",
+  "proj_num": 373,
+  "genre": "Experimental",
+  "classification": "ai-assisted",
+  "generator": "musicom Probabilistic Context-Free Grammar Recursion (method 034)",
+  "sources": [
+    "methods_db:034",
+    "style_registry:experimental"
+  ],
+  "parameters": {
+    "style": "experimental",
+    "method_id": "034",
+    "method": "Probabilistic Context-Free Grammar Recursion",
+    "acronym": "PCFG",
+    "layer": "concrete",
+    "paradigm": "Rules-Based (stochastic grammar)",
+    "key": "D Dorian",
+    "key_label": "D Dorian",
+    "bpm": 100,
+    "form": "6 sections / 20 bars (intro 2 / A 4 / B 4 / A' 4 / C 4 / outro 2)",
+    "harmonizer": "abstract",
+    "compose_order": "harmony-first",
+    "seed": 20261229,
+    "hz_seed": 373,
+    "signature": "PCFG stochastic grammar recursion -> terminal stream of 16th-note steps; each terminal maps to a D-dorian scale degree (pitch_class) with a register-height bias (pitch_index). Phase 2 snaps strong beats to dorian chord tones and weak beats to the dorian scale on a 16th grid. Flute lead over warm pad + acoustic bass + rhodes offbeat stabs + light kit. Section C lead contour retrograde for contrast.",
+    "rework_of": "Experimental/050-pcfg-daw-sync",
+    "sections": [
+      [
+        "Intro",
+        2
+      ],
+      [
+        "A",
+        4
+      ],
+      [
+        "B",
+        4
+      ],
+      [
+        "Aprime",
+        4
+      ],
+      [
+        "C",
+        4
+      ],
+      [
+        "Outro",
+        2
+      ]
+    ],
+    "variation": [
+      "register arc per section",
+      "density gating per role",
+      "PCFG probabilistic phrase/motif choices (seeded)",
+      "section C lead contour retrograde",
+      "16th grid lock + dorian chord/scale snap"
+    ]
+  },
+  "artifacts": {
+    "phase1_midi": "MIDI/373-pcfg-dorian-extension-phase1.mid",
+    "perfect_midi": "MIDI/373-pcfg-dorian-extension-perfect.mid",
+    "humanized_midi": "MIDI/373-pcfg-dorian-extension-humanized.mid"
+  },
+  "verification": {
+    "grid_perfect_off16": 0,
+    "grid_humanized_off16": 632,
+    "zero_drift_distinct": 1,
+    "harmony_audit": {
+      "Lead": {
+        "audible": 170,
+        "passes": true,
+        "channel": 0,
+        "mode": "in-scale-only",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Pad": {
+        "audible": 60,
+        "passes": true,
+        "channel": 1,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Bass": {
+        "audible": 40,
+        "passes": true,
+        "channel": 2,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Keys": {
+        "audible": 240,
+        "passes": true,
+        "channel": 3,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      }
+    }
+  }
+}

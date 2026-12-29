@@ -1,0 +1,65 @@
+{
+  "artifact": "373-pcfg-dorian-extension-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom Probabilistic Context-Free Grammar Recursion (method 034)",
+  "sources": [
+    "methods_db:034",
+    "style_registry:experimental"
+  ],
+  "parameters": {
+    "style": "experimental",
+    "method_id": "034",
+    "method": "Probabilistic Context-Free Grammar Recursion",
+    "acronym": "PCFG",
+    "layer": "concrete",
+    "paradigm": "Rules-Based (stochastic grammar)",
+    "key": "D Dorian",
+    "key_label": "D Dorian",
+    "bpm": 100,
+    "form": "6 sections / 20 bars (intro 2 / A 4 / B 4 / A' 4 / C 4 / outro 2)",
+    "harmonizer": "abstract",
+    "compose_order": "harmony-first",
+    "seed": 20261229,
+    "hz_seed": 373,
+    "signature": "PCFG stochastic grammar recursion -> terminal stream of 16th-note steps; each terminal maps to a D-dorian scale degree (pitch_class) with a register-height bias (pitch_index). Phase 2 snaps strong beats to dorian chord tones and weak beats to the dorian scale on a 16th grid. Flute lead over warm pad + acoustic bass + rhodes offbeat stabs + light kit. Section C lead contour retrograde for contrast.",
+    "rework_of": "Experimental/050-pcfg-daw-sync",
+    "sections": [
+      [
+        "Intro",
+        2
+      ],
+      [
+        "A",
+        4
+      ],
+      [
+        "B",
+        4
+      ],
+      [
+        "Aprime",
+        4
+      ],
+      [
+        "C",
+        4
+      ],
+      [
+        "Outro",
+        2
+      ]
+    ],
+    "variation": [
+      "register arc per section",
+      "density gating per role",
+      "PCFG probabilistic phrase/motif choices (seeded)",
+      "section C lead contour retrograde",
+      "16th grid lock + dorian chord/scale snap"
+    ]
+  },
+  "notes": "",
+  "sha256": "f124604d2cf3b0d3d9a0d16b751cfb282f0e25298222b928fa7117edb3994e13",
+  "bytes": 1431,
+  "created_utc": "2026-12-29T01:12:29.816726+00:00",
+  "provenance_version": "1.0"
+}

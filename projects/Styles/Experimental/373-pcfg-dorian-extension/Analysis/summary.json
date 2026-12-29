@@ -1,0 +1,370 @@
+{
+  "project": "373-pcfg-dorian-extension",
+  "proj_num": 373,
+  "style": "experimental",
+  "method_id": "034",
+  "method": "Probabilistic Context-Free Grammar Recursion",
+  "acronym": "PCFG",
+  "layer": "concrete",
+  "paradigm": "Rules-Based (stochastic grammar)",
+  "signature": "PCFG stochastic grammar recursion -> terminal stream of 16th-note steps; each terminal maps to a D-dorian scale degree (pitch_class) with a register-height bias (pitch_index). Phase 2 snaps strong beats to dorian chord tones and weak beats to the dorian scale on a 16th grid. Flute lead over warm pad + acoustic bass + rhodes offbeat stabs + light kit. Section C lead contour retrograde for contrast.",
+  "gen_signature": "034",
+  "key": "D Dorian",
+  "key_label": "D Dorian",
+  "bpm": 100,
+  "form": "6/20",
+  "harmonizer": "abstract",
+  "compose_order": "harmony-first",
+  "seed": 20261229,
+  "hz_seed": 373,
+  "bars": 20,
+  "sections": [
+    [
+      "Intro",
+      2
+    ],
+    [
+      "A",
+      4
+    ],
+    [
+      "B",
+      4
+    ],
+    [
+      "Aprime",
+      4
+    ],
+    [
+      "C",
+      4
+    ],
+    [
+      "Outro",
+      2
+    ]
+  ],
+  "scale_pcs": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
+  ],
+  "chord_progression_degree": [
+    "i",
+    "i",
+    "i",
+    "IV",
+    "VII",
+    "v",
+    "ii",
+    "III",
+    "IV",
+    "v",
+    "i",
+    "IV",
+    "VII",
+    "v",
+    "III",
+    "vi0",
+    "ii",
+    "v",
+    "IV",
+    "i"
+  ],
+  "chord_progression_pcs": [
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      2,
+      5,
+      11
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      7,
+      11
+    ],
+    [
+      2,
+      5,
+      9
+    ]
+  ],
+  "voices": [
+    "Lead",
+    "Pad",
+    "Bass",
+    "Keys",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 738
+  },
+  "grid_humanized": {
+    "off_16": 632,
+    "total": 738
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      38400,
+      38400,
+      38400,
+      38400,
+      38400
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Lead": {
+      "audible": 170,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Pad": {
+      "audible": 60,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 40,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Keys": {
+      "audible": 240,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 37673,
+      "profile": {
+        "timing_sigma_ms": 8.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 170,
+      "mean_abs_shift_ticks": 4.235,
+      "max_abs_shift_ticks": 18,
+      "mean_abs_vel_delta": 4.977,
+      "timing_sigma_ticks": 6.4
+    },
+    "Pad": {
+      "seed": 37674,
+      "profile": {
+        "timing_sigma_ms": 8.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 60,
+      "mean_abs_shift_ticks": 5.583,
+      "max_abs_shift_ticks": 11,
+      "mean_abs_vel_delta": 3.4,
+      "timing_sigma_ticks": 6.4
+    },
+    "Bass": {
+      "seed": 37675,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 40,
+      "mean_abs_shift_ticks": 6.375,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 3.55,
+      "timing_sigma_ticks": 4.0
+    },
+    "Keys": {
+      "seed": 37676,
+      "profile": {
+        "timing_sigma_ms": 8.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 240,
+      "mean_abs_shift_ticks": 4.208,
+      "max_abs_shift_ticks": 16,
+      "mean_abs_vel_delta": 4.129,
+      "timing_sigma_ticks": 6.4
+    },
+    "Drums": {
+      "seed": 37677,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.5,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 228,
+      "mean_abs_shift_ticks": 1.193,
+      "max_abs_shift_ticks": 5,
+      "mean_abs_vel_delta": 3.118,
+      "timing_sigma_ticks": 1.6
+    }
+  },
+  "renders": {
+    "373-pcfg-dorian-extension-phase1": {
+      "wav_bytes": 9025580,
+      "ogg_bytes": 455919,
+      "lufs": -14.0,
+      "dbtp": -3.08,
+      "silence_ratio": 0.17418577688904016,
+      "target_lufs": -14.0,
+      "duration": 51.16517006802721
+    },
+    "373-pcfg-dorian-extension-perfect": {
+      "wav_bytes": 9349932,
+      "ogg_bytes": 357948,
+      "lufs": -14.0,
+      "dbtp": -1.85,
+      "silence_ratio": 0.0841088149932919,
+      "target_lufs": -14.0,
+      "duration": 53.00390022675737
+    },
+    "373-pcfg-dorian-extension-humanized": {
+      "wav_bytes": 9349932,
+      "ogg_bytes": 358708,
+      "lufs": -14.0,
+      "dbtp": -1.56,
+      "silence_ratio": 0.08449427415601128,
+      "target_lufs": -14.0,
+      "duration": 53.00390022675737
+    }
+  },
+  "rework_of": "Experimental/050-pcfg-daw-sync"
+}

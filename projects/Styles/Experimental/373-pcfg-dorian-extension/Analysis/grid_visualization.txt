@@ -1,0 +1,11 @@
+# Grid visualization -- 373-pcfg-dorian-extension
+D Dorian, 100 BPM, 6 sections / 20 bars (method 034 PCFG).
+Density map {'intro': 0.45, 'verse': 0.62, 'contrast': 0.78, 'outro': 0.38}; register arc {'Intro': (62, 76), 'A': (64, 79), 'B': (65, 82), 'Aprime': (64, 79), 'C': (67, 84), 'Outro': (60, 74)}.
+Lead onset index per section (16th slots, o = 1, S = 2+):
+
+Intro    ...o....o.o.....oo.o.S.o....oo..
+A        o.o.o.o.o.oo.o.o....S.S..o.oo.S..o.oo.o.o..So.So.o.oS.oS.ooo.o..
+B        oo.....o....o.o.o..oooS.o....S.o.o.S.oo..oo.So......o..oS.o.ooo.
+Aprime   o.S.o..ooo..o.oo.o....o..o.o.oo....oo.oo....ooo.S...So.o...So...
+C        oo.oooooo..o..S..o.S....ooo.o.Soo..S.Soo.o....o...o.S.o.o.ooooo.
+Outro    o.oo..o.o.o..o.o..o.S.o...o...o.
