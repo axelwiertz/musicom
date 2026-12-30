@@ -1,0 +1,120 @@
+{
+  "project": "375-pcfg-clarinet-variations",
+  "params": {
+    "bpm": 100,
+    "key": "Bb",
+    "method": "034",
+    "harmonizer": "functional",
+    "compose_order": "harmony-first",
+    "seed": 42,
+    "sections": 24,
+    "voices": [
+      "Lead",
+      "Pad",
+      "Bass",
+      "Arp",
+      "Drums"
+    ],
+    "form": "six-section (24 bars)"
+  },
+  "humanize": {
+    "seed": 42,
+    "profiles": {
+      "Lead": {
+        "seed": 4242,
+        "profile": {
+          "timing_sigma_ms": 8.0,
+          "velocity_sigma": 7.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.02,
+          "layback_ms": 0.0,
+          "phrase_corr": 0.5,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 143,
+        "mean_abs_shift_ticks": 3.531,
+        "max_abs_shift_ticks": 12,
+        "mean_abs_vel_delta": 5.385,
+        "timing_sigma_ticks": 6.4
+      },
+      "Pad": {
+        "seed": 4243,
+        "profile": {
+          "timing_sigma_ms": 8.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.01,
+          "layback_ms": 0.0,
+          "phrase_corr": 0.5,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 72,
+        "mean_abs_shift_ticks": 5.153,
+        "max_abs_shift_ticks": 16,
+        "mean_abs_vel_delta": 3.472,
+        "timing_sigma_ticks": 6.4
+      },
+      "Bass": {
+        "seed": 4244,
+        "profile": {
+          "timing_sigma_ms": 5.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.01,
+          "layback_ms": 8.0,
+          "phrase_corr": 0.5,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 48,
+        "mean_abs_shift_ticks": 6.188,
+        "max_abs_shift_ticks": 14,
+        "mean_abs_vel_delta": 3.208,
+        "timing_sigma_ticks": 4.0
+      },
+      "Arp": {
+        "seed": 4245,
+        "profile": {
+          "timing_sigma_ms": 8.0,
+          "velocity_sigma": 7.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.02,
+          "layback_ms": 0.0,
+          "phrase_corr": 0.5,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 164,
+        "mean_abs_shift_ticks": 3.963,
+        "max_abs_shift_ticks": 15,
+        "mean_abs_vel_delta": 5.482,
+        "timing_sigma_ticks": 6.4
+      },
+      "Drums": {
+        "seed": 4246,
+        "profile": {
+          "timing_sigma_ms": 2.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.008,
+          "layback_ms": 0.0,
+          "phrase_corr": 0.5,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 288,
+        "mean_abs_shift_ticks": 0.986,
+        "max_abs_shift_ticks": 4,
+        "mean_abs_vel_delta": 3.135,
+        "timing_sigma_ticks": 1.6
+      }
+    }
+  }
+}

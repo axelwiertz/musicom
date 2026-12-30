@@ -1,0 +1,30 @@
+{
+  "artifact": "375-pcfg-clarinet-variations-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "375-pcfg-clarinet-variations/compose.py",
+  "sources": [],
+  "parameters": {
+    "bpm": 100,
+    "key": "Bb",
+    "method": "034",
+    "harmonizer": "functional",
+    "compose_order": "harmony-first",
+    "seed": 42,
+    "sections": 24,
+    "voices": [
+      "Lead",
+      "Pad",
+      "Bass",
+      "Arp",
+      "Drums"
+    ],
+    "form": "six-section (24 bars)",
+    "phase": 2,
+    "humanized": false
+  },
+  "notes": "Rules-processed concrete layer (grid-locked).",
+  "sha256": "e82386cc693f49b094a288186e24fe0769cb1952557cb18f16d216d5c0c44fde",
+  "bytes": 5811,
+  "created_utc": "2026-12-30T01:09:49.673334+00:00",
+  "provenance_version": "1.0"
+}

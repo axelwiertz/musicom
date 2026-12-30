@@ -1,0 +1,30 @@
+{
+  "chosen": "Experimental/046-pcfg-clarinet",
+  "genre": "Experimental",
+  "primary_midi": "/opt/data/projects/Styles/Experimental/046-pcfg-clarinet/MIDI/046-pcfg-clarinet.mid",
+  "audited_utc": "2026-12-30",
+  "standard_failures": [
+    "standard_4_valid_track_setup: only 3 voice tracks (needs >= 4)",
+    "standard_5_two_phase: phase1.mid missing",
+    "standard_6_sidecars: no top-level provenance.json (index.html present)",
+    "pitfall_stale_import: compose.py imports ai.utils.visualizer (ai/ subtree deleted post 2026-08) - script broken as-written",
+    "pitfall_diatonic_wrapper: degree_to_pitch uses % 7 // 7 modulo wrappers (off-by-octave inversion risk on wrapping degrees)"
+  ],
+  "passing": [
+    "standard_1_engine: composed via UnitMatrixComposer (no raw mido authoring)",
+    "standard_2_zero_drift: 3 voice tracks all length 15360 ticks",
+    "standard_3_grid_sync: 93 pitched onsets, 0 off-grid"
+  ],
+  "redesign_required": true,
+  "source_identity": {
+    "method": "034 (PCFG Recursion)",
+    "key": "Bb Major",
+    "bpm": 100,
+    "voices": ["Lead (clarinet)", "Pad", "Bass"],
+    "harmonic_dna": "I-V-vi-IV",
+    "sections": 8,
+    "bars": 8,
+    "sound_method": "SP-023 digital waveguide clarinet"
+  },
+  "rework": "375-pcfg-clarinet-variations"
+}
