@@ -1,0 +1,56 @@
+{
+  "project": "SP146-feedback-loop-fx-295-blues-aco-suite",
+  "method": "SP-146",
+  "method_module": "sound.effects.feedback_loop_fx",
+  "method_desc": "Feedback-Loop Echo + Codec Loss (RC-20-style)",
+  "source_composition": "295-blues-aco-suite",
+  "source_midi": "/opt/data/projects/Styles/Blues/295-blues-aco-suite/MIDI/295-blues-aco-suite-perfect.mid",
+  "source_style": "blues",
+  "source_key": "E blues",
+  "source_bpm": 100,
+  "fx_params": {
+    "delay_ms": 375.0,
+    "feedback": 0.62,
+    "mix": 0.35,
+    "wobble_cents": 6.0,
+    "wobble_rate": 0.5,
+    "flutter_rate": 6.3,
+    "drive": 0.15,
+    "tone_hz": 6000.0,
+    "smear": 0.15,
+    "codec": true,
+    "codec_bitrate": 96.0,
+    "reverse": false
+  },
+  "master_target_lufs": -14.0,
+  "steps": {
+    "dry": {
+      "path": "/opt/data/projects/Styles/Production/SP146-feedback-loop-fx-295-blues-aco-suite/Audio/295-blues-aco-suite-dry.wav",
+      "size": 17793836
+    },
+    "fx": {
+      "path": "/opt/data/projects/Styles/Production/SP146-feedback-loop-fx-295-blues-aco-suite/Audio/295-blues-aco-suite-SP146-fx.wav",
+      "size": 17793836
+    },
+    "master": {
+      "path": "/opt/data/projects/Styles/Production/SP146-feedback-loop-fx-295-blues-aco-suite/Audio/295-blues-aco-suite-SP146-master.wav",
+      "size": 17793836,
+      "lufs": -14.03,
+      "true_peak_db": -1.0
+    },
+    "ogg": {
+      "path": "/opt/data/projects/Styles/Production/SP146-feedback-loop-fx-295-blues-aco-suite/Audio/295-blues-aco-suite-SP146.ogg",
+      "size": 826371
+    }
+  },
+  "analysis": {
+    "duration_s": 100.87183673469387,
+    "silence_ratio": 0.050274837426446256,
+    "rms": 0.1374719887971878,
+    "mid_gap_silence_ratio": 0.030612244897959183,
+    "dominant_peak_hz": 97.9,
+    "harmonic_energy_frac": 0.08816342271289027,
+    "per_sec_rms_min": 2.705211263535185e-15,
+    "per_sec_rms_max": 0.17316536605358124
+  }
+}

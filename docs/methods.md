@@ -187,8 +187,9 @@ Classification of active Musicom composition methods categorized by their primar
 | **177** | concrete | Barabási-Albert Preferential Attachment Composition (BAPAC) | **Nature-Led** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Hub-degree-guided: HOME = highest-degree hub/tonic, LIFT = fitness-driven hub emergence, TENSE = degree-rank oscillation/hub competition, TURN = kernel reset/recapitulation) | Grid-Locked / Continuous (growth steps quantize to tick grid; m edges per step = simultaneous onsets) | Macro / Growth Horizon (full network trajectory; section = growth phase) | $\mathcal{O}(N^2)$ naive, $\mathcal{O}(N \log N)$ Batagelj-Brandes | Generates musical sequences from a growing scale-free network via preferential attachment. New events (nodes) connect to existing events with probability proportional to their degree, creating power-law degree distributions where tonic/dominant emerge as hubs. Growth = temporal unfolding; m = polyphonic density; attachment exponent α = tonal hierarchy steepness. Feeds generators/barabasi_preferential.py. |
 ||| **178** | concrete | Wang Tile Aperiodic Tiling Composition (WTATC) | **Rules-Based** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Edge-color-constrained: HOME = tile-set equilibrium/seed tile, LIFT = tile-type expansion, TENSE = forced-color mismatch/tile-set exhaustion, TURN = periodic return via tile-set closure) | Grid-Locked (tiles align to grid cells; tile dimensions = section bar count) | Macro / Tiling Schedule (full tiling plan; section = tile row) | $\mathcal{O}(|T| \cdot C^2)$ tile-set build, $\mathcal{O}(R \cdot C \cdot |T|)$ tiling | Composes from a Wang tile set: each tile = a musical cell with colored-edge constraints encoding harmonic/melodic/rhythmic compatibility. Tiling the voice×section plane enforces local voice-leading and global aperiodic structure. Aperiodic tile sets (Jeandel-Rao 11-tile) guarantee non-repeating form. Feeds generators/wang_tile.py. |
 ||| **179** | concrete | Elephant Random Walk Composition (ERWC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Memory-phase-guided: HOME = low-p/high-history-concentration equilibrium, LIFT = p → 3/4− critical slowdown / correlation-length growth, TENSE = p > 3/4 superdiffusive exploration / volatility, TURN = p-drop return to diffusive regime) | Continuous / Fluid (continuous-time random walk; step intervals quantize to tick grid; phase transitions emerge from p without explicit grid) | Macro / Full History (infinite memory — each step depends on the ENTIRE past walk; section = memory phase with fixed p) | $\mathcal{O}(N)$ generation (one step per event, uniform sampling from history); $\mathcal{O}(N^2)$ naive history-scan; $\mathcal{O}(N)$ with reservoir sampling | Generates pitch sequences and rhythmic intervals from the Elephant Random Walk (Schütz & Trimper 2004): a non-Markovian walk with infinite memory. Each step copies a random past step with probability p (repeat) or reverses it with probability 1-p (explore). The memory phase parameter p ∈ [0,1] controls the diffusive-to-superdiffusive phase transition at p_c = 3/4, mapping to compositional tension: low p = stable/conjunct (diffusive), p ≈ 3/4 = critical/correlated (motivic development), high p = volatile/wide (climax/exploration). Multiple ERWs = voices with optional history-sharing coupling. Feeds generators/elephant_walk.py. |
-|| **180** | abstract | Spiral Array Center-of-Effect Composition (SACEC) | **Rules-Based** | Pitch, Harmony, Structure, Texture | Strong (CEG-centroid-guided: HOME = key-spiral anchor region, LIFT = spiral traversal upward in fifths, TENSE = centroid displacement from target key, TURN = return to key-spiral anchor) | Grid-Agnostic (abstract, tick-free; the spiral-array geometry is continuous; concrete instantiation is Grid-Locked) | Meso / CEG Trajectory (per-section key-spiral waypoints; CEG real-time centroid tracking) | $\mathcal{O}(N)$ per CEG step, $\mathcal{O}(N \cdot K)$ full composition | Designs tonally coherent pitch pools, chord progressions, and key-area trajectories using Chew's Spiral Array (2000) — a 3D geometric model of tonality with nested helices for pitch classes, major/minor chords, and major/minor keys. The Center of Effect Generator (CEG) computes the real-time tonal centroid of generated material, enabling closed-loop tonality verification. Each section targets a key-spiral region; chord progressions are paths through chord-space points in the spiral array. Feeds `rules/subset_network.py`. |
-||||
+||| **180** | abstract | Spiral Array Center-of-Effect Composition (SACEC) | **Rules-Based** | Pitch, Harmony, Structure, Texture | Strong (CEG-centroid-guided: HOME = key-spiral anchor region, LIFT = spiral traversal upward in fifths, TENSE = centroid displacement from target key, TURN = return to key-spiral anchor) | Grid-Agnostic (abstract, tick-free; the spiral-array geometry is continuous; concrete instantiation is Grid-Locked) | Meso / CEG Trajectory (per-section key-spiral waypoints; CEG real-time centroid tracking) | $\mathcal{O}(N)$ per CEG step, $\mathcal{O}(N \cdot K)$ full composition | Designs tonally coherent pitch pools, chord progressions, and key-area trajectories using Chew's Spiral Array (2000) — a 3D geometric model of tonality with nested helices for pitch classes, major/minor chords, and major/minor keys. The Center of Effect Generator (CEG) computes the real-time tonal centroid of generated material, enabling closed-loop tonality verification. Each section targets a key-spiral region; chord progressions are paths through chord-space points in the spiral array. Feeds `rules/subset_network.py`. |
+||| **181** | concrete | Bayesian Online Changepoint Detection Composition (BOCDC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Hazard-guided: HOME = long-run steady state, LIFT = hazard increase / shorter expected phrase, TENSE = high hazard / frequent changepoints, TURN = hazard drop / section end with RL posterior reset) | Continuous / Fluid (event times sampled in continuous time from UPM predictive; quantized to tick grid) | Meso / Run-Length State (the RL posterior $p(r_t \mid x_{1:t})$ stores the full history of the current section; within-section memory = the UPM's sufficient statistics; between-section memory = none (parameters reset at changepoint)) | $\mathcal{O}(T \cdot K)$ (pruned BOCD: $T$ events, $K$ active run-length hypotheses; exact $\mathcal{O}(T^2)$) | Generates event sequences from Bayesian online changepoint detection (Adams & MacKay 2007). The run-length posterior $p(r_t \mid x_{1:t})$ governs the probability of section boundaries; the UPM predictive within each run generates the next event. Hazard function $H(\tau)$ controls expected section length (macro-form); conjugate-exponential UPM (Gaussian for pitch, Poisson for density, categorical for chord) provides closed-form sequential updating. Multi-voice with coupled hazard for synchronized sections. Feeds generators/bocd_composition.py. |
+|||||
 |||### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
@@ -512,7 +513,8 @@ Sound production translates symbolic MIDI UnitMatrix data into final acoustic ai
 $\\mathcal{O}(N \\cdot \\rho \\cdot L_g / f_s)$. Candidate: `sound/synthesis/granular_synthesis.py`. |
 |||||||| **SP-180** | Klatt Cascade/Parallel Formant Synthesizer (KCFS) | **Synthesis Engines** | Parametric Vocal / Formant Timbres | Source-filter parametric speech/vocal synthesizer: Rosenberg/LF glottal pulse (or two-mass physical folds via SP-131) excites a cascade of 6 second-order IIR resonators for vowels plus a parallel bank of 6 independent amplitude-controlled resonators for fricatives/plosives, with nasal pole/zero, aspiration, and radiation filters. Per-formant $F_k$ and $B_k$ are independent knobs; formant frequencies map to vowel targets; open quotient $O_q$ controls glottal pressed/breathy quality; $AF/AH/AV$ balance morphs voiced↔whispered↔fricated. $\mathcal{O}(1)$ per sample per voice. Candidate: `sound/synthesis/klatt_synth.py`. |
 ||||||||
-|||||||| **SP-181** | Spectral Dynamics Processor / Frequency-Selective Compander (SDP-FSC) | **Post-Processing / DSP** | Per-Bin Spectral Dynamics / Gate-Expand-Compress / De-Esser | STFT-domain frequency-selective dynamics: per-bin gain computed from threshold, ratio, attack, and release with envelope-follower smoothing. Three unified modes: spectral gate (noise reduction), spectral compander (per-bin compression/expansion with soft knee), and de-esser (sibilance-band compression). Noise floor estimation via minimum statistics (Martin 2001). Preserves original phase for zero phase distortion; overlap-add perfect reconstruction. $\mathcal{O}(L \log L)$ per frame. Candidate: `sound/effects/spectral_dynamics.py`. |
+||||||||| **SP-181** | Spectral Dynamics Processor / Frequency-Selective Compander (SDP-FSC) | **Post-Processing / DSP** | Per-Bin Spectral Dynamics / Gate-Expand-Compress / De-Esser | STFT-domain frequency-selective dynamics: per-bin gain computed from threshold, ratio, attack, and release with envelope-follower smoothing. Three unified modes: spectral gate (noise reduction), spectral compander (per-bin compression/expansion with soft knee), and de-esser (sibilance-band compression). Noise floor estimation via minimum statistics (Martin 2001). Preserves original phase for zero phase distortion; overlap-add perfect reconstruction. $\mathcal{O}(L \log L)$ per frame. Candidate: `sound/effects/spectral_dynamics.py`. |
+||||||||| **SP-182** | Ring Modulation Synthesis (RM) | **Synthesis Engines** | DSB-SC Sideband / Metallic, Bell-like & Alien Timbres | Sample-wise multiplication of carrier and modulator signals (DSB-SC). Suppresses both inputs from the output, producing only sum and difference sideband frequencies. For sinusoidal inputs: $y(t) = \cos(2\pi f_c t) \cdot \cos(2\pi f_m t) = \frac{1}{2}\cos(2\pi (f_c-f_m)t) + \frac{1}{2}\cos(2\pi (f_c+f_m)t)$. Harmonic carrier×modulator ratios give harmonic output; irrational ratios give inharmonic (bell-like) spectra. Per-input harmonic pairs generate $K \cdot L$ sideband components. DC-block inputs to prevent carrier bleed. 2× oversampling recommended for anti-aliasing. $\mathcal{O}(1)$ per sample. Candidate: `sound/synthesis/ring_modulation.py`. |
 |||||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
@@ -41702,3 +41704,378 @@ class SpectralDynamicsProcessor:
 7. **Frequency resolution vs. time resolution trade-off**: Large FFT size (4096) gives fine frequency resolution but poor time resolution (transient smearing). Small FFT size (256) gives good time resolution but coarse frequency resolution (bins are 172 Hz wide at 44.1 kHz). The choice depends on material: percussive → small FFT; sustained/pad → large FFT. Mitigation: use a mid-size FFT (1024–2048) with high overlap (75–87.5%) as a compromise, or implement frequency-dependent FFT size (low frequencies: large FFT, high frequencies: small FFT).
 
 8. **Threshold calibration**: The threshold parameter is highly material-dependent. A threshold that works for a loud, dense mix will be completely wrong for a quiet, sparse arrangement. Mitigation: (a) always auto-calibrate threshold from the noise floor + margin; (b) provide a "learn" function that sets the threshold from a sample of the audio; (c) normalize threshold relative to the RMS level of the input (dBFS).
+### Source
+Adams, R. P. & MacKay, D. J. C. (2007). "Bayesian online changepoint detection." *arXiv preprint* arXiv:0710.3742. — Fearnhead, P. & Liu, Z. (2007). "On-line inference for multiple changepoint problems." *Journal of the Royal Statistical Society: Series B*, 69(4), 589–605. — Barry, D. & Hartigan, J. A. (1992). "Product partition models for change point problems." *The Annals of Statistics*, 260–279.
+
+### Layer
+**concrete** — generates concrete pitch/rhythm/harmony events that fill UnitMatrix cells. The run-length posterior and UPM predictive at each time step produce the actual note-on/off events, durations, and velocities for each voice. Feeds generators/ directly via sequential sampling.
+
+### Paradigm
+**Stochastic** — the composition emerges from sequential Bayesian inference: the run-length posterior is a probability distribution over when the current section began, the UPM predictive is a distribution over the next event given the current run, and the hazard function governs the expected section length. Every step involves sampling from a probabilistic model, with no deterministic rewrite rules, no nature-inspired dynamics, and no learned neural parameters.
+
+### Description
+**Bayesian Online Changepoint Detection Composition (BOCDC)** models the musical piece as a product-partition sequence: the timeline is partitioned into contiguous segments (phrases, sections) within which events are generated by a stationary underlying probabilistic model (UPM). Between segments, the UPM parameters change abruptly — a "changepoint" that marks a section boundary, cadence, or phrase break.
+
+The core quantity is the **run length** $r_t$: the number of time steps since the last changepoint. At each step, the run length either increments ($r_t = r_{t-1} + 1$, same section continues) or resets to zero ($r_t = 0$, new section begins). The changepoint prior $p(r_t \mid r_{t-1})$ is a **hazard function** $H(\tau) = p(\text{changepoint} \mid \text{run length} = \tau)$:
+
+- **Constant hazard** $H(\tau) = 1/\lambda$ (geometric section lengths, memoryless) — sections have no preferred duration.
+- **Weibull hazard** $H(\tau) = (\kappa/\lambda)(\tau/\lambda)^{\kappa-1}$ — increasing hazard (section more likely to end as it gets longer), $\kappa > 1$ = regular phrase lengths, $\kappa < 1$ = variable phrase lengths.
+- **Fixed-period hazard** $H(\tau) = 1$ at $\tau = L-1$, 0 otherwise — sections of exactly $L$ events (isochronous bar structure).
+
+The **recursive run-length posterior** is computed via message passing:
+
+$$p(r_t, x_{1:t}) = \sum_{r_{t-1}} \underbrace{p(x_t \mid r_t, x^{(r)})}_{\text{UPM predictive}} \; \underbrace{p(r_t \mid r_{t-1})}_{\text{Hazard}} \; \underbrace{p(r_{t-1}, x_{1:t-1})}_{\text{Message}}$$
+
+where $x^{(r)}$ are the observations in the current run (the $r_t$ most recent events). The UPM predictive $p(x_t \mid r_t, x^{(r)})$ marginalizes over the unknown generative parameters $\theta$ of the current section, which are updated via conjugate Bayesian updating:
+
+$$p(x_t \mid r_t, x^{(r)}) = \int p(x_t \mid \theta) \, p(\theta \mid r_t, x^{(r)}) \, d\theta$$
+
+For **conjugate-exponential UPMs**, this integral is closed-form and the sufficient statistics of $x^{(r)}$ are all that need to be stored. The UPM can be:
+
+1. **Gaussian UPM** (pitch): $x_t \sim \mathcal{N}(\mu, \sigma^2)$ with normal-inverse-gamma prior — generates continuous pitch contours within a section.
+2. **Categorical UPM** (pitch class, chord): $x_t \sim \text{Cat}(\pi)$ with Dirichlet prior — generates discrete pitch-class sequences, chord symbols.
+3. **Poisson UPM** (onset count, density): $x_t \sim \text{Pois}(\lambda)$ with Gamma prior — generates rhythmic density per time window.
+4. **Multinomial UPM** (voice assignments): $x_t \sim \text{Mult}(\pi)$ with Dirichlet prior — generates multi-voice texture.
+
+The **posterior predictive distribution** over the next event $x_{t+1}$, used for generation, marginalizes over both $\theta$ and $r_t$:
+
+$$p(x_{t+1} \mid x_{1:t}) = \sum_{r_t} \underbrace{p(x_{t+1} \mid r_t, x^{(r)})}_{\text{UPM predictive}} \; \underbrace{p(r_t \mid x_{1:t})}_{\text{RL posterior}}$$
+
+**Composition as generation**: at each step $t$, sample $x_{t+1}$ from $p(x_{t+1} \mid x_{1:t})$, then update the RL posterior. The hazard function $H(\tau)$ encodes the macro-form: a section cadence corresponds to a high-probability changepoint (the RL posterior mass shifts to $r_{t+1}=0$). The UPM encodes the local musical content within each section. Per-voice independent BOCD processes generate polyphony; shared hazard across voices enforces synchronized section boundaries.
+
+**Macro-form** emerges from the hazard schedule across sections: a per-section hazard function $H_s(\tau)$ controls the expected duration of section $s$, and the UPM for section $s$ encodes that section's musical character (tonal center, rhythmic density, texture). The piece ends when a termination condition is met (e.g., total event count, total time, or a return to the initial UPM state).
+
+### Musical Elements Framework
+
+**PITCH**: The Gaussian UPM $x_t \sim \mathcal{N}(\mu_s, \sigma_s^2)$ with NIW prior generates pitch values within section $s$. $\mu_s$ is the tonal center (HOME), $\sigma_s$ controls the melodic range (tight vs. wide). The categorical UPM with Dirichlet prior $x_t \sim \text{Cat}(\pi_s)$ generates pitch-class sequences where $\pi_s$ encodes the scale-degree distribution (tonic-dominant bias).
+
+**RHYTHM**: The Poisson UPM $n_t \sim \text{Pois}(\lambda_s \Delta t)$ generates the number of onsets per time window within section $s$, where $\lambda_s$ controls the rhythmic density. The Gaussian UPM on inter-onset intervals (IOI) $d_t \sim \mathcal{N}(\mu_{d,s}, \sigma_{d,s}^2)$ generates the exact timing between events. The hazard function $H_s(\tau)$ controls the expected phrase/section length in events or beats.
+
+**HARMONY**: Per-voice categorical UPMs with shared Dirichlet prior encode the chord progression within a section: the mode of $\pi_s$ shifts across sections to realize HOME/LIFT/TENSE/TURN. Multi-voice BOCD with coupled hazard (section boundaries synchronized) and independent UPMs (each voice's pitch-class distribution) generates harmonically coherent polyphony. Changepoints align with chord changes and cadences.
+
+**STRUCTURE**: The hazard schedule $\{H_s(\tau)\}_{s=1}^{S}$ across sections is the macro-form template. Section $s$ has expected length $\mathbb{E}[L_s] = \sum_{\tau=0}^{\infty} \tau \cdot H_s(\tau) \prod_{i=0}^{\tau-1} (1-H_s(i))$. A recapitulation is a section where the UPM returns to a previous section's parameters. A coda is a section with a high hazard (short expected length). An intro is a section with a low hazard (long expected length). The changepoint detection framework naturally handles section transitions: the RL posterior $p(r_t=0 \mid x_{1:t})$ spikes at section boundaries, providing a probabilistic measure of cadence strength.
+
+**TEXTURE**: Per-voice independent BOCD processes with coupled hazard (same changepoint schedule) and independent UPMs generate polyphonic voices. Voice count = number of BOCD processes. Texture density = the sum of Poisson UPM intensities across voices. Call-and-response textures emerge when one voice's UPM parameters depend on another's RL posterior.
+
+### UnitMatrix Integration (Voices & Sections)
+
+The UnitMatrix is filled as follows:
+- **Rows (Voices)**: Each voice runs an independent BOCD process with its own UPM and hazard function. Voices share the same hazard schedule for synchronized section boundaries, but each has its own UPM parameters (tonal center, rhythmic density, pitch vocabulary).
+- **Columns (Sections)**: Each section $s$ corresponds to a contiguous run of events between two changepoints. The section's musical character is defined by the UPM parameters $(\mu_s, \sigma_s, \lambda_s, \pi_s)$ active during that run. The section's length in events is the run length $L_s = r_{t_{\text{end}}} + 1$.
+- **Cells (MusicUnit)**: Each cell $(v, s)$ is filled by the UPM of voice $v$ during section $s$, generating a MusicUnit containing a sequence of MusicEvents (pitch, onset, duration, velocity). The number of events per cell follows the Poisson UPM $\text{Pois}(\lambda_{v,s} \cdot \text{cell_duration})$.
+
+The composition procedure:
+1. Define hazard schedule $\{H_s\}_{s=1}^{S}$ and initial UPM parameters per voice.
+2. For each voice, run BOCD sequentially: at each step, sample $x_{t+1}$ from the UPM predictive, update the RL posterior, detect changepoints.
+3. At a changepoint ($r_{t+1}=0$), transition to the next section's UPM parameters.
+4. Align changepoints across voices via the shared hazard schedule (synchronized section boundaries).
+5. After all sections are generated, quantize events to the tick grid and fill UnitMatrix cells.
+6. Validate zero-drift: each cell's total duration equals the section length in ticks.
+
+### Pitfalls
+
+1. **Quadratic memory**: The naive BOCD algorithm stores $O(T^2)$ messages (one per $(t, r_t)$ pair). Use the Fearnhead & Liu (2007) pruning: discard messages with negligible posterior weight $p(r_t \mid x_{1:t}) < \epsilon$, reducing to $O(T \cdot K)$ where $K$ is the max number of active run-length hypotheses. Alternatively, use particle filtering (sequential Monte Carlo) with $N$ particles.
+
+2. **UPM misspecification**: If the Gaussian UPM is used for pitch but the true pitch distribution within a section is multimodal (e.g., arpeggios), the model will overestimate the variance and may detect spurious changepoints. Use a mixture UPM (e.g., Gaussian mixture with fixed number of components) or a categorical UPM for discrete pitch classes.
+
+3. **Hazard calibration**: The constant hazard $H = 1/\lambda$ gives geometric section lengths with high variance (the standard deviation equals the mean). For regular phrase lengths, use the Weibull hazard with $\kappa > 1$. For strict bar-aligned sections, use the fixed-period hazard.
+
+4. **Changepoint latency**: The BOCD algorithm detects changepoints retroactively — the RL posterior may take a few steps to shift mass to $r_t=0$ after a true changepoint. This means the first few events of a new section may still be generated under the old UPM, creating a transition smear. Mitigate by: (a) discarding the first $k$ events after a changepoint, (b) using a look-ahead window, or (c) modeling a linear interpolation between old and new UPM parameters over the transition zone.
+
+5. **Per-voice vs. shared changepoints**: If each voice has an independent hazard, changepoints will not align, breaking the column structure of the UnitMatrix. Always couple hazards across voices for form-coherent sections, or use a master BOCD process whose changepoints trigger slave BOCD resets in each voice.
+
+6. **Zero-drift guarantee**: The UPM generates continuous-time events; quantizing to the tick grid may introduce drift. Pad or compress the last cell in each section to exactly match the section length in ticks, following the `_unit_from_events` pattern in `musicom_workflow.py`.# Sound Production Method SP-182 — Ring Modulation Synthesis (RM)
+
+### Source
+
+[1] Zölzer, U. (2008). *Digital Audio Signal Processing*, 2nd ed. Wiley. — Chapter 5: Modulation Effects. Defines ring modulation as DSB-SC multiplication and analyzes its spectral output for arbitrary waveforms.
+
+[2] Roads, C. (1996). *The Computer Music Tutorial*. MIT Press. — Chapter 5: Ring Modulation and Amplitude Modulation. Comprehensive coverage of ring modulation theory, implementation, and musical applications.
+
+[3] Bode, H. (1961). "Ring Modulator / Frequency Shifter." Bode Sound Co. / Moog. — The first commercial musical ring modulator and its relationship to single-sideband frequency shifting (SP-055 FSHT).
+
+[4] Smith, J. O. (2010). *Physical Audio Signal Processing*. W3K Publishing. — Section on nonlinear synthesis: ring modulation as the simplest nonlinear operation, with applications to frequency shifting and sideband generation.
+
+[5] Puckette, M. (2007). *The Theory and Technique of Electronic Music*. World Scientific. — Chapters 2–3: Amplitude and ring modulation in Pd, including practical considerations for anti-aliasing and bandlimiting.
+
+### Layer
+
+**absolute** — sound production (Synthesis Engines). Ring Modulation generates audio by sample-wise multiplication of two input signals (carrier and modulator). When both inputs are oscillators, RM functions as a synthesis engine generating new spectral content. When one input is rendered audio and the other is an oscillator or control signal, RM functions as a post-processing effect (spectral transfer). The candidate code path is `sound/synthesis/ring_modulation.py`, pluggable into `workflows.musicom_workflow.produce(method="SP-182")`.
+
+### Description
+
+**Ring Modulation Synthesis (RM)** generates audio by sample-wise multiplication of two input signals: the carrier $c(t)$ and the modulator $m(t)$. The output is their product:
+
+$$y(t) = c(t) \cdot m(t)$$
+
+This is the simplest form of nonlinear signal processing. Unlike Amplitude Modulation (SP-102 AMS) which adds a DC offset to the modulator before multiplication ($y_{\text{AM}} = [1 + m \cdot m(t)] \cdot c(t)$), ring modulation multiplies the signals directly, suppressing the carrier from the output. This configuration is called **double-sideband suppressed-carrier (DSB-SC)** modulation.
+
+For two sinusoidal inputs $c(t) = \cos(2\pi f_c t)$ and $m(t) = \cos(2\pi f_m t)$, the trigonometric product yields:
+
+$$y(t) = \cos(2\pi f_c t) \cdot \cos(2\pi f_m t) = \frac{1}{2}\cos(2\pi (f_c - f_m) t) + \frac{1}{2}\cos(2\pi (f_c + f_m) t)$$
+
+The output consists of only two sideband frequencies: the sum $f_c + f_m$ and the difference $f_c - f_m$. Neither the original carrier $f_c$ nor the modulator $f_m$ appear in the output — this is the defining characteristic of ring modulation that distinguishes it from amplitude modulation.
+
+**When one or both inputs have complex spectra** (multiple harmonics), each harmonic pair generates its own sum/difference sideband pair. For a carrier with harmonics $\{a_k f_c\}_{k=1}^K$ and a modulator with harmonics $\{b_l f_m\}_{l=1}^L$:
+
+$$y(t) = \sum_{k=1}^K \sum_{l=1}^L \frac{A_k B_l}{2} \big[ \cos(2\pi (a_k f_c - b_l f_m) t) + \cos(2\pi (a_k f_c + b_l f_m) t) \big]$$
+
+This produces a dense, often inharmonic spectrum. The spectral density scales as $K \cdot L$, so a carrier with 10 harmonics and a modulator with 10 harmonics produces up to 200 sideband components.
+
+**Harmonic vs. Inharmonic output:** When $f_c / f_m$ is a rational ratio, the sidebands fall on harmonic partials of the fundamental $f_0 = \gcd(f_c, f_m)$. When the ratio is irrational, the output is inharmonic — producing the characteristic bell-like, metallic, or "alien" timbre. This is the key musical use of ring modulation: transforming simple harmonic tones into complex inharmonic spectra.
+
+**Applications in music production:**
+- Bell/chime timbres (inharmonic sidebands from harmonically-related inputs)
+- Dalek/Cylon "voice" effect (speech through ring modulator)
+- Tremolo (modulator frequency < 20 Hz)
+- Sideband synthesis (intentional generation of sum/difference tones)
+- Spectral transfer (using one sound's spectrum to modulate another)
+- Sci-fi sound design, metallic percussion, robot voices
+
+### Technical Mechanics
+
+#### Core Operation
+
+The fundamental operation is sample-wise multiplication:
+
+$$y[n] = c[n] \cdot m[n]$$
+
+where $c[n]$ and $m[n]$ are the carrier and modulator signals at sample $n$.
+
+#### Frequency-Domain View
+
+In the frequency domain, multiplication in time equals convolution in frequency:
+
+$$Y(f) = C(f) * M(f) = \int_{-\infty}^{\infty} C(\nu) M(f - \nu) \, d\nu$$
+
+For discrete-time signals, this becomes circular convolution of the DFT spectra:
+
+$$Y[k] = \sum_{p=0}^{N-1} C[p] \cdot M[(k-p) \bmod N]$$
+
+Every frequency component in the carrier interacts with every frequency component in the modulator, producing sum and difference frequencies.
+
+#### Trigonometric Identities for Spectral Analysis
+
+**Sine × Sine:**
+$$\sin(2\pi f_c t) \cdot \sin(2\pi f_m t) = \frac{1}{2}\cos(2\pi (f_c - f_m) t) - \frac{1}{2}\cos(2\pi (f_c + f_m) t)$$
+
+**Sine × Cosine:**
+$$\sin(2\pi f_c t) \cdot \cos(2\pi f_m t) = \frac{1}{2}\sin(2\pi (f_c - f_m) t) + \frac{1}{2}\sin(2\pi (f_c + f_m) t)$$
+
+**Complex exponential formulation:**
+$$y(t) = \Re\{e^{j2\pi f_c t}\} \cdot \Re\{e^{j2\pi f_m t}\} = \frac{1}{2}\Re\{e^{j2\pi (f_c + f_m) t}\} + \frac{1}{2}\Re\{e^{j2\pi (f_c - f_m) t}\}$$
+
+#### Square-Wave Carrier (Diode Ring Modulator Emulation)
+
+A square wave $c(t)$ with fundamental $f_c$ has Fourier expansion:
+$$c(t) = \frac{4}{\pi} \sum_{k=1,3,5,\ldots}^{\infty} \frac{\sin(2\pi k f_c t)}{k}$$
+
+When multiplied by a sine modulator $m(t) = \sin(2\pi f_m t)$, each odd harmonic $k f_c$ generates sidebands:
+$$y(t) = \frac{4}{\pi} \sum_{k=1,3,5,\ldots}^{\infty} \frac{1}{2k} \big[ \cos(2\pi (k f_c - f_m) t) - \cos(2\pi (k f_c + f_m) t) \big]$$
+
+The output contains sideband pairs at $k f_c \pm f_m$ for all odd $k$, with amplitudes decaying as $1/k$.
+
+#### Modulator Index / Depth
+
+Ring modulation has no explicit depth control (unlike AM which has the $m$ parameter). The "amount" of ring modulation is controlled by:
+1. **Mix level**: dry/wet balance between the original signal and the RM output
+2. **Modulator amplitude**: scaling the modulator changes the overall output level
+3. **Pre-processing**: applying an envelope to the modulator shapes the RM output over time
+
+For a wet-only configuration (100% RM), the modulator amplitude is the only gain control:
+$$y[n] = c[n] \cdot (g \cdot m[n])$$
+
+where $g$ is the modulator gain (typically $0 \leq g \leq 1$ for unity output level).
+
+#### Anti-Aliasing Considerations
+
+Ring modulation doubles the bandwidth of the input signals. If $c(t)$ has bandwidth $B_c$ and $m(t)$ has bandwidth $B_m$, the output has bandwidth $B_c + B_m$. For digital implementation:
+- Both inputs must be bandlimited to $f_s / 4$ to avoid aliasing in the output
+- Alternatively, the output can be oversampled by 2× and then decimated
+- For oscillator inputs, use bandlimited oscillators (PolyBLEP/BLIT) to prevent aliased sidebands
+
+#### Complexity
+
+| Operation | Cost | Notes |
+|-----------|------|-------|
+| Sample multiplication | $\mathcal{O}(1)$ per sample | Single multiply per sample |
+| Gain scaling | $\mathcal{O}(1)$ per sample | Optional modulator gain |
+| Mix (dry/wet) | $\mathcal{O}(1)$ per sample | Linear interpolation |
+| Anti-alias LPF | $\mathcal{O}(N)$ per sample | $N$-tap FIR or biquad IIR |
+| **Total (no AA)** | $\mathcal{O}(1)$ per sample | |
+| **Total (with AA)** | $\mathcal{O}(N)$ per sample | $N$ = filter order |
+
+#### Python/NumPy Implementation Sketch
+
+```python
+import numpy as np
+from typing import Optional
+
+class RingModulator:
+    """Ring Modulation Synthesis — DSB-SC sample-wise multiplication."""
+
+    def __init__(self, sample_rate: float = 44100.0):
+        self.sample_rate = sample_rate
+
+    def process(
+        self,
+        carrier: np.ndarray,
+        modulator: np.ndarray,
+        modulator_gain: float = 1.0,
+        dry_wet: float = 1.0,
+        anti_alias: bool = False,
+    ) -> np.ndarray:
+        """Apply ring modulation.
+
+        Args:
+            carrier: carrier signal, shape (N,) or (N, C)
+            modulator: modulator signal, shape (N,) or (N, C)
+            modulator_gain: gain applied to modulator before multiplication
+            dry_wet: 0.0 = dry (carrier only), 1.0 = wet (RM only)
+            anti_alias: apply 2x oversampling + lowpass anti-aliasing
+
+        Returns:
+            y: ring-modulated output, same shape as carrier
+        """
+        # Ensure same length
+        n = min(len(carrier), len(modulator))
+        c = carrier[:n]
+        m = modulator[:n] * modulator_gain
+
+        if anti_alias:
+            # Simple 2x oversampling approach
+            from scipy.signal import resample, butter, sosfilt
+
+            # Upsample both signals
+            c_up = resample(c, 2 * n)
+            m_up = resample(m, 2 * n)
+
+            # Ring modulate at 2x rate
+            y_up = c_up * m_up
+
+            # Lowpass filter to f_s/2 (remove images above Nyquist)
+            sos = butter(8, 0.45, btype='low', output='sos', fs=2 * self.sample_rate)
+            y_filt = sosfilt(sos, y_up)
+
+            # Downsample
+            y = resample(y_filt, n)
+        else:
+            # Direct multiplication
+            y = c * m
+
+        # Dry/wet mix
+        if dry_wet < 1.0:
+            y = dry_wet * y + (1.0 - dry_wet) * c
+
+        return y
+
+    def process_with_oscillators(
+        self,
+        carrier_freq: float,
+        modulator_freq: float,
+        duration: float,
+        carrier_waveform: str = "sine",
+        modulator_waveform: str = "sine",
+        modulator_gain: float = 1.0,
+    ) -> np.ndarray:
+        """Generate ring-modulated audio from two oscillator specifications.
+
+        Args:
+            carrier_freq: carrier frequency in Hz
+            modulator_freq: modulator frequency in Hz
+            duration: output duration in seconds
+            carrier_waveform: 'sine' | 'saw' | 'square' | 'triangle'
+            modulator_waveform: 'sine' | 'saw' | 'square' | 'triangle'
+            modulator_gain: gain on modulator signal
+
+        Returns:
+            y: ring-modulated audio buffer
+        """
+        n = int(duration * self.sample_rate)
+        t = np.arange(n) / self.sample_rate
+
+        carrier = self._oscillator(carrier_freq, t, carrier_waveform)
+        modulator = self._oscillator(modulator_freq, t, modulator_waveform)
+
+        return self.process(carrier, modulator, modulator_gain)
+
+    @staticmethod
+    def _oscillator(freq: float, t: np.ndarray, waveform: str) -> np.ndarray:
+        """Generate a simple bandlimited oscillator."""
+        phase = 2 * np.pi * freq * t
+        if waveform == "sine":
+            return np.sin(phase)
+        elif waveform == "saw":
+            # Simple sawtooth (non-bandlimited — use PolyBLEP for production)
+            return 2.0 * (freq * t - np.floor(0.5 + freq * t))
+        elif waveform == "square":
+            return np.sign(np.sin(phase))
+        elif waveform == "triangle":
+            return 2.0 * np.abs(2.0 * (freq * t - np.floor(0.5 + freq * t))) - 1.0
+        else:
+            raise ValueError(f"Unknown waveform: {waveform}")
+```
+
+### Musical Elements Framework
+
+**PITCH**: Ring modulation transforms pitch perception fundamentally. For sinusoidal inputs, the output contains only sum/difference frequencies — the original pitches disappear. The perceived pitch of an RM output is ambiguous: it may be heard as the sum frequency, the difference frequency, or both (binaural beating). For complex inputs, the pitch is determined by the lowest common factor of the sideband structure. When $f_c$ and $f_m$ are chosen such that the sidebands form a harmonic series (e.g., $f_c = 3f_0$, $f_m = 2f_0$ → sidebands at $f_0$ and $5f_0$), a clear pitch at $f_0$ emerges. The RM pitch-map is: pitch perception follows $\gcd(f_c, f_m)$ when the ratio is rational, and is ambiguous/inharmonic when irrational.
+
+**RHYTHM**: When the modulator frequency is sub-audio ($f_m < 20$ Hz), ring modulation produces tremolo — rhythmic amplitude modulation. Unlike AM tremolo, RM tremolo at very low frequencies ($f_m < 1$ Hz) produces slow spectral beating as the sidebands drift in and out of phase. Audio-rate modulation ($f_m > 20$ Hz) generates new spectral content that is perceived as timbral rather than rhythmic. Rhythmic RM can be achieved by: (a) gating the modulator with a rhythmic envelope, (b) using a rhythmic signal (e.g., a drum loop) as the modulator, or (c) sweeping $f_m$ across the sub-audio/audio boundary.
+
+**HARMONY**: RM destroys traditional harmony when applied to pitched material: a chord of $N$ notes fed through an RM with a single modulator frequency produces $2N$ sideband frequencies that are generally not related to the original chord. This can be used creatively: (a) RM of a chord at a ratio that produces a subset of the overtone series (e.g., $f_c = 4:3$ → sidebands align with the dominant seventh chord), (b) RM of two chords against each other (intermodulation harmony), (c) pre-filtering the carrier to select which partials participate in the RM. The RM output's harmonic content is the Minkowski sum of the carrier and modulator spectra.
+
+**STRUCTURE**: RM can define macro-form through modulation depth envelopes. A section with heavy RM (high dry/wet ratio, complex modulator waveform) contrasts with a section with light or no RM. RM can be automated across the timeline: fade in/out of RM effect marks section boundaries. A "ring modulation crescendo" (increasing modulator frequency or amplitude over time) builds tension. RM can also be used as a transitional effect between sections — the inharmonic output bridges tonal centers.
+
+**TEXTURE**: RM thickens or thins texture depending on the input spectra. Two simple sine waves produce only two sideband tones (thin texture). Two sawtooth waves produce dense sideband clouds (thick, complex texture). RM of noise against a tone produces a pitched noise texture. The texture density scales as $K \cdot L$ (carrier harmonics × modulator harmonics). RM is often used to create "spectral masks" — dense, inharmonic textures that fill the frequency space.
+
+### UnitMatrix Integration
+
+The UnitMatrix framework integrates Ring Modulation as follows:
+
+- **Rows (Voices)**: Each voice can be a carrier signal (oscillator, sampled instrument, or rendered audio from another SP method). A dedicated RM bus voice can apply ring modulation to one or more carrier voices. Per-voice RM parameters: carrier source (voice index or internal oscillator), modulator source (voice index, internal oscillator, or external audio), modulator gain, dry/wet mix, and anti-alias toggle.
+
+- **Columns (Sections)**: Each section can have independent RM parameters. A section may specify: (a) RM on/off, (b) carrier and modulator frequency ratios, (c) modulator waveform type, (d) RM depth (modulator gain), (e) dry/wet mix, (f) modulator envelope (attack/release for gated RM effects). RM parameters can be automated across sections to create macro-form transitions.
+
+- **Cells (MusicUnit)**: Each cell $(v, s)$ can be processed by the RM engine. The cell's MusicUnit events are rendered to audio via the voice's primary synthesis method (e.g., SP-001 FluidSynth, SP-010 FM, SP-029 Subtractive), then the audio buffer is passed through the RM processor configured for that voice and section. This decouples sound generation from RM processing — any SP method's output can be ring-modulated.
+
+**Workflow integration via `produce()`:**
+```python
+# Render with ring modulation as a post-processing stage
+p = produce(
+    midi_path,
+    method="SP-182",  # RM synthesis engine
+    params={
+        "carrier_source": "voice:Lead",    # Use the "Lead" voice's rendered audio as carrier
+        "modulator_source": "internal",     # Internal oscillator as modulator
+        "modulator_freq": 440,             # Modulator frequency in Hz
+        "modulator_waveform": "sine",       # Modulator waveform
+        "modulator_gain": 0.8,             # Modulator amplitude
+        "dry_wet": 0.7,                    # 70% RM, 30% dry
+    }
+)
+```
+
+**Example UnitMatrix configuration for a bell-tone section:**
+| Section "Bells" | Voice 1 (Carrier) | Voice 2 (Modulator) | RM Output |
+|---|---|---|---|
+| Cell (1, "Bells") | C4 sine (261 Hz) | 440 Hz sine | 179 Hz + 701 Hz → bell-like |
+| Cell (2, "Bells") | E4 sine (329 Hz) | 440 Hz sine | 111 Hz + 769 Hz → metallic |
+| Cell (3, "Bells") | G4 sine (392 Hz) | 440 Hz sine | 48 Hz + 832 Hz → deep |
+
+### Pitfalls
+
+1. **DC offset from asymmetric signals**: If the carrier or modulator has a DC offset, the RM output will contain a scaled copy of the other signal at the output (breaking the DSB-SC property). Always DC-block inputs before RM. Use a highpass filter (20 Hz cutoff) or subtract the mean from each input buffer.
+
+2. **Aliasing**: RM doubles the bandwidth of both input signals. If the carrier has content up to 15 kHz and the modulator up to 10 kHz, the output has content up to 25 kHz — above the Nyquist frequency at 44.1 kHz (22.05 kHz). This creates aliased components that fold back into the audible band. Mitigation: (a) bandlimit both inputs to $f_s/4$, (b) use 2× oversampling with lowpass filter and decimation, (c) use bandlimited oscillators (PolyBLEP/BLIT) for synthesized inputs.
+
+3. **Carrier bleed-through**: In analog ring modulators, imperfect diode matching causes carrier bleed-through (the carrier appears weakly in the output). Digital implementations can achieve perfect carrier suppression, but intentional carrier bleed-through (by mixing a small amount of carrier into the output) can be musically desirable — it provides a pitch anchor for the otherwise ambiguous RM output.
+
+4. **Volume sensitivity**: RM output amplitude depends on both input amplitudes. If the carrier is quiet and the modulator is loud, the output is dominated by the product. If both are loud, the output may clip. Always normalize or compress inputs before RM, or apply makeup gain after RM.
+
+5. **Distinction from AM Synthesis (SP-102)**: AM adds a DC offset to the modulator: $y = c \cdot (1 + m \cdot m(t))$, which preserves the carrier in the output. RM multiplies directly: $y = c \cdot m$, which suppresses the carrier. The practical difference: AM sounds like the carrier with amplitude modulation (tremolo at low frequencies, sideband pairs at audio rates with the carrier still present); RM sounds like a new signal composed only of sidebands (metallic, bell-like). The two are related by $y_{\text{RM}} = y_{\text{AM}} - c$ when $m=1$, so RM can be derived from AM by subtracting the carrier.
+
+6. **Distinction from Frequency Shifting (SP-055 FSHT)**: FSHT shifts every frequency by a constant additive offset using the Hilbert transform, producing a single sideband. RM produces BOTH sum and difference sidebands (double-sideband). FSHT preserves the spectral shape (envelope) shifted to a new frequency region; RM generates new frequencies that are not a simple translation of the original spectrum. FSHT is invertible (shift back by the opposite amount); RM is not invertible.
+
+7. **Distinction from FM Synthesis (SP-010/SP-017)**: FM modulates the *frequency* of the carrier, producing sidebands via Bessel functions with energy distributed across many harmonics. RM modulates the *amplitude* of the carrier, producing exactly two sidebands per input harmonic pair. FM produces a richer, more controllable spectrum; RM produces a sparser, more predictable one. FM index controls sideband count; RM has no index — the spectrum is determined solely by the input frequencies and waveforms.
+
+8. **Not a standalone voice generator**: RM requires two input signals to produce output. It cannot generate audio from nothing (unlike oscillators, noise generators, or wavetable synthesizers). It is always used in combination with other SP methods: as a synthesis engine (two oscillators → RM output) or as a post-processing effect (rendered audio × oscillator → transformed audio).

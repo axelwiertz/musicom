@@ -155,6 +155,7 @@ _INSTRUMENT_MODULES = {
     "Synth.aetherphone.aetherphone": "aetherphone",
     "Synth.nova_glint.nova_glint": "nova_glint",
     "Synth.ferroflux.ferroflux": "ferroflux",
+    "Percussion.svaram.svaram": "svaram",
 }
 
 _FIELDS = (
@@ -474,6 +475,9 @@ NOVA_GLINT = ALL_INSTRUMENTS["nova_glint"]
 # West Coast wavefolded bass/pad — Ferroflux
 FERROFLUX = ALL_INSTRUMENTS["ferroflux"]
 
+# Physically-modeled Tibetan singing bowl — Svaram
+SVARAM = ALL_INSTRUMENTS["svaram"]
+
 #: Registry keys whose audio must come from VoiceLikeInstrument, not FluidSynth.
 VOICE_LIKE_KEYS = (
     "voice_like", "vox_humana", "kazoo", "jaw_harp",
@@ -567,6 +571,10 @@ def registry_table():
             role = "lead, melody, accent, countermelody, harmony"
         elif low == "steel drums":
             role = "lead, melody, accent, countermelody, harmony, rhythm"
+        elif low == "crystal marimba":
+            role = "lead, melody, ornament, accent, countermelody"
+        elif low == "svaram":
+            role = "pad, accent, harmony, drone, texture"
         elif low == "vibraphone":
             role = "lead, melody, harmony, countermelody, accent"
         elif low == "sitar":
