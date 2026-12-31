@@ -148,6 +148,7 @@ _INSTRUMENT_MODULES = {
     "Synth.aura_chime.aura_chime": "aura_chime",
     "Synth.flocksong.flocksong": "flocksong",
     "Synth.digital_ghost.digital_ghost": "digital_ghost",
+    "Synth.anemophone.anemophone": "anemophone",
     "Synth.anukari_glass.anukari_glass": "anukari_glass",
     "Synth.vortex_fm.vortex_fm": "vortex_fm",
     "Synth.fulgur_vox.fulgur_vox": "fulgur_vox",
@@ -166,6 +167,7 @@ _FIELDS = (
     "bowed_defaults", "drum606_defaults", "tzfm_defaults", "synthesis_defaults",
     "noise_resonator_defaults",
     "struck_bar_defaults",
+    "pipe_defaults",
     "motor_defaults", "string_ensemble_defaults",
     "xylophone_modes", "celesta_modes",
     "agogo_modes",
@@ -477,6 +479,9 @@ FERROFLUX = ALL_INSTRUMENTS["ferroflux"]
 
 # Physically-modeled Tibetan singing bowl — Svaram
 SVARAM = ALL_INSTRUMENTS["svaram"]
+
+# Wind-driven aeolian pipe — Anemophone
+ANEMOPHONE = ALL_INSTRUMENTS["anemophone"]
 
 #: Registry keys whose audio must come from VoiceLikeInstrument, not FluidSynth.
 VOICE_LIKE_KEYS = (

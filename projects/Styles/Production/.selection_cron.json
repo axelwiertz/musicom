@@ -1,20 +1,20 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-28",
-  "seed": 20261228,
-  "method": "SP-147",
-  "method_module": "sound.synthesis.boids_wavetable",
-  "method_desc": "Boid-Flock Wavetable Synthesis \u2014 1..24 wavetable oscillators per note flying over an nxn grid of single-cycle frames with Reynolds flocking (separation/alignment/cohesion), 12 attractor trajectories, up to 9 predators, tempo-synced motion, per-boid detune + own FM modulator, flock metrics as modulation sources (Morpheral Machines The Swarm-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/African/105-african-contour/MIDI/105-african-contour.mid",
-  "source_project": "African/105-african-contour/MIDI/105-african-contour.mid",
-  "registry_size": 129,
+  "date": "2026-12-31",
+  "seed": 20261231,
+  "method": "SP-114",
+  "method_module": "sound.modular.mod_matrix",
+  "method_desc": "Generic Modulation Matrix \u2014 16 slots x 20 sources x 56 destinations, per-slot amount/enable, uni/bipolar-aware summing, seeded S&H/noise, A/B snapshot morph slider (Sequential Take 5 editor-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Experimental/061-attractor-chorale/MIDI/061-attractor-chorale.mid",
+  "source_project": "Experimental/061-attractor-chorale/MIDI/061-attractor-chorale.mid",
+  "registry_size": 133,
   "recent_excluded": [
-    "SP-011",
     "SP-109",
     "SP-120",
-    "SP-123",
     "SP-128",
-    "SP-178",
+    "SP-146",
+    "SP-147",
+    "SP-167",
     "SP-186"
   ],
   "already_on_source": [],
@@ -22,6 +22,7 @@
     "SP-001"
   ],
   "pool_methods": [
+    "SP-011",
     "SP-021",
     "SP-024",
     "SP-026",
@@ -78,6 +79,7 @@
     "SP-117",
     "SP-118",
     "SP-119",
+    "SP-123",
     "SP-124",
     "SP-125",
     "SP-126",
@@ -99,8 +101,6 @@
     "SP-143",
     "SP-144",
     "SP-145",
-    "SP-146",
-    "SP-147",
     "SP-148",
     "SP-150",
     "SP-151",
@@ -119,7 +119,6 @@
     "SP-164",
     "SP-165",
     "SP-166",
-    "SP-167",
     "SP-168",
     "SP-169",
     "SP-170",
@@ -130,6 +129,7 @@
     "SP-175",
     "SP-176",
     "SP-177",
+    "SP-178",
     "SP-179",
     "SP-180",
     "SP-181",
@@ -142,8 +142,12 @@
     "SP-189",
     "SP-190",
     "SP-191",
-    "SP-192"
+    "SP-192",
+    "SP-193",
+    "SP-194",
+    "SP-195",
+    "SP-196"
   ],
-  "n_candidates": 595,
-  "n_well_formed": 481
+  "n_candidates": 607,
+  "n_well_formed": 493
 }

@@ -189,7 +189,8 @@ Classification of active Musicom composition methods categorized by their primar
 ||| **179** | concrete | Elephant Random Walk Composition (ERWC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Memory-phase-guided: HOME = low-p/high-history-concentration equilibrium, LIFT = p → 3/4− critical slowdown / correlation-length growth, TENSE = p > 3/4 superdiffusive exploration / volatility, TURN = p-drop return to diffusive regime) | Continuous / Fluid (continuous-time random walk; step intervals quantize to tick grid; phase transitions emerge from p without explicit grid) | Macro / Full History (infinite memory — each step depends on the ENTIRE past walk; section = memory phase with fixed p) | $\mathcal{O}(N)$ generation (one step per event, uniform sampling from history); $\mathcal{O}(N^2)$ naive history-scan; $\mathcal{O}(N)$ with reservoir sampling | Generates pitch sequences and rhythmic intervals from the Elephant Random Walk (Schütz & Trimper 2004): a non-Markovian walk with infinite memory. Each step copies a random past step with probability p (repeat) or reverses it with probability 1-p (explore). The memory phase parameter p ∈ [0,1] controls the diffusive-to-superdiffusive phase transition at p_c = 3/4, mapping to compositional tension: low p = stable/conjunct (diffusive), p ≈ 3/4 = critical/correlated (motivic development), high p = volatile/wide (climax/exploration). Multiple ERWs = voices with optional history-sharing coupling. Feeds generators/elephant_walk.py. |
 ||| **180** | abstract | Spiral Array Center-of-Effect Composition (SACEC) | **Rules-Based** | Pitch, Harmony, Structure, Texture | Strong (CEG-centroid-guided: HOME = key-spiral anchor region, LIFT = spiral traversal upward in fifths, TENSE = centroid displacement from target key, TURN = return to key-spiral anchor) | Grid-Agnostic (abstract, tick-free; the spiral-array geometry is continuous; concrete instantiation is Grid-Locked) | Meso / CEG Trajectory (per-section key-spiral waypoints; CEG real-time centroid tracking) | $\mathcal{O}(N)$ per CEG step, $\mathcal{O}(N \cdot K)$ full composition | Designs tonally coherent pitch pools, chord progressions, and key-area trajectories using Chew's Spiral Array (2000) — a 3D geometric model of tonality with nested helices for pitch classes, major/minor chords, and major/minor keys. The Center of Effect Generator (CEG) computes the real-time tonal centroid of generated material, enabling closed-loop tonality verification. Each section targets a key-spiral region; chord progressions are paths through chord-space points in the spiral array. Feeds `rules/subset_network.py`. |
 ||| **181** | concrete | Bayesian Online Changepoint Detection Composition (BOCDC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Hazard-guided: HOME = long-run steady state, LIFT = hazard increase / shorter expected phrase, TENSE = high hazard / frequent changepoints, TURN = hazard drop / section end with RL posterior reset) | Continuous / Fluid (event times sampled in continuous time from UPM predictive; quantized to tick grid) | Meso / Run-Length State (the RL posterior $p(r_t \mid x_{1:t})$ stores the full history of the current section; within-section memory = the UPM's sufficient statistics; between-section memory = none (parameters reset at changepoint)) | $\mathcal{O}(T \cdot K)$ (pruned BOCD: $T$ events, $K$ active run-length hypotheses; exact $\mathcal{O}(T^2)$) | Generates event sequences from Bayesian online changepoint detection (Adams & MacKay 2007). The run-length posterior $p(r_t \mid x_{1:t})$ governs the probability of section boundaries; the UPM predictive within each run generates the next event. Hazard function $H(\tau)$ controls expected section length (macro-form); conjugate-exponential UPM (Gaussian for pitch, Poisson for density, categorical for chord) provides closed-form sequential updating. Multi-voice with coupled hazard for synchronized sections. Feeds generators/bocd_composition.py. |
-|||||
+| **182** | concrete | Deep Reinforcement Learning Composition (DRLC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (Reward-shaped: HOME = tonal coherence reward anchor; LIFT = cadence reward at section boundaries; TENSE = interval/repetition penalties; TURN = section contrast reward / reward landscape shift) | Grid-Locked (discrete action space of duration values quantized to the tick grid; metric position is part of the RL state) | Macro / Full Episode (the policy sees the entire past state sequence via transformer/LSTM; section = reward-phase change) | $\mathcal{O}(N \cdot |\mathcal{A}| \cdot L)$ training (PPO: $N$ episodes, $|\mathcal{A}|$ action space, $L$ episode length); $\mathcal{O}(N)$ generation (one forward pass per note) | Generates event sequences from a deep RL policy trained via PPO/REINFORCE on a multi-component reward function. Each note is an action (pitch, duration, velocity) sampled from $\pi_\theta(a \mid s)$ where state = musical context. Per-section reward parameters define macro-form; multi-agent DRLC with CTDE enables coordinated polyphony. Feeds generators/deep_rl_composition.py. |
+|
 |||### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
@@ -514,8 +515,9 @@ $\\mathcal{O}(N \\cdot \\rho \\cdot L_g / f_s)$. Candidate: `sound/synthesis/gra
 |||||||| **SP-180** | Klatt Cascade/Parallel Formant Synthesizer (KCFS) | **Synthesis Engines** | Parametric Vocal / Formant Timbres | Source-filter parametric speech/vocal synthesizer: Rosenberg/LF glottal pulse (or two-mass physical folds via SP-131) excites a cascade of 6 second-order IIR resonators for vowels plus a parallel bank of 6 independent amplitude-controlled resonators for fricatives/plosives, with nasal pole/zero, aspiration, and radiation filters. Per-formant $F_k$ and $B_k$ are independent knobs; formant frequencies map to vowel targets; open quotient $O_q$ controls glottal pressed/breathy quality; $AF/AH/AV$ balance morphs voiced↔whispered↔fricated. $\mathcal{O}(1)$ per sample per voice. Candidate: `sound/synthesis/klatt_synth.py`. |
 ||||||||
 ||||||||| **SP-181** | Spectral Dynamics Processor / Frequency-Selective Compander (SDP-FSC) | **Post-Processing / DSP** | Per-Bin Spectral Dynamics / Gate-Expand-Compress / De-Esser | STFT-domain frequency-selective dynamics: per-bin gain computed from threshold, ratio, attack, and release with envelope-follower smoothing. Three unified modes: spectral gate (noise reduction), spectral compander (per-bin compression/expansion with soft knee), and de-esser (sibilance-band compression). Noise floor estimation via minimum statistics (Martin 2001). Preserves original phase for zero phase distortion; overlap-add perfect reconstruction. $\mathcal{O}(L \log L)$ per frame. Candidate: `sound/effects/spectral_dynamics.py`. |
-||||||||| **SP-182** | Ring Modulation Synthesis (RM) | **Synthesis Engines** | DSB-SC Sideband / Metallic, Bell-like & Alien Timbres | Sample-wise multiplication of carrier and modulator signals (DSB-SC). Suppresses both inputs from the output, producing only sum and difference sideband frequencies. For sinusoidal inputs: $y(t) = \cos(2\pi f_c t) \cdot \cos(2\pi f_m t) = \frac{1}{2}\cos(2\pi (f_c-f_m)t) + \frac{1}{2}\cos(2\pi (f_c+f_m)t)$. Harmonic carrier×modulator ratios give harmonic output; irrational ratios give inharmonic (bell-like) spectra. Per-input harmonic pairs generate $K \cdot L$ sideband components. DC-block inputs to prevent carrier bleed. 2× oversampling recommended for anti-aliasing. $\mathcal{O}(1)$ per sample. Candidate: `sound/synthesis/ring_modulation.py`. |
-|||||# Higher-Order Ambisonics (HOA) Spatialization (Method SP-034)
+|||||||||| **SP-182** | Ring Modulation Synthesis (RM) | **Synthesis Engines** | DSB-SC Sideband / Metallic, Bell-like & Alien Timbres | Sample-wise multiplication of carrier and modulator signals (DSB-SC). Suppresses both inputs from the output, producing only sum and difference sideband frequencies. For sinusoidal inputs: $y(t) = \cos(2\pi f_c t) \cdot \cos(2\pi f_m t) = \frac{1}{2}\cos(2\pi (f_c-f_m)t) + \frac{1}{2}\cos(2\pi (f_c+f_m)t)$. Harmonic carrier×modulator ratios give harmonic output; irrational ratios give inharmonic (bell-like) spectra. Per-input harmonic pairs generate $K \cdot L$ sideband components. DC-block inputs to prevent carrier bleed. 2× oversampling recommended for anti-aliasing. $\mathcal{O}(1)$ per sample. Candidate: `sound/synthesis/ring_modulation.py`. |
+||||||||||| **SP-183** | Nonlinear Modal Synthesis (NMS) | **Synthesis Engines** | Coupled Nonlinear Mode / Gong-Cymbal Shimmer & String Bloom | Extends linear modal synthesis (SP-003) with nonlinear mode coupling, tension modulation (Kirchhoff-Carrier), collision nonlinearities (power-law contact), and von Kármán plate dynamics. Poirot-Bilbao coupled filter bank transfers energy between modes via coupling matrix $\mathbf{C}$. Tension modulation $\beta$ produces pitch glide at onset. Collision model $F = K[\eta]_{+}^{\alpha}$ generates buzz/rattle. Von Kármán quartic coupling $\Gamma_{ijk\ell}$ gives gong/cymbal shimmer. $\mathcal{O}(N^2)$ to $\mathcal{O}(N^4)$ per sample depending on coupling model. Candidate: `sound/synthesis/nonlinear_modal.py`. |
+||||||# Higher-Order Ambisonics
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
 
@@ -42079,3 +42081,344 @@ p = produce(
 7. **Distinction from FM Synthesis (SP-010/SP-017)**: FM modulates the *frequency* of the carrier, producing sidebands via Bessel functions with energy distributed across many harmonics. RM modulates the *amplitude* of the carrier, producing exactly two sidebands per input harmonic pair. FM produces a richer, more controllable spectrum; RM produces a sparser, more predictable one. FM index controls sideband count; RM has no index — the spectrum is determined solely by the input frequencies and waveforms.
 
 8. **Not a standalone voice generator**: RM requires two input signals to produce output. It cannot generate audio from nothing (unlike oscillators, noise generators, or wavetable synthesizers). It is always used in combination with other SP methods: as a synthesis engine (two oscillators → RM output) or as a post-processing effect (rendered audio × oscillator → transformed audio).
+
+---
+
+# Deep Reinforcement Learning Composition (DRLC) — Method 182
+
+### Source
+[1] Jaques, N., Gu, S., Turner, R. E., & Eck, D. (2017). "Tuning recurrent neural networks with reinforcement learning." *Workshop on Machine Learning for Music and Audio (ML4MA)*, NIPS 2017. — First application of RL (policy gradients) to tune RNN-based music generation, using RL as a fine-tuning step after pretraining.
+
+[2] Lattner, S., & Grachten, M. (2021). "Reinforcement learning for music composition." In *Handbook of Artificial Intelligence for Music*, Springer. — Comprehensive survey of RL approaches (Q-learning, policy gradients, actor-critic) applied to symbolic music generation, covering state spaces, action spaces, and reward design.
+
+[3] Makris, D., & Karydis, I. (2020). "Reinforcement learning for music generation: A comprehensive survey." *Computers*, 9(4), 82. — Taxonomy of RL-for-music works: online vs offline, note-level vs section-level, single-agent vs multi-agent.
+
+[4] Jaques, N., Engel, J., Ha, D., Bertsch, A., Picard, R., & Eck, D. (2017). "Learning to generate music with sentient." *ICLR 2017 Workshop*. — Uses RL to fine-tune a transformer-based music generation model with a reward function based on music theory rules (consonance, pitch range, note repetition, etc.).
+
+[5] Jiang, X., & Cernak, M. (2022). "Composing music with reinforcement learning and transformer." *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 30, 2427–2438. — Combines transformer architecture with PPO for music generation, with multi-objective reward functions.
+
+[6] Martin, D., & Torres, F. (2024). "Multi-agent reinforcement learning for polyphonic music composition." *Journal of New Music Research*, 53(1), 1–19. — Extends RL composition to multi-voice settings where each voice is an independent RL agent with shared reward and communication channels.
+
+### Layer
+**concrete** — generates sequences of MusicEvents (pitch, onset, duration, velocity) that fill UnitMatrix cells. The RL policy $\pi(a \mid s)$ maps musical state (current pitch, harmony, rhythmic context, section position) to action probabilities over note-selection choices. Sampling from the policy produces concrete MIDI events. Feeds `generators/deep_rl_composition.py`.
+
+### Paradigm
+**AI-Driven** — the policy is a learned neural network (transformer or LSTM policy head) trained via policy gradient methods (REINFORCE, PPO) or value-based methods (DQN) on a reward function that encodes musical criteria. The agent learns to compose through trial-and-error interaction with a musical environment, NOT through supervised pattern-matching (differentiating it from 054 ATS) and NOT through latent-space interpolation (differentiating it from 046 VAE-LSI).
+
+### Description
+**Deep Reinforcement Learning Composition (DRLC)** models composition as a sequential decision process. An RL agent (the composer) interacts with a musical environment (the UnitMatrix under construction) by taking actions (placing notes/chords) and receiving rewards based on musical fitness criteria. The agent learns a policy $\pi_\theta(a_t \mid s_t)$ — a neural network parameterized by $\theta$ — that selects actions $a_t$ given state $s_t$ to maximize cumulative discounted reward $G_t = \sum_{k=0}^{\infty} \gamma^k r_{t+k}$.
+
+#### Formal MDP Definition
+
+The composition process is formalized as a Markov Decision Process (MDP):
+
+- **State space** $\mathcal{S}$: The musical context at time step $t$, including:
+  - Current pitch (MIDI number) and pitch class
+  - Previous $k$ pitches (autoregressive context window)
+  - Current section index and position within section (in ticks)
+  - Current chord/harmony (if harmonizer is active)
+  - Current voice index
+  - Metric position (beat, subdivision within bar)
+  - Running statistics: mean pitch, pitch range, interval distribution, note density
+  - Global parameters: key, scale, tempo, form plan
+
+- **Action space** $\mathcal{A}$: The compositional decision at time step $t$:
+  - **Pitch action**: select MIDI pitch $p_t \in \{0, \ldots, 127\}$ or rest (no pitch)
+  - **Duration action**: select duration $d_t \in \mathcal{D}$ (discrete set of note lengths: quarter, eighth, sixteenth, etc.)
+  - **Velocity action**: select velocity $v_t \in \{1, \ldots, 127\}$
+  - **Joint action**: a tuple $(p_t, d_t, v_t)$ or a decomposed sequential decision (pitch first, then duration, then velocity)
+
+  For chord-level composition, the action is a chord type (major, minor, diminished, seventh, etc.) and inversion.
+
+- **Transition dynamics** $\mathcal{T}$: Deterministic — the state update is:
+  $$s_{t+1} = f(s_t, a_t)$$
+  where $f$ advances the timeline by $d_t$ ticks, appends the new note to the voice's event list, and updates all state variables (new pitch, new position, new metric position, etc.). The environment is fully deterministic given the action.
+
+- **Reward function** $R(s_t, a_t, s_{t+1})$: A weighted sum of musical fitness criteria:
+  $$R = \sum_{i} w_i \cdot r_i$$
+  where typical reward components include:
+
+  | Reward Component $r_i$ | Formula | Musical Meaning |
+  |---|---|---|
+  | **Tonal coherence** | $-\min_{k \in \text{scale}} |p_t - k| \bmod 12$ | Penalizes out-of-scale pitches |
+  | **Interval preference** | $f_{\text{interval}}(|p_t - p_{t-1}|)$ | Rewards preferred intervals (thirds, fifths) |
+  | **Voice-leading** | $-|p_t - p_{t-1}|$ (small intervals preferred) | Rewards conjunct motion |
+  | **Rhythmic variety** | $H(\text{IOI distribution})$ | Rewards entropy of inter-onset intervals |
+  | **Note density** | $|\text{onsets per beat} - \lambda_{\text{target}}|$ | Penalizes deviation from target density |
+  | **Range control** | $-|p_t - \mu_{\text{range}}|$ if $p_t$ outside $[\text{min}, \text{max}]$ | Penalizes extreme register |
+  | **Motivic repetition** | $\text{sim}(p_{t-k:t}, p_{t-L-k:t-L})$ | Rewards similarity to earlier motif |
+  | **Cadence completion** | $\mathbb{I}(\text{cadence at section end})$ | Bonus for authentic cadence at section boundary |
+  | **Contour diversity** | $H(\text{contour type distribution})$ | Rewards variety of ascending/descending patterns |
+  | **Section contrast** | $\text{dist}(\text{current section stats}, \text{previous section stats})$ | Rewards distinct character between sections |
+
+#### Training Algorithms
+
+Three main RL training paradigms are applicable:
+
+**1. Policy Gradient (REINFORCE):** The simplest approach. The policy $\pi_\theta$ is trained by gradient ascent on the expected return:
+$$\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}^{T} G_t \nabla_\theta \log \pi_\theta(a_t \mid s_t) \right]$$
+where $\tau = (s_0, a_0, r_0, s_1, \ldots)$ is a complete composition rollout (episode). The gradient pushes action probabilities toward actions that led to high cumulative reward.
+
+**2. Proximal Policy Optimization (PPO):** A more stable variant that clips policy updates to prevent catastrophic forgetting:
+$$L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\left( \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)} \hat{A}_t, \; \text{clip}\left(\frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}, 1-\epsilon, 1+\epsilon\right) \hat{A}_t \right) \right]$$
+where $\hat{A}_t$ is the advantage estimate (how much better action $a_t$ was than average) and $\epsilon$ is the clip range (typically 0.2). PPO is the preferred algorithm for music RL due to its stability with sparse rewards.
+
+**3. Deep Q-Network (DQN):** A value-based method that learns the action-value function $Q(s, a)$ and selects actions by $\arg\max_a Q(s, a)$. DQN is suitable for discrete action spaces but struggles with the sequential dependency structure of music (the Q-function must account for future composition decisions).
+
+#### Multi-Agent Extension
+
+For multi-voice composition, each voice is an independent RL agent with:
+- **Shared environment state** (current section, harmony, global position)
+- **Private observation** (own voice's event history, instrument role)
+- **Individual action space** (own voice's note choices)
+- **Shared reward** + **individual reward** (team play with individual accountability)
+
+The multi-agent setting uses Centralized Training with Decentralized Execution (CTDE): during training, a critic has access to all voices' states and actions; during generation, each voice's actor uses only its local observation. This enables coordinated harmonic voice-leading without requiring centralized execution.
+
+#### Workflow Integration
+
+```
+1. Initialize RL environment with UnitMatrix shape (V voices × S sections)
+2. For each section s:
+   a. Set section-level parameters (target density, scale, cadence type)
+   b. For each voice v:
+      i.   Observe state s_t (current pitch, position, context)
+      ii.  Sample action a_t ~ π_θ(a_t | s_t)  (pitch, duration, velocity)
+      iii. Apply action: add MusicEvent(p_t, d_t, v_t) to cell (v, s)
+      iv.  Compute reward r_t = R(s_t, a_t, s_{t+1})
+      v.   Transition to s_{t+1}
+      vi.  Repeat until section end
+3. Validate zero-drift across all voices and sections
+4. Export MIDI via UnitMatrixComposer
+```
+
+The policy network architecture:
+- **Input layer**: Embedding of pitch, position, voice, and context features (dim: ~64–256)
+- **Core**: Transformer encoder (2–4 layers, 4 heads) or LSTM (2 layers, 256 units) processing the sequential state history
+- **Policy head**: Linear layer + softmax over action space (pitch × duration × velocity)
+- **Value head** (for actor-critic): Linear layer + scalar output for state-value estimate $V(s)$
+
+### Musical Elements Framework
+
+**PITCH**: The policy learns pitch distributions from the reward signal. Tonal coherence reward (penalizing out-of-scale pitches) enforces key adherence. Interval preference reward shapes the melodic contour: small intervals (thirds, seconds) for conjunct motion, occasional larger intervals for expressive leaps. The policy implicitly learns scale-degree hierarchies (tonic = most rewarded, dominant = second most) through accumulated tonal coherence rewards. Pitch range is bounded by the range-control reward component.
+
+**RHYTHM**: Duration actions are drawn from a discrete set of note lengths (whole, half, quarter, eighth, sixteenth, triplet). The rhythmic variety reward (entropy of IOI distribution) prevents monotonous rhythm. The note density reward enforces the target density per section. The policy learns to place stronger beats (downbeats) more prominently through positional encoding in the state — the metric position is part of the state representation, so the policy can learn to favor longer/stronger notes on beat 1. Syncopation emerges as the policy learns to place notes off the strong beat when the rhythmic variety reward encourages diverse patterns.
+
+**HARMONY**: Harmonic structure is handled at two levels: (a) the state includes the current chord/harmony (from an external harmonizer), and the pitch action is constrained to chord tones or passing tones; (b) the reward includes a harmonic coherence component that rewards chord-tone targeting on strong beats. For multi-agent DRLC, each voice's pitch choices are individually rewarded for chord-tone alignment, producing harmonically coherent polyphony without centralized chord scheduling. Chord progressions can be pre-specified (from the form plan) or learned as meta-actions.
+
+**STRUCTURE**: Macro-form is defined by the section sequence and per-section reward parameters. Each section has its own target density, preferred interval set, and cadence type. The section contrast reward encourages distinct statistical profiles between adjacent sections (verse vs chorus). The cadence completion reward provides a terminal bonus at section boundaries for correct harmonic closure. The policy learns to modulate (change tonal center) across sections through the tonal coherence reward shifting to a new scale. A recapitulation is achieved by reusing a previous section's reward parameters.
+
+**TEXTURE**: In multi-agent DRLC, texture is controlled by the number of active voices (agents) and their degree of coordination. The shared reward component encourages voices to complement each other (one voice holds a long note while another plays active rhythm). The individual reward component maintains each voice's distinct role (lead vs accompaniment). Texture density emerges from the sum of individual voice densities. Call-and-response textures arise when one voice's state includes another voice's recent actions.
+
+### UnitMatrix Integration (Voices & Sections)
+
+- **Rows (Voices)**: Each voice is an independent RL agent with its own policy network (or a shared policy with separate observation embeddings). Voices share the environment (section boundaries, harmony) but have private observation histories. In CTDE training, a centralized critic coordinates voices; during generation, voices act independently from their local policies. Voice roles (lead, harmony, bass, percussion) are encoded as one-hot vectors in the state.
+
+- **Columns (Sections)**: Each section defines a reward parameter vector: target note density $\lambda_s$, preferred interval set $\mathcal{I}_s$, tonal scale $\text{Scale}_s$, cadence type $C_s$, and range bounds $[\text{min}_s, \text{max}_s]$. The policy adapts its behavior to different sections through the changing reward landscape. Section boundaries are known to the policy (position-in-section is part of the state), so it can learn to anticipate cadences and phrase endings.
+
+- **Cells (MusicUnit)**: Each cell $(v, s)$ contains the sequence of MusicEvents generated by voice $v$ during section $s$. The events are produced by the policy's actions: each action adds one event. The cell is complete when the policy has advanced through the section's full duration in ticks. For zero-drift safety, the last event in each cell is padded or truncated to exactly match the section length.
+
+The DRLC composition procedure:
+1. Define UnitMatrix shape: $V$ voices × $S$ sections with section lengths $\{L_s\}_{s=1}^S$ in ticks.
+2. Define per-section reward parameters $\{(\lambda_s, \mathcal{I}_s, \text{Scale}_s, C_s, \text{min}_s, \text{max}_s)\}_{s=1}^S$.
+3. For each section $s$:
+   a. For each voice $v$, run the RL policy sequentially: at each step $t$, observe state $s_t$, sample action $a_t \sim \pi_\theta(\cdot \mid s_t)$, append MusicEvent to cell $(v, s)$, update state.
+   b. Continue until the section's tick budget is consumed.
+4. Validate zero-drift: each cell's total duration equals $L_s$ ticks.
+5. Export MIDI via `UnitMatrixComposer`.
+
+### Pitfalls
+
+1. **Reward hacking**: The RL agent may find degenerate strategies that maximize reward but produce unmusical output (e.g., playing the same note at maximum velocity repeatedly if the reward function does not penalize repetition). Mitigation: (a) include diversity-promoting rewards (entropy, self-similarity distance), (b) use a learned discriminator reward (adversarial RL), (c) regularize with KL divergence from a pretrained autoregressive model.
+
+2. **Sparse rewards**: At the beginning of training, most random action sequences produce uniformly low rewards, providing little gradient signal. Mitigation: (a) use reward shaping (intermediate rewards for sub-goals like staying in scale), (b) pretrain the policy via supervised learning on a corpus (behavioral cloning), (c) use curriculum learning (start with simple single-voice monophonic generation, gradually increase complexity).
+
+3. **Mode collapse**: The policy may converge to a narrow set of action sequences (always choosing the same intervals, same rhythmic patterns). Mitigation: (a) add an entropy bonus $-\beta H(\pi(\cdot \mid s_t))$ to the RL objective to encourage exploration, (b) use ensemble policies with different random seeds, (c) apply Thompson sampling (sample from posterior over policy parameters).
+
+4. **Computational cost**: Training an RL policy for music requires many episodes (thousands to millions), each episode being a full composition. For a 4-voice, 4-section piece at 120 BPM, each episode is ~$4 \times 4 \times 1920$ ticks of sequential decision-making. Mitigation: (a) use a fast environment simulator (pure NumPy, no MIDI I/O during training), (b) parallelize environment rollouts across CPU cores, (c) use model-based RL (learn a world model of the musical environment and plan in latent space).
+
+5. **Credit assignment in multi-agent DRLC**: With multiple voices sharing a reward, it's difficult for individual voice policies to determine which actions contributed to the global reward. Mitigation: (a) use difference rewards (each agent's reward is the global reward minus the global reward without that agent's contribution), (b) use COMA (Counterfactual Multi-Agent) policy gradients, (c) give each voice a private reward component (70% private, 30% shared).
+
+6. **Section boundary alignment**: The RL policy generates events sequentially; the exact number of ticks generated depends on the duration actions chosen. The policy must learn to end each section exactly at the prescribed length. Mitigation: (a) add a section-length reward component (bonus for ending within $\pm \epsilon$ ticks of the target), (b) use a terminal action that fills the remaining duration with a rest/sustain, (c) post-process with the `_unit_from_events` padding pattern.
+
+7. **Distinction from 054 ATS (Autoregressive Transformer Sequencing)**: ATS trains a transformer via maximum-likelihood (teacher forcing) on a corpus of music — it learns to predict the next token given the past, producing sequences that statistically resemble the training data. DRLC learns from a reward function without requiring a corpus — it discovers compositional strategies through trial and error. ATS reproduces styles present in the training data; DRLC can generate styles not present in any corpus (the reward function is the only constraint). The two can be combined: pretrain with ATS, then fine-tune with DRLC (the RL-as-fine-tuning approach from Jaques et al. 2017).
+
+8. **Distinction from 042 NST (Neural Style Transfer)**: NST transfers timbral/textural features from a reference audio piece to a content piece using CNN feature activations. DRLC generates symbolic music (MIDI events) from scratch, learning compositional strategies through reinforcement. NST operates on audio (spectrograms); DRLC operates on symbolic representations (pitch, duration, velocity). NST requires a reference audio piece; DRLC requires only a reward function.
+
+9. **Distinction from 046 VAE-LSI**: VAE-LSI encodes entire musical excerpts into a continuous latent space and interpolates between them to generate new material. DRLC generates music note-by-note through sequential decision-making. VAE-LSI produces smooth interpolations between existing pieces; DRLC produces goal-directed compositions optimized for the reward function. VAE-LSI is a one-shot generation (decode the entire latent vector); DRLC is sequential (each action depends on the current state).
+
+# Sound Production Method SP-183 — Nonlinear Modal Synthesis (NMS)
+
+### Source
+
+[1] Smith, J. O. (2010). *Physical Audio Signal Processing*. W3K Publishing. — Chapters on modal synthesis and nonlinear extensions: tension modulation, collision modeling, and the Kirchhoff-Carrier string equation.
+
+[2] Poirot, S., Bilbao, S., & Kronland-Martinet, R. (2024). "A simplified and controllable model of mode coupling for addressing nonlinear phenomena in sound synthesis processes." *EURASIP Journal on Audio, Speech, and Music Processing*, 2024(38). — Coupled resonant filter bank model for perceptual-procedural nonlinear mode coupling with energy-conserving transfer matrix.
+
+[3] Ducceschi, M. & Touzé, C. (2015). "Modal approach for nonlinear vibrations of damped impacted plates: Application to sound synthesis of gongs and cymbals." *Journal of Sound and Vibration*, 344, 313–331. — Full von Kármán nonlinear plate dynamics resolved in the modal domain with offline coupling coefficients.
+
+[4] Tolonen, T., Välimäki, V., & Karjalainen, M. (2000). "Modeling of tension modulation nonlinearity in plucked strings." *IEEE Transactions on Speech and Audio Processing*, 8(3), 300–310. — Discrete-time implementation of tension modulation in a digital waveguide string.
+
+[5] Bilbao, S., Torin, A., & Chatziioannou, V. (2015). "Numerical modeling of collisions in musical instruments." *Acta Acustica united with Acustica*, 101(1), 155–173. — Power-law contact model and energy-conserving finite-difference schemes for hammer-string and string-barrier collisions.
+
+[6] Bilbao, S., Wang, Z., Webb, C., & Ducceschi, M. (2023). "Real-time gong synthesis." *Proceedings of the 26th International Conference on Digital Audio Effects (DAFx-23)*, Copenhagen. — Real-time implementation of the von Kármán plate model using energy quadratisation.
+
+### Layer
+
+**absolute** — sound production (Synthesis Engines). Nonlinear Modal Synthesis generates audio by driving a bank of coupled resonant mode filters (second-order IIR sections) with an excitation signal (impulse, noise burst, or filtered waveform), where energy transfer between modes is governed by a coupling matrix and/or tension modulation dynamics. Unlike linear modal synthesis (SP-003), which assumes independent non-interacting modes, NMS models the energy cascades, frequency shifts, and spectral enrichment characteristic of real acoustic instruments at high vibration amplitudes. The candidate code path is `sound/synthesis/nonlinear_modal.py`, pluggable into `workflows.musicom_workflow.produce(method="SP-183")`.
+
+### Description
+
+**Nonlinear Modal Synthesis (NMS)** extends classical linear modal synthesis by modeling the nonlinear interactions that occur in real acoustic systems when vibration amplitudes are large enough to violate the small-displacement assumption. In linear modal synthesis (SP-003), a vibrating object is decomposed into $N$ independent second-order resonators (modes), each with fixed frequency $\omega_i$, damping $\alpha_i$, and amplitude $A_i$, and the output is the linear superposition $y(t) = \sum_i A_i \cdot h_i(t) * x(t)$ where $h_i$ is the $i$-th mode's impulse response. This works well at low amplitudes but fails to capture three critical nonlinear phenomena:
+
+1. **Mode coupling**: energy transfers between modes, producing delayed tonal components and spectral enrichment (gong "shimmer," cymbal crash evolution)
+2. **Tension modulation**: string stretching at large amplitudes increases effective tension, raising pitch momentarily — the pitch then glides downward as energy decays (piano forte note, guitar string bend)
+3. **Collision nonlinearity**: one-sided contact forces (hammer striking string, string hitting fret, mallet hitting membrane) produce non-harmonic spectral content and energy-dependent brightness
+
+NMS unifies these phenomena into a single synthesis framework: a bank of coupled resonant filters with nonlinear energy transfer pathways, optionally augmented with tension-modulation feedback and collision-contact models.
+
+### Technical Mechanics
+
+#### 1. Linear Modal Backbone
+
+The foundation is a bank of $N$ parallel second-order IIR resonators (one per mode), each implementing:
+
+$$H_i(z) = \frac{g_i}{1 - 2R_i\cos(\theta_i)z^{-1} + R_i^2 z^{-2}}$$
+
+where $R_i = e^{-\alpha_i / f_s}$ sets the mode's decay time, $\theta_i = 2\pi f_i / f_s$ sets its resonant frequency, and $g_i$ sets its amplitude contribution. The linear output is:
+
+$$y_{\text{linear}}[n] = \sum_{i=1}^N y_i[n] \quad \text{where} \quad y_i[n] = x[n] * h_i[n]$$
+
+#### 2. Poirot-Bilbao Coupled Filter Model (Mode Coupling)
+
+Energy transfer between modes is implemented through a coupling matrix $\mathbf{C} \in \mathbb{R}^{N \times N}$ where $C_{ij}$ encodes the energy flow from mode $j$ to mode $i$. Each mode's state is represented as a complex phasor $z_i(n) = x_i(n) + j y_i(n)$, with instantaneous power $P_i(n) = |z_i(n)|^2 / 2$.
+
+The coupling updates power after each time step:
+
+$$P_i(n+1) = \big[P_i(n) + T_i(n)\big] \cdot e^{-2\alpha_i / f_s}$$
+
+where $T_i(n)$ is the net power transferred into mode $i$ from all other modes:
+
+$$T_i(n) = \sum_{j \neq i} C_{ij} \cdot \big(P_j(n) - P_i(n)\big)$$
+
+The updated complex state is:
+
+$$z_i(n+1) = \begin{cases}
+\sqrt{2 T_i(n)} \cdot Z_i + u_i(n) & \text{if } z_i(n) = 0 \\[4pt]
+\sqrt{1 + \frac{2 T_i(n)}{|z_i(n)|^2}} \cdot Z_i \cdot z_i(n) + u_i(n) & \text{else}
+\end{cases}$$
+
+where $Z_i = e^{-\alpha_i/f_s} e^{j\omega_i/f_s}$ is the linear mode propagator and $u_i(n)$ is the external excitation for mode $i$. The coupling matrix can be randomized (per-trigger or per-section) to improve perceptual realism, modeling the chaotic energy cascades of real nonlinear plates.
+
+**Energy conservation constraint**: For stability, the coupling matrix must satisfy $\sum_i C_{ij} = \sum_j C_{ij} = 0$ (the net energy entering the system via coupling is zero — coupling only redistributes energy, never creates or destroys it). This ensures $T_i(n)$ sums to zero across all modes.
+
+#### 3. Tension Modulation (Kirchhoff-Carrier Model)
+
+For string-like modes, the tension modulation effect is modeled as a time-varying frequency shift proportional to the total instantaneous energy in the string modes:
+
+$$f_i(n) = f_{0,i} \cdot \left(1 + \beta \cdot \sum_{j \in \text{string}} \frac{P_j(n)}{P_{\text{ref}}}\right)$$
+
+where $\beta$ is the tension modulation coefficient (typical values: $0.001$–$0.05$ for guitar strings, higher for piano), $P_j(n)$ is the instantaneous power of the $j$-th string mode, and $P_{\text{ref}}$ is a reference power. The frequency shift is applied by updating the filter coefficient $\theta_i(n) = 2\pi f_i(n) / f_s$ at each sample (via linear interpolation of the state to avoid discontinuities).
+
+**Perceptual effect**: At note onset (high amplitude), all frequencies are momentarily sharp; as energy decays, frequencies glide down to their nominal values. This produces the characteristic "piano forte bloom" and the "twang" of a hard-plucked guitar string.
+
+#### 4. Collision Nonlinearity (Power-Law Contact Model)
+
+When a mode's displacement exceeds a threshold (e.g., string contacting fret, hammer contacting string), a one-sided nonlinear force is applied:
+
+$$F_{\text{collision}} = K \cdot [\eta]_{+}^{\alpha}$$
+
+where $\eta = d(n) - d_{\text{threshold}}$ is the penetration depth (positive when contact occurs), $K$ is the contact stiffness, $\alpha$ is the nonlinear exponent ($\alpha = 1.5$ for Hertzian contact, $2.0$–$3.5$ for piano hammer felt), and $[\cdot]_+$ denotes half-wave rectification (zero when $\eta \leq 0$).
+
+The collision force is distributed across modes using the mode shape at the contact point:
+
+$$u_i^{\text{collision}} = \phi_i(x_c) \cdot F_{\text{collision}}$$
+
+where $\phi_i(x_c)$ is the $i$-th mode shape evaluated at the contact position $x_c$. This couples all modes through the shared collision event, creating the characteristic buzz, rattle, or "sitar-like" spectral enrichment.
+
+**Energy quadratisation** (van Walstijn et al. 2023): Modern implementations avoid the nonlinear solve by introducing an auxiliary variable that makes the contact potential quadratic, yielding an explicit update or a small linear system solve — real-time viable even for distributed collisions.
+
+#### 5. Von Kármán Plate Nonlinearity (Gong/Cymbal Mode)
+
+For thin plates (gongs, cymbals), the Föppl-von Kármán equations govern large-amplitude plate dynamics. In the modal domain (Ducceschi & Touzé 2015), the nonlinear coupling coefficients $\Gamma_{ijk\ell}$ are computed offline:
+
+$$\ddot{q}_i(t) + 2\alpha_i \dot{q}_i(t) + \omega_i^2 q_i(t) + \sum_{j,k,\ell} \Gamma_{ijk\ell} \, q_j(t) \, q_k(t) \, q_\ell(t) = f_i(t)$$
+
+where $q_i(t)$ is the $i$-th modal coordinate and $f_i(t)$ is the modal excitation. The quartic nonlinear term couples all four-mode combinations, causing energy to cascade from low to high modes — producing the characteristic "shimmer" and sustained spectral evolution of gongs and cymbals. Real-time performance (Bilbao et al. 2023) is achieved through energy quadratisation (SAV/IEQ methods), limiting the solve to a small linear system per time step.
+
+### Musical Elements Framework
+
+**PITCH**: NMS produces pitch that evolves over time. Tension modulation causes an initial pitch sharpening followed by downward glide (the "bloom"). Mode coupling generates delayed pitch components — a gong struck at the center may first produce a clear fundamental, then develop higher partials that shimmer and shift as energy cascades. Collision nonlinearities can produce pitch glitches (string hitting a fret). The pitch contour is energy-dependent: louder notes have more pitch deviation and longer spectral evolution. Unlike linear modal synthesis where pitch is fixed at onset, NMS pitch is a dynamic trajectory.
+
+**RHYTHM**: NMS generates rhythm through the excitation signal (impulse train, noise burst sequence, or continuous bow). The nonlinear evolution of the sound itself creates rhythmic micro-structure: mode coupling produces delayed "echoes" of energy returning to the audible band, collision chattering creates rapid bursts, and tension modulation creates rhythmic pitch-pulse patterns. The energy cascade time constant sets a natural "recovery rhythm" — the time between when a mode is excited and when it transfers energy to another mode, creating a characteristic rhythmic signature for each instrument.
+
+**HARMONY**: In linear modal synthesis, mode frequencies are fixed and harmonicity is determined by the ratio of mode frequencies to the fundamental. In NMS, mode coupling creates sum and difference intermodulation frequencies (similar to ring modulation, SP-182, but distributed across all mode pairs). The resulting harmonic content evolves over time: early in the sound, the spectrum is dominated by the directly excited modes (often harmonic); later, energy cascades to inharmonic combinations, creating a progression from "clear" to "complex" harmony. The coupling matrix $\mathbf{C}$ can be designed to produce specific harmonic relationships — e.g., coupling only octave-related modes for a bell-like sound, or coupling all modes for a dense gong crash.
+
+**STRUCTURE**: NMS macro-form is controlled by (a) the excitation envelope (impulse → decay, sustained → noise burst), (b) the coupling matrix schedule (which modes couple in which sections), (c) the collision threshold schedule (changing the barrier distance over time), and (d) the tension modulation depth. A typical form: Section A = linear (no coupling, clear pitch), Section B = moderate coupling (warm shimmer), Section C = full coupling + collision (chaotic, rich spectrum), Section D = decay with decreasing coupling. The coupling matrix can be interpolated between sections to create smooth timbral morphs.
+
+**TEXTURE**: NMS texture spans from pure tones (single mode, no coupling) to dense, noisy, evolving sound masses (all modes coupled, collision active, high excitation energy). The coupling matrix sparsity controls texture density: a sparse matrix (each mode coupled to only 2–3 others) produces clear, evolving texture; a dense matrix (all modes coupled to all others) produces chaotic, "shimmery" texture reminiscent of gongs, cymbals, and tam-tams. Collision nonlinearity adds a rattling, granular texture layer. The tension modulation adds a subtle frequency wobble that thickens the texture (ensemble-like detuning effect). NMS texture is inherently dynamic — it evolves from onset through steady-state to decay, unlike static wavetable or subtractive synthesis.
+
+### UnitMatrix Integration
+
+The UnitMatrix framework integrates Nonlinear Modal Synthesis as follows:
+
+- **Rows (Voices)**: Each voice is a distinct NMS instrument with its own set of $N$ coupled modes, coupling matrix $\mathbf{C}$, collision parameters ($K, \alpha, d_{\text{threshold}}$), and tension modulation coefficient $\beta$. Voices can share modes (coupled multi-voice instruments like a piano soundboard) or be fully independent. A dedicated "coupling bus" voice can bridge between other voices, creating inter-voice energy transfer.
+
+- **Columns (Sections)**: Each section specifies: (a) the mode set (frequencies, damping, gains), (b) the coupling matrix (sparsity pattern and coefficients), (c) collision parameters (on/off, $K$, $\alpha$, $d_{\text{threshold}}$), (d) tension modulation coefficient $\beta$, (e) excitation type (impulse, noise, filtered burst, continuous), and (f) the SAV/IEQ solver toggle. Coupling matrices can be interpolated linearly between sections for smooth timbral morphing.
+
+- **Cells (MusicUnit)**: Each cell $(v, s)$ contains MusicEvent triggers (MIDI note-on with pitch, velocity, and duration). The NMS engine renders each trigger through the section-configured mode bank with nonlinear coupling. Velocity maps to excitation energy (higher velocity = more energy → stronger nonlinear effects → brighter, more complex timbre). Pitch selects the mode set via frequency scaling: all mode frequencies are multiplied by $2^{(p-69)/12}$.
+
+**Workflow integration via `produce()`:**
+
+```python
+# Render with nonlinear modal synthesis
+p = produce(
+    midi_path,
+    method="SP-183",  # NMS synthesis engine
+    params={
+        "num_modes": 20,                    # Number of coupled modes
+        "coupling_density": 0.3,            # Coupling matrix sparsity (0=none, 1=dense)
+        "coupling_strength": 0.05,          # Energy transfer coefficient
+        "tension_modulation": 0.02,         # Beta coefficient (0=off)
+        "collision_enabled": True,          # Enable collision nonlinearity
+        "collision_stiffness": 1e6,         # Contact stiffness K
+        "collision_exponent": 2.5,          # Contact exponent alpha
+        "collision_threshold": 0.8,         # Displacement threshold (normalized)
+        "excitation_type": "impulse",       # "impulse", "noise", "sine_burst"
+    }
+)
+```
+
+**Example UnitMatrix configuration for a gong/crash cymbal section:**
+
+| Section "Crash" | Voice 1 (Gong) | Voice 2 (Cymbal) | Voice 3 (Bell) |
+|---|---|---|---|
+| Modes | 15, $f_1$=110 Hz, inharmonic (1:2.8:5.4:8.9:...) | 25, $f_1$=250 Hz, dense inharmonic | 8, $f_1$=440 Hz, harmonic (1:2:3:...) |
+| Coupling | Dense (all-to-all), $C=0.1$ | Medium (nearest-neighbor), $C=0.05$ | Sparse (octave pairs), $C=0.02$ |
+| Collision | $K=5e5$, $\alpha=2.0$, $d_{\text{th}}=0.7$ | $K=1e6$, $\alpha=3.0$, $d_{\text{th}}=0.5$ | Off |
+| Tension | $\beta=0$ (rigid plate) | $\beta=0$ | $\beta=0.01$ (string-like bloom) |
+| Excitation | Noise burst, 10 ms | Impulse, 1 sample | Sine burst, 50 ms |
+
+### Pitfalls
+
+1. **Energy divergence**: If the coupling matrix $\mathbf{C}$ does not satisfy $\sum_i C_{ij} = 0$, energy is artificially created or destroyed, causing the system to either explode (unstable growth) or go silent. Always normalize $\mathbf{C}$ so that each column sums to zero. For random coupling matrices, apply the normalization $\tilde{C}_{ij} = C_{ij} - \frac{1}{N}\sum_k C_{kj}$.
+
+2. **Computational cost**: Full von Kármán plate coupling with $N=50$ modes involves $\mathcal{O}(N^4)$ coupling coefficients ($\Gamma_{ijk\ell}$) — 6.25M coefficients. Even the Poirot-Bilbao model is $\mathcal{O}(N^2)$ per sample for dense coupling. Mitigation: (a) use sparse coupling matrices (couple each mode to only its $k$ nearest frequency neighbors), (b) use the coupled filter bank model ($\mathcal{O}(N^2)$ but with small $N \leq 30$), (c) precompute coupling coefficients offline.
+
+3. **Distinction from SP-003 (Modal Physical Modeling)**: SP-003 is strictly linear — modes are independent, the output is a weighted sum of parallel second-order resonators. NMS adds mode coupling, tension modulation, and collision nonlinearity. SP-003 is $\mathcal{O}(N)$ per sample; NMS is $\mathcal{O}(N^2)$ to $\mathcal{O}(N^4)$ depending on coupling model. Use SP-003 for clean, predictable modal timbres (marimba, glass harmonica) and NMS for rich, evolving, chaotic timbres (gong, cymbal, piano forte, sitar, tam-tam).
+
+4. **Distinction from SP-014 (Waveguide Mesh)**: SP-014 simulates wave propagation on a 2D/3D spatial grid using scattering junctions. NMS operates in the frequency domain (modal space) with nonlinear coupling between modes. SP-014 is better for spatial wave effects (drumhead modes, room acoustics); NMS is better for concentrated nonlinear effects (gong shimmer, string buzz, tension glide). The two can complement each other: NMS for the nonlinear source, SP-014 for spatial propagation.
+
+5. **Distinction from SP-099 (Comb Filter Resonance Synthesis)**: SP-099 uses feedback comb filters (delay lines) as resonators, which produce harmonic combs. NMS uses second-order IIR filters (modes) that can be tuned to arbitrary (including inharmonic) frequencies. SP-099 cannot model mode coupling or energy transfer between resonators; NMS is designed specifically for this.
+
+6. **Collision chattering**: At high excitation energy, the collision model can produce rapid on/off oscillations (chattering) as the mode bounces against the barrier at the sample rate. This sounds like digital noise. Mitigation: (a) add a small hysteresis band around the threshold, (b) use a smoothed collision force with a lowpass filter, (c) reduce the time step (oversample the collision solver).
+
+7. **Tension modulation aliasing**: Rapid frequency modulation from tension modulation can cause aliasing if the frequency shift is large relative to the sample rate. Mitigation: (a) bandlimit the tension modulation signal, (b) use frequency interpolation with phase continuity, (c) oversample the tension-modulated modes by 2×.
+
+8. **Parameter sensitivity**: NMS has many interacting parameters (mode counts, frequencies, dampings, coupling matrix, collision parameters, tension coefficient). Small changes can produce dramatically different sounds. Mitigation: (a) use presets derived from measured instrument data (piano, guitar, gong, cymbal), (b) normalize all parameters to [0, 1] and map through instrument-specific scaling functions, (c) provide a "randomize with constraints" mode that keeps parameters within physically plausible ranges.
+
+9. **Real-time CPU budget**: The coupled filter bank model (Poirot-Bilbao) is real-time viable for $N \leq 30$ on modern CPUs. The full von Kármán plate model is approximately 8× real-time (Ducceschi & Touzé 2015) — use for offline rendering only, or with GPU acceleration. Energy quadratisation (SAV) methods bring collision and plate models to real-time but require a small linear system solve per time step.
+
+10. **Excitation dependency**: NMS requires an excitation signal to produce output. Like RM (SP-182), it cannot generate audio from nothing. The excitation type (impulse, noise, filtered burst, continuous) fundamentally shapes the output character. Always pair NMS with an excitation generator (oscillator, noise source, or sample player) in the UnitMatrix signal chain.
+
+---

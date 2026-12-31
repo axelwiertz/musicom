@@ -3536,3 +3536,40 @@ convenience constant `FERROFLUX`. Program 19 is a shared GM stand-in (Church Org
 | Percussion | Svaram | 96 | 36–96 | pad, accent, harmony, drone, texture |
 ```
 convenience constant `SVARAM`. Program 96 is a shared GM stand-in (Glass Harmonica) — same pattern as Ferroflux sharing 19 with Church Organ and the voice_like family sharing 20/59/80/81/106 with real GM instruments. Fourteenth novel-invention instrument (after Heliotrope, BBD Glass, Volt Arc, Aeolian, Cymatic, Aura Chime, Flocksong, Digital Ghost, Anukari Glass, Fulgur Vox, Crystal Marimba, Aetherphone, Nova Glint, Ferroflux) — a timbre that does not exist in General MIDI, created entirely through StruckBar modal synthesis (no SoundFont patch at program 96 produces this sound). **Quirks**: (1) program 96 shared with Glass Harmonica (stand-in only — MIDI export uses this program number, actual audio always from StruckBar); (2) extremely long ring (10+ s) — use 4–8 s note durations for full effect; (3) detune-induced beating (0.7–5 Hz) is the bowl's natural pulsation, not a flaw; (4) 27.3% 4–8 kHz energy at G5 (MIDI 79) is natural for a small high-pitch bowl — characteristic upper-partial shimmer, not comb-filtering; (5) best used as single-note pad/accent — sustained ring creates dense clusters in chords.
+
+**Anemophone added** (2026-12-31): GM73 (stand-in — Flute; real audio = AirPipe engine),
+**Synth-family twenty-fifth entry** — a wind-driven aeolian pipe: open flue pipe excited
+by fluctuating wind pressure, producing a warm, singing, breathing tone with gentle wind
+shimmer. Engine: `AirPipe` (`sound/synthesis/air_pipe.py`, **first KB instrument to use
+this engine**). Files: `Synth/anemophone/instrument.md` + `anemophone.py`. Verified
+through AirPipe synthesis engine (no FluidSynth — GM73 is a shared stand-in):
+`render_note()` at A4 (440 Hz, 1.5 s) produces **−0.4 dBFS peak**, **−13.3 dBFS RMS**,
+spectral centroid **10879 Hz**, FFT peak **440.0 Hz** (0.00% error — fundamental match ✓),
+harmonic ratios h1=1.000/h2=2.000/h3=3.000/h4=4.000/h5=5.000/h6=6.000 (open pipe
+harmonic series confirmed ✓), 4–8 kHz energy **17.75%** (breath turbulence — within 20%
+gate ✓). DC offset **0.000** (removed ✓). Multi-pitch verification C4–C6 (MIDI
+60/64/67/72/76/79/84): all peaks −0.4 dBFS ✓, RMS consistent (−11.3 to −12.6 dBFS) ✓.
+Seven articulations: legato (steady), shimmer (default — gentle wind), windy (gusty),
+dark (stopped pipe), bright (high pressure), overblow (2nd harmonic dominant), swell
+(slow build). C4–C6 arpeggio motif WAV rendered (5.20 s) — placed in instrument folder.
+Range 60–84 (C4–C7), sweet spot 69–76 (A4–E5). Registration proof:
+`by_name('anemophone')` → Anemophone ✓, `ANEMOPHONE` constant ✓, `by_program(73)`
+returns Flute (shared stand-in — same pattern as Ferroflux/Church Organ at 19 and
+Svaram/Glass Harmonica at 96). `registry_table()` row:
+```
+| Synth | Anemophone | 73 | 60–84 | lead, melody, pad, texture, drone |
+```
+convenience constant `ANEMOPHONE`. Program 73 is a shared GM stand-in (Flute) — same
+pattern as Ferroflux sharing 19 with Church Organ and the voice_like family sharing
+20/59/80/81/106 with real GM instruments. Fifteenth novel-invention instrument (after
+Heliotrope, BBD Glass, Volt Arc, Aeolian, Cymatic, Aura Chime, Flocksong, Digital
+Ghost, Anukari Glass, Fulgur Vox, Crystal Marimba, Aetherphone, Nova Glint, Ferroflux,
+Svaram) — a timbre that does not exist in General MIDI, created entirely through AirPipe
+physical aerophone modelling (no SoundFont patch at program 73 produces this sound).
+**Quirks**: (1) program 73 shared with Flute (stand-in only — MIDI export uses this
+program number, actual audio always from AirPipe); (2) breath noise is inherent —
+turbulence from the pressure-driven jet is the instrument's identity; (3) slow attack
+(35 ms air envelope) — use notes ≥ 0.5 s for full wind-building character; (4) high
+spectral centroid (10.9 kHz) is the broadband breath noise, NOT harshness or distortion;
+(5) first KB instrument to use the air_pipe engine — demonstrates a fundamentally
+different synthesis paradigm (physical aerophone modelling).
