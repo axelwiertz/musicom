@@ -389,6 +389,11 @@ SP_METHODS = {
     "SP-190": ("sound.effects.bleass_spectral_gate", "FFT Spectral Gate — per-frequency threshold gating with manual/auto modes, M/S detection, tilt slope, sharpness, attack/release smoothing, freeze/delta modes, energy compensation (BLEASS Spectral Gate-style)"),
     "SP-191": ("sound.effects.multivoice_chorus", "4-Voice Chorus/Harmonizer — per-voice offset delay + HP/LP filters + 12 selectable effects + ±12 st pitch shift with key/scale harmonization + Vintage Character mode; randomisers; dry/wet (Instant Audio Tetrasonic-style)"),
     "SP-192": ("sound.generators.longform_euclidean", "8-Pattern Long-Form Euclidean Sequencer — Björklund N-pulse/M-step distribution, up to 100 steps/pattern, per-pattern rotation, interlocking polyrhythmic cycles, MIDI export (Chronologies Max-for-Live-style)"),
+    # 2026-12-31 surveillance scan
+    "SP-193": ("sound.synthesis.coprimia_engine", "Subharmonic Synthesis + Polyrhythmic Sequencing — two oscillators each with /2 & /4 subharmonic divisions (six-tone voice), two 4-step pitch sequencers, four clock dividers (1..16) with OR/XOR pulse logic driving the sequences at independent rates (Trambustissimo COPRIMIA-style)"),
+    "SP-194": ("sound.synthesis.super_808", "Analog 808 Drum Voice Synthesis + Per-Step Sequencer — synthesized kick/snare/clap/hat/tom/rimshot/cowbell/cymbal recipes, per-step tuning + velocity, 16-step pattern/scene/fill generator (AudioKit Pro Super 808-style)"),
+    "SP-195": ("sound.generators.weather_gen", "Weather-to-Generative-Ambient Mapper — temperature→root pitch/scale, wind→tempo/density/gate, humidity→filter brightness/pad detune, radar→rain-tick probability/accent, deterministic per snapshot (WeatherGen-style)"),
+    "SP-196": ("sound.effects.stereo_field_morph", "Stereo-Field Morphing Engine — constant-power per-source pan/level positioning, A/B snapshot field morph with smoothstep easing + per-source animated pan LFO (OSCILL/R L/RRY-style)"),
 }
 
 

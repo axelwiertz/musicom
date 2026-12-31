@@ -1,0 +1,157 @@
+{
+  "project": "376-samba-euclidean-batucada",
+  "params": {
+    "bpm": 104,
+    "key": "D",
+    "method": "012",
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "seed": 376,
+    "sections": 24,
+    "voices": [
+      "Lead",
+      "Comp",
+      "Bass",
+      "Pad",
+      "Drums"
+    ],
+    "form": "through-composed (samba batucada vamp, 6x4)",
+    "style": "samba",
+    "method_layer": "concrete",
+    "generative_signature": "Euclidean onset grid + chord-cycle pitch"
+  },
+  "humanize": {
+    "seed": 376,
+    "profiles": {
+      "Lead": {
+        "seed": 37976,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 8.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.02,
+          "layback_ms": 2.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 154,
+        "mean_abs_shift_ticks": 3.825,
+        "max_abs_shift_ticks": 16,
+        "mean_abs_vel_delta": 5.63,
+        "timing_sigma_ticks": 5.824
+      },
+      "Comp": {
+        "seed": 37977,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 6.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.02,
+          "layback_ms": 2.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 96,
+        "mean_abs_shift_ticks": 3.615,
+        "max_abs_shift_ticks": 12,
+        "mean_abs_vel_delta": 4.458,
+        "timing_sigma_ticks": 5.824
+      },
+      "Bass": {
+        "seed": 37978,
+        "profile": {
+          "timing_sigma_ms": 10.0,
+          "velocity_sigma": 6.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.03,
+          "layback_ms": 8.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 96,
+        "mean_abs_shift_ticks": 7.843,
+        "max_abs_shift_ticks": 22,
+        "mean_abs_vel_delta": 4.594,
+        "timing_sigma_ticks": 8.32
+      },
+      "Pad": {
+        "seed": 37979,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 5.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.01,
+          "layback_ms": 2.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 132,
+        "mean_abs_shift_ticks": 4.758,
+        "max_abs_shift_ticks": 13,
+        "mean_abs_vel_delta": 3.796,
+        "timing_sigma_ticks": 5.824
+      },
+      "Drums": {
+        "seed": 37980,
+        "profile": {
+          "timing_sigma_ms": 2.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.008,
+          "layback_ms": 0.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 504,
+        "mean_abs_shift_ticks": 1.012,
+        "max_abs_shift_ticks": 4,
+        "mean_abs_vel_delta": 3.276,
+        "timing_sigma_ticks": 1.664
+      }
+    }
+  },
+  "pitch_audit": {
+    "Lead": {
+      "passes": true,
+      "mode": "in-scale-only",
+      "audible": 154,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Comp": {
+      "passes": true,
+      "mode": "in-chord",
+      "audible": 96,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "passes": true,
+      "mode": "in-chord",
+      "audible": 96,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Pad": {
+      "passes": true,
+      "mode": "in-chord",
+      "audible": 132,
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    }
+  }
+}

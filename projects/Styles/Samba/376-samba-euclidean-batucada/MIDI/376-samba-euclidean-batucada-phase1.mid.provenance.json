@@ -1,0 +1,32 @@
+{
+  "artifact": "376-samba-euclidean-batucada-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "376-samba-euclidean-batucada/compose.py",
+  "sources": [],
+  "parameters": {
+    "bpm": 104,
+    "key": "D",
+    "method": "012",
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "seed": 376,
+    "sections": 24,
+    "voices": [
+      "Lead",
+      "Comp",
+      "Bass",
+      "Pad",
+      "Drums"
+    ],
+    "form": "through-composed (samba batucada vamp, 6x4)",
+    "style": "samba",
+    "method_layer": "concrete",
+    "generative_signature": "Euclidean onset grid + chord-cycle pitch",
+    "phase": 1
+  },
+  "notes": "Method 012 Euclidean raw draft (pre-rules, single voice).",
+  "sha256": "364afe5bcf315fd02f02b2f96ed4d06370b2882c3f43783d0bc40c0d9df73a1a",
+  "bytes": 1448,
+  "created_utc": "2026-12-30T23:16:45.386670+00:00",
+  "provenance_version": "1.0"
+}

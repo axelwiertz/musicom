@@ -10,6 +10,22 @@ Replicability analyses from the Hermes agent's music-tech surveillance cron
 > across `SP_METHODS` ∪ `methods-registry.md` ∪ `docs/methods.md`, +1**
 > (= **SP-069** at this scan).
 
+## 2026-12-31 Scan
+
+| Item | Technique | Verdict | Musicom path |
+|------|-----------|---------|--------------|
+| Trambustissimo COPRIMIA (Synthtopia 2026-12-29) | Moog Subharmonicon-inspired patchable synth: two oscillators each generating two subharmonic divisions → six-tone source; two independent 4-step pitch sequencers; four clock dividers (integer 1..16) with OR/XOR pulse logic driving the sequences at different rates so patterns drift in/out of alignment. Resonant filter, filter/amp envelopes, 32-socket patchbay. | YES | **DONE** — sound/synthesis/coprimia_engine.py (SP-193: `CoprimiaEngine`, `SubharmonicVoice`, `SubharmonicOsc`, `PitchSequencer`, `ClockDivider`, `PulseLogic`) |
+| AudioKit Pro Super 808 (Synthtopia 2026-12-30) | Synth-based 808 drum machine: 11 drum parts built through synthesis (kick/snare/clap/hats/toms/rimshot/cowbell/cymbal), per-step tuning + velocity editing, pattern/fill/kit generators, flams/ratchets/triplets, swing. | YES | **DONE** — sound/synthesis/super_808.py (SP-194: `Super808`, `S808Pattern`, `S808Pattern.generate_kit_fill`) |
+| WeatherGen (Synthtopia 2026-12-30) | iPhone app mapping live weather (temperature/wind/humidity/radar) into generative ambient melodies, rhythms and sound design via deterministic parameter mapping. | YES | **DONE** — sound/generators/weather_gen.py (SP-195: `WeatherGen` with `_params` domain mapping, `generate`, `render_ambient`) |
+| OSCILL/R L/RRY 1.0 (Synthtopia 2026-12-30) | Open-source FM-1 firmware: five sources (2 osc/sub/noise/ring mod) each with independent stereo pan + level, two stereo filters + dirt stages with independent field positions, MORPH control between two patch variants, 12-slot mod matrix, true-stereo FX. | YES (stereo-field layer) | **DONE** — sound/effects/stereo_field_morph.py (SP-196: `StereoFieldMorph`, `StereoField`, `pan_gains`). Full FM-1 firmware (mod matrix, dirt stages, chorus/delay/reverb) left out. |
+| JMK Music Pedals CLOCKstep:MULTI v2.0 (SoS 2026-12-28) | MIDI Clock/sync machine firmware update: Tempo Match beat-matches MIDI/modular gear to an audio recording (tap + fine-tune + Assist auto-adjust on drift detection); Follow Beat tracks a drummer's tempo from e-kit MIDI notes or miked acoustic-kit audio. | PARTIAL (audio beat tracking / onset-driven tempo following needs real-time analysis; clock-division generation concept already covered) | — |
+| Steinberg Cubasis 3.9 (SoS 2026-12-25) | Mobile DAW adds built-in six-stem separation (vocals/drums/bass/other) + two new instruments. | PARTIAL (source separation requires trained ML models e.g. demucs; basic spectral masking would be low quality — not faked) | — |
+| UJAM Schmidt Vi (SoS 2026-12-30) | Eight-voice analogue synth emulation of the Schmidt Synthesizer flagship. | NO (analogue circuit modelling of a specific flagship; subtractive topology already covered by sound/synthesis/virus_va.py SP-168, paraphonic_voice.py SP-169) | — (subtractive coverage exists) |
+| AnalogX AX-H2 Vintage Program EQ (SoS 2026-12-29) | Neural-modelled recreation of the Pultec audio EQ circuitry. | PARTIAL (Pultec-style program EQ curve is replicable DSP; the neural modelling layer is proprietary) | — |
+| The Usual Suspects BlueGiant / Goldfinger (Synthtopia 2026-12-30) | Free hardware-level emulators of Novation Supernova II and Waldorf Q running their original firmware. | NO/PARTIAL (requires the original firmware ROMs + hardware emulation of DSP chips) | — |
+| STECKFELD (Synthtopia 2026-12-30) | Modular synthesis environment for Knulli handhelds: 47 modules, sample slicing, performance FX, scrolling 18-slot patch field, MIDI. | PARTIAL (modular graph + slicing concepts covered across sound/modular/ + sample_slicer; full 47-module product integration) | — |
+| Korg Electribe EMX-1 workflow → Ableton (Synthtopia 2026-12-30) | ELECTRIBE MX brings 5 synth parts, drum seq, sample loading, pattern automation, MIDI control. | PARTIAL (groovebox/sequencer concepts covered; Ableton Live Max integration is product) | — |
+
 ## 2026-12-24 Scan
 
 | Item | Technique | Verdict | Musicom path |

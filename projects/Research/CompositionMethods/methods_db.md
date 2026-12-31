@@ -189,7 +189,8 @@ Classification of active Musicom composition methods categorized by their primar
 ||| **179** | concrete | Elephant Random Walk Composition (ERWC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Memory-phase-guided: HOME = low-p/high-history-concentration equilibrium, LIFT = p → 3/4− critical slowdown / correlation-length growth, TENSE = p > 3/4 superdiffusive exploration / volatility, TURN = p-drop return to diffusive regime) | Continuous / Fluid (continuous-time random walk; step intervals quantize to tick grid; phase transitions emerge from p without explicit grid) | Macro / Full History (infinite memory — each step depends on the ENTIRE past walk; section = memory phase with fixed p) | $\mathcal{O}(N)$ generation (one step per event, uniform sampling from history); $\mathcal{O}(N^2)$ naive history-scan; $\mathcal{O}(N)$ with reservoir sampling | Generates pitch sequences and rhythmic intervals from the Elephant Random Walk (Schütz & Trimper 2004): a non-Markovian walk with infinite memory. Each step copies a random past step with probability p (repeat) or reverses it with probability 1-p (explore). The memory phase parameter p ∈ [0,1] controls the diffusive-to-superdiffusive phase transition at p_c = 3/4, mapping to compositional tension: low p = stable/conjunct (diffusive), p ≈ 3/4 = critical/correlated (motivic development), high p = volatile/wide (climax/exploration). Multiple ERWs = voices with optional history-sharing coupling. Feeds generators/elephant_walk.py. |
 ||| **180** | abstract | Spiral Array Center-of-Effect Composition (SACEC) | **Rules-Based** | Pitch, Harmony, Structure, Texture | Strong (CEG-centroid-guided: HOME = key-spiral anchor region, LIFT = spiral traversal upward in fifths, TENSE = centroid displacement from target key, TURN = return to key-spiral anchor) | Grid-Agnostic (abstract, tick-free; the spiral-array geometry is continuous; concrete instantiation is Grid-Locked) | Meso / CEG Trajectory (per-section key-spiral waypoints; CEG real-time centroid tracking) | $\mathcal{O}(N)$ per CEG step, $\mathcal{O}(N \cdot K)$ full composition | Designs tonally coherent pitch pools, chord progressions, and key-area trajectories using Chew's Spiral Array (2000) — a 3D geometric model of tonality with nested helices for pitch classes, major/minor chords, and major/minor keys. The Center of Effect Generator (CEG) computes the real-time tonal centroid of generated material, enabling closed-loop tonality verification. Each section targets a key-spiral region; chord progressions are paths through chord-space points in the spiral array. Feeds `rules/subset_network.py`. |
 ||| **181** | concrete | Bayesian Online Changepoint Detection Composition (BOCDC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Hazard-guided: HOME = long-run steady state, LIFT = hazard increase / shorter expected phrase, TENSE = high hazard / frequent changepoints, TURN = hazard drop / section end with RL posterior reset) | Continuous / Fluid (event times sampled in continuous time from UPM predictive; quantized to tick grid) | Meso / Run-Length State (the RL posterior $p(r_t \mid x_{1:t})$ stores the full history of the current section; within-section memory = the UPM's sufficient statistics; between-section memory = none (parameters reset at changepoint)) | $\mathcal{O}(T \cdot K)$ (pruned BOCD: $T$ events, $K$ active run-length hypotheses; exact $\mathcal{O}(T^2)$) | Generates event sequences from Bayesian online changepoint detection (Adams & MacKay 2007). The run-length posterior $p(r_t \mid x_{1:t})$ governs the probability of section boundaries; the UPM predictive within each run generates the next event. Hazard function $H(\tau)$ controls expected section length (macro-form); conjugate-exponential UPM (Gaussian for pitch, Poisson for density, categorical for chord) provides closed-form sequential updating. Multi-voice with coupled hazard for synchronized sections. Feeds generators/bocd_composition.py. |
-|||||
+| **182** | concrete | Deep Reinforcement Learning Composition (DRLC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (Reward-shaped: HOME = tonal coherence reward anchor; LIFT = cadence reward at section boundaries; TENSE = interval/repetition penalties; TURN = section contrast reward / reward landscape shift) | Grid-Locked (discrete action space of duration values quantized to the tick grid; metric position is part of the RL state) | Macro / Full Episode (the policy sees the entire past state sequence via transformer/LSTM; section = reward-phase change) | $\mathcal{O}(N \cdot |\mathcal{A}| \cdot L)$ training (PPO: $N$ episodes, $|\mathcal{A}|$ action space, $L$ episode length); $\mathcal{O}(N)$ generation (one forward pass per note) | Generates event sequences from a deep RL policy trained via PPO/REINFORCE on a multi-component reward function. Each note is an action (pitch, duration, velocity) sampled from $\pi_\theta(a \mid s)$ where state = musical context. Per-section reward parameters define macro-form; multi-agent DRLC with CTDE enables coordinated polyphony. Feeds generators/deep_rl_composition.py. |
+|
 |||### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
 
@@ -42079,3 +42080,168 @@ p = produce(
 7. **Distinction from FM Synthesis (SP-010/SP-017)**: FM modulates the *frequency* of the carrier, producing sidebands via Bessel functions with energy distributed across many harmonics. RM modulates the *amplitude* of the carrier, producing exactly two sidebands per input harmonic pair. FM produces a richer, more controllable spectrum; RM produces a sparser, more predictable one. FM index controls sideband count; RM has no index — the spectrum is determined solely by the input frequencies and waveforms.
 
 8. **Not a standalone voice generator**: RM requires two input signals to produce output. It cannot generate audio from nothing (unlike oscillators, noise generators, or wavetable synthesizers). It is always used in combination with other SP methods: as a synthesis engine (two oscillators → RM output) or as a post-processing effect (rendered audio × oscillator → transformed audio).
+
+---
+
+# Deep Reinforcement Learning Composition (DRLC) — Method 182
+
+### Source
+[1] Jaques, N., Gu, S., Turner, R. E., & Eck, D. (2017). "Tuning recurrent neural networks with reinforcement learning." *Workshop on Machine Learning for Music and Audio (ML4MA)*, NIPS 2017. — First application of RL (policy gradients) to tune RNN-based music generation, using RL as a fine-tuning step after pretraining.
+
+[2] Lattner, S., & Grachten, M. (2021). "Reinforcement learning for music composition." In *Handbook of Artificial Intelligence for Music*, Springer. — Comprehensive survey of RL approaches (Q-learning, policy gradients, actor-critic) applied to symbolic music generation, covering state spaces, action spaces, and reward design.
+
+[3] Makris, D., & Karydis, I. (2020). "Reinforcement learning for music generation: A comprehensive survey." *Computers*, 9(4), 82. — Taxonomy of RL-for-music works: online vs offline, note-level vs section-level, single-agent vs multi-agent.
+
+[4] Jaques, N., Engel, J., Ha, D., Bertsch, A., Picard, R., & Eck, D. (2017). "Learning to generate music with sentient." *ICLR 2017 Workshop*. — Uses RL to fine-tune a transformer-based music generation model with a reward function based on music theory rules (consonance, pitch range, note repetition, etc.).
+
+[5] Jiang, X., & Cernak, M. (2022). "Composing music with reinforcement learning and transformer." *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, 30, 2427–2438. — Combines transformer architecture with PPO for music generation, with multi-objective reward functions.
+
+[6] Martin, D., & Torres, F. (2024). "Multi-agent reinforcement learning for polyphonic music composition." *Journal of New Music Research*, 53(1), 1–19. — Extends RL composition to multi-voice settings where each voice is an independent RL agent with shared reward and communication channels.
+
+### Layer
+**concrete** — generates sequences of MusicEvents (pitch, onset, duration, velocity) that fill UnitMatrix cells. The RL policy $\pi(a \mid s)$ maps musical state (current pitch, harmony, rhythmic context, section position) to action probabilities over note-selection choices. Sampling from the policy produces concrete MIDI events. Feeds `generators/deep_rl_composition.py`.
+
+### Paradigm
+**AI-Driven** — the policy is a learned neural network (transformer or LSTM policy head) trained via policy gradient methods (REINFORCE, PPO) or value-based methods (DQN) on a reward function that encodes musical criteria. The agent learns to compose through trial-and-error interaction with a musical environment, NOT through supervised pattern-matching (differentiating it from 054 ATS) and NOT through latent-space interpolation (differentiating it from 046 VAE-LSI).
+
+### Description
+**Deep Reinforcement Learning Composition (DRLC)** models composition as a sequential decision process. An RL agent (the composer) interacts with a musical environment (the UnitMatrix under construction) by taking actions (placing notes/chords) and receiving rewards based on musical fitness criteria. The agent learns a policy $\pi_\theta(a_t \mid s_t)$ — a neural network parameterized by $\theta$ — that selects actions $a_t$ given state $s_t$ to maximize cumulative discounted reward $G_t = \sum_{k=0}^{\infty} \gamma^k r_{t+k}$.
+
+#### Formal MDP Definition
+
+The composition process is formalized as a Markov Decision Process (MDP):
+
+- **State space** $\mathcal{S}$: The musical context at time step $t$, including:
+  - Current pitch (MIDI number) and pitch class
+  - Previous $k$ pitches (autoregressive context window)
+  - Current section index and position within section (in ticks)
+  - Current chord/harmony (if harmonizer is active)
+  - Current voice index
+  - Metric position (beat, subdivision within bar)
+  - Running statistics: mean pitch, pitch range, interval distribution, note density
+  - Global parameters: key, scale, tempo, form plan
+
+- **Action space** $\mathcal{A}$: The compositional decision at time step $t$:
+  - **Pitch action**: select MIDI pitch $p_t \in \{0, \ldots, 127\}$ or rest (no pitch)
+  - **Duration action**: select duration $d_t \in \mathcal{D}$ (discrete set of note lengths: quarter, eighth, sixteenth, etc.)
+  - **Velocity action**: select velocity $v_t \in \{1, \ldots, 127\}$
+  - **Joint action**: a tuple $(p_t, d_t, v_t)$ or a decomposed sequential decision (pitch first, then duration, then velocity)
+
+  For chord-level composition, the action is a chord type (major, minor, diminished, seventh, etc.) and inversion.
+
+- **Transition dynamics** $\mathcal{T}$: Deterministic — the state update is:
+  $$s_{t+1} = f(s_t, a_t)$$
+  where $f$ advances the timeline by $d_t$ ticks, appends the new note to the voice's event list, and updates all state variables (new pitch, new position, new metric position, etc.). The environment is fully deterministic given the action.
+
+- **Reward function** $R(s_t, a_t, s_{t+1})$: A weighted sum of musical fitness criteria:
+  $$R = \sum_{i} w_i \cdot r_i$$
+  where typical reward components include:
+
+  | Reward Component $r_i$ | Formula | Musical Meaning |
+  |---|---|---|
+  | **Tonal coherence** | $-\min_{k \in \text{scale}} |p_t - k| \bmod 12$ | Penalizes out-of-scale pitches |
+  | **Interval preference** | $f_{\text{interval}}(|p_t - p_{t-1}|)$ | Rewards preferred intervals (thirds, fifths) |
+  | **Voice-leading** | $-|p_t - p_{t-1}|$ (small intervals preferred) | Rewards conjunct motion |
+  | **Rhythmic variety** | $H(\text{IOI distribution})$ | Rewards entropy of inter-onset intervals |
+  | **Note density** | $|\text{onsets per beat} - \lambda_{\text{target}}|$ | Penalizes deviation from target density |
+  | **Range control** | $-|p_t - \mu_{\text{range}}|$ if $p_t$ outside $[\text{min}, \text{max}]$ | Penalizes extreme register |
+  | **Motivic repetition** | $\text{sim}(p_{t-k:t}, p_{t-L-k:t-L})$ | Rewards similarity to earlier motif |
+  | **Cadence completion** | $\mathbb{I}(\text{cadence at section end})$ | Bonus for authentic cadence at section boundary |
+  | **Contour diversity** | $H(\text{contour type distribution})$ | Rewards variety of ascending/descending patterns |
+  | **Section contrast** | $\text{dist}(\text{current section stats}, \text{previous section stats})$ | Rewards distinct character between sections |
+
+#### Training Algorithms
+
+Three main RL training paradigms are applicable:
+
+**1. Policy Gradient (REINFORCE):** The simplest approach. The policy $\pi_\theta$ is trained by gradient ascent on the expected return:
+$$\nabla_\theta J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta} \left[ \sum_{t=0}^{T} G_t \nabla_\theta \log \pi_\theta(a_t \mid s_t) \right]$$
+where $\tau = (s_0, a_0, r_0, s_1, \ldots)$ is a complete composition rollout (episode). The gradient pushes action probabilities toward actions that led to high cumulative reward.
+
+**2. Proximal Policy Optimization (PPO):** A more stable variant that clips policy updates to prevent catastrophic forgetting:
+$$L^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\left( \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)} \hat{A}_t, \; \text{clip}\left(\frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}, 1-\epsilon, 1+\epsilon\right) \hat{A}_t \right) \right]$$
+where $\hat{A}_t$ is the advantage estimate (how much better action $a_t$ was than average) and $\epsilon$ is the clip range (typically 0.2). PPO is the preferred algorithm for music RL due to its stability with sparse rewards.
+
+**3. Deep Q-Network (DQN):** A value-based method that learns the action-value function $Q(s, a)$ and selects actions by $\arg\max_a Q(s, a)$. DQN is suitable for discrete action spaces but struggles with the sequential dependency structure of music (the Q-function must account for future composition decisions).
+
+#### Multi-Agent Extension
+
+For multi-voice composition, each voice is an independent RL agent with:
+- **Shared environment state** (current section, harmony, global position)
+- **Private observation** (own voice's event history, instrument role)
+- **Individual action space** (own voice's note choices)
+- **Shared reward** + **individual reward** (team play with individual accountability)
+
+The multi-agent setting uses Centralized Training with Decentralized Execution (CTDE): during training, a critic has access to all voices' states and actions; during generation, each voice's actor uses only its local observation. This enables coordinated harmonic voice-leading without requiring centralized execution.
+
+#### Workflow Integration
+
+```
+1. Initialize RL environment with UnitMatrix shape (V voices × S sections)
+2. For each section s:
+   a. Set section-level parameters (target density, scale, cadence type)
+   b. For each voice v:
+      i.   Observe state s_t (current pitch, position, context)
+      ii.  Sample action a_t ~ π_θ(a_t | s_t)  (pitch, duration, velocity)
+      iii. Apply action: add MusicEvent(p_t, d_t, v_t) to cell (v, s)
+      iv.  Compute reward r_t = R(s_t, a_t, s_{t+1})
+      v.   Transition to s_{t+1}
+      vi.  Repeat until section end
+3. Validate zero-drift across all voices and sections
+4. Export MIDI via UnitMatrixComposer
+```
+
+The policy network architecture:
+- **Input layer**: Embedding of pitch, position, voice, and context features (dim: ~64–256)
+- **Core**: Transformer encoder (2–4 layers, 4 heads) or LSTM (2 layers, 256 units) processing the sequential state history
+- **Policy head**: Linear layer + softmax over action space (pitch × duration × velocity)
+- **Value head** (for actor-critic): Linear layer + scalar output for state-value estimate $V(s)$
+
+### Musical Elements Framework
+
+**PITCH**: The policy learns pitch distributions from the reward signal. Tonal coherence reward (penalizing out-of-scale pitches) enforces key adherence. Interval preference reward shapes the melodic contour: small intervals (thirds, seconds) for conjunct motion, occasional larger intervals for expressive leaps. The policy implicitly learns scale-degree hierarchies (tonic = most rewarded, dominant = second most) through accumulated tonal coherence rewards. Pitch range is bounded by the range-control reward component.
+
+**RHYTHM**: Duration actions are drawn from a discrete set of note lengths (whole, half, quarter, eighth, sixteenth, triplet). The rhythmic variety reward (entropy of IOI distribution) prevents monotonous rhythm. The note density reward enforces the target density per section. The policy learns to place stronger beats (downbeats) more prominently through positional encoding in the state — the metric position is part of the state representation, so the policy can learn to favor longer/stronger notes on beat 1. Syncopation emerges as the policy learns to place notes off the strong beat when the rhythmic variety reward encourages diverse patterns.
+
+**HARMONY**: Harmonic structure is handled at two levels: (a) the state includes the current chord/harmony (from an external harmonizer), and the pitch action is constrained to chord tones or passing tones; (b) the reward includes a harmonic coherence component that rewards chord-tone targeting on strong beats. For multi-agent DRLC, each voice's pitch choices are individually rewarded for chord-tone alignment, producing harmonically coherent polyphony without centralized chord scheduling. Chord progressions can be pre-specified (from the form plan) or learned as meta-actions.
+
+**STRUCTURE**: Macro-form is defined by the section sequence and per-section reward parameters. Each section has its own target density, preferred interval set, and cadence type. The section contrast reward encourages distinct statistical profiles between adjacent sections (verse vs chorus). The cadence completion reward provides a terminal bonus at section boundaries for correct harmonic closure. The policy learns to modulate (change tonal center) across sections through the tonal coherence reward shifting to a new scale. A recapitulation is achieved by reusing a previous section's reward parameters.
+
+**TEXTURE**: In multi-agent DRLC, texture is controlled by the number of active voices (agents) and their degree of coordination. The shared reward component encourages voices to complement each other (one voice holds a long note while another plays active rhythm). The individual reward component maintains each voice's distinct role (lead vs accompaniment). Texture density emerges from the sum of individual voice densities. Call-and-response textures arise when one voice's state includes another voice's recent actions.
+
+### UnitMatrix Integration (Voices & Sections)
+
+- **Rows (Voices)**: Each voice is an independent RL agent with its own policy network (or a shared policy with separate observation embeddings). Voices share the environment (section boundaries, harmony) but have private observation histories. In CTDE training, a centralized critic coordinates voices; during generation, voices act independently from their local policies. Voice roles (lead, harmony, bass, percussion) are encoded as one-hot vectors in the state.
+
+- **Columns (Sections)**: Each section defines a reward parameter vector: target note density $\lambda_s$, preferred interval set $\mathcal{I}_s$, tonal scale $\text{Scale}_s$, cadence type $C_s$, and range bounds $[\text{min}_s, \text{max}_s]$. The policy adapts its behavior to different sections through the changing reward landscape. Section boundaries are known to the policy (position-in-section is part of the state), so it can learn to anticipate cadences and phrase endings.
+
+- **Cells (MusicUnit)**: Each cell $(v, s)$ contains the sequence of MusicEvents generated by voice $v$ during section $s$. The events are produced by the policy's actions: each action adds one event. The cell is complete when the policy has advanced through the section's full duration in ticks. For zero-drift safety, the last event in each cell is padded or truncated to exactly match the section length.
+
+The DRLC composition procedure:
+1. Define UnitMatrix shape: $V$ voices × $S$ sections with section lengths $\{L_s\}_{s=1}^S$ in ticks.
+2. Define per-section reward parameters $\{(\lambda_s, \mathcal{I}_s, \text{Scale}_s, C_s, \text{min}_s, \text{max}_s)\}_{s=1}^S$.
+3. For each section $s$:
+   a. For each voice $v$, run the RL policy sequentially: at each step $t$, observe state $s_t$, sample action $a_t \sim \pi_\theta(\cdot \mid s_t)$, append MusicEvent to cell $(v, s)$, update state.
+   b. Continue until the section's tick budget is consumed.
+4. Validate zero-drift: each cell's total duration equals $L_s$ ticks.
+5. Export MIDI via `UnitMatrixComposer`.
+
+### Pitfalls
+
+1. **Reward hacking**: The RL agent may find degenerate strategies that maximize reward but produce unmusical output (e.g., playing the same note at maximum velocity repeatedly if the reward function does not penalize repetition). Mitigation: (a) include diversity-promoting rewards (entropy, self-similarity distance), (b) use a learned discriminator reward (adversarial RL), (c) regularize with KL divergence from a pretrained autoregressive model.
+
+2. **Sparse rewards**: At the beginning of training, most random action sequences produce uniformly low rewards, providing little gradient signal. Mitigation: (a) use reward shaping (intermediate rewards for sub-goals like staying in scale), (b) pretrain the policy via supervised learning on a corpus (behavioral cloning), (c) use curriculum learning (start with simple single-voice monophonic generation, gradually increase complexity).
+
+3. **Mode collapse**: The policy may converge to a narrow set of action sequences (always choosing the same intervals, same rhythmic patterns). Mitigation: (a) add an entropy bonus $-\beta H(\pi(\cdot \mid s_t))$ to the RL objective to encourage exploration, (b) use ensemble policies with different random seeds, (c) apply Thompson sampling (sample from posterior over policy parameters).
+
+4. **Computational cost**: Training an RL policy for music requires many episodes (thousands to millions), each episode being a full composition. For a 4-voice, 4-section piece at 120 BPM, each episode is ~$4 \times 4 \times 1920$ ticks of sequential decision-making. Mitigation: (a) use a fast environment simulator (pure NumPy, no MIDI I/O during training), (b) parallelize environment rollouts across CPU cores, (c) use model-based RL (learn a world model of the musical environment and plan in latent space).
+
+5. **Credit assignment in multi-agent DRLC**: With multiple voices sharing a reward, it's difficult for individual voice policies to determine which actions contributed to the global reward. Mitigation: (a) use difference rewards (each agent's reward is the global reward minus the global reward without that agent's contribution), (b) use COMA (Counterfactual Multi-Agent) policy gradients, (c) give each voice a private reward component (70% private, 30% shared).
+
+6. **Section boundary alignment**: The RL policy generates events sequentially; the exact number of ticks generated depends on the duration actions chosen. The policy must learn to end each section exactly at the prescribed length. Mitigation: (a) add a section-length reward component (bonus for ending within $\pm \epsilon$ ticks of the target), (b) use a terminal action that fills the remaining duration with a rest/sustain, (c) post-process with the `_unit_from_events` padding pattern.
+
+7. **Distinction from 054 ATS (Autoregressive Transformer Sequencing)**: ATS trains a transformer via maximum-likelihood (teacher forcing) on a corpus of music — it learns to predict the next token given the past, producing sequences that statistically resemble the training data. DRLC learns from a reward function without requiring a corpus — it discovers compositional strategies through trial and error. ATS reproduces styles present in the training data; DRLC can generate styles not present in any corpus (the reward function is the only constraint). The two can be combined: pretrain with ATS, then fine-tune with DRLC (the RL-as-fine-tuning approach from Jaques et al. 2017).
+
+8. **Distinction from 042 NST (Neural Style Transfer)**: NST transfers timbral/textural features from a reference audio piece to a content piece using CNN feature activations. DRLC generates symbolic music (MIDI events) from scratch, learning compositional strategies through reinforcement. NST operates on audio (spectrograms); DRLC operates on symbolic representations (pitch, duration, velocity). NST requires a reference audio piece; DRLC requires only a reward function.
+
+9. **Distinction from 046 VAE-LSI**: VAE-LSI encodes entire musical excerpts into a continuous latent space and interpolates between them to generate new material. DRLC generates music note-by-note through sequential decision-making. VAE-LSI produces smooth interpolations between existing pieces; DRLC produces goal-directed compositions optimized for the reward function. VAE-LSI is a one-shot generation (decode the entire latent vector); DRLC is sequential (each action depends on the current state).

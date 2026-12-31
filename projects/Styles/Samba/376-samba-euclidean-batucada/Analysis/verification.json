@@ -1,0 +1,57 @@
+{
+  "target_lufs": -14.0,
+  "perfect": {
+    "wav_bytes": 11789356,
+    "ogg_bytes": 511348,
+    "integrated_lufs": -14.06,
+    "true_peak_db": -1.0,
+    "silence_ratio": 0.1468,
+    "duration_s": 66.83
+  },
+  "humanized": {
+    "wav_bytes": 11789356,
+    "ogg_bytes": 506810,
+    "integrated_lufs": -14.06,
+    "true_peak_db": -1.0,
+    "silence_ratio": 0.1444,
+    "duration_s": 66.83
+  },
+  "phase1": {
+    "wav_bytes": 10150956,
+    "ogg_bytes": 487666,
+    "integrated_lufs": -14.46,
+    "true_peak_db": -1.0,
+    "silence_ratio": 0.0534,
+    "duration_s": 57.54
+  },
+  "perfect_grid": {
+    "voice_tracks": 5,
+    "track_len_eq": true,
+    "track_len_ticks": 46080,
+    "off_grid_16": 0,
+    "off_grid_8": 24,
+    "total_notes": 478,
+    "per_voice_off_16": {
+      "track0": 0,
+      "track1": 0,
+      "track2": 0,
+      "track3": 0,
+      "track4": 0
+    }
+  },
+  "humanized_grid": {
+    "voice_tracks": 5,
+    "track_len_eq": true,
+    "track_len_ticks": 46080,
+    "off_grid_16": 449,
+    "off_grid_8": 449,
+    "total_notes": 478,
+    "per_voice_off_16": {
+      "track0": 142,
+      "track1": 90,
+      "track2": 90,
+      "track3": 127,
+      "track4": 0
+    }
+  }
+}

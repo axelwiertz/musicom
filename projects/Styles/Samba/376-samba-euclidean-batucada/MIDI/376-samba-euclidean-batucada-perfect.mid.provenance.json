@@ -1,0 +1,33 @@
+{
+  "artifact": "376-samba-euclidean-batucada-perfect.mid",
+  "classification": "ai-assisted",
+  "generator": "376-samba-euclidean-batucada/compose.py",
+  "sources": [],
+  "parameters": {
+    "bpm": 104,
+    "key": "D",
+    "method": "012",
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "seed": 376,
+    "sections": 24,
+    "voices": [
+      "Lead",
+      "Comp",
+      "Bass",
+      "Pad",
+      "Drums"
+    ],
+    "form": "through-composed (samba batucada vamp, 6x4)",
+    "style": "samba",
+    "method_layer": "concrete",
+    "generative_signature": "Euclidean onset grid + chord-cycle pitch",
+    "phase": 2,
+    "humanized": false
+  },
+  "notes": "Rules-processed concrete layer (grid-locked).",
+  "sha256": "2aefeb89752bbd1b626d91ac63b46258d3590725b545adb1ab4539cb7c9466a0",
+  "bytes": 8053,
+  "created_utc": "2026-12-30T23:16:45.387016+00:00",
+  "provenance_version": "1.0"
+}

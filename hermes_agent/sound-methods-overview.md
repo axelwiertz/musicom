@@ -187,6 +187,10 @@ comparable to, and how do I use it in a workflow?*
 | `sound/effects/bleass_spectral_gate.py` | BleassSpectralGate | effects (spectral gate) | BLEASS Spectral Gate | audio + threshold/mode/tilt/sharpness/attack/release → FFT per-frequency gated audio (manual/auto, M/S, freeze/delta, energy compensation) |
 | `sound/effects/multivoice_chorus.py` | MultivoiceChorus, VoiceConfig | effects (chorus/harmonizer) | Instant Audio Tetrasonic | mono + 4 voice configs (offset/filter/pitch/effect) → 4-voice chorus/harmonizer mix (12 effects, key/scale harmonize, vintage) |
 | `sound/generators/longform_euclidean.py` | LongformEuclidean, EuclideanPattern, RhythmEvent, bjorklund | sequencing (long-form Euclidean) | Chronologies (Max for Live) | 8 patterns × ≤100 steps (pulses/steps/rotation) → interlocking Euclidean events + MIDI (LCM cycle analysis) |
+| `sound/synthesis/coprimia_engine.py` | CoprimiaEngine, SubharmonicVoice, SubharmonicOsc, PitchSequencer, ClockDivider, PulseLogic | synthesis (subharmonic) + sequencing (polyrhythmic) | Trambustissimo COPRIMIA | two oscs × {/1,/2,/4} (six-tone) + two 4-step pitch sequencers + four /1../16 clock dividers (OR/XOR) → polyrhythmic subharmonic audio |
+| `sound/synthesis/super_808.py` | Super808, S808Pattern | synthesis (analog drum) + sequencing (per-step) | AudioKit Pro Super 808 | name+tune+velocity → synthesized 808 drum hit; 16-step pattern with per-step tuning/velocity → mix |
+| `sound/generators/weather_gen.py` | WeatherGen | generative (data mapping) | WeatherGen | weather snapshot (temp/wind/humidity/radar) → note events + ambient audio (root pitch/scale, tempo/density, brightness, tick probability) |
+| `sound/effects/stereo_field_morph.py` | StereoFieldMorph, StereoField, pan_gains | effects (stereo imaging/morph) | OSCILL/R L/RRY | {signal, pan, level} sources + B snapshot → constant-power stereo mix with smoothstep A/B pan/level morph + animated pan LFO |
 
 ## 2. Categories at a glance
 
