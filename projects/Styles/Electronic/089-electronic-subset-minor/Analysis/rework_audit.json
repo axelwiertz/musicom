@@ -1,0 +1,30 @@
+{
+  "chosen": "Electronic/089-electronic-subset-minor",
+  "genre": "Electronic",
+  "audit_date": "2026-12-31",
+  "standard_failures": [
+    "standard-6: missing root provenance.json + index.html (per-artifact *.provenance.json sidecars exist)"
+  ],
+  "redesign_required": false,
+  "mode": "extension",
+  "source_identity": {
+    "style": "electronic",
+    "key": "A natural minor (aeolian)",
+    "bpm": 112,
+    "meter": "4/4",
+    "form": "6 sections x 4 bars = 24 bars",
+    "method": "ABS-002 Subset Walker (abstract layer)",
+    "method_note": "harmony drawn from a 12TET subset-network walk (rules.subset_network.PatternNetwork) steered by a per-bar tension curve; rules-layer cadence close",
+    "voices": ["marimba (lead)", "clarinet (counter)", "cello (pad)", "dulcimer (arp)", "double_bass (bass)", "drum_kit (ch9)"],
+    "motif": "subset-walk contour: each onset draws a pitch class from the active chord's pc field, register-height drift",
+    "scale_pcs": [9, 11, 0, 2, 4, 5, 7]
+  },
+  "check_results": {
+    "1_engine_not_handrolled": {"pass": true, "note": "UnitMatrixComposer + rules.subset_network + rules.voice_leading; mido read-only in audit.py"},
+    "2_zero_drift": {"pass": true, "note": "6 voice tracks all length 46080, distinct=1"},
+    "3_rhythm_grid_sync": {"pass": true, "note": "1263 pitched onsets, 0 off-grid"},
+    "4_valid_track_setup": {"pass": true, "note": "6 voice tracks"},
+    "5_two_phase_artifacts": {"pass": true, "note": "089-electronic-subset-minor.mid + -phase1.mid present"},
+    "6_provenance_index": {"pass": false, "note": "index.html absent, root provenance.json absent"}
+  }
+}

@@ -1,0 +1,571 @@
+{
+  "project": "377-electronic-subset-minor-rework",
+  "proj_num": 377,
+  "style": "electronic",
+  "method_id": "ABS-002",
+  "method": "Subset Walker (abstract layer)",
+  "layer": "abstract",
+  "paradigm": "Rules-Based",
+  "signature": "ABS-002 -- A-natural-minor subset walk: each onset draws a pitch class from the ACTIVE chord's pc field (the subset-network walk is directly audible in the marimba lead); a drifting register-height (pitch_index) + off-grid onset jitter carry the walk's contour character. 8 sections trip a seeded functional A-minor progression (i-iv-i-VI-VII circle) with a tension curve then a rules-layer cadence close.",
+  "key": "Am",
+  "key_label": "A natural minor (A B C D E F G)",
+  "bpm": 112,
+  "meter": "4/4",
+  "harmonizer": "functional",
+  "compose_order": "harmony-first",
+  "seed": 20261231,
+  "hz_seed": 20261231,
+  "bars": 32,
+  "sections": [
+    [
+      "Intro",
+      4
+    ],
+    [
+      "VerseA",
+      4
+    ],
+    [
+      "Lift",
+      4
+    ],
+    [
+      "VerseB",
+      4
+    ],
+    [
+      "Dance",
+      4
+    ],
+    [
+      "Dance2",
+      4
+    ],
+    [
+      "Bridge",
+      4
+    ],
+    [
+      "Coda",
+      4
+    ]
+  ],
+  "section_function": [
+    "HOME",
+    "HOME",
+    "TURN",
+    "TENSE",
+    "TURN",
+    "TURN",
+    "TENSE",
+    "HOME"
+  ],
+  "scale_pcs": [
+    9,
+    11,
+    0,
+    2,
+    4,
+    5,
+    7
+  ],
+  "section_density": [
+    4,
+    5,
+    6,
+    7,
+    7,
+    6,
+    5,
+    6
+  ],
+  "chord_progression_pcs": [
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      0,
+      5,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      9
+    ],
+    [
+      4,
+      7,
+      11
+    ],
+    [
+      0,
+      4,
+      7
+    ],
+    [
+      2,
+      5,
+      9
+    ],
+    [
+      0,
+      4,
+      9
+    ]
+  ],
+  "chord_progression_degree": [
+    "i",
+    "iv",
+    "v",
+    "III",
+    "i",
+    "v",
+    "III",
+    "iv",
+    "v",
+    "i",
+    "iv",
+    "v",
+    "i",
+    "v",
+    "III",
+    "iv",
+    "i",
+    "v",
+    "i",
+    "v",
+    "VI",
+    "v",
+    "III",
+    "VI",
+    "v",
+    "i",
+    "v",
+    "i",
+    "v",
+    "III",
+    "iv",
+    "i"
+  ],
+  "chord_progression_root": [
+    57,
+    62,
+    64,
+    60,
+    57,
+    64,
+    60,
+    62,
+    64,
+    57,
+    62,
+    64,
+    57,
+    64,
+    60,
+    62,
+    57,
+    64,
+    57,
+    64,
+    65,
+    64,
+    60,
+    65,
+    64,
+    57,
+    64,
+    57,
+    64,
+    60,
+    62,
+    57
+  ],
+  "chord_progression_quality": [
+    "min",
+    "min",
+    "min",
+    "maj",
+    "min",
+    "min",
+    "maj",
+    "min",
+    "min",
+    "min",
+    "min",
+    "min",
+    "min",
+    "min",
+    "maj",
+    "min",
+    "min",
+    "min",
+    "min",
+    "min",
+    "maj",
+    "min",
+    "maj",
+    "maj",
+    "min",
+    "min",
+    "min",
+    "min",
+    "min",
+    "maj",
+    "min",
+    "min"
+  ],
+  "voices": [
+    "Marimba",
+    "Clarinet",
+    "Cello",
+    "Dulcimer",
+    "Bass",
+    "Drums"
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 1093
+  },
+  "grid_humanized": {
+    "off_16": 926,
+    "total": 1093
+  },
+  "zero_drift": {
+    "track_max_ticks": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "distinct_lengths": 1
+  },
+  "harmony_audit": {
+    "Marimba": {
+      "audible": 183,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Clarinet": {
+      "audible": 90,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Cello": {
+      "audible": 96,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Dulcimer": {
+      "audible": 192,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 64,
+      "passes": true,
+      "channel": 4,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Drums": {
+      "audible": 0,
+      "passes": true,
+      "mode": "drums",
+      "channel": 9
+    }
+  },
+  "humanize": {
+    "Marimba": {
+      "seed": 2046384331,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 183,
+      "mean_abs_shift_ticks": 4.35,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 3.661,
+      "timing_sigma_ticks": 6.272
+    },
+    "Clarinet": {
+      "seed": 2046384332,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 90,
+      "mean_abs_shift_ticks": 3.878,
+      "max_abs_shift_ticks": 16,
+      "mean_abs_vel_delta": 5.144,
+      "timing_sigma_ticks": 6.272
+    },
+    "Cello": {
+      "seed": 2046384333,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 96,
+      "mean_abs_shift_ticks": 4.365,
+      "max_abs_shift_ticks": 12,
+      "mean_abs_vel_delta": 4.604,
+      "timing_sigma_ticks": 6.272
+    },
+    "Dulcimer": {
+      "seed": 2046384334,
+      "profile": {
+        "timing_sigma_ms": 7.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 1.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 192,
+      "mean_abs_shift_ticks": 4.49,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 4.427,
+      "timing_sigma_ticks": 6.272
+    },
+    "Bass": {
+      "seed": 2046384335,
+      "profile": {
+        "timing_sigma_ms": 10.0,
+        "velocity_sigma": 6.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.03,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 64,
+      "mean_abs_shift_ticks": 7.156,
+      "max_abs_shift_ticks": 20,
+      "mean_abs_vel_delta": 4.344,
+      "timing_sigma_ticks": 8.96
+    },
+    "Drums": {
+      "seed": 2046384336,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.4,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 468,
+      "mean_abs_shift_ticks": 1.269,
+      "max_abs_shift_ticks": 5,
+      "mean_abs_vel_delta": 2.985,
+      "timing_sigma_ticks": 1.792
+    }
+  },
+  "renders": {
+    "377-electronic-subset-minor-rework-phase1": {
+      "wav_bytes": 12653356,
+      "ogg_bytes": 681854,
+      "lufs": -14.0,
+      "dbtp": -1.66,
+      "silence_ratio": 0.11202410878669553,
+      "target_lufs": -14.0,
+      "duration": 71.73079365079366
+    },
+    "377-electronic-subset-minor-rework-perfect": {
+      "wav_bytes": 12961068,
+      "ogg_bytes": 530127,
+      "lufs": -14.13,
+      "dbtp": -1.0,
+      "silence_ratio": 0.06895134211617847,
+      "target_lufs": -14.0,
+      "duration": 73.47519274376417
+    },
+    "377-electronic-subset-minor-rework-humanized": {
+      "wav_bytes": 12961324,
+      "ogg_bytes": 532018,
+      "lufs": -14.15,
+      "dbtp": -1.0,
+      "silence_ratio": 0.06971780564882481,
+      "target_lufs": -14.0,
+      "duration": 73.4766439909297
+    }
+  }
+}

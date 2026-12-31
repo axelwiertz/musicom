@@ -1,0 +1,25 @@
+# Grid visualization -- 377-electronic-subset-minor-rework
+
+A natural minor (A B C D E F G), 112 BPM, 4/4, 32 bars, method ABS-002.
+Subset walk: each onset draws a pc from the active chord's pc field.
+  dens=[4, 5, 6, 7, 7, 6, 5, 6]  func=['HOME', 'HOME', 'TURN', 'TENSE', 'TURN', 'TURN', 'TENSE', 'HOME']
+
+Onset index per section (16th slots, o = 1, S = 2+):
+
+Intro    o..o....o..o....o...o..o....o..o....o...o...o...o..o...o....o...
+VerseA   o..o..o..o..o..o...o..o..o..o...o..o..o..o..o...o..o..o..o..o...
+Lift     ..o..o..o.o..o.o..o..o.o..o..o.o..o..o.o..o..o.o..o..o.o..o..o..
+VerseB   o.o.o.o..o.o.o..o.o.o.o..o.o.o..o.o.o.o..o.o.o.o..o.o.o.o..o.o..
+Dance    o.o.o.o..o.o.o..o.o.o.o..o.o.o..o.o.o.o..o.o.o.o..o.o.o..o.o.o..
+Dance2   o.o..o.o..o..o.o..o..o.o..o..o.o..o..o..o.o..o..o.o..o.o..o..o..
+Bridge   o..o..o..o..o...o..o..o..o..o...o..o..o..o..o...o..o..o..o..o...
+Coda     o.o..o..o.o..o..o.o..o.o..o..o.o..o..o..o.o..o.o..o..o.o..o..o..
+
+Intro    [[0, 4, 9], [2, 5, 9], [4, 7, 11], [0, 4, 7]]
+VerseA   [[0, 4, 9], [4, 7, 11], [0, 4, 7], [2, 5, 9]]
+Lift     [[4, 7, 11], [0, 4, 9], [2, 5, 9], [4, 7, 11]]
+VerseB   [[0, 4, 9], [4, 7, 11], [0, 4, 7], [2, 5, 9]]
+Dance    [[0, 4, 9], [4, 7, 11], [0, 4, 9], [4, 7, 11]]
+Dance2   [[0, 5, 9], [4, 7, 11], [0, 4, 7], [0, 5, 9]]
+Bridge   [[4, 7, 11], [0, 4, 9], [4, 7, 11], [0, 4, 9]]
+Coda     [[4, 7, 11], [0, 4, 7], [2, 5, 9], [0, 4, 9]]

@@ -1,0 +1,141 @@
+{
+  "project": "377-electronic-subset-minor-rework",
+  "proj_num": 377,
+  "classification": "ai-generated",
+  "generator": "musicom Subset Walker (abstract layer) (method ABS-002)",
+  "sources": [
+    "methods_db:ABS-002",
+    "style_registry:electronic",
+    "source:089-electronic-subset-minor"
+  ],
+  "parameters": {
+    "style": "electronic",
+    "method_id": "ABS-002",
+    "method": "Subset Walker (abstract layer)",
+    "layer": "abstract",
+    "paradigm": "Rules-Based",
+    "key": "Am",
+    "key_label": "A natural minor (A B C D E F G)",
+    "bpm": 112,
+    "meter": "4/4",
+    "harmonizer": "functional",
+    "compose_order": "harmony-first",
+    "seed": 20261231,
+    "hz_seed": 20261231,
+    "signature": "ABS-002 -- A-natural-minor subset walk: each onset draws a pitch class from the ACTIVE chord's pc field (the subset-network walk is directly audible in the marimba lead); a drifting register-height (pitch_index) + off-grid onset jitter carry the walk's contour character. 8 sections trip a seeded functional A-minor progression (i-iv-i-VI-VII circle) with a tension curve then a rules-layer cadence close.",
+    "section_names": [
+      "Intro",
+      "VerseA",
+      "Lift",
+      "VerseB",
+      "Dance",
+      "Dance2",
+      "Bridge",
+      "Coda"
+    ],
+    "section_function": [
+      "HOME",
+      "HOME",
+      "TURN",
+      "TENSE",
+      "TURN",
+      "TURN",
+      "TENSE",
+      "HOME"
+    ],
+    "bars_per": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "total_bars": 32,
+    "section_density": [
+      4,
+      5,
+      6,
+      7,
+      7,
+      6,
+      5,
+      6
+    ],
+    "source_rework_of": "089-electronic-subset-minor",
+    "scale_pcs": [
+      9,
+      11,
+      0,
+      2,
+      4,
+      5,
+      7
+    ]
+  },
+  "artifacts": {
+    "phase1_midi": "MIDI/377-electronic-subset-minor-rework-phase1.mid",
+    "perfect_midi": "MIDI/377-electronic-subset-minor-rework-perfect.mid",
+    "humanized_midi": "MIDI/377-electronic-subset-minor-rework-humanized.mid"
+  },
+  "verification": {
+    "grid_perfect_off16": 0,
+    "grid_humanized_off16": 926,
+    "zero_drift_distinct": 1,
+    "harmony_audit": {
+      "Marimba": {
+        "audible": 183,
+        "passes": true,
+        "channel": 0,
+        "mode": "in-scale-only",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Clarinet": {
+        "audible": 90,
+        "passes": true,
+        "channel": 1,
+        "mode": "in-scale-only",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Cello": {
+        "audible": 96,
+        "passes": true,
+        "channel": 2,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Dulcimer": {
+        "audible": 192,
+        "passes": true,
+        "channel": 3,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Bass": {
+        "audible": 64,
+        "passes": true,
+        "channel": 4,
+        "mode": "in-chord",
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0
+      },
+      "Drums": {
+        "audible": 0,
+        "passes": true,
+        "mode": "drums",
+        "channel": 9
+      }
+    }
+  }
+}

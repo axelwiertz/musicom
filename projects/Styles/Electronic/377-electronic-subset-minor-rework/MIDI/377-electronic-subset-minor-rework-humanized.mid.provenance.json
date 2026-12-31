@@ -1,0 +1,82 @@
+{
+  "artifact": "377-electronic-subset-minor-rework-humanized.mid",
+  "classification": "ai-generated",
+  "generator": "musicom Subset Walker (abstract layer) (method ABS-002)",
+  "sources": [
+    "methods_db:ABS-002",
+    "style_registry:electronic",
+    "source:089-electronic-subset-minor"
+  ],
+  "parameters": {
+    "style": "electronic",
+    "method_id": "ABS-002",
+    "method": "Subset Walker (abstract layer)",
+    "layer": "abstract",
+    "paradigm": "Rules-Based",
+    "key": "Am",
+    "key_label": "A natural minor (A B C D E F G)",
+    "bpm": 112,
+    "meter": "4/4",
+    "harmonizer": "functional",
+    "compose_order": "harmony-first",
+    "seed": 20261231,
+    "hz_seed": 20261231,
+    "signature": "ABS-002 -- A-natural-minor subset walk: each onset draws a pitch class from the ACTIVE chord's pc field (the subset-network walk is directly audible in the marimba lead); a drifting register-height (pitch_index) + off-grid onset jitter carry the walk's contour character. 8 sections trip a seeded functional A-minor progression (i-iv-i-VI-VII circle) with a tension curve then a rules-layer cadence close.",
+    "section_names": [
+      "Intro",
+      "VerseA",
+      "Lift",
+      "VerseB",
+      "Dance",
+      "Dance2",
+      "Bridge",
+      "Coda"
+    ],
+    "section_function": [
+      "HOME",
+      "HOME",
+      "TURN",
+      "TENSE",
+      "TURN",
+      "TURN",
+      "TENSE",
+      "HOME"
+    ],
+    "bars_per": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "total_bars": 32,
+    "section_density": [
+      4,
+      5,
+      6,
+      7,
+      7,
+      6,
+      5,
+      6
+    ],
+    "source_rework_of": "089-electronic-subset-minor",
+    "scale_pcs": [
+      9,
+      11,
+      0,
+      2,
+      4,
+      5,
+      7
+    ]
+  },
+  "notes": "",
+  "sha256": "66b7faf52892ffc8b2d3caef110afce86b97ce9c851a1faee8263a57871c7740",
+  "bytes": 8911,
+  "created_utc": "2026-12-31T01:17:50.259521+00:00",
+  "provenance_version": "1.0"
+}
