@@ -405,6 +405,7 @@ class ComposeResult:
     voices: list
     bpm: int
     perfect_midi_path: str = ""   # grid-locked twin (humanize=True only)
+    phase1_midi_path: str = ""    # raw single-voice draft (compose_nightly emit_phase1)
 
 
 @dataclass
@@ -552,20 +553,36 @@ SECTION_METHODS = {
 }
 
 
+def _method_raw(mctx, role, method_id, raw_fn, sname, section_idx):
+    """Produce (resolved_role, raw_notes) for a method-driven cell.
+
+    ``raw_fn`` (spec-only methods — no registry adapter) wins: it is a callable
+    ``raw_fn(ctx, section_name, section_idx, role) -> Sequence[MethodOutput]``.
+    Otherwise the registry adapter's ``resolve_role`` + ``generate`` run.
+    """
+    from workflows.method_contract import registry_method
+    if raw_fn is not None:
+        return role, list(raw_fn(mctx, sname, section_idx, role))
+    method = registry_method(method_id)
+    resolved = method.resolve_role(mctx)
+    return resolved, method.generate(mctx, resolved)
+
+
 def _fill_method_cell(composer, vname, sname, ctx, role, method_id,
-                      voice_idx, instrument_name, variation=None, section_idx=0):
+                      voice_idx, instrument_name, variation=None, section_idx=0,
+                      raw_fn=None):
     """Fill one (voice, section) cell from a method, realized through the spine.
 
     Builds a method CellContext with a role-appropriate register, runs the
-    method's ``generate``, and realizes raw notes via ``realize_spine.realize``
-    (snap -> harmonize -> grid-lock -> vary -> zero-drift landmark). 16th-note
-    grid lock so 8th/16th method onsets all land on-grid. ``variation`` (a
-    string or spec list) enables method/style-dependent variation; the seed is
-    section-offset so each section varies differently.
+    method's ``generate`` (or the injected ``raw_fn`` for a spec-only method),
+    and realizes raw notes via ``realize_spine.realize`` (snap -> harmonize ->
+    grid-lock -> vary -> zero-drift landmark). 16th-note grid lock so 8th/16th
+    method onsets all land on-grid. ``variation`` (a string or spec list)
+    enables method/style-dependent variation; the seed is section-offset so
+    each section varies differently.
     """
     from workflows.cell_engine import CellContext
     from workflows.method_adapters import ROLE_REGISTER
-    from workflows.method_contract import registry_method
     from workflows.realize_spine import realize
 
     reg = ROLE_REGISTER.get(role, (48, 72))
@@ -579,9 +596,7 @@ def _fill_method_cell(composer, vname, sname, ctx, role, method_id,
         intensity=getattr(ctx, "intensity", None),
         swing=getattr(ctx, "swing", None),
     )
-    method = registry_method(method_id)
-    resolved = method.resolve_role(mctx)
-    raw = method.generate(mctx, resolved)
+    resolved, raw = _method_raw(mctx, role, method_id, raw_fn, sname, section_idx)
     vseed = ((ctx.seed or 0) * 1009 + section_idx) if variation else None
     unit = realize(raw, mctx, resolved, grid=120, variation=variation,
                    method_id=method_id, variation_seed=vseed)
@@ -589,7 +604,7 @@ def _fill_method_cell(composer, vname, sname, ctx, role, method_id,
 
 
 def _role_events(ctx, role, method_id, voice_idx, instrument_name,
-                 variation=None, section_idx=0):
+                 variation=None, section_idx=0, raw_fn=None):
     """Generate (not fill) the concrete events for one role in a section.
 
     Mirrors the fill path exactly — ``_fill_method_cell`` for method-driven
@@ -601,7 +616,6 @@ def _role_events(ctx, role, method_id, voice_idx, instrument_name,
     if method_id is not None:
         from workflows.cell_engine import CellContext as _CellContext
         from workflows.method_adapters import ROLE_REGISTER
-        from workflows.method_contract import registry_method
         from workflows.realize_spine import realize
         reg = ROLE_REGISTER.get(role, (48, 72))
         mctx = _CellContext(
@@ -614,9 +628,7 @@ def _role_events(ctx, role, method_id, voice_idx, instrument_name,
             intensity=getattr(ctx, "intensity", None),
             swing=getattr(ctx, "swing", None),
         )
-        method = registry_method(method_id)
-        resolved = method.resolve_role(mctx)
-        raw = method.generate(mctx, resolved)
+        resolved, raw = _method_raw(mctx, role, method_id, raw_fn, None, section_idx)
         vseed = ((ctx.seed or 0) * 1009 + section_idx) if variation else None
         unit = realize(raw, mctx, resolved, grid=120, variation=variation,
                        method_id=method_id, variation_seed=vseed)
@@ -628,7 +640,8 @@ def _role_events(ctx, role, method_id, voice_idx, instrument_name,
 def compose(style="pop", method=None, form=None, key="C", bpm=None,
             voices=None, num_bars=32, seed=None, out_dir=None,
             sections=None, loop=False, humanize=True, section_methods=None,
-            harmonizer=None, variation=None, intensity=None, swing=None):
+            harmonizer=None, variation=None, intensity=None, swing=None,
+            raw_fn=None):
     """Compose a piece through the musicom engine (zero-drift guaranteed).
 
     Uses the UnitMatrixComposer with the requested voices. If `method` is
@@ -843,7 +856,7 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             if method_id is not None and role != "rhythm":
                 _fill_method_cell(composer, vname, sname, ctx, role, method_id,
                                   vi, inst_name, variation=variation,
-                                  section_idx=s)
+                                  section_idx=s, raw_fn=raw_fn)
             else:
                 cell.fill_cell(vname, sname, ctx, role)
 
@@ -861,7 +874,8 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             if harm_order == "lead-first" and "lead" in role_voice:
                 vi, vname, inst_name = role_voice["lead"]
                 lead_events = _role_events(ctx, "lead", method_id, vi, inst_name,
-                                           variation=variation, section_idx=s)
+                                           variation=variation, section_idx=s,
+                                           raw_fn=raw_fn)
                 composer.fill_voice_section(
                     vname, sname, _unit_from_events(lead_events, section_len))
                 filled.add("lead")
@@ -942,6 +956,157 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
         bpm=bpm,
         perfect_midi_path=perfect_midi_path,
     )
+
+
+def _raw_to_event(note, lo, hi, dur=240):
+    """Map a RawNote (crude, unquantized) onto a concrete MusicEvent for the
+    phase-1 draft. MusicEvent passes through unchanged."""
+    from structures import MusicEvent as _ME
+    if isinstance(note, _ME):
+        return note
+    p = lo + note.pitch_index * (hi - lo)     # deliberately unquantized
+    onset = int(round(note.onset))
+    return _ME(int(round(p)), note.velocity, onset, onset + dur)
+
+
+def _emit_phase1(result, style, method_id, section_names, bars_per, key, bpm,
+                 seed, voices, raw_fn):
+    """Emit the raw single-voice phase-1 draft (the two-phase 'compare' artifact).
+
+    Re-runs the method's raw ``generate`` for the LEAD in each section (or the
+    injected ``raw_fn`` for a spec-only method), maps RawNote -> unquantized
+    MusicEvent, and exports a single-voice MIDI alongside the realized piece.
+    Deterministic per seed, so it matches the raw material the spine consumed.
+    """
+    from structures import MidiInstrument, MusicEvent as _ME, MusicUnit
+    from workflows.unitmatrix_composer import UnitMatrixComposer
+    from workflows.cell_engine import CellContext
+    from workflows.method_adapters import ROLE_REGISTER
+    from workflows.method_contract import RawNote, registry_method
+    from workflows.rhythm_curve import curve_for_section
+
+    BAR = 1920
+    lo, hi = ROLE_REGISTER.get("lead", (60, 84))
+    # resolve the concrete method once (may raise -> raw_fn path)
+    try:
+        method_obj = registry_method(method_id)
+    except (KeyError, NotImplementedError):
+        method_obj = None
+
+    composer = UnitMatrixComposer(bpm=bpm or 120, ticks_per_beat=480,
+                                  beats_per_bar=4)
+    composer.create_matrix(num_voices=1, num_sections=len(section_names))
+    composer.add_voice("RawDraft", program=MidiInstrument.FLUTE, channel=0)
+
+    for s, (sname, nbars) in enumerate(zip(section_names, bars_per)):
+        composer.add_section(sname, bars=nbars)
+        section_len = nbars * BAR
+        ctx = CellContext(
+            key=key, pattern="major", chord_tones=(60, 64, 67),
+            register=(lo, hi), density=1.0, root_midi=48,
+            section_bars=nbars, section_len=section_len, bar_ticks=BAR,
+            seed=seed if seed is not None else 0, style=style,
+            intensity=curve_for_section(sname, nbars, s),
+        )
+        if raw_fn is not None:
+            raw = raw_fn(ctx, sname, s, "lead")
+        elif method_obj is not None:
+            raw = method_obj.generate(ctx, "lead")
+        else:
+            raw = []
+        events = [_raw_to_event(n, lo, hi) for n in raw]
+        events = [e for e in events if e.pitch > 0]
+        unit = MusicUnit()
+        for e in events:
+            unit.add_event(e)
+        unit.add_event(_ME(0, 0, section_len, section_len))
+        composer.fill_voice_section("RawDraft", sname, unit)
+
+    ok, msg = composer.validate()
+    if not ok:
+        raise RuntimeError(f"phase-1 zero-drift validation failed: {msg}")
+    base = result.midi_path
+    if base.endswith(".mid"):
+        base = base[:-4]
+    phase1_path = base + "-phase1.mid"
+    composer.to_midi(phase1_path)
+    write_provenance(
+        artifact_path=phase1_path, classification="ai-assisted",
+        generator=f"musicom_workflow.compose_nightly(phase=1, method={method_id})",
+        sources=[f"method:{method_id}"],
+        parameters={"phase": 1, "bpm": bpm, "seed": seed})
+    return phase1_path
+
+
+def compose_nightly(style="pop", method=None, form=None, key="C", bpm=None,
+                    voices=None, seed=None, out_dir=None, harmonizer=None,
+                    sections=None, raw_fn=None, intensity="form",
+                    swing="form", variation="style-per-bar", humanize=True,
+                    emit_phase1=True):
+    """Generic nightly composition — ONE engine entry point for BOTH cron jobs.
+
+    Wraps ``compose()`` and turns ON the rhythm time-axis (intensity arc +
+    swing curve + bar-scoped variation) while routing the selected method:
+
+      - concrete method (a registry adapter exists) -> routed uniformly across
+        sections via ``section_methods``, realized through the shared spine;
+      - spec-only method (no adapter) -> realized through the injected
+        ``raw_fn(ctx, section_name, section_idx, role) -> [RawNote]``, the SAME
+        spine snaps/harmonizes/variates it.
+
+    Emits the dual-version (perfect + humanized) piece plus (optionally) the
+    phase-1 raw single-voice draft. Returns a ``ComposeResult`` with
+    ``phase1_midi_path`` set when ``emit_phase1``.
+
+    This replaces the cron jobs' bespoke two-phase fill loops: the cron only
+    supplies selection (style/method/form/harmoniser/seed) + the spec-only
+    ``raw_fn``; everything else (realize, intensity, swing, variation,
+    harmonize, humanize, provenance) is generic.
+    """
+    from workflows.method_contract import registry_method
+
+    method = method or "001"
+    # resolve the section layout exactly as compose() will
+    _form = form or STYLE_REGISTRY.get(
+        style, {}).get("form", "intro-verse-chorus-bridge-outro")
+    resolved = form_to_sections(_form)
+    if resolved is not None:
+        section_names, bars_per = resolved
+    else:
+        section_names = sections or ["Intro", "Verse", "Chorus", "Bridge", "Outro"]
+        bars_per = ([4, 8, 8, 4, 4] if len(section_names) == 5
+                    else [4] * len(section_names))
+
+    concrete = True
+    try:
+        registry_method(method)
+    except (KeyError, NotImplementedError):
+        concrete = False
+    if not concrete and raw_fn is None:
+        raise ValueError(
+            f"spec-only method {method!r} has no registry adapter — pass "
+            f"raw_fn(ctx, section_name, section_idx, role) -> [RawNote]")
+
+    section_methods = {sname: method for sname in section_names}
+
+    r = compose(
+        style=style, method=method, form=_form, key=key, bpm=bpm,
+        voices=voices, seed=seed, out_dir=out_dir, sections=section_names,
+        section_methods=section_methods, harmonizer=harmonizer,
+        variation=variation, intensity=intensity, swing=swing,
+        humanize=humanize, raw_fn=raw_fn,
+    )
+
+    if emit_phase1:
+        try:
+            r.phase1_midi_path = _emit_phase1(
+                r, style, method, section_names, bars_per, key, bpm, seed,
+                voices, raw_fn) or ""
+        except Exception:
+            # phase-1 is a comparison artifact; never fail the whole piece
+            r.phase1_midi_path = ""
+
+    return r
 
 
 def _midi_to_notes(midi_path, sr=44100):
