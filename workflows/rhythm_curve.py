@@ -177,6 +177,69 @@ def subdivision_ladder(section_bars: int, bar_ticks: int = 1920) -> List[int]:
     return [bar_ticks // levels[i % len(levels)] for i in range(section_bars)]
 
 
+# ---------------------------------------------------------------------------
+# P2 — rhythm-NATIVE transforms (RHYTHM_VARIATION_PLAN.md P2)
+# ---------------------------------------------------------------------------
+#
+# P1 gave rhythm a *time axis* (intensity → subdivision depth). P2 gives it
+# *shape* — moves that change the groove's character, not just its density.
+# All are pure + deterministic; none run unless a filler/realize asks for them.
+
+_SWING_STYLES = ("jazz", "blues", "swing", "bebop", "ragtime", "big band",
+                 "shuffle", "latin")
+
+
+def swing_offbeat(fraction: float, beat: int = 480) -> int:
+    """Map a swing fraction [0,1] to the off-beat 8th tick for a given beat.
+
+    ``0`` = straight off-beat (``beat // 2``), ``1`` = full 2:1 swing
+    (``2 * beat // 3``, i.e. 320 at 480 TPB). Linear between.
+    """
+    straight = beat // 2
+    full = 2 * beat // 3
+    return int(straight + fraction * (full - straight))
+
+
+def swing_curve(section_bars: int, style: str = "", seed: int = 0) -> List[float]:
+    """Per-bar swing fraction [0,1] — a *curve*, not a fixed ``SWING`` constant.
+
+    Swing genres (jazz/blues/bebop/...) stay at full swing (1.0) every bar.
+    Straight genres get a swell: straight at the section edges, ~0.4 in the
+    middle — the "straight -> swung -> straight" drift that makes a groove
+    breathe without changing key or density.
+
+    ``seed`` is accepted for forward-compat and currently unused (the swell is
+    deterministic from the bar index).
+    """
+    if _is_swung(style) or section_bars <= 1:
+        full = 1.0 if _is_swung(style) else 0.0
+        return [full] * max(1, section_bars)
+    out = []
+    for b in range(section_bars):
+        frac = 2.0 * (b / (section_bars - 1)) - 1.0   # -1 .. +1
+        out.append(round(0.4 * (1.0 - frac * frac), 4))  # 0 at edges, 0.4 mid
+    return out
+
+
+def polyrhythm_crossfade(bar: int, section_bars: int, num: int = 3,
+                         den: int = 4) -> float:
+    """Weight [0,1] cross-fading a ``num``-feel into a ``den``-feel.
+
+    Returns the ``den``-weight for one bar: 0 at the section start (pure
+    ``num``-feel, e.g. a 3-against-4 triplet grid) rising to 1 at the end (pure
+    ``den``-feel, the straight 4 grid). A voice interpolates its subdivision or
+    accent grid between the two across the phrase — the "hybridize
+    chaotic/physical systems" cross-fade.
+    """
+    if section_bars <= 1:
+        return 0.0
+    return round(min(1.0, bar / (section_bars - 1)), 4)
+
+
+def _is_swung(style: str) -> bool:
+    return (style or "").lower() in _SWING_STYLES
+
+
 if __name__ == "__main__":
     # smoke: the curve ramps, the ladder breathes, the fill is seeded-stable.
     print("chorus arc:", [bar_intensity("Chorus", b, 4) for b in range(4)])

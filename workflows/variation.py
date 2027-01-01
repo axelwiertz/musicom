@@ -22,7 +22,7 @@ from structures import MusicEvent
 __all__ = [
     "invert", "retrograde", "transpose", "density_scale", "displace",
     "diatonic_invert", "augment", "diminish", "rotate", "permute",
-    "octave_displace",
+    "octave_displace", "displace_accents", "drop_beat",
     "audible", "landmarks", "invert_snap",
 ]
 
@@ -293,6 +293,64 @@ def octave_displace(events: Sequence[MusicEvent], octaves: int = 1,
         else:
             p = e.pitch
         out.append(MusicEvent(p, e.volume, e.start_tick, e.end_tick))
+    return out
+
+
+def displace_accents(events: Sequence[MusicEvent], slot_ticks: int = 120,
+                     bar_ticks: int = 1920, section_len: int | None = None) -> List[MusicEvent]:
+    """Anticipation: push off-beat 8ths one 16th slot EARLIER.
+
+    Off-beat 8ths sit at within-bar ticks 240/720/1200/1680 (``onset % 480 ==
+    240``). Each is shifted back ``slot_ticks`` (default 120 = one 16th) to the
+    "e" of its beat — a pushed/anticipated feel. Strong beats (0/480/960/1440)
+    stay fixed. A shift is clamped so a note never crosses its own bar seam.
+    Stays on the 16th grid (``onset % 120 == 0``), so it passes the grid audit.
+    Pitch/velocity unchanged — pitch-class-preserving. Landmarks preserved.
+    """
+    out: List[MusicEvent] = []
+    for e in events:
+        if e.pitch == 0:
+            out.append(e)
+            continue
+        within = e.start_tick % bar_ticks
+        if within % 480 == 240:   # off-beat 8th
+            s = e.start_tick - slot_ticks
+            bar_start = (e.start_tick // bar_ticks) * bar_ticks
+            if s < bar_start:     # never cross the bar seam
+                s = e.start_tick
+            dur = e.end_tick - e.start_tick
+            out.append(MusicEvent(e.pitch, e.volume, s, s + dur))
+        else:
+            out.append(e)
+    return out
+
+
+def drop_beat(events: Sequence[MusicEvent], bar_ticks: int = 1920,
+              beat: int | None = None, seed: int = 0,
+              section_len: int | None = None) -> List[MusicEvent]:
+    """Silence one beat per bar — silence as structure.
+
+    For each bar, drop the notes on ONE beat (seeded choice among beats 2/3/4,
+    ``beat`` overrides to always drop the same beat). Beat 1 (the downbeat
+    anchor) is never dropped. Deterministic per (seed, bar). Pitch/velocity
+    unchanged; the removed notes are gone (a real drop, not a thinning).
+    Landmarks preserved.
+    """
+    import random
+    rng = random.Random(seed)
+    dropped: dict = {}
+    out: List[MusicEvent] = []
+    for e in events:
+        if e.pitch == 0:
+            out.append(e)
+            continue
+        bar = e.start_tick // bar_ticks
+        if bar not in dropped:
+            dropped[bar] = beat if beat is not None else rng.randint(1, 3)
+        beat_idx = (e.start_tick % bar_ticks) // 480
+        if beat_idx == dropped[bar]:
+            continue
+        out.append(e)
     return out
 
 

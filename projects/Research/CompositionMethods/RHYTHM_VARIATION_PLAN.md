@@ -1,25 +1,29 @@
 # Rhythm Variation — Plan (2026-12-31)
 
-Status: **P0 + P1 BUILT** (2027-01-01). P2 remains a plan.
+Status: **P0 + P1 + P2 BUILT** (2027-01-01). Cron adoption = the open tail.
 
-Built artifacts (P0+P1):
+Built artifacts (P0+P1+P2):
 - `workflows/rhythm_curve.py` — `bar_intensity` / `curve_for_section` /
-  `subdivisions_per_bar` / `fill_pattern` / `subdivision_ladder` (pure, stdlib).
-- `CellContext.intensity` — opt-in `Callable[[int], float]` field (None = flat
-  legacy fill, byte-neutral).
-- `cell_engine._fill_lead/_fill_arp/_fill_rhythm` — intensity-aware subdivision
-  ramp + phrase-boundary snare fill + section-opening hat drop; legacy path
-  byte-identical when `intensity is None`.
-- `compose(..., intensity=None|"form"|callable)` — threads the per-section arc
-  into the fill spine. Default `None` unchanged (golden hashes green).
-- `tests/test_rhythm_curve.py` — 15 tests pin the curve math, filler ramp,
-  grid-lock + zero-drift, and byte-neutral default.
+  `subdivisions_per_bar` / `fill_pattern` / `subdivision_ladder` (P1, pure) +
+  `swing_offbeat` / `swing_curve` / `polyrhythm_crossfade` (P2, pure).
+- `CellContext.intensity` + `CellContext.swing` — opt-in `Callable[[int], float]`
+  fields (None = flat legacy fill, byte-neutral).
+- `cell_engine` lead/arp/rhythm fillers intensity-aware (P1: subdivision ramp +
+  phrase-boundary snare fill + hat drop); `style_rhythm` swing fillers
+  swing-curve-aware (P2: per-bar off-beat drift, byte-identical when unset).
+- `workflows.variation` — `displace_accents` (P2 anticipation) + `drop_beat`
+  (P2 silence-as-structure), both pitch-class-preserving + landmark-safe.
+- `workflows.style_variation` — the two new ops registered (idiomatic:
+  displace_accents→funk/groove, drop_beat→minimal/ambient) + `apply_variation_per_bar`
+  (P2 per-BAR variation, seed `seed*1009+bar`).
+- `realize_spine.realize(variation="*-per-bar")` — bar-scoped variation entry.
+- `compose(..., intensity=None|"form"|call, swing=None|"form"|call)` — threads
+  both arcs into the fill spine. Default None unchanged.
 
-Verified (real numbers, `verify_rhythm_ramp.py`, now removed): flat lead is a
-static 2-on/bar loop; `intensity="form"` lead ramps 2→4→8→16 within each section
-and section-average onset density reads Intro 2.69 → Verse 5.84 → Chorus 7.72 →
-Bridge 6.31 → Outro 2.69 (a real arc, not a flat line). 859 engine tests green,
-both golden gates (`test_realize_bridge` ABS hash + `test_harness_golden`) green.
+Verified (real numbers): flat lead = static 2-on/bar loop; `intensity="form"`
+lead ramps 2→4→8→16 within sections, section-average onset density Intro 2.69 →
+Verse 5.84 → Chorus 7.72 → Bridge 6.31 → Outro 2.69. 873 engine tests green,
+both golden gates green.
 
 ## Problem
 

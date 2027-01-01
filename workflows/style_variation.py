@@ -33,12 +33,13 @@ from structures import MusicEvent
 from workflows.variation import (
     augment, density_scale, diatonic_invert, diminish, displace, invert,
     octave_displace, permute, retrograde, rotate, transpose,
+    displace_accents, drop_beat,
 )
 
 __all__ = [
     "VARIATION_OPS", "VARIATION_BY_STYLE", "PARADIGM_BY_METHOD",
     "VARIATION_BY_PARADIGM", "resolve_variation", "apply_variation",
-    "default_axis",
+    "apply_variation_per_bar", "default_axis",
 ]
 
 
@@ -59,6 +60,9 @@ VARIATION_OPS: Dict[str, Tuple[Callable, bool, bool, bool]] = {
     "rotate":           (rotate,           True,  False, False),
     "permute":          (permute,          False, False, True),
     "octave_displace":  (octave_displace,  False, False, True),
+    # P2 rhythm-native (RHYTHM_VARIATION_PLAN.md P2) — accent push + beat drop.
+    "displace_accents": (displace_accents, False, False, False),
+    "drop_beat":        (drop_beat,        False, False, True),
 }
 
 
@@ -94,16 +98,16 @@ VARIATION_BY_STYLE: Dict[str, List[Tuple[str, Dict, float]]] = {
         ("octave_displace", {"octaves": 1}, 0.20),
     ],
     "funk": [
-        ("displace", {"offset_ticks": 120}, 0.35),
-        ("density_scale", {"factor": 0.8}, 0.30),
+        ("displace", {"offset_ticks": 120}, 0.30),
+        ("displace_accents", {"slot_ticks": 120}, 0.25),
+        ("density_scale", {"factor": 0.8}, 0.25),
         ("rotate", {"shift_ticks": 480}, 0.20),
-        ("transpose", {"semitones": 12}, 0.15),
     ],
     "groove": [
-        ("displace", {"offset_ticks": 120}, 0.35),
-        ("density_scale", {"factor": 0.8}, 0.30),
+        ("displace", {"offset_ticks": 120}, 0.30),
+        ("displace_accents", {"slot_ticks": 120}, 0.25),
+        ("density_scale", {"factor": 0.8}, 0.25),
         ("rotate", {"shift_ticks": 480}, 0.20),
-        ("transpose", {"semitones": 12}, 0.15),
     ],
     "disco": [
         ("rotate", {"shift_ticks": 480}, 0.30),
@@ -151,16 +155,16 @@ VARIATION_BY_STYLE: Dict[str, List[Tuple[str, Dict, float]]] = {
     ],
     # process / textural styles -> phase shift + thinning + register
     "minimal": [
-        ("rotate", {"shift_ticks": 480}, 0.35),
-        ("density_scale", {"factor": 0.6}, 0.30),
-        ("transpose", {"semitones": 12}, 0.20),
-        ("octave_displace", {"octaves": 1}, 0.15),
+        ("rotate", {"shift_ticks": 480}, 0.30),
+        ("drop_beat", {}, 0.25),
+        ("density_scale", {"factor": 0.6}, 0.25),
+        ("octave_displace", {"octaves": 1}, 0.20),
     ],
     "ambient": [
-        ("density_scale", {"factor": 0.5}, 0.35),
-        ("octave_displace", {"octaves": 1}, 0.30),
+        ("density_scale", {"factor": 0.5}, 0.30),
+        ("drop_beat", {}, 0.25),
+        ("octave_displace", {"octaves": 1}, 0.25),
         ("augment", {"factor": 2.0}, 0.20),
-        ("transpose", {"semitones": 12}, 0.15),
     ],
     # folk / pop / singable -> lift + register, keep the tune intact
     "pop": [
@@ -318,6 +322,55 @@ def apply_variation(events: Sequence[MusicEvent], spec: Tuple[str, Dict],
     if name == "retrograde" and section_len is not None:
         kwargs.setdefault("section_len", section_len)
     return fn(list(events), **kwargs)
+
+
+def apply_variation_per_bar(events: Sequence[MusicEvent], style: str = "",
+                            method_id: Optional[str] = None, seed: int = 0,
+                            section_len: Optional[int] = None,
+                            bar_ticks: int = 1920,
+                            scale_pcs: Optional[Sequence[int]] = None,
+                            key: str = "C") -> List[MusicEvent]:
+    """P2 bar-scoped variation — different bars of one section vary differently.
+
+    The whole-section resolver (``apply_variation``) picks ONE op per SECTION.
+    This splits a section's realized events into per-bar groups (by
+    ``onset // bar_ticks``), resolves a (possibly distinct) spec seeded
+    ``seed*1009 + bar`` per bar, applies it bar-LOCALLY (mirror/rotate/augment
+    inside the bar), then recombines and re-asserts a single terminal landmark.
+
+    Still pitch-class-preserving by construction (the same audit-safe op set),
+    so the result stays 0 un-tagged out-of-scale. Returns events with a single
+    terminal landmark at ``section_len``.
+    """
+    aud = [e for e in events if e.pitch > 0]
+    if not aud:
+        return list(events)
+    n_bars = max((e.start_tick for e in aud), default=0) // bar_ticks + 1
+    out: List[MusicEvent] = []
+    for b in range(n_bars):
+        bar_evs = [e for e in aud
+                   if b * bar_ticks <= e.start_tick < (b + 1) * bar_ticks]
+        if not bar_evs:
+            continue
+        # bar-local ticks so mirror/rotate mirror WITHIN the bar
+        local = [MusicEvent(e.pitch, e.volume, e.start_tick - b * bar_ticks,
+                            min(e.end_tick, (b + 1) * bar_ticks) - b * bar_ticks)
+                 for e in bar_evs]
+        bseed = seed * 1009 + b
+        tmp: List[MusicEvent] = local
+        for spec in resolve_variation(style, method_id, seed=bseed, n=1):
+            tmp = apply_variation(tmp, spec, section_len=bar_ticks,
+                                  scale_pcs=scale_pcs, key=key, seed=bseed)
+        for e in tmp:
+            if e.pitch == 0:
+                continue
+            out.append(MusicEvent(e.pitch, e.volume, e.start_tick + b * bar_ticks,
+                                  e.end_tick + b * bar_ticks))
+    out.sort(key=lambda e: e.start_tick)
+    L = section_len if section_len is not None else max(
+        (e.end_tick for e in aud), default=0)
+    out.append(MusicEvent(0, 0, L, L))
+    return out
 
 
 def demo() -> str:

@@ -82,6 +82,10 @@ class CellContext:
     intensity: Optional[Callable[[int], float]] = None  # bar -> intensity [0,1];
     #   None = flat legacy fill (byte-neutral). Set to make the subdivision /
     #   fill / drop vary per bar (workflows.rhythm_curve.curve_for_section).
+    # --- P2 rhythm shape (RHYTHM_VARIATION_PLAN.md P2) ---
+    swing: Optional[Callable[[int], float]] = None  # bar -> swing fraction [0,1];
+    #   None = fixed swing constant (byte-neutral). Set to drift the swing
+    #   straight->swung->straight per bar (rhythm_curve.swing_curve).
 
 
 

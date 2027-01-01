@@ -577,6 +577,7 @@ def _fill_method_cell(composer, vname, sname, ctx, role, method_id,
         voice_idx=voice_idx, instrument_name=instrument_name,
         harmony_plan=getattr(ctx, "harmony_plan", None),
         intensity=getattr(ctx, "intensity", None),
+        swing=getattr(ctx, "swing", None),
     )
     method = registry_method(method_id)
     resolved = method.resolve_role(mctx)
@@ -611,6 +612,7 @@ def _role_events(ctx, role, method_id, voice_idx, instrument_name,
             voice_idx=voice_idx, instrument_name=instrument_name,
             harmony_plan=getattr(ctx, "harmony_plan", None),
             intensity=getattr(ctx, "intensity", None),
+            swing=getattr(ctx, "swing", None),
         )
         method = registry_method(method_id)
         resolved = method.resolve_role(mctx)
@@ -626,7 +628,7 @@ def _role_events(ctx, role, method_id, voice_idx, instrument_name,
 def compose(style="pop", method=None, form=None, key="C", bpm=None,
             voices=None, num_bars=32, seed=None, out_dir=None,
             sections=None, loop=False, humanize=True, section_methods=None,
-            harmonizer=None, variation=None, intensity=None):
+            harmonizer=None, variation=None, intensity=None, swing=None):
     """Compose a piece through the musicom engine (zero-drift guaranteed).
 
     Uses the UnitMatrixComposer with the requested voices. If `method` is
@@ -651,6 +653,11 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
     intensity arc per section (``rhythm_curve.curve_for_section``) so the
     rhythm layer breathes (subdivision ramp, phrase-boundary fills, section
     drop). A callable ``bar -> float`` is used directly.
+
+    swing (RHYTHM_VARIATION_PLAN.md P2, opt-in): None = off (fixed swing
+    constant). ``"form"`` = derive a per-bar swing curve (``rhythm_curve.
+    swing_curve``) so swung styles drift straight->swung->straight. A callable
+    ``bar -> float`` is used directly. Only affects swing-jazz fillers.
     """
     bpm = bpm or STYLE_REGISTRY.get(style, {}).get("bpm", 120)
     form = form or STYLE_REGISTRY.get(style, {}).get("form", "intro-verse-chorus-bridge-outro")
@@ -816,12 +823,19 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             intensity_fn = curve_for_section(sname, section_bars, s)
         elif callable(intensity):
             intensity_fn = intensity
+        swing_fn = None
+        if swing == "form":
+            from workflows.rhythm_curve import swing_curve
+            _sw = swing_curve(section_bars, style=style)
+            swing_fn = (lambda sw=_sw: lambda bar: sw[bar] if 0 <= bar < len(sw) else sw[-1])()
+        elif callable(swing):
+            swing_fn = swing
         ctx = CellContext(
             key=key, pattern="major", chord_tones=tuple(chord_tones),
             register=(0, 127), density=1.0, root_midi=root_midi,
             section_bars=section_bars, section_len=section_len, bar_ticks=BAR,
             seed=seed if seed is not None else 0, style=style,
-            harmony_plan=harmony_plan, intensity=intensity_fn,
+            harmony_plan=harmony_plan, intensity=intensity_fn, swing=swing_fn,
         )
         method_id = (section_methods or {}).get(sname)
 

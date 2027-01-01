@@ -148,6 +148,16 @@ def realize(method_output: Sequence[MethodOutput], ctx: CellContext,
         from workflows.style_variation import apply_variation, resolve_variation
         vseed = variation_seed if variation_seed is not None \
             else (getattr(ctx, "seed", 0) or 0)
+        # P2: "per-bar" (or "*-per-bar") resolves per BAR, not per section, so
+        # different bars of the same section vary differently.
+        if isinstance(variation, str) and variation.endswith("-per-bar"):
+            _base = variation[: -len("-per-bar")] or "both"
+            from workflows.style_variation import apply_variation_per_bar
+            events = apply_variation_per_bar(
+                events, style=getattr(ctx, "style", ""), method_id=method_id,
+                seed=vseed, section_len=section_len, bar_ticks=ctx.bar_ticks,
+                scale_pcs=list(pcs), key=getattr(ctx, "key", "C"))
+            return _unit(events, section_len)
         if isinstance(variation, str):
             specs = resolve_variation(
                 style=getattr(ctx, "style", ""), method_id=method_id,

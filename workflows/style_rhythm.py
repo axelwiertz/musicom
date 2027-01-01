@@ -182,17 +182,25 @@ def _drums_four_floor(ctx: CellContext) -> List[MusicEvent]:
 
 
 def _drums_swing(ctx: CellContext) -> List[MusicEvent]:
-    """jazz/blues: ride swing (off-beat 8th at 2/3 beat), kick 1&3, hat 2&4."""
+    """jazz/blues: ride swing (off-beat 8th at 2/3 beat), kick 1&3, hat 2&4.
+
+    With ``ctx.swing`` set, the off-beat position drifts per bar (straight ->
+    swung -> straight) instead of a fixed 2/3 swing — the P2 swing-amount curve.
+    """
     evs = []
-    SWING = int(2 * 480 / 3)  # 320
     for b in range(ctx.section_bars):
         base = b * ctx.bar_ticks
+        if ctx.swing is not None:
+            from workflows.rhythm_curve import swing_offbeat
+            off_swing = swing_offbeat(ctx.swing(b))
+        else:
+            off_swing = int(2 * 480 / 3)  # legacy fixed 320
         evs.append(MusicEvent(36, 92, base, base + 100))               # kick 1
         evs.append(MusicEvent(36, 80, base + 960, base + 960 + 100))   # kick 3
         evs.append(MusicEvent(38, 70, base + 480, base + 480 + 90))    # snare 2
         evs.append(MusicEvent(38, 70, base + 1440, base + 1440 + 90))  # snare 4
-        for e in range(8):  # swung ride: 8ths, off-beat pushed to 320
-            off = (e // 2) * 480 + (0 if e % 2 == 0 else SWING)
+        for e in range(8):  # swung ride: 8ths, off-beat pushed per bar
+            off = (e // 2) * 480 + (0 if e % 2 == 0 else off_swing)
             evs.append(MusicEvent(51, 68, base + off, base + off + 60))
     return evs
 
@@ -321,13 +329,20 @@ def _drums_bossa(ctx: CellContext) -> List[MusicEvent]:
 # ---------------------------------------------------------------------------
 
 def _lead_swing(ctx: CellContext) -> List[MusicEvent]:
-    """jazz/blues: swung 8th lead — off-beats at 2/3 beat (tick 320)."""
+    """jazz/blues: swung 8th lead — off-beats at 2/3 beat (tick 320).
+
+    With ``ctx.swing`` set, the off-beat drifts per bar (P2 swing-amount curve).
+    """
     evs = []
-    SWING = int(2 * 480 / 3)
     for b in range(ctx.section_bars):
         base = b * ctx.bar_ticks
+        if ctx.swing is not None:
+            from workflows.rhythm_curve import swing_offbeat
+            off_swing = swing_offbeat(ctx.swing(b))
+        else:
+            off_swing = int(2 * 480 / 3)  # legacy fixed 320
         for e in range(8):
-            off = (e // 2) * 480 + (0 if e % 2 == 0 else SWING)
+            off = (e // 2) * 480 + (0 if e % 2 == 0 else off_swing)
             step = ctx.chord_tones[e % 3] + 12
             end = min(base + off + 360, base + ctx.bar_ticks)  # clamp at bar seam
             evs.append(MusicEvent(step, 88, base + off, end))
