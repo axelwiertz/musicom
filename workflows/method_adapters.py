@@ -64,6 +64,21 @@ def _n_steps(ctx: CellContext, step_ticks: int) -> int:
     return max(1, int(ctx.section_len / step_ticks))
 
 
+def _density_at(ctx: CellContext, t: float) -> float:
+    """Per-bar note-emission density for a method-driven voice.
+
+    When ``ctx.intensity`` is set (the P0/P1 per-bar arc), the emission
+    probability follows the arc — sparse intro -> dense chorus -> sparse outro —
+    so a method-driven voice's RHYTHM varies through time instead of emitting
+    at the flat ``ctx.density``. ``intensity is None`` -> flat legacy density
+    (byte-neutral; the golden-hash path never sets intensity).
+    """
+    if ctx.intensity is not None:
+        bar = int(t) // ctx.bar_ticks
+        return min(1.0, ctx.intensity(bar))
+    return ctx.density
+
+
 class _BaseMethod:
     """Shared resolve_role: position-based (matches DefaultMethod)."""
 
@@ -88,7 +103,7 @@ class _MarkovMethod(_BaseMethod):
         notes = []
         t = 0
         while t < ctx.section_len - step:
-            if rng.random() < ctx.density:
+            if rng.random() < _density_at(ctx, t):
                 notes.append(RawNote(pitch_index=cur, onset=float(t),
                                      velocity=int(rng.randint(74, 100))))
             nxt = rng.choice(targets)
@@ -116,7 +131,7 @@ class _TendencyMethod(_BaseMethod):
             p = t / total
             lo = lo0 + p * (lo1 - lo0)
             hi = hi0 + p * (hi1 - hi0)
-            if rng.random() < ctx.density:
+            if rng.random() < _density_at(ctx, t):
                 notes.append(RawNote(pitch_index=cur, onset=float(t),
                                      velocity=int(rng.randint(70, 96))))
             cur += rng.uniform(-0.09, 0.09)
@@ -194,7 +209,7 @@ class _PerlinMethod(_BaseMethod):
             u = f - int(f)
             smooth = (1 - (__import__("math").cos(u * __import__("math").pi))) / 2
             pi = a0 + (a1 - a0) * smooth
-            if rng.random() < ctx.density:
+            if rng.random() < _density_at(ctx, t):
                 notes.append(RawNote(pitch_index=pi, onset=float(t),
                                      velocity=int(rng.randint(70, 96))))
         return notes
@@ -213,7 +228,7 @@ class _TintinnabuliMethod(_BaseMethod):
         notes = []
         t = 0
         while t < ctx.section_len - step:
-            if rng.random() < ctx.density:
+            if rng.random() < _density_at(ctx, t):
                 notes.append(RawNote(pitch_index=cur, onset=float(t),
                                      velocity=int(rng.randint(76, 98))))
             # small step toward the nearest target (stepwise tendency)
@@ -242,7 +257,7 @@ class _SkeletonMethod(_BaseMethod):
                 pi = targets[(int(t) // ctx.bar_ticks) % len(targets)]
             else:
                 pi = rng.choice(targets)
-            if rng.random() < ctx.density:
+            if rng.random() < _density_at(ctx, t):
                 notes.append(RawNote(pitch_index=pi, onset=float(t),
                                      velocity=int(rng.randint(78, 100))))
             t += step
@@ -261,7 +276,7 @@ class _GeneticMethod(_BaseMethod):
         notes = []
         t = 0
         while t < ctx.section_len - step:
-            if rng.random() < ctx.density:
+            if rng.random() < _density_at(ctx, t):
                 # small "population" of candidates, keep the fittest (closest
                 # to a chord tone) — a tiny evolutionary selection step.
                 pop = [rng.uniform(0.0, 1.0) for _ in range(5)]
@@ -306,7 +321,7 @@ class _FitzhughNagumoMethod(_BaseMethod):
         t = 0
         i = 0
         while t < ctx.section_len - step:
-            if rng.random() < ctx.density:
+            if rng.random() < _density_at(ctx, t):
                 notes.append(RawNote(pitch_index=contour[i % len(contour)],
                                      onset=float(t),
                                      velocity=int(rng.randint(72, 98))))
@@ -352,7 +367,7 @@ class _StrangeAttractorMethod(_BaseMethod):
         notes = []
         t = 0
         for s in range(n_slots):
-            if rng.random() < ctx.density:
+            if rng.random() < _density_at(ctx, t):
                 j = min(s * stride, len(xs) - 1)
                 vel = int(min(100, 72 + (ys[j] / 30.0) * 26))
                 notes.append(RawNote(pitch_index=xs[j], onset=float(t),
@@ -370,7 +385,7 @@ class _StrangeAttractorMethod(_BaseMethod):
         streams: List[List[RawNote]] = [[], [], []]
         t = 0
         for s in range(n_slots):
-            if rng.random() < ctx.density:
+            if rng.random() < _density_at(ctx, t):
                 j = min(s * stride, len(pts) - 1)
                 for k in range(3):
                     p = pts[j]
