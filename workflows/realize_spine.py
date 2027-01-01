@@ -96,7 +96,7 @@ def realize(method_output: Sequence[MethodOutput], ctx: CellContext,
     change the P0 snap/harmonize behaviour.
     """
     if scale_pcs is None:
-        scale_pcs = SCALE_PATTERNS.get(ctx.pattern)
+        scale_pcs = getattr(ctx, "scale_pcs", None) or SCALE_PATTERNS.get(ctx.pattern)
     if scale_pcs is None:
         raise ValueError(
             f"unknown pattern {ctx.pattern!r}; use one of {sorted(SCALE_PATTERNS)}")

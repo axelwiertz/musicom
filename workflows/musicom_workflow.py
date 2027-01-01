@@ -595,6 +595,7 @@ def _fill_method_cell(composer, vname, sname, ctx, role, method_id,
         harmony_plan=getattr(ctx, "harmony_plan", None),
         intensity=getattr(ctx, "intensity", None),
         swing=getattr(ctx, "swing", None),
+        scale_pcs=getattr(ctx, "scale_pcs", None),
     )
     resolved, raw = _method_raw(mctx, role, method_id, raw_fn, sname, section_idx)
     vseed = ((ctx.seed or 0) * 1009 + section_idx) if variation else None
@@ -627,6 +628,7 @@ def _role_events(ctx, role, method_id, voice_idx, instrument_name,
             harmony_plan=getattr(ctx, "harmony_plan", None),
             intensity=getattr(ctx, "intensity", None),
             swing=getattr(ctx, "swing", None),
+            scale_pcs=getattr(ctx, "scale_pcs", None),
         )
         resolved, raw = _method_raw(mctx, role, method_id, raw_fn, None, section_idx)
         vseed = ((ctx.seed or 0) * 1009 + section_idx) if variation else None
@@ -685,10 +687,14 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
     # styles (cinematic / metal / trap / latin / ...) default to a MINOR key so
     # harmony resolves aeolian. A bare major key gains the "m" suffix; an
     # already-minor key ("Am") is left alone.
-    from rules.harmony import KEY_OFFSET, style_mode  # noqa: E402
+    from rules.harmony import KEY_OFFSET, scale_pcs_for_key, style_mode  # noqa: E402
     if (key and not key.endswith("m") and key in KEY_OFFSET
             and style_mode(style) == "minor"):
         key = key + "m"
+    # key-correct scale snap: weak (off-beat) notes snap to the KEY's scale
+    # pitch classes, not the C-anchored SCALE_PATTERNS['major'] default. Fixes
+    # the off-key snap for non-C keys (F/G/D/Bb + their relative minors).
+    _scale_pcs = scale_pcs_for_key(key)
 
     out_dir = Path(out_dir or f"outputs/{style.title()}/workflow-demo")
     midi_dir = out_dir / "MIDI"
@@ -849,6 +855,7 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             section_bars=section_bars, section_len=section_len, bar_ticks=BAR,
             seed=seed if seed is not None else 0, style=style,
             harmony_plan=harmony_plan, intensity=intensity_fn, swing=swing_fn,
+            scale_pcs=_scale_pcs,
         )
         method_id = (section_methods or {}).get(sname)
 

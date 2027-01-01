@@ -86,6 +86,11 @@ class CellContext:
     swing: Optional[Callable[[int], float]] = None  # bar -> swing fraction [0,1];
     #   None = fixed swing constant (byte-neutral). Set to drift the swing
     #   straight->swung->straight per bar (rhythm_curve.swing_curve).
+    # --- key-correct scale snap (weak notes) ---
+    scale_pcs: Optional[tuple] = None  # pitch-class set for the KEY; None =
+    #   SCALE_PATTERNS[pattern] (C-anchored legacy). Set to the key-transposed
+    #   set (rules.harmony.scale_pcs_for_key) so weak notes snap in-key for
+    #   non-C keys.
 
 
 

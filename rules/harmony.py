@@ -184,6 +184,21 @@ def tonic_offset(key: str) -> int:
     return KEY_OFFSET.get(key, 0)
 
 
+def scale_pcs_for_key(key: str):
+    """Pitch-class set for the key, transposed from C.
+
+    Major keys -> major scale; minor keys (explicit 'm' suffix) -> natural
+    minor. This is what the weak-note scale snap should use, instead of the
+    C-anchored ``SCALE_PATTERNS['major']`` that ``compose()`` historically
+    hardcoded — which snapped passing tones off-key for any non-C key (F/G/D/
+    Bb and their relative minors). Deterministic; returns a tuple of 7 pcs.
+    """
+    from utilities.constants import SCALE_PATTERNS
+    mode = "natural_minor" if infer_mode(key) == "minor" else "major"
+    off = tonic_offset(key)
+    return tuple((i + off) % 12 for i in SCALE_PATTERNS[mode])
+
+
 def progression_roots(progression, total_bars: int, key: str,
                       harmonic_rhythm: int = 1, mode: Optional[str] = None,
                       base_octave: int = 36) -> List[int]:
