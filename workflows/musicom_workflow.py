@@ -994,6 +994,14 @@ def _emit_phase1(result, style, method_id, section_names, bars_per, key, bpm,
 
     BAR = 1920
     lo, hi = ROLE_REGISTER.get("lead", (60, 84))
+    # key-correct tonic triad for the raw-draft attractors (NOT hardcoded C major)
+    from rules.harmony import infer_mode, scale_pcs_for_key, tonic_offset
+    _root_pc = tonic_offset(key)
+    _third = 3 if infer_mode(key) == "minor" else 4
+    _root_midi = 60 + _root_pc
+    _tones = (_root_midi, _root_midi + _third, _root_midi + 7)
+    _pattern = "natural_minor" if infer_mode(key) == "minor" else "major"
+    _scale_pcs = scale_pcs_for_key(key)
     # resolve the concrete method once (may raise -> raw_fn path)
     try:
         method_obj = registry_method(method_id)
@@ -1009,11 +1017,12 @@ def _emit_phase1(result, style, method_id, section_names, bars_per, key, bpm,
         composer.add_section(sname, bars=nbars)
         section_len = nbars * BAR
         ctx = CellContext(
-            key=key, pattern="major", chord_tones=(60, 64, 67),
-            register=(lo, hi), density=1.0, root_midi=48,
+            key=key, pattern=_pattern, chord_tones=_tones,
+            register=(lo, hi), density=1.0, root_midi=_root_midi,
             section_bars=nbars, section_len=section_len, bar_ticks=BAR,
             seed=seed if seed is not None else 0, style=style,
             intensity=curve_for_section(sname, nbars, s),
+            scale_pcs=_scale_pcs,
         )
         if raw_fn is not None:
             raw = raw_fn(ctx, sname, s, "lead")
@@ -1077,6 +1086,12 @@ def compose_nightly(style="pop", method=None, form=None, key="C", bpm=None,
     from workflows.method_contract import registry_method
 
     method = method or "001"
+    # resolve key mode (append "m" for minor styles) so _emit_phase1 sees the
+    # same mode compose() will; compose() re-applies this idempotently.
+    from rules.harmony import KEY_OFFSET, style_mode  # noqa: E402
+    if (isinstance(key, str) and key and not key.endswith("m")
+            and key in KEY_OFFSET and style_mode(style) == "minor"):
+        key = key + "m"
     # resolve the section layout exactly as compose() will
     _form = form or STYLE_REGISTRY.get(
         style, {}).get("form", "intro-verse-chorus-bridge-outro")
