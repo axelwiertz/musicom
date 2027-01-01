@@ -1028,6 +1028,10 @@ def _emit_phase1(result, style, method_id, section_names, bars_per, key, bpm,
     base = result.midi_path
     if base.endswith(".mid"):
         base = base[:-4]
+    for _suf in ("-humanized", "-perfect"):
+        if base.endswith(_suf):
+            base = base[: -len(_suf)]
+            break
     phase1_path = base + "-phase1.mid"
     composer.to_midi(phase1_path)
     write_provenance(
