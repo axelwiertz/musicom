@@ -1,21 +1,21 @@
 {
   "job": "random-style production (SP) layer-aligned",
-  "date": "2026-12-31",
-  "seed": 20261231,
-  "method": "SP-114",
-  "method_module": "sound.modular.mod_matrix",
-  "method_desc": "Generic Modulation Matrix \u2014 16 slots x 20 sources x 56 destinations, per-slot amount/enable, uni/bipolar-aware summing, seeded S&H/noise, A/B snapshot morph slider (Sequential Take 5 editor-style)",
-  "source_midi": "/opt/data/repos/musicom/projects/Styles/Experimental/061-attractor-chorale/MIDI/061-attractor-chorale.mid",
-  "source_project": "Experimental/061-attractor-chorale/MIDI/061-attractor-chorale.mid",
+  "date": "2027-01-01",
+  "seed": 20270101,
+  "method": "SP-116",
+  "method_module": "sound.generators.multimode_sample_player",
+  "method_desc": "Seven-Mode Sample Playback Engine \u2014 oneshot/loop/slice/granular/stretch/pluck/wave; equal/transient/manual slicing; WSOLA time-stretch; KS pluck from sample attack; wavetable scan; slide-trig parameter glide (Elektron Model-TG firmware-style)",
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Folk/016-folk-electric-folk-d-major/MIDI/v1_electric_folk_d_major_130.mid",
+  "source_project": "Folk/016-folk-electric-folk-d-major/MIDI/v1_electric_folk_d_major_130.mid",
   "registry_size": 133,
   "recent_excluded": [
     "SP-109",
+    "SP-114",
     "SP-120",
     "SP-128",
     "SP-146",
     "SP-147",
-    "SP-167",
-    "SP-186"
+    "SP-167"
   ],
   "already_on_source": [],
   "baseline_excluded": [
@@ -73,7 +73,6 @@
     "SP-111",
     "SP-112",
     "SP-113",
-    "SP-114",
     "SP-115",
     "SP-116",
     "SP-117",
@@ -137,6 +136,7 @@
     "SP-183",
     "SP-184",
     "SP-185",
+    "SP-186",
     "SP-187",
     "SP-188",
     "SP-189",
@@ -148,6 +148,6 @@
     "SP-195",
     "SP-196"
   ],
-  "n_candidates": 607,
-  "n_well_formed": 493
+  "n_candidates": 613,
+  "n_well_formed": 499
 }

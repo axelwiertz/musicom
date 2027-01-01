@@ -1,0 +1,104 @@
+{
+  "seed": 826724539,
+  "style": "Techno",
+  "method": "002",
+  "concrete": true,
+  "generative_signature": "Markov degree walk @ 8th",
+  "form": "intro-break-drop-outro",
+  "harmonizer": "functional",
+  "key": "C",
+  "mode": null,
+  "bpm": 120,
+  "project": "380-techno-002",
+  "proj_num": 380,
+  "section_names": [
+    "Intro",
+    "Break",
+    "Drop",
+    "Outro"
+  ],
+  "bars_per": [
+    4,
+    8,
+    8,
+    4
+  ],
+  "total_bars": 24,
+  "scale_pcs": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
+  ],
+  "grid_perfect": {
+    "off": 0,
+    "total": 324
+  },
+  "grid_humanized": {
+    "off": 268,
+    "total": 324
+  },
+  "zero_drift_perfect": {
+    "distinct": 1
+  },
+  "zero_drift_humanized": {
+    "distinct": 1
+  },
+  "harmony_perfect": {
+    "track_ch0": {
+      "drums": false,
+      "audible": 84,
+      "passes": true,
+      "untagged": 0,
+      "nonres": 0,
+      "strong": 0,
+      "strong_in_chord_viol": 0
+    },
+    "track_ch1": {
+      "drums": false,
+      "audible": 72,
+      "passes": true,
+      "untagged": 0,
+      "nonres": 0,
+      "strong": 0,
+      "strong_in_chord_viol": 0
+    },
+    "track_ch2": {
+      "drums": false,
+      "audible": 84,
+      "passes": true,
+      "untagged": 0,
+      "nonres": 0,
+      "strong": 0,
+      "strong_in_chord_viol": 0
+    },
+    "track_ch3": {
+      "drums": false,
+      "audible": 84,
+      "passes": true,
+      "untagged": 0,
+      "nonres": 0,
+      "strong": 0,
+      "strong_in_chord_viol": 0
+    },
+    "track_ch9": {
+      "drums": true,
+      "audible": 240,
+      "result": null
+    }
+  },
+  "rhythm_ramp": {
+    "Intro": 3.5,
+    "Break": 3.5,
+    "Drop": 3.75,
+    "Outro": 3.0
+  },
+  "paths": {
+    "perfect": "/opt/data/projects/Styles/Techno/380-techno-002/MIDI/380-techno-002-perfect.mid",
+    "humanized": "/opt/data/projects/Styles/Techno/380-techno-002/MIDI/380-techno-002-humanized.mid",
+    "phase1": "/opt/data/projects/Styles/Techno/380-techno-002/MIDI/380-techno-002-phase1.mid"
+  }
+}

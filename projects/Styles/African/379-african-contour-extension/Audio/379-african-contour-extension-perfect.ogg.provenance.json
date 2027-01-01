@@ -1,0 +1,21 @@
+{
+  "artifact": "379-african-contour-extension-perfect.ogg",
+  "classification": "ai-assisted",
+  "generator": "musicom.sound (FluidSynth + mastering.master)",
+  "sources": [],
+  "parameters": {
+    "project": "379-african-contour-extension",
+    "phase": 2,
+    "humanized": false,
+    "style": "African",
+    "method": "095",
+    "soundfont": "FluidR3_GM.sf2",
+    "master_target_lufs": -14.0,
+    "ceiling_db": -1.0
+  },
+  "notes": "",
+  "sha256": "89ce018e05be6717aba78fe31535b62f5e73b1b633cd8d0abb431aa77aa8c73a",
+  "bytes": 1159185,
+  "created_utc": "2027-01-01T01:18:32.001463+00:00",
+  "provenance_version": "1.0"
+}

@@ -1,0 +1,12 @@
+{
+  "seed": 826724539,
+  "style": "Techno",
+  "method": "002",
+  "concrete": true,
+  "form": "intro-break-drop-outro",
+  "harmonizer": "functional",
+  "key": "C",
+  "bpm": 120,
+  "generative_signature": "Markov degree walk @ 8th",
+  "project": "380-techno-002"
+}

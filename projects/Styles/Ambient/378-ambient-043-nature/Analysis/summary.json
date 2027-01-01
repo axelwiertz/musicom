@@ -1,0 +1,436 @@
+{
+  "project": "378-ambient-043-nature",
+  "proj_num": 378,
+  "style": "ambient",
+  "genre": "Ambient",
+  "method_id": "043",
+  "method": "StrangeAttractorMethod",
+  "layer": "concrete",
+  "paradigm": "nature",
+  "signature": "strange-attractor (Lorenz) orbit @ 16th -- nature-led ambient method-043: StrangeAttractorMethod raw draft -> realize spine snap + chordarp harmoniser.",
+  "key": "F#",
+  "scale": "major",
+  "bpm": 80,
+  "meter": "4/4",
+  "harmonizer": "chordarp",
+  "compose_order": "harmony-first",
+  "form": "through-composed",
+  "seed": 36122419,
+  "hz_seed": 80714254,
+  "bars": 24,
+  "sections": [
+    [
+      "S1",
+      4
+    ],
+    [
+      "S2",
+      4
+    ],
+    [
+      "S3",
+      4
+    ],
+    [
+      "S4",
+      4
+    ],
+    [
+      "S5",
+      4
+    ],
+    [
+      "S6",
+      4
+    ]
+  ],
+  "scale_pcs": [
+    6,
+    8,
+    10,
+    11,
+    1,
+    3,
+    5
+  ],
+  "chord_progression_root": [
+    54,
+    59,
+    63,
+    61,
+    54,
+    59,
+    63,
+    61,
+    54,
+    59,
+    63,
+    61,
+    54,
+    59,
+    63,
+    61,
+    54,
+    59,
+    63,
+    61,
+    54,
+    59,
+    63,
+    61
+  ],
+  "chord_progression_quality": [
+    "maj",
+    "maj",
+    "min",
+    "maj",
+    "maj",
+    "maj",
+    "min",
+    "maj",
+    "maj",
+    "maj",
+    "min",
+    "maj",
+    "maj",
+    "maj",
+    "min",
+    "maj",
+    "maj",
+    "maj",
+    "min",
+    "maj",
+    "maj",
+    "maj",
+    "min",
+    "maj"
+  ],
+  "chord_progression_pcs": [
+    [
+      1,
+      6,
+      10
+    ],
+    [
+      3,
+      6,
+      11
+    ],
+    [
+      3,
+      6,
+      10
+    ],
+    [
+      1,
+      5,
+      8
+    ],
+    [
+      1,
+      6,
+      10
+    ],
+    [
+      3,
+      6,
+      11
+    ],
+    [
+      3,
+      6,
+      10
+    ],
+    [
+      1,
+      5,
+      8
+    ],
+    [
+      1,
+      6,
+      10
+    ],
+    [
+      3,
+      6,
+      11
+    ],
+    [
+      3,
+      6,
+      10
+    ],
+    [
+      1,
+      5,
+      8
+    ],
+    [
+      1,
+      6,
+      10
+    ],
+    [
+      3,
+      6,
+      11
+    ],
+    [
+      3,
+      6,
+      10
+    ],
+    [
+      1,
+      5,
+      8
+    ],
+    [
+      1,
+      6,
+      10
+    ],
+    [
+      3,
+      6,
+      11
+    ],
+    [
+      3,
+      6,
+      10
+    ],
+    [
+      1,
+      5,
+      8
+    ],
+    [
+      1,
+      6,
+      10
+    ],
+    [
+      3,
+      6,
+      11
+    ],
+    [
+      3,
+      6,
+      10
+    ],
+    [
+      1,
+      5,
+      8
+    ]
+  ],
+  "voices": [
+    {
+      "name": "Lead",
+      "instrument": "flute",
+      "channel": 0
+    },
+    {
+      "name": "Pad",
+      "instrument": "warm_pad",
+      "channel": 1
+    },
+    {
+      "name": "Bass",
+      "instrument": "fretless_bass",
+      "channel": 2
+    },
+    {
+      "name": "Arp",
+      "instrument": "celesta",
+      "channel": 3
+    },
+    {
+      "name": "Drums",
+      "instrument": "Drum Kit",
+      "channel": 9
+    }
+  ],
+  "grid_perfect": {
+    "off_16": 0,
+    "total": 1502
+  },
+  "grid_humanized": {
+    "off_16": 1271,
+    "total": 1502
+  },
+  "zero_drift_distinct": 1,
+  "harmony_audit": {
+    "Lead": {
+      "audible": 110,
+      "passes": true,
+      "channel": 0,
+      "mode": "in-scale-only",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Pad": {
+      "audible": 912,
+      "passes": true,
+      "channel": 1,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Bass": {
+      "audible": 48,
+      "passes": true,
+      "channel": 2,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Arp": {
+      "audible": 144,
+      "passes": true,
+      "channel": 3,
+      "mode": "in-chord",
+      "untagged_out_of_scale": 0,
+      "tagged_non_resolving": 0,
+      "strong_violations": 0
+    },
+    "Drums": {
+      "audible": 288,
+      "passes": true,
+      "mode": "drums",
+      "channel": 9
+    }
+  },
+  "humanize": {
+    "Lead": {
+      "seed": 8152139654,
+      "profile": {
+        "timing_sigma_ms": 6.0,
+        "velocity_sigma": 7.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.02,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 110,
+      "mean_abs_shift_ticks": 3.109,
+      "max_abs_shift_ticks": 8,
+      "mean_abs_vel_delta": 5.8,
+      "timing_sigma_ticks": 3.84
+    },
+    "Pad": {
+      "seed": 8152139655,
+      "profile": {
+        "timing_sigma_ms": 6.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 912,
+      "mean_abs_shift_ticks": 3.171,
+      "max_abs_shift_ticks": 12,
+      "mean_abs_vel_delta": 3.143,
+      "timing_sigma_ticks": 3.84
+    },
+    "Bass": {
+      "seed": 8152139656,
+      "profile": {
+        "timing_sigma_ms": 5.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.01,
+        "layback_ms": 8.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 48,
+      "mean_abs_shift_ticks": 6.562,
+      "max_abs_shift_ticks": 14,
+      "mean_abs_vel_delta": 3.375,
+      "timing_sigma_ticks": 3.2
+    },
+    "Arp": {
+      "seed": 8152139657,
+      "profile": {
+        "timing_sigma_ms": 6.0,
+        "velocity_sigma": 5.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.015,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 144,
+      "mean_abs_shift_ticks": 2.188,
+      "max_abs_shift_ticks": 9,
+      "mean_abs_vel_delta": 3.847,
+      "timing_sigma_ticks": 3.84
+    },
+    "Drums": {
+      "seed": 8152139658,
+      "profile": {
+        "timing_sigma_ms": 2.0,
+        "velocity_sigma": 4.0,
+        "duration_scale": 1.0,
+        "duration_sigma": 0.008,
+        "layback_ms": 0.0,
+        "phrase_corr": 0.6,
+        "velocity_min": 20,
+        "velocity_max": 127,
+        "couple_thresh": 15.0
+      },
+      "n_notes": 288,
+      "mean_abs_shift_ticks": 0.84,
+      "max_abs_shift_ticks": 4,
+      "mean_abs_vel_delta": 3.278,
+      "timing_sigma_ticks": 1.28
+    }
+  },
+  "renders": {
+    "378-ambient-043-nature-phase1": {
+      "wav_bytes": 13099820,
+      "ogg_bytes": 596012,
+      "lufs": -18.04,
+      "dbtp": -7.57,
+      "silence_ratio": 0.2321975581872545,
+      "target_lufs": -18.0,
+      "duration": 74.261768707483
+    },
+    "378-ambient-043-nature-perfect": {
+      "wav_bytes": 13325612,
+      "ogg_bytes": 526570,
+      "lufs": -18.0,
+      "dbtp": -3.83,
+      "silence_ratio": 0.04890838424298311,
+      "target_lufs": -18.0,
+      "duration": 75.54176870748299
+    },
+    "378-ambient-043-nature-humanized": {
+      "wav_bytes": 13329708,
+      "ogg_bytes": 530456,
+      "lufs": -18.0,
+      "dbtp": -3.11,
+      "silence_ratio": 0.049394193281991204,
+      "target_lufs": -18.0,
+      "duration": 75.56498866213153
+    }
+  }
+}

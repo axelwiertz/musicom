@@ -3573,3 +3573,28 @@ turbulence from the pressure-driven jet is the instrument's identity; (3) slow a
 spectral centroid (10.9 kHz) is the broadband breath noise, NOT harshness or distortion;
 (5) first KB instrument to use the air_pipe engine — demonstrates a fundamentally
 different synthesis paradigm (physical aerophone modelling).
+
+**Baetylus added** (2027-01-01): GM97, Synth-family novel aerophone — ritual
+stopped-stone flue pipes, the second instrument to use the AirPipe physical
+aerophone engine (`sound/synthesis/air_pipe.py`). The stopped-pipe resonator
+produces ONLY odd harmonics (1:3:5:7:...), creating a dark, hollow, oracular
+tone. Verified via `render_note` → spectral analysis ✓; Motif WAV rendered
+(C-major arpeggio, 441 KB). Stand-in program 97 (shared with Heliotrope — both
+synthesis-only, no FluidR3 patch, stand-in is cosmetic for MIDI export). Range
+48–96 (C3–C7); sweet spot 60–79 (C4–G5). Registration proof: `by_name('baetylus')`
+→ Baetylus, `by_name('Baetylus')` → Baetylus, `in_range(69)` = True,
+`in_sweet_spot(69)` = True, `in_sweet_spot(30)` = False. Verification at A4
+(440.00 Hz): peak -0.45 dBFS, RMS -13.02 dBFS, FFT peak 440.00 Hz (pitch
+accuracy 100.0% ✓), spectral centroid 10836 Hz, odd-harmonic structure CONFIRMED
+(h3=12.9%, h5=7.1%, h7=4.0%; even harmonics h2/h4/h6 ALL suppressed < 0.5% —
+the defining stopped-pipe identity), 4-8 kHz buzz 6.2% (well below 20% gate).
+Overblow CONFIRMED: 3rd harmonic rises from 12.9% (normal pressure 0.55) to
+38.9% (overblow 0.85). Registered in `instrument_registry.py` as BAETYLUS
+convenience constant. Quirks: (1) program 97 shared with Heliotrope (stand-in
+only — MIDI export uses this program number, actual audio always from AirPipe);
+(2) AirPipe stopped-pipe mode_freqs factor-of-2 bug compensated in render
+function (midi_note -12 for stopped pipes); (3) breath noise/turbulence is
+inherent — low pressure gives breathy ethereal tone; (4) monophonic per voice —
+each Baetylus is a single pipe; (5) the odd-harmonic-only spectrum is the
+defining identity — the only instrument in the library with exclusively odd
+partials.

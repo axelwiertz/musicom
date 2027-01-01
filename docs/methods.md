@@ -190,6 +190,7 @@ Classification of active Musicom composition methods categorized by their primar
 ||| **180** | abstract | Spiral Array Center-of-Effect Composition (SACEC) | **Rules-Based** | Pitch, Harmony, Structure, Texture | Strong (CEG-centroid-guided: HOME = key-spiral anchor region, LIFT = spiral traversal upward in fifths, TENSE = centroid displacement from target key, TURN = return to key-spiral anchor) | Grid-Agnostic (abstract, tick-free; the spiral-array geometry is continuous; concrete instantiation is Grid-Locked) | Meso / CEG Trajectory (per-section key-spiral waypoints; CEG real-time centroid tracking) | $\mathcal{O}(N)$ per CEG step, $\mathcal{O}(N \cdot K)$ full composition | Designs tonally coherent pitch pools, chord progressions, and key-area trajectories using Chew's Spiral Array (2000) — a 3D geometric model of tonality with nested helices for pitch classes, major/minor chords, and major/minor keys. The Center of Effect Generator (CEG) computes the real-time tonal centroid of generated material, enabling closed-loop tonality verification. Each section targets a key-spiral region; chord progressions are paths through chord-space points in the spiral array. Feeds `rules/subset_network.py`. |
 ||| **181** | concrete | Bayesian Online Changepoint Detection Composition (BOCDC) | **Stochastic** | Pitch, Rhythm, Harmony, Structure, Texture | Moderate (Hazard-guided: HOME = long-run steady state, LIFT = hazard increase / shorter expected phrase, TENSE = high hazard / frequent changepoints, TURN = hazard drop / section end with RL posterior reset) | Continuous / Fluid (event times sampled in continuous time from UPM predictive; quantized to tick grid) | Meso / Run-Length State (the RL posterior $p(r_t \mid x_{1:t})$ stores the full history of the current section; within-section memory = the UPM's sufficient statistics; between-section memory = none (parameters reset at changepoint)) | $\mathcal{O}(T \cdot K)$ (pruned BOCD: $T$ events, $K$ active run-length hypotheses; exact $\mathcal{O}(T^2)$) | Generates event sequences from Bayesian online changepoint detection (Adams & MacKay 2007). The run-length posterior $p(r_t \mid x_{1:t})$ governs the probability of section boundaries; the UPM predictive within each run generates the next event. Hazard function $H(\tau)$ controls expected section length (macro-form); conjugate-exponential UPM (Gaussian for pitch, Poisson for density, categorical for chord) provides closed-form sequential updating. Multi-voice with coupled hazard for synchronized sections. Feeds generators/bocd_composition.py. |
 | **182** | concrete | Deep Reinforcement Learning Composition (DRLC) | **AI-Driven** | Pitch, Rhythm, Harmony, Structure, Texture | Variable (Reward-shaped: HOME = tonal coherence reward anchor; LIFT = cadence reward at section boundaries; TENSE = interval/repetition penalties; TURN = section contrast reward / reward landscape shift) | Grid-Locked (discrete action space of duration values quantized to the tick grid; metric position is part of the RL state) | Macro / Full Episode (the policy sees the entire past state sequence via transformer/LSTM; section = reward-phase change) | $\mathcal{O}(N \cdot |\mathcal{A}| \cdot L)$ training (PPO: $N$ episodes, $|\mathcal{A}|$ action space, $L$ episode length); $\mathcal{O}(N)$ generation (one forward pass per note) | Generates event sequences from a deep RL policy trained via PPO/REINFORCE on a multi-component reward function. Each note is an action (pitch, duration, velocity) sampled from $\pi_\theta(a \mid s)$ where state = musical context. Per-section reward parameters define macro-form; multi-agent DRLC with CTDE enables coordinated polyphony. Feeds generators/deep_rl_composition.py. |
+|| **183** | concrete | Rudin-Shapiro Sequence Composition (RSSC) | **Rules-Based** | Pitch, Rhythm, Structure, Texture | Weak (Flat-spectrum) | Grid-Locked | None (Binary-digit) | $\mathcal{O}(N)$ | Generates maximally aperiodic rhythm and pitch from the Rudin-Shapiro automatic sequence whose aperiodic autocorrelation grows as O(√N) — the minimum possible. Flat-spectrum binary sequence yields no periodic emphasis, making it the spectral-flatness counterpart to 076 Thue-Morse (cube-free) and 012 Euclidean (maximally even). Feeds generators/rudin_shapiro.py. |
 |
 |||### Source
 Sakellariou, J., Tria, F., Loreto, V. & Pachet, F. (2017). "Maximum entropy models capture melodic styles." *Scientific Reports* 7, 9172. arXiv:1610.03414. — Jaynes, E. T. (1957). "Information theory and statistical mechanics." *Physical Review* 106, 620–630.
@@ -516,8 +517,9 @@ $\\mathcal{O}(N \\cdot \\rho \\cdot L_g / f_s)$. Candidate: `sound/synthesis/gra
 ||||||||
 ||||||||| **SP-181** | Spectral Dynamics Processor / Frequency-Selective Compander (SDP-FSC) | **Post-Processing / DSP** | Per-Bin Spectral Dynamics / Gate-Expand-Compress / De-Esser | STFT-domain frequency-selective dynamics: per-bin gain computed from threshold, ratio, attack, and release with envelope-follower smoothing. Three unified modes: spectral gate (noise reduction), spectral compander (per-bin compression/expansion with soft knee), and de-esser (sibilance-band compression). Noise floor estimation via minimum statistics (Martin 2001). Preserves original phase for zero phase distortion; overlap-add perfect reconstruction. $\mathcal{O}(L \log L)$ per frame. Candidate: `sound/effects/spectral_dynamics.py`. |
 |||||||||| **SP-182** | Ring Modulation Synthesis (RM) | **Synthesis Engines** | DSB-SC Sideband / Metallic, Bell-like & Alien Timbres | Sample-wise multiplication of carrier and modulator signals (DSB-SC). Suppresses both inputs from the output, producing only sum and difference sideband frequencies. For sinusoidal inputs: $y(t) = \cos(2\pi f_c t) \cdot \cos(2\pi f_m t) = \frac{1}{2}\cos(2\pi (f_c-f_m)t) + \frac{1}{2}\cos(2\pi (f_c+f_m)t)$. Harmonic carrier×modulator ratios give harmonic output; irrational ratios give inharmonic (bell-like) spectra. Per-input harmonic pairs generate $K \cdot L$ sideband components. DC-block inputs to prevent carrier bleed. 2× oversampling recommended for anti-aliasing. $\mathcal{O}(1)$ per sample. Candidate: `sound/synthesis/ring_modulation.py`. |
-||||||||||| **SP-183** | Nonlinear Modal Synthesis (NMS) | **Synthesis Engines** | Coupled Nonlinear Mode / Gong-Cymbal Shimmer & String Bloom | Extends linear modal synthesis (SP-003) with nonlinear mode coupling, tension modulation (Kirchhoff-Carrier), collision nonlinearities (power-law contact), and von Kármán plate dynamics. Poirot-Bilbao coupled filter bank transfers energy between modes via coupling matrix $\mathbf{C}$. Tension modulation $\beta$ produces pitch glide at onset. Collision model $F = K[\eta]_{+}^{\alpha}$ generates buzz/rattle. Von Kármán quartic coupling $\Gamma_{ijk\ell}$ gives gong/cymbal shimmer. $\mathcal{O}(N^2)$ to $\mathcal{O}(N^4)$ per sample depending on coupling model. Candidate: `sound/synthesis/nonlinear_modal.py`. |
-||||||# Higher-Order Ambisonics
+|||||||||||| **SP-183** | Nonlinear Modal Synthesis (NMS) | **Synthesis Engines** | Coupled Nonlinear Mode / Gong-Cymbal Shimmer & String Bloom | Extends linear modal synthesis (SP-003) with nonlinear mode coupling, tension modulation (Kirchhoff-Carrier), collision nonlinearities (power-law contact), and von Kármán plate dynamics. Poirot-Bilbao coupled filter bank transfers energy between modes via coupling matrix $\mathbf{C}$. Tension modulation $\beta$ produces pitch glide at onset. Collision model $F = K[\eta]_{+}^{\alpha}$ generates buzz/rattle. Von Kármán quartic coupling $\Gamma_{ijk\ell}$ gives gong/cymbal shimmer. $\mathcal{O}(N^2)$ to $\mathcal{O}(N^4)$ per sample depending on coupling model. Candidate: `sound/synthesis/nonlinear_modal.py`. |
+||||||||||||| **SP-184** | Brass Physical Modeling Synthesis (BPMS) | **Synthesis Engines** | Lip-Reed Waveguide / Brass Instrument Timbre (Trumpet, Trombone, Horn, Tuba) | Couples a second-order mass-spring-damper lip-reed oscillator (Cook 1991) to a bidirectional digital waveguide bore with Bernoulli flow nonlinearity. Lip tension $k$ and mouth pressure $p_m$ control pitch and dynamics. Bore length $L$ determines the harmonic series via $f_n = n \cdot c/(2L)$. Valve/slide model enables pitch changes. The nonlinear MSW reflection function $p^- = f(p^+, p_m, A_{\text{lip}})$ sustains oscillation through the negative-resistance regime. $\mathcal{O}(1)$ per sample per voice. Candidate: `sound/synthesis/brass_physical.py`. |
+|||||||# Higher-Order Ambisonics
 ### **Description**
 Higher-Order Ambisonics (HOA) is a full-sphere, scene-based spatial audio format. Unlike channel-based panning or object-based binaural HRTF (SP-021), HOA encodes the *entire sound field* around a listener into a set of spherical-harmonic channels (B-format). A source at azimuth $\theta$ and elevation $\phi$ is encoded as a weighted sum of spherical harmonics up to order $N$. The resulting ambisonic signal is playback-system agnostic: the same B-format stream decodes to a stereo binaural headphone feed, a 5.1 array, or a 64-speaker dome via a per-array decoder. This makes HOA ideal for immersive composition where the speaker layout is fixed only at render time.
 
@@ -42422,3 +42424,345 @@ p = produce(
 10. **Excitation dependency**: NMS requires an excitation signal to produce output. Like RM (SP-182), it cannot generate audio from nothing. The excitation type (impulse, noise, filtered burst, continuous) fundamentally shapes the output character. Always pair NMS with an excitation generator (oscillator, noise source, or sample player) in the UnitMatrix signal chain.
 
 ---
+### Method 183 — Rudin-Shapiro Sequence Composition (RSSC)
+
+### Source
+Shapiro, H. S. (1951). "Extremal problems for polynomials and power series." *Ph.D. Thesis, Massachusetts Institute of Technology.* — The first construction of the sequence as a tool for bounding polynomials on the unit circle.
+
+Rudin, W. (1959). "Some theorems on Fourier coefficients." *Proceedings of the American Mathematical Society* 10(6), 855–859. — Independent rediscovery and proof that the Fourier coefficients of the associated polynomials are uniformly bounded.
+
+Golay, M. J. E. (1951). "Static multislit spectrometry and its application to the panoramic display of infrared spectra." *Journal of the Optical Society of America* 41(7), 468–472. — Golay's independent discovery of complementary sequences (Golay pairs) which are generated by the same recurrence.
+
+Allouche, J.-P. & Shallit, J. (2003). *Automatic Sequences: Theory, Applications, Generalizations.* Cambridge University Press. — Comprehensive treatment of automatic sequences including the Rudin-Shapiro sequence, its 4-state automaton, and the autocorrelation bound.
+
+Brlek, S. (2018). "Music and combinatorics on words: a historical survey." *Journal of Mathematics and Music* 12(3), 180–199. — Survey connecting automatic sequences to musical composition.
+
+### Layer
+**concrete** — generates concrete pitch and rhythm events that fill UnitMatrix cells. The Rudin-Shapiro sequence directly determines onset patterns (rhythm) and pitch selection via binary-to-scale-degree mapping. Feeds generators/rudin_shapiro.py.
+
+### Paradigm
+**Rules-Based** — the sequence is defined by a deterministic recurrence relation (r(0)=1, r(2n)=r(n), r(2n+1)=(-1)^n·r(n)) and computed by a 4-state finite automaton reading binary digits. No randomness, no nature-inspired dynamics, no learned parameters. Every run produces the same infinite sequence; section structure is determined by prefix selection.
+
+### Description
+**Rudin-Shapiro Sequence Composition (RSSC)** generates musical material from the Rudin-Shapiro sequence, a binary sequence with the mathematically proven property of having the slowest possible growth of aperiodic autocorrelation — i.e., it is the "most aperiodic" binary sequence possible. This makes it the ideal source for maximally flat rhythmic and pitch structures with no periodic emphasis at any time scale.
+
+**Definition.** The Rudin-Shapiro sequence r: ℕ → {+1, -1} is defined by the recurrence:
+- r(0) = +1
+- r(2n) = r(n)
+- r(2n+1) = (-1)^n · r(n)
+
+Equivalently, r(n) = (-1)^{s_2(n)} where s_2(n) is the number of (possibly overlapping) occurrences of "11" in the binary representation of n. For example:
+- n=0 (0) → 0 occurrences → r(0)=+1
+- n=1 (1) → 0 → r(1)=+1
+- n=2 (10) → 0 → r(2)=r(1)=+1
+- n=3 (11) → 1 → r(3)=(-1)^1·r(1) = -1
+- n=4 (100) → 0 → r(4)=r(2)=+1
+- n=5 (101) → 0 → r(5)=(-1)^2·r(2)=+1
+- n=6 (110) → 1 → r(6)=(-1)^3·r(3)=+1
+- n=7 (111) → 2 → r(7)=(-1)^3·r(3)=-1
+
+First 16 terms: +1, +1, +1, -1, +1, +1, -1, -1, +1, +1, +1, -1, -1, -1, -1, +1
+
+**Key mathematical properties:**
+1. **Aperiodic autocorrelation bound** (Rudin 1959): |C(k)| = |Σ_{i=0}^{N-1-k} r(i)·r(i+k)| ≤ 5√N for all k ≠ 0. This is the minimum possible growth rate — no binary sequence has autocorrelation that grows slower than O(√N). The bound is sharp: examples achieve |C(k)| ≈ 2√N.
+2. **Flat power spectrum**: The Rudin-Shapiro polynomials P_N(z) = Σ_{n=0}^{N-1} r(n) z^n satisfy |P_N(e^{iθ})| ≤ c√N for all θ — the polynomial is uniformly bounded on the unit circle, meaning the sequence has a spectrally flat Fourier transform.
+3. **2-automaticity**: The sequence is generated by a 4-state deterministic finite automaton reading the binary digits of n. This places it in the same family as the Thue-Morse sequence (076) but with fundamentally different correlation structure.
+4. **Recursive self-similarity**: r(2n)=r(n) means the even-indexed subsequence equals the original sequence; r(2n+1)=(-1)^n·r(n) means odd-indexed terms are the original sequence multiplied by an alternating sign pattern.
+5. **Normal along squares** (Müllner 2018): The sequence restricted to square indices n=k² is normal (every finite binary word appears with the expected frequency), giving it strong pseudorandomness properties.
+6. **Golay complementary pairs**: The Rudin-Shapiro construction generates Golay complementary pairs (a_n, b_n) where a_n = r(2n), b_n = r(2n+1), satisfying C_a(k) + C_b(k) = 0 for all k ≠ 0 — the defining property of complementary sequences.
+
+**Musical mapping:**
+- **Rhythm (primary use)**: r(n)=+1 → note onset at position n, r(n)=-1 → rest. The flat autocorrelation means the inter-onset interval (IOI) distribution has no preferred period — no 2-bar, 4-bar, or 8-bar rhythmic patterns emerge. This is the opposite of 012 Euclidean rhythm (maximally even) and 076 Thue-Morse (cube-free but with autocorrelation structure). The result is a "maximally aperiodic" groove useful for ambient, aleatoric, or avant-garde passages where rhythmic periodicity would be undesirable.
+- **Rhythm (variant)**: Map r(n) to short/long durations: +1 → short (eighth note), -1 → long (quarter note). The alternation creates a continuously varying surface rhythm with no downbeat emphasis.
+- **Pitch**: Map the binary representation of n to scale degrees via a Gray-code or direct binary-to-degree mapping, or map pairs (r(2n), r(2n+1)) to a 4-element pitch-class set. The recursive structure creates self-similar melodic contours.
+- **Structure**: Section boundaries correspond to prefix lengths N, 2N, 4N, ... (geometric doubling) exploiting the recursion r(2n)=r(n) to create literal restatements at larger scales. A section of length N is exactly the even-indexed subsequence of a section of length 2N.
+- **Texture**: Multiple voices use offset (phase-shifted) versions of the same sequence. By the autocorrelation bound, any two shifted versions have cross-correlation bounded by 5√N — they interfere minimally, producing clean polyphonic separation.
+- **Harmony**: The flat spectrum implies no pitch-class is inherently favored. Harmony must be imposed via post-hoc scale-degree filtering or chord-tone weighting (022 Tendency Masking is a natural partner). The sequence supplies the raw material; tonal gravity is applied by the concrete-layer harmonization step.
+
+### Musical Elements Framework
+
+**PITCH**: Controlled by binary-to-scale-degree mapping. Two approaches: (a) Direct mapping: interpret the binary representation of n as a k-bit address into a 2^k-element pitch pool. The recursion ensures that even and odd n select from complementary halves of the pool, creating a built-in antecedent-consequent structure. (b) Pair mapping: map (r(2n), r(2n+1)) ∈ {(+1,+1),(+1,-1),(-1,+1),(-1,-1)} to four pitch classes (e.g., tonic, mediant, dominant, leading tone). The four symbols appear with equal asymptotic frequency (1/4 each), giving a balanced pitch-class distribution. Longer contexts (3-bit or 4-bit windows) expand the pitch vocabulary to 8 or 16 classes.
+
+**RHYTHM**: The primary domain. Onset density is exactly 50% (since +1 and -1 occur with equal asymptotic frequency 1/2), but the distribution of inter-onset intervals is heavy-tailed — long gaps appear between short bursts. The autocorrelation bound guarantees that no rhythmic period (2, 3, 4, ... time units) is preferred, making RSSC the "whitest" possible rhythm generator. This is musically useful for: (a) introduction/ambient sections where no groove should lock in, (b) transitions between periodic sections, (c) aleatoric/indeterminate passages, (d) percussion parts that need to avoid pattern lock.
+
+**HARMONY**: No inherent harmonic structure — the sequence is spectrally flat. Harmony is imposed by the concrete layer through: (a) scale filtering (only pitches in the current scale survive), (b) chord-tone weighting (022 Tendency Masking applied to the raw RS output), (c) multi-voice chord stacking (voices at offset phases produce vertical sonorities from the cross-correlation structure). The flat spectrum makes RSSC ideal for pan-diatonic or atonal contexts where no single key center is desired.
+
+**STRUCTURE**: The recursion r(2n)=r(n) provides a natural hierarchical form. Let S_N = [r(0), r(1), ..., r(N-1)] be the prefix of length N. Then:
+- S_{2N}[even indices] = S_N (exact restatement at doubled time scale)
+- S_{2N}[odd indices] = alternating sign version of S_N
+This means the even-numbered time positions of a longer piece are exactly the shorter piece — a built-in recapitulation mechanism. Section A = S_N, Section B = S_{2N} with A's material embedded at even positions, Section C = S_{4N} with A embedded at positions divisible by 4. Form = geometric doubling of prefix length.
+
+**TEXTURE**: Multi-voice texture arises from parallel Rudin-Shapiro streams with offset phases. If voice v starts at index n_v = v·Δ, the cross-correlation between voices v and w is bounded by 5√N, independent of Δ — meaning all voice pairs interfere equally little. This "non-interference guarantee" is unique among algorithmic composition methods: in RSSC, dense polyphony does not produce clutter because the sequence's autocorrelation is minimal. Voice count V and phase offset Δ become independent creative dials: V controls density, Δ controls voice-leading parsimony (Δ=1 produces stepwise voice leading; Δ large produces wide spacing).
+
+### UnitMatrix Integration (Voices & Sections)
+
+**Voices**: Each UnitMatrix voice is a Rudin-Shapiro stream r(n + offset_v) where offset_v = v·Δ (v = 0, 1, ..., V-1). Voice 0 starts at index 0; voice 1 at index Δ; voice 2 at index 2Δ; etc. The phase offset Δ is the same for all voices within a section (but can change between sections). The per-voice stream is decoded to MusicEvents as:
+- Onset if r(n) = +1, rest if r(n) = -1
+- Pitch = binary-to-scale-degree mapping of the argument n
+- Velocity = base velocity (modulated by r(n) sign, +1 → accent, -1 → unaccented)
+- Duration = function of run length of consecutive +1s or fixed duration per cell
+
+For chordal/homophonic texture, all voices share the same stream r(n) but map to different pitch registers (voice 0 = soprano range, voice 1 = alto, etc.). The flat autocorrelation guarantees no voice pair creates periodic interference.
+
+**Sections**: Each section specifies:
+1. Prefix length N_s (number of sequence terms in the section)
+2. Phase offset Δ_s (inter-voice spacing within the section)
+3. Binary-to-scale-degree mapping function f_s: ℕ → ℤ_{12}
+4. Duration decoding (fixed tick length per event, or run-length-based)
+5. Optional scale filter (subset of ℤ_{12} for tonal gravity)
+
+Section boundaries use geometric doubling N_{s+1} = 2·N_s as the default macro-form, exploiting the built-in recursion for recapitulation. Alternative schedules (Fibonacci, arithmetic, or arbitrary) are possible.
+
+**Cell filling**: For cell (voice v, section s):
+1. Global start index = Σ_{t<s} N_t + v·Δ_s
+2. Compute r(n) for n = start_index, ..., start_index + events_per_cell - 1
+3. Decode each r(n) to onset (if +1) or rest (if -1)
+4. Map n to pitch via f_s(binary_representation(n))
+5. Pack into MusicUnit events with zero-drift padding
+
+**Candidate code path**: generators/rudin_shapiro.py — a standalone generator class that takes (prefix_lengths, phase_offsets, binary_to_pitch_fn, scale_filter) and returns a list of MusicEvents per voice per section.
+
+### Pitfalls
+1. **No inherent tonality**: The flat spectrum means RSSC produces no tonal center. Composers expecting functional harmony must add a post-hoc scale filter or partner with 022 Tendency Masking or a harmonization step. Pure RSSC is inherently atonal/pan-diatonic.
+2. **50% density ceiling**: The asymptotic frequency of +1 is exactly 1/2, so the maximum onset density is 50%. For denser textures, use the pair-mapping variant (each term generates 2 events) or combine multiple voices.
+3. **Correlation at zero offset**: At offset Δ=0, all voices are identical (same stream) — no texture. Δ must be ≥ 1 for voice independence. Δ = N/2 maximizes anti-correlation between voice pairs.
+4. **Binary-to-pitch ambiguity**: There are many ways to map the binary representation of n to scale degrees. A naive mapping (use n mod 12 directly) produces audible pitch patterns because n mod 12 has period 12, contradicting the aperiodicity goal. Recommended: map through a Gray code or use a cryptographic hash of the binary representation to destroy the linear structure.
+5. **Macro-form rigidity**: The geometric doubling form (N, 2N, 4N, ...) is the most natural but can be formulaic. Mitigate by using different prefix lengths per section or interleaving RSSC sections with other methods.
+6. **Distinction from 076 Thue-Morse**: The Thue-Morse sequence t(n)=s_2(n) mod 2 (parity of binary digit sum) is cube-free and has a fractal structure, but its autocorrelation grows as O(N^{log_2 3}) ≈ O(N^{1.585}) — much faster than RSSC's O(√N). Thue-Morse has spectral peaks; Rudin-Shapiro has a flat spectrum. Musically: Thue-Morse produces structured, self-similar patterns with a hierarchical beat hierarchy; Rudin-Shapiro produces aperiodic, maximally flat patterns with no metric hierarchy.
+7. **Finite length effects**: The autocorrelation bound 5√N is asymptotic. For very short sections (N < 32), the bound is large relative to N (5√32 ≈ 28, compared to N=32), so the flat-spectrum property only emerges at longer lengths. Minimum section length N ≥ 64 is recommended for perceptible aperiodicity.
+8. **Offset periodicity**: If Δ shares a common factor with N, voice phases may align periodically. Use Δ that is coprime to N (or prime) to ensure maximal voice separation.
+# Sound Production Method SP-184 — Brass Physical Modeling Synthesis (BPMS)
+
+### Source
+
+[1] Cook, P. R. (1991). "A Meta-Wind-Instrument Physical Model." *Ph.D. Thesis, Stanford University / CCRMA*. — First complete digital waveguide brass model: second-order lip-reed mass-spring oscillator coupled to a bidirectional delay-line bore with frequency-dependent bell reflection filter and bore radiation filter.
+
+[2] Cook, P. R. (1992). "A Meta-Wind-Instrument Physical Model and a Meta-Controller for Real-Time Performance." *Proceedings of the 1992 International Computer Music Conference*, San Jose, pp. 273–276. — Real-time implementation of the brass waveguide model with pitch-bend, dynamics, and articulations via lip tension and mouth pressure control.
+
+[3] McIntyre, M. E., Schumacher, R. T., & Woodhouse, J. (1983). "On the oscillations of musical instruments." *Journal of the Acoustical Society of America* 74(5), 1325–1345. — Canonical source-filter decomposition of sustained-tone instruments: the nonlinear excitation (lip-reed) drives a linear resonator (bore), with oscillation sustained by the negative-resistance region of the reed characteristic.
+
+[4] Smith, J. O. (2010). *Physical Audio Signal Processing*. W3K Publishing. — Chapters on single-reed and lip-reed waveguide implementations: scattering-junction lip model, Bernoulli flow nonlinearity, and conical bore modeling via Webster horn equation.
+
+[5] Lopes, N. & Hélie, T. (2016). "Port-Hamiltonian modeling of the lip-reed mechanism in brass instruments." *Proceedings of the 19th International Conference on Digital Audio Effects (DAFx-16)*, Brno, Czech Republic. — Energy-balanced port-Hamiltonian formulation of the lip-reed with two-mass lip dynamics and Bernoulli flow.
+
+[6] Bilbao, S. & Chick, J. (2013). "Finite difference time domain simulation of the brass instrument bore." *Proceedings of the 16th International Conference on Digital Audio Effects (DAFx-13)*, Maynooth, Ireland. — FDTD bore model for arbitrary bore profiles with viscothermal loss and radiation impedance.
+
+[7] Harrison, R. L., Bilbao, S., Perry, J., & Wishart, T. (2015). "An Environment for Physical Modeling of Articulated Brass Instruments." *Computer Music Journal* 39(5), 80–95. — Complete valved brass instrument synthesis environment using FDTD bore + lip-reed model with valve gestures.
+
+### Layer
+
+**absolute** — sound production (Synthesis Engines). Brass Physical Modeling Synthesis generates audio by coupling a second-order mass-spring-damper lip-reed oscillator (the excitation mechanism) to a bidirectional digital waveguide bore (the resonator), with nonlinear Bernoulli flow between the lips governing the pressure-flow coupling. The player's mouth pressure and lip tension are the primary control parameters. The candidate code path is `sound/synthesis/brass_physical.py`, pluggable into `workflows.musicom_workflow.produce(method="SP-184")`.
+
+### Description
+
+**Brass Physical Modeling Synthesis (BPMS)** models the sound production mechanism of lip-reed brass instruments (trumpet, trombone, French horn, tuba, cornet, flugelhorn) as a coupled nonlinear oscillator–waveguide system. Unlike sampling synthesis (which plays back pre-recorded samples) or FM synthesis (which uses abstract modulator–carrier pairs), BPMS directly simulates the physics: the player's lips vibrate as a relaxation oscillator under the influence of steady mouth pressure, and the bore of the instrument shapes the acoustic spectrum via its resonant modes.
+
+The canonical architecture (McIntyre–Schumacher–Woodhouse 1983, Cook 1991) decomposes the instrument into three blocks:
+
+1. **Generator (Lip-Reed)**: The player's lips form an outward-striking reed — a second-order mass-spring-damper system whose displacement modulates the aperture area. The lip motion is driven by the pressure difference between the mouth ($p_m$) and the mouthpiece bore ($p_b$).
+
+2. **Resonator (Bore)**: The instrument bore (mouthpiece, leadpipe, main tube, bell flare) is modeled as a bidirectional digital waveguide — a delay line carrying traveling pressure waves. The bore length determines the fundamental pitch: $f_0 = c / (2L)$ for a cylindrical pipe open at the bell and closed at the mouthpiece. For conical bores (French horn, cornetto), the fundamental is $f_0 = c / (2L_{\text{eff}})$ where $L_{\text{eff}}$ includes the cone correction.
+
+3. **Coupling (Bernoulli Flow)**: The nonlinear Bernoulli equation governs the volume flow $U$ through the lip aperture as a function of the pressure difference and lip opening area. This nonlinearity is essential for sustained oscillation — the lips operate in a negative-resistance regime where energy is injected into the bore on each cycle.
+
+**Oscillation cycle** (quarter-wave resonator, 4-bore-traversal period):
+1. The lip opens (positive lip displacement), injecting a high-pressure wave into the bore
+2. The wave travels down the bore at speed $c$
+3. The wave reflects at the open bell end with sign inversion (pressure release) and some frequency-dependent loss
+4. The reflected negative-pressure wave travels back up the bore
+5. The negative pressure at the mouthpiece helps pull the lips open further (or delays closure), sustaining the oscillation
+6. The lips close, and the cycle repeats every $2L/c$ seconds
+
+### Technical Mechanics
+
+#### 1. Lip-Reed Second-Order Oscillator Model
+
+The lip is modeled as a damped harmonic oscillator with a single degree of freedom (Cook 1991):
+
+$$m \ddot{x}(t) + r \dot{x}(t) + k x(t) = F_d(t)$$
+
+where:
+- $x(t)$ = lip displacement from equilibrium (positive = open)
+- $m$ = effective lip mass (combined upper/lower lip)
+- $r$ = lip damping coefficient (energy dissipation in lip tissue)
+- $k$ = lip stiffness (controlled by embouchure tension)
+- $F_d(t) = A_l \cdot (p_m - p_b(t))$ = driving force from pressure difference
+- $A_l$ = effective lip area acted on by pressure
+- $p_m$ = steady mouth pressure (player's breath)
+- $p_b(t)$ = time-varying bore pressure at the mouthpiece
+
+The lip resonance frequency and quality factor are:
+
+$$f_{\text{lip}} = \frac{1}{2\pi} \sqrt{\frac{k}{m}}, \qquad Q_{\text{lip}} = \frac{\sqrt{km}}{r}$$
+
+The player adjusts $k$ (lip tension) to tune $f_{\text{lip}}$ to the desired bore resonance. For oscillation to occur, $f_{\text{lip}}$ must be close to a bore resonance frequency.
+
+**Discrete-time update** (finite-difference scheme, sample index $n$):
+
+$$x[n+1] = \frac{2m x[n] + (\frac{r}{f_s} - m) x[n-1] + \frac{F_d[n]}{f_s^2}}{m + \frac{r}{f_s}}$$
+
+where $f_s$ is the sample rate and $F_d[n] = A_l \cdot (p_m - p_b[n])$.
+
+**Lip aperture area**: The effective opening area depends on lip displacement:
+
+$$A_{\text{lip}}(t) = \begin{cases}
+\alpha \cdot x(t) & \text{if } x(t) > 0 \\
+0 & \text{if } x(t) \leq 0 \text{ (lips closed)}
+\end{cases}$$
+
+where $\alpha$ is the aperture geometry constant relating displacement to cross-sectional area. The aperture saturates at a maximum $A_{\text{max}}$ (lips fully open).
+
+#### 2. Bernoulli Flow Through Lip Aperture
+
+The volume flow through the lip aperture is governed by the quasi-steady Bernoulli equation (assuming incompressible, inviscid flow in the narrow aperture):
+
+$$U(t) = A_{\text{lip}}(t) \cdot \sqrt{\frac{2|\Delta p(t)|}{\rho}} \cdot \text{sgn}(\Delta p(t))$$
+
+where:
+- $\Delta p(t) = p_m - p_b(t)$ = pressure difference across lips
+- $\rho$ = air density ($\approx 1.2 \text{ kg/m}^3$)
+- $U(t)$ = volume velocity into the bore
+- $\text{sgn}(\Delta p)$ = sign function (flow direction: mouth→bore when $\Delta p > 0$)
+
+In the bore, the flow is related to the pressure waves by the characteristic impedance $Z_0 = \rho c / A_{\text{bore}}$:
+
+$$p_b(t) = p^+(t) + p^-(t), \quad U(t) = \frac{p^+(t) - p^-(t)}{Z_0}$$
+
+where $p^+$ and $p^-$ are the forward- and backward-traveling pressure waves in the bore at the mouthpiece end.
+
+**McIntyre–Schumacher–Woodhouse reflection function**: Eliminating $U$ and $p_b$ yields the nonlinear reflection map:
+
+$$p^-(t) = p^+(t) - Z_0 \cdot A_{\text{lip}}(t) \cdot \sqrt{\frac{2|p_m - p^+(t) - p^-(t)|}{\rho}} \cdot \text{sgn}(p_m - p^+(t) - p^-(t))$$
+
+This is an implicit equation for $p^-$ given $p^+$, solved iteratively (Newton-Raphson, typically 2–3 iterations converge) or via a pre-computed lookup table.
+
+#### 3. Digital Waveguide Bore Model
+
+The instrument bore is modeled as a bidirectional delay line (waveguide) with frequency-dependent losses. For a cylindrical bore of length $L$:
+
+- **Delay length**: $D = \text{round}(f_s \cdot L / c)$ samples, where $c \approx 343 \text{ m/s}$ at 20°C
+- **Two traveling waves**: $p^+[n]$ (rightgoing) and $p^-[n]$ (leftgoing)
+- **Propagation**: $p^+[n+D]$ at the far end = $p^+[n]$ delayed by $D$ samples (same for $p^-$)
+
+**Bell-end reflection** (open end): The open bell reflects pressure waves with sign inversion and frequency-dependent loss:
+
+$$R_{\text{bell}}(f) = -\frac{Z_{\text{rad}}(f) - Z_0}{Z_{\text{rad}}(f) + Z_0}$$
+
+where $Z_{\text{rad}}(f)$ is the radiation impedance of the bell. For an unflanged open pipe:
+
+$$Z_{\text{rad}}(f) \approx \frac{\rho c}{A_{\text{bell}}} \cdot \frac{(ka)^2}{2} + j \frac{8ka}{3\pi} \cdot \frac{\rho c}{A_{\text{bell}}}$$
+
+where $k = 2\pi f/c$, $a$ = bell radius. This is implemented as a first-order low-shelf filter (DC gain ≈ 1 for closed-pipe reflection, high-frequency gain → -1 for open-end inversion).
+
+**Bore loss filter**: Distributed viscothermal losses in the bore are lumped at one point (Smith 1992) as a lowpass filter:
+
+$$H_{\text{loss}}(z) = g \cdot \frac{1 - a}{1 - a z^{-1}}$$
+
+where $g$ sets the overall loss (related to $Q$ of the bore resonances) and $a$ controls the frequency-dependent increase of losses. Typical values: $g \approx 0.999$–$0.9995$, $a \approx 0.75$–$0.95$.
+
+**Conical bore correction**: For conical bores, the Webster horn equation modifies the wave propagation. In waveguide form, a conical segment is approximated by a cylindrical waveguide with a frequency-dependent correction filter that accounts for the spherical wavefront expansion. Alternatively, the bore is segmented into piecewise-constant cross-section cylinders with scattering junctions at area discontinuities.
+
+#### 4. Complete Sample Loop
+
+Per sample $n$:
+
+1. Read $p^+_{\text{in}}[n]$ from the bore delay line (incoming wave from bore to mouthpiece)
+2. Compute $p^-[n]$ via the MSW reflection function (implicit solve or lookup):
+   - Lip displacement $x[n]$ from mass-spring update
+   - Aperture area $A_{\text{lip}}[n] = \max(\alpha \cdot x[n], 0)$
+   - Solve $p^- = f(p^+, p_m, A_{\text{lip}})$ for $p^-$
+3. Write $p^-_{\text{out}}[n]$ into the bore delay line (outgoing wave from mouthpiece into bore)
+4. Propagate: advance the bore delay line by one sample
+5. Read the far-end output: $p_{\text{out}}[n] = p^+_{\text{bell}}[n] + p^-_{\text{bell}}[n]$ (pressure at the bell)
+6. Apply bell-end reflection: $p^+_{\text{bell}}[n] = R_{\text{bell}} * p^-_{\text{bell}}[n]$ (filtered reflection)
+7. Audio output = $p_{\text{out}}[n]$ (with optional radiation filter)
+
+**Computational cost**: $O(1)$ per sample for the lip-reed update + $O(D)$ per sample for the delay line read/write (amortized $O(1)$ via circular buffer). The nonlinear solve adds 2–3 Newton-Raphson iterations ($O(1)$ each). Total: $O(1)$ per sample per voice — highly efficient, comparable to SP-023 (woodwind waveguide) and SP-024 (bowed string waveguide).
+
+#### 5. Valve Model (for Valved Brass Instruments)
+
+Valve depression is modeled as a discrete length change to the bore:
+
+$$L_{\text{eff}} = L_{\text{main}} + \sum_{v=1}^{V} \delta_v \cdot L_{\text{valve},v}$$
+
+where $\delta_v \in \{0,1\}$ is the valve state (0 = up, 1 = depressed) and $L_{\text{valve},v}$ is the extra tube length added by valve $v$. The delay line length changes are cross-faded to prevent clicks:
+
+$$p[n] = \text{crossfade}(p_{\text{old}}[n], p_{\text{new}}[n], \lambda[n])$$
+
+where $\lambda[n]$ ramps from 0 to 1 over $N_{\text{fade}} \approx 64$ samples. The crossfade is applied to both $p^+$ and $p^-$ traveling waves.
+
+For trombone (slide instrument), the effective length is continuously variable:
+
+$$L_{\text{eff}}(t) = L_{\text{min}} + \ell(t)$$
+
+where $\ell(t)$ is the slide extension, modeled as a variable-length delay line with Lagrange interpolation for fractional delay.
+
+### Musical Elements Framework
+
+**PITCH**: Pitch is determined by the bore resonance frequencies, which depend on the effective instrument length $L_{\text{eff}}$. The harmonic series of the bore is $f_n = n \cdot c / (2L_{\text{eff}})$ for cylindrical bores. The player selects a register by adjusting lip tension $k$ (which shifts $f_{\text{lip}}$) and mouth pressure $p_m$ (which controls the oscillation amplitude and harmonic content). Pitch bends are achieved by continuously varying lip tension (embouchure change) or slide position (trombone). The lip-reed pitch is locked to the nearest bore resonance by the nonlinear coupling — this is the physical basis of brass instrument intonation.
+
+**RHYTHM**: Rhythm is determined by the note-on/note-off control signals: mouth pressure $p_m(t)$ and the articulation envelope. Attack transients are modeled by a rapid increase in $p_m$ (tongue release), while note endings are modeled by a pressure drop (tongue stop) or by reducing $p_m$ below the oscillation threshold. Staccato, legato, and slurred articulations are controlled by the pressure envelope shape and timing.
+
+**HARMONY**: Harmony is implicit in the choice of bore length and lip tension — each instrument plays one note at a time (monophonic). Multiple BPMS voices can be combined in a UnitMatrix to produce polyphonic brass textures (brass section: trumpet + trombone + French horn + tuba). The instrument's harmonic series determines which notes are available: for a given slide/valve position, only the notes of the natural harmonic series can be played. This is the brass instrument's equivalent of a fixed-pitch constraint.
+
+**STRUCTURE**: Macro-form is determined by the UnitMatrix section structure — each section maps to a specific instrument configuration (valve/slide position, register range, mouth pressure level). Section transitions may include valve changes (instant pitch change), slide glissandi (continuous pitch glide), or breath/pause (silence). The natural register break of the instrument (where the lip oscillation transitions between the 2nd and 3rd harmonics) provides a built-in timbral contrast point.
+
+**TEXTURE**: BPMS is monophonic per voice (one pitch at a time). Texture arises from the interplay of multiple BPMS voices in the UnitMatrix (brass choir, solo-with-accompaniment). Within a single note, the texture is shaped by the harmonic content (controlled by mouth pressure — higher $p_m$ produces brighter, brassier timbre with more upper harmonics) and by the attack/release envelope (hard tongue attack vs. soft breath attack). The characteristic "brassy" timbre at high dynamics comes from nonlinear wave propagation in the bore (shock formation), which is captured by the Bernoulli nonlinearity and the bore loss filter.
+
+### UnitMatrix Integration
+
+**Voices**: Each UnitMatrix voice maps to a single brass instrument instance. Multiple voice rows can represent:
+- A homogeneous brass section (3 trumpets in unison)
+- A heterogeneous brass ensemble (trumpet row 0, trombone row 1, French horn row 2, tuba row 3)
+- Solo brass with accompaniment (brass voice + other synthesis method voices)
+
+Each voice has independent control parameters:
+- `lip_mass` (m): lip mass (affects $f_{\text{lip}}$ range)
+- `lip_tension` (k): lip stiffness (controlled per section for register selection)
+- `lip_damping` (r): lip damping (affects attack transient and tone color)
+- `mouth_pressure` (p_m): blowing pressure (controls dynamics and brightness)
+- `instrument_length` (L_eff): effective bore length (valve/slide position)
+- `bore_profile`: instrument type (trumpet, trombone, horn, tuba — preset parameter sets)
+
+**Sections**: Each section specifies:
+1. Instrument type (preloaded parameter set for trumpet/trombone/horn/tuba)
+2. Valve/slide configuration (which notes of the harmonic series are available)
+3. Register (lip tension range: low/mid/high)
+4. Mouth pressure level (ppp → fff with corresponding brightness)
+5. Articulation type (staccato, legato, marcato, sforzando)
+
+**Cell filling**: For cell (voice v, section s):
+1. Configure the BPMS instance with the section's instrument and register parameters
+2. For each note event in the cell: set mouth pressure, lip tension, and duration; render the time-domain waveform for the note duration
+3. Apply articulation envelope (attack, sustain, release)
+4. Concatenate rendered waveforms into the cell's audio buffer
+5. Apply zero-drift padding to match section length in samples
+
+**Signal chain integration**: BPMS output connects into the post-processing pipeline:
+`BPMS → humanization (SP-006) → spectral masking EQ (SP-007) → DRC (SP-008) → reverberation (SP-009) → binaural spatialization (SP-021)`
+
+### Pitfalls
+
+1. **Distinction from SP-023 (Woodwind Waveguide)**: SP-023 models a single-reed (clarinet/saxophone) where the reed acts as a pressure-controlled valve (opens when bore pressure drops below mouth pressure — inward-striking). BPMS models an outward-striking lip reed (opens when mouth pressure exceeds bore pressure). The pressure-flow characteristic is inverted: the single-reed has a positive-resistance region at low pressure differences, while the lip-reed has a negative-resistance region that enables self-sustained oscillation at lower pressures. The bore termination is also different: woodwinds are open at both ends (pressure node at bell and mouthpiece) making them half-wave resonators; brass instruments are closed at the mouthpiece end (pressure antinode) and open at the bell, making them quarter-wave resonators.
+
+2. **Distinction from SP-024 (Bowed String)**: SP-024 uses friction-induced stick-slip (Helmholtz motion) on a string, while BPMS uses Bernoulli flow through a lip aperture. Both are self-sustained oscillators with nonlinear coupling, but the physics is fundamentally different: friction (shear stress) vs. pressure-driven flow (normal stress). The control parameters also differ: bow velocity/force vs. mouth pressure/lip tension.
+
+3. **Distinction from SP-033 (1D/2D Wave Equation)**: SP-033 is the general waveguide framework (ideal strings, acoustic tubes). BPMS is a specific application of that framework to lip-reed brass instruments, with the critical addition of the nonlinear lip-reed scattering junction. SP-033 without the lip-reed model can simulate passive acoustic tubes but cannot generate self-sustained oscillation.
+
+4. **Distinction from SP-040 (FDTD Physical Modeling)**: SP-040 solves the wave equation directly on a spatial grid via finite differences. BPMS uses digital waveguides (delay lines) which are orders of magnitude more efficient for 1D bores. SP-040 is better for 2D/3D geometries (drum membranes, plates) where waveguide abstractions are more complex; BPMS's waveguide approach is ideal for the quasi-1D bore geometry of brass instruments. The FDTD brass model (Harrison et al. 2015) is a valid alternative but ~100× more expensive computationally.
+
+5. **Distinction from SP-134 (Conical Single-Reed Bore)**: SP-134 models a conical saxophone-type bore with a single-reed mouthpiece. BPMS models brass instruments with a lip-reed mouthpiece. The bore profiles differ (conical saxophone vs. cylindrical+flare brass), the reed mechanism differs (single inward-striking vs. lip outward-striking), and the playing technique differs.
+
+6. **Distinction from SP-139 (Conical Double-Reed Bore)**: SP-139 models a double-reed (oboe/bassoon) with two reeds beating against each other. BPMS uses the lips as the reeds — the "double reed" of the brass embouchure (upper and lower lip) is conceptually similar but mechanically different: the lips are soft tissue with continuous tension control, not the stiff cane reeds of an oboe.
+
+7. **Oscillation startup**: The lip-reed model requires a finite perturbation to start oscillating (it won't self-start from zero initial conditions). Mitigation: add a short noise burst or impulse at note onset to seed the oscillation, or initialize the lip displacement with a small non-zero value.
+
+8. **Aliasing from nonlinear solve**: The Newton-Raphson solve of the implicit MSW reflection function can produce high-frequency artifacts if the iteration tolerance is too loose. Use 3 iterations minimum with double-precision arithmetic.
+
+9. **Brassiness threshold**: At high mouth pressures, nonlinear wave propagation in the bore causes shock formation, producing the characteristic bright "brassy" timbre. The waveguide model captures this through the cumulative effect of the Bernoulli nonlinearity, but the effect is subtle — for pronounced brassiness, a separate nonlinear propagation model (or harmonic generation via waveshaping) may be added after the bore output.
+
+10. **Parameter coupling**: Lip tension $k$ and mouth pressure $p_m$ interact nonlinearly — increasing $p_m$ can shift the effective oscillation frequency even without changing $k$. This is physically realistic but can confuse composers expecting independent pitch and dynamics controls. Mitigation: pre-calibrate $(k, p_m)$ pairs that produce in-tune notes at each dynamic level, stored in a lookup table per instrument type.
+
+11. **Computational cost for ensembles**: Each BPMS voice is $O(1)$ per sample, so a 4-voice brass section is 4× the cost of one voice. This is still efficient (~5% CPU per voice at $f_s=44100$ on modern CPUs). For larger ensembles (16+ voices), consider rendering voices in parallel or using a shared bore model with per-voice lip-reed models.
+
+12. **Realism limitations**: The single-mass lip model captures the basic oscillation mechanism but misses secondary effects visible in high-speed lip video: vertical lip motion, lip asymmetry, and multi-mode lip vibration (two-mass models — Lopes & Hélie 2016 — address these at 2× cost). For most musical purposes, the single-mass model is sufficient. The bore model assumes plane-wave propagation, which breaks down at high frequencies (above the first transverse mode of the bore). For brass instruments, this cutoff is above 4–6 kHz, well into the overtone region.

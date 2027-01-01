@@ -1,0 +1,58 @@
+{
+  "artifact": "378-ambient-043-nature-phase1.mid",
+  "classification": "ai-generated",
+  "generator": "musicom StrangeAttractorMethod (method 043)",
+  "sources": [
+    "methods_db:043",
+    "style_registry:ambient"
+  ],
+  "parameters": {
+    "style": "ambient",
+    "genre": "Ambient",
+    "method_id": "043",
+    "method": "StrangeAttractorMethod",
+    "layer": "concrete",
+    "paradigm": "nature",
+    "key": "F#",
+    "scale": "major",
+    "bpm": 80,
+    "meter": "4/4",
+    "harmonizer": "chordarp",
+    "compose_order": "harmony-first",
+    "form": "through-composed",
+    "seed": 36122419,
+    "hz_seed": 80714254,
+    "signature": "strange-attractor (Lorenz) orbit @ 16th -- nature-led ambient method-043: StrangeAttractorMethod raw draft -> realize spine snap + chordarp harmoniser.",
+    "section_names": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "bars_per": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "total_bars": 24,
+    "scale_pcs": [
+      6,
+      8,
+      10,
+      11,
+      1,
+      3,
+      5
+    ]
+  },
+  "notes": "",
+  "sha256": "c7589df6627aaac6a6379afa7582873ffc411a997363ffb084c859a085c19409",
+  "bytes": 1485,
+  "created_utc": "2026-12-31T23:18:25.260842+00:00",
+  "provenance_version": "1.0"
+}

@@ -1,0 +1,96 @@
+{
+  "job": "random-style production (SP) layer-aligned",
+  "date": "2027-01-01",
+  "seed": 20270101,
+  "method": "SP-116",
+  "method_module": "sound.generators.multimode_sample_player",
+  "method_desc": "Seven-Mode Sample Playback Engine \u2014 oneshot/loop/slice/granular/stretch/pluck/wave; equal/transient/manual slicing; WSOLA time-stretch; KS pluck from sample attack; wavetable scan; slide-trig parameter glide (Elektron Model-TG firmware-style)",
+  "layer": "ABSOLUTE - SevenModeSamplePlayer granular mode applied to the whole dry mix (pitch-preserving windowed overlap-add grain cloud); slice+slide-trig mode emitted as labelled secondary comparison.",
+  "granular_params": {
+    "grain_ms": 65.0,
+    "spacing_ms": 30.0,
+    "jitter": 0.35,
+    "pitch": 1.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "dur_sec": null
+  },
+  "slice_params": {
+    "n_slices": 8,
+    "rates": [
+      1.0,
+      0.97,
+      1.06,
+      0.94,
+      1.03,
+      0.99,
+      1.08,
+      0.95
+    ],
+    "gains": [
+      1.0,
+      1.0,
+      0.95,
+      1.05,
+      1.0,
+      0.98,
+      1.02,
+      1.0
+    ]
+  },
+  "target_lufs": -16.0,
+  "ceiling_db": -1.0,
+  "source_midi": "/opt/data/repos/musicom/projects/Styles/Folk/016-folk-electric-folk-d-major/MIDI/v1_electric_folk_d_major_130.mid",
+  "source_style": "folk (electric folk, D major)",
+  "source_key": "D major",
+  "source_bpm": 130.0,
+  "source_form": "32-bar, I-V-vi-IV main / ii-IV-I-V lift",
+  "rework": {
+    "before": {
+      "grid_off": 2086,
+      "out_scale": 0,
+      "out_chord": 387,
+      "total_notes": 2180,
+      "zero_drift": false,
+      "track_ends": [
+        61283,
+        61359,
+        61422,
+        61426,
+        61480,
+        61860
+      ]
+    },
+    "after": {
+      "grid_off": 0,
+      "out_scale": 0,
+      "out_chord": 0,
+      "total_notes": 1892,
+      "zero_drift": true,
+      "track_ends": [
+        61440
+      ]
+    }
+  },
+  "output_midi": "/opt/data/repos/musicom/projects/Styles/Production/SP116-multimode-sample-player-016-electric-folk/MIDI/016-electric-folk-reworked.mid",
+  "phase1_midi": "/opt/data/repos/musicom/projects/Styles/Production/SP116-multimode-sample-player-016-electric-folk/MIDI/016-electric-folk-phase1.mid",
+  "output_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP116-multimode-sample-player-016-electric-folk/Audio/016-electric-folk-SP116-granular-master.wav",
+  "output_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP116-multimode-sample-player-016-electric-folk/Audio/016-electric-folk-SP116-granular.ogg",
+  "slice_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP116-multimode-sample-player-016-electric-folk/Audio/016-electric-folk-SP116-slice-slidetrig.wav",
+  "slice_ogg": "/opt/data/repos/musicom/projects/Styles/Production/SP116-multimode-sample-player-016-electric-folk/Audio/016-electric-folk-SP116-slice-slidetrig.ogg",
+  "dry_reference_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP116-multimode-sample-player-016-electric-folk/Audio/dry_sp001_reference.wav",
+  "granular_raw_wav": "/opt/data/repos/musicom/projects/Styles/Production/SP116-multimode-sample-player-016-electric-folk/Audio/granular_raw.wav",
+  "lufs": -16.0,
+  "peak": 0.7338379108188247,
+  "silence_pct": 13.700941113624937,
+  "rms": 0.10941465481110631,
+  "stereo_width_ratio": 0.12160701443823356,
+  "pitch_verdict": "PASS",
+  "granular_hit_rate": 0.95,
+  "granular_he": 0.31886883394136767,
+  "dry_hit_rate": 0.9917355371900827,
+  "dry_he": 0.3972843762853498,
+  "he_retention": 0.8026211272711613,
+  "stems_ok": true,
+  "n_stems": 6
+}

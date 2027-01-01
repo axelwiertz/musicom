@@ -1,0 +1,141 @@
+{
+  "artifact": "Techno-002-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom_workflow.compose(style=Techno, method=002)",
+  "sources": [
+    "style_registry:Techno",
+    "method:002"
+  ],
+  "parameters": {
+    "bpm": 120,
+    "form": "intro-break-drop-outro",
+    "voices": [
+      [
+        "Lead",
+        "synth_voice"
+      ],
+      [
+        "Pad",
+        "synth_pad"
+      ],
+      [
+        "Bass",
+        "synth_bass_1"
+      ],
+      [
+        "Arp",
+        "clavi"
+      ],
+      [
+        "Drums",
+        "Drum Kit"
+      ]
+    ],
+    "seed": 826724539,
+    "humanize": true,
+    "humanize_seed": 826724539,
+    "humanize_profiles": {
+      "Lead": {
+        "seed": 83499178439,
+        "profile": {
+          "timing_sigma_ms": 2.0,
+          "velocity_sigma": 9.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.04,
+          "layback_ms": 0.0,
+          "phrase_corr": 0.1,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 84,
+        "mean_abs_shift_ticks": 1.238,
+        "max_abs_shift_ticks": 4,
+        "mean_abs_vel_delta": 7.559,
+        "timing_sigma_ticks": 1.92
+      },
+      "Pad": {
+        "seed": 83499178440,
+        "profile": {
+          "timing_sigma_ms": 2.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.01,
+          "layback_ms": 0.0,
+          "phrase_corr": 0.1,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 72,
+        "mean_abs_shift_ticks": 1.667,
+        "max_abs_shift_ticks": 5,
+        "mean_abs_vel_delta": 3.389,
+        "timing_sigma_ticks": 1.92
+      },
+      "Bass": {
+        "seed": 83499178441,
+        "profile": {
+          "timing_sigma_ms": 5.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.01,
+          "layback_ms": 8.0,
+          "phrase_corr": 0.1,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 84,
+        "mean_abs_shift_ticks": 7.929,
+        "max_abs_shift_ticks": 18,
+        "mean_abs_vel_delta": 2.952,
+        "timing_sigma_ticks": 4.8
+      },
+      "Arp": {
+        "seed": 83499178442,
+        "profile": {
+          "timing_sigma_ms": 2.0,
+          "velocity_sigma": 5.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.015,
+          "layback_ms": 0.0,
+          "phrase_corr": 0.1,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 84,
+        "mean_abs_shift_ticks": 1.56,
+        "max_abs_shift_ticks": 5,
+        "mean_abs_vel_delta": 4.0,
+        "timing_sigma_ticks": 1.92
+      },
+      "Drums": {
+        "seed": 83499178443,
+        "profile": {
+          "timing_sigma_ms": 2.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.008,
+          "layback_ms": 0.0,
+          "phrase_corr": 0.1,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 240,
+        "mean_abs_shift_ticks": 1.316,
+        "max_abs_shift_ticks": 7,
+        "mean_abs_vel_delta": 3.121,
+        "timing_sigma_ticks": 1.92
+      }
+    },
+    "perfect_midi_path": "/opt/data/projects/Styles/Techno/380-techno-002/MIDI/Techno-002-perfect.mid"
+  },
+  "notes": "",
+  "sha256": "0f1b849fede5d1532fb10f15bea5952563bd0403994856f70efec73bb0282f61",
+  "bytes": 4831,
+  "created_utc": "2027-01-01T21:29:48.345757+00:00",
+  "provenance_version": "1.0"
+}

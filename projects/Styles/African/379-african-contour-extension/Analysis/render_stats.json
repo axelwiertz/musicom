@@ -1,0 +1,35 @@
+{
+  "phase1": {
+    "mid": "379-african-contour-extension-phase1.mid",
+    "wav_bytes": 13102892,
+    "ogg_bytes": 1052095,
+    "duration_seconds": 74.28,
+    "silence_ratio": 0.085,
+    "target_lufs": -14.0,
+    "integrated_lufs": -15.02,
+    "true_peak_db": -1.0,
+    "mono_peak": 0.8913
+  },
+  "perfect": {
+    "mid": "379-african-contour-extension-perfect.mid",
+    "wav_bytes": 13111596,
+    "ogg_bytes": 1159185,
+    "duration_seconds": 74.33,
+    "silence_ratio": 0.0725,
+    "target_lufs": -14.0,
+    "integrated_lufs": -14.0,
+    "true_peak_db": -1.0,
+    "mono_peak": 0.7851
+  },
+  "humanized": {
+    "mid": "379-african-contour-extension-humanized.mid",
+    "wav_bytes": 13113900,
+    "ogg_bytes": 1166741,
+    "duration_seconds": 74.34,
+    "silence_ratio": 0.0733,
+    "target_lufs": -14.0,
+    "integrated_lufs": -14.0,
+    "true_peak_db": -1.41,
+    "mono_peak": 0.8125
+  }
+}

@@ -155,6 +155,7 @@ _INSTRUMENT_MODULES = {
     "Percussion.crystal_marimba.crystal_marimba": "crystal_marimba",
     "Synth.aetherphone.aetherphone": "aetherphone",
     "Synth.nova_glint.nova_glint": "nova_glint",
+    "Synth.baetylus.baetylus": "baetylus",
     "Synth.ferroflux.ferroflux": "ferroflux",
     "Percussion.svaram.svaram": "svaram",
 }
@@ -476,6 +477,9 @@ NOVA_GLINT = ALL_INSTRUMENTS["nova_glint"]
 
 # West Coast wavefolded bass/pad — Ferroflux
 FERROFLUX = ALL_INSTRUMENTS["ferroflux"]
+
+# Stopped-stone flue pipe aerophone — Baetylus
+BAETYLUS = ALL_INSTRUMENTS["baetylus"]
 
 # Physically-modeled Tibetan singing bowl — Svaram
 SVARAM = ALL_INSTRUMENTS["svaram"]

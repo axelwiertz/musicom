@@ -1,0 +1,33 @@
+{
+  "target_lufs": -10.0,
+  "style": "Techno",
+  "renders": {
+    "phase1": {
+      "wav": "/opt/data/projects/Styles/Techno/380-techno-002/Audio/380-techno-002-phase1.wav",
+      "ogg": "/opt/data/projects/Styles/Techno/380-techno-002/Audio/380-techno-002-phase1.ogg",
+      "wav_bytes": 8820524,
+      "ogg_bytes": 387331,
+      "integrated_lufs": -10.2,
+      "true_peak_db": -1.0,
+      "duration_s": 50.0
+    },
+    "perfect": {
+      "wav": "/opt/data/projects/Styles/Techno/380-techno-002/Audio/380-techno-002-perfect.wav",
+      "ogg": "/opt/data/projects/Styles/Techno/380-techno-002/Audio/380-techno-002-perfect.ogg",
+      "wav_bytes": 9744172,
+      "ogg_bytes": 342510,
+      "integrated_lufs": -11.56,
+      "true_peak_db": -1.0,
+      "duration_s": 55.24
+    },
+    "humanized": {
+      "wav": "/opt/data/projects/Styles/Techno/380-techno-002/Audio/380-techno-002-humanized.wav",
+      "ogg": "/opt/data/projects/Styles/Techno/380-techno-002/Audio/380-techno-002-humanized.ogg",
+      "wav_bytes": 9744172,
+      "ogg_bytes": 343200,
+      "integrated_lufs": -11.68,
+      "true_peak_db": -1.0,
+      "duration_s": 55.24
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Grid visualization -- 378-ambient-043-nature
+
+F# major, 80 BPM, 4/4, 24 bars, method 043 (nature).
+  dens=[5, 6, 7, 8, 7, 6]
+
+S1       o.o.o...o...o.o.o.o.....o.o.o.o.o.o.o.o.o.o.o...o.o.............
+S2       o.o...o.o.o.o.....o.o.o.o...o.o.o.o.o.o.o.o.o.o...o.o.o.o...o...
+S3       o...o.o.o.o.o.o.o...o.o...o.o.o.o...o.o.o.o.o.o.o.o.o.o.o.o...o.
+S4       o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.
+S5       o.o.o.o.o.o.o.o.o.o.o.o.o.o.o.o...o.o.o.o...o.....o.o.o.o.o.o.o.
+S6       o.....o.o.o.o.o...o.o.o...o.o.o.....o.o.o.o.o...o.o.o.o.....o.o.

@@ -1,0 +1,22 @@
+{
+  "artifact": "379-african-contour-extension-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom.workflows.unitmatrix_composer",
+  "sources": [],
+  "parameters": {
+    "project": "379-african-contour-extension",
+    "phase": 1,
+    "style": "African",
+    "method": "095",
+    "layer": "abstract",
+    "key": "C major pentatonic",
+    "bpm": 112,
+    "bars": 32,
+    "seed": 379
+  },
+  "notes": "",
+  "sha256": "654a1405ec3ce2355b3563fc5cfd778a8310f8655451b35d31ac58e236379afd",
+  "bytes": 2089,
+  "created_utc": "2027-01-01T01:08:26.622738+00:00",
+  "provenance_version": "1.0"
+}

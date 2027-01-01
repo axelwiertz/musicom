@@ -1,0 +1,153 @@
+{
+  "phase1": {
+    "file": "379-african-contour-extension-phase1.mid",
+    "size": 2089,
+    "n_tracks": 2,
+    "voice_lengths": [
+      61440
+    ],
+    "zero_drift": true,
+    "pitched_onsets": 240,
+    "off_grid_16": 234,
+    "off_grid_8": 234,
+    "tiered": {}
+  },
+  "perfect": {
+    "file": "379-african-contour-extension-perfect.mid",
+    "size": 10327,
+    "n_tracks": 7,
+    "voice_lengths": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "zero_drift": true,
+    "pitched_onsets": 688,
+    "off_grid_16": 0,
+    "off_grid_8": 0,
+    "tiered": {
+      "1": {
+        "audible": 240,
+        "strong_ok": 52,
+        "weak_in_scale": 188,
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0,
+        "collisions": 0,
+        "passes": true
+      },
+      "2": {
+        "audible": 96,
+        "strong_ok": 32,
+        "weak_in_scale": 64,
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0,
+        "collisions": 0,
+        "passes": true
+      },
+      "3": {
+        "audible": 192,
+        "strong_ok": 64,
+        "weak_in_scale": 128,
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0,
+        "collisions": 0,
+        "passes": true
+      },
+      "4": {
+        "audible": 96,
+        "strong_ok": 96,
+        "weak_in_scale": 0,
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0,
+        "collisions": 0,
+        "passes": true
+      },
+      "5": {
+        "audible": 64,
+        "strong_ok": 64,
+        "weak_in_scale": 0,
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0,
+        "collisions": 0,
+        "passes": true
+      }
+    }
+  },
+  "humanized": {
+    "file": "379-african-contour-extension-humanized.mid",
+    "size": 10292,
+    "n_tracks": 7,
+    "voice_lengths": [
+      61440,
+      61440,
+      61440,
+      61440,
+      61440,
+      61440
+    ],
+    "zero_drift": true,
+    "pitched_onsets": 688,
+    "off_grid_16": 634,
+    "off_grid_8": 634,
+    "tiered": {
+      "1": {
+        "audible": 240,
+        "strong_ok": 6,
+        "weak_in_scale": 234,
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0,
+        "collisions": 0,
+        "passes": true
+      },
+      "2": {
+        "audible": 96,
+        "strong_ok": 4,
+        "weak_in_scale": 92,
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0,
+        "collisions": 0,
+        "passes": true
+      },
+      "3": {
+        "audible": 192,
+        "strong_ok": 7,
+        "weak_in_scale": 185,
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0,
+        "collisions": 0,
+        "passes": true
+      },
+      "4": {
+        "audible": 96,
+        "strong_ok": 10,
+        "weak_in_scale": 86,
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0,
+        "collisions": 0,
+        "passes": true
+      },
+      "5": {
+        "audible": 64,
+        "strong_ok": 2,
+        "weak_in_scale": 62,
+        "untagged_out_of_scale": 0,
+        "tagged_non_resolving": 0,
+        "strong_violations": 0,
+        "collisions": 0,
+        "passes": true
+      }
+    }
+  }
+}

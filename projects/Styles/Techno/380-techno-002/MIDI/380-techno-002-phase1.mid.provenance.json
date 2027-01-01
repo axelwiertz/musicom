@@ -1,0 +1,18 @@
+{
+  "artifact": "Techno-002-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom_workflow.compose_nightly(phase=1, method=002)",
+  "sources": [
+    "method:002"
+  ],
+  "parameters": {
+    "phase": 1,
+    "bpm": null,
+    "seed": 826724539
+  },
+  "notes": "",
+  "sha256": "4aaeece70568ac42a2810503acd116620cba4bc6caf173e97568e10ae0c88fe2",
+  "bytes": 976,
+  "created_utc": "2027-01-01T21:29:48.351457+00:00",
+  "provenance_version": "1.0"
+}
