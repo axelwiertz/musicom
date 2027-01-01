@@ -78,6 +78,10 @@ class CellContext:
     counter_mode: str = "independent"
     # --- harmonization (HARMONIZATION_METHOD_PLAN.md P0) ---
     harmony_plan: Optional[HarmonyPlan] = None   # per-bar chord skeleton
+    # --- rhythm time-axis (RHYTHM_VARIATION_PLAN.md P0) ---
+    intensity: Optional[Callable[[int], float]] = None  # bar -> intensity [0,1];
+    #   None = flat legacy fill (byte-neutral). Set to make the subdivision /
+    #   fill / drop vary per bar (workflows.rhythm_curve.curve_for_section).
 
 
 
@@ -127,12 +131,30 @@ def _root_for_bar(ctx: CellContext, bar: int) -> int:
 
 
 def _fill_lead(ctx: CellContext) -> List[MusicEvent]:
-    """Lead: 8th-note arpeggio of chord tones, octave up (legacy)."""
+    """Lead: chord-tone arpeggio, octave up.
+
+    Flat (no ``ctx.intensity``): legacy 2 half-notes/bar (beats 1 & 3, 960)
+    — byte-pinned. With ``ctx.intensity``, subdivision depth scales per bar via
+    ``subdivisions_per_bar`` (sparse -> 16ths), so the lead's density ramps
+    with the section arc.
+    """
+    if ctx.intensity is None:
+        evs = []
+        for b in range(ctx.section_bars * 2):
+            tones = _chord_tones_for_bar(ctx, b // 2)
+            step = tones[b % len(tones)] + 12  # octave up for lead
+            evs.append(MusicEvent(step, 90, b * 960, b * 960 + 480))
+        return evs
+    from workflows.rhythm_curve import subdivisions_per_bar
     evs = []
-    for b in range(ctx.section_bars * 2):
-        tones = _chord_tones_for_bar(ctx, b // 2)
-        step = tones[b % len(tones)] + 12  # octave up for lead
-        evs.append(MusicEvent(step, 90, b * 960, b * 960 + 480))
+    for b in range(ctx.section_bars):
+        tones = _chord_tones_for_bar(ctx, b)
+        n = subdivisions_per_bar(ctx.intensity(b))
+        step = ctx.bar_ticks // n
+        base = b * ctx.bar_ticks
+        for i in range(n):
+            note = tones[i % len(tones)] + 12
+            evs.append(MusicEvent(note, 90, base + i * step, base + i * step + step // 2))
     return evs
 
 
@@ -158,25 +180,64 @@ def _fill_bass(ctx: CellContext) -> List[MusicEvent]:
 
 
 def _fill_arp(ctx: CellContext) -> List[MusicEvent]:
-    """Arp: 16th-note arpeggio of chord tones, octave up (legacy)."""
+    """Arp: arpeggio of chord tones, octave up.
+
+    Flat: legacy 4 quarter-notes/bar (480) — byte-pinned. With ``ctx.intensity``
+    the subdivision depth scales per bar (denser than the lead), so the arp
+    adds 16th motion at peaks and thins out at sparse bars.
+    """
+    if ctx.intensity is None:
+        evs = []
+        for b in range(ctx.section_bars * 4):
+            tones = _chord_tones_for_bar(ctx, b // 4)
+            note = tones[b % len(tones)] + 12
+            evs.append(MusicEvent(note, 70, b * 480, b * 480 + 240))
+        return evs
+    from workflows.rhythm_curve import subdivisions_per_bar
     evs = []
-    for b in range(ctx.section_bars * 4):
-        tones = _chord_tones_for_bar(ctx, b // 4)
-        note = tones[b % len(tones)] + 12
-        evs.append(MusicEvent(note, 70, b * 480, b * 480 + 240))
+    for b in range(ctx.section_bars):
+        tones = _chord_tones_for_bar(ctx, b)
+        n = min(16, 2 * subdivisions_per_bar(ctx.intensity(b)))  # arp denser than lead
+        step = ctx.bar_ticks // n
+        base = b * ctx.bar_ticks
+        for i in range(n):
+            note = tones[i % len(tones)] + 12
+            evs.append(MusicEvent(note, 70, base + i * step, base + i * step + step // 2))
     return evs
 
 
 def _fill_rhythm(ctx: CellContext) -> List[MusicEvent]:
-    """Rhythm/drums: kick 1&3, snare 2&4, hats 8ths (legacy)."""
+    """Rhythm/drums: kick 1&3, snare 2&4, hats 8ths (legacy).
+
+    Flat: byte-pinned pop grid. With ``ctx.intensity`` the drums gain the P1
+    bar-level evolution: a low-intensity bar drops the hats (drums+bass only),
+    and the phrase-boundary bar (high intensity, last bar) gets a seeded snare
+    roll fill — ADDED material, not a density-scale of the same loop.
+    """
+    if ctx.intensity is None:
+        evs = []
+        for b in range(ctx.section_bars):
+            bar_start = b * ctx.bar_ticks
+            evs.append(MusicEvent(36, 100, bar_start, bar_start + 120))        # kick 1
+            evs.append(MusicEvent(38, 90, bar_start + 960, bar_start + 1080))  # snare 3
+            for h in range(8):
+                evs.append(MusicEvent(42, 60, bar_start + h * 240,
+                                      bar_start + h * 240 + 120))              # hats
+        return evs
     evs = []
     for b in range(ctx.section_bars):
+        iv = ctx.intensity(b)
         bar_start = b * ctx.bar_ticks
         evs.append(MusicEvent(36, 100, bar_start, bar_start + 120))        # kick 1
-        evs.append(MusicEvent(38, 90, bar_start + 960, bar_start + 1080))  # snare 3
-        for h in range(8):
-            evs.append(MusicEvent(42, 60, bar_start + h * 240,
-                                  bar_start + h * 240 + 120))              # hats
+        evs.append(MusicEvent(38, 90, bar_start + 960, bar_start + 1080))  # snare 2/4
+        if iv >= 0.35:  # hats off during a drop
+            for h in range(8):
+                evs.append(MusicEvent(42, 60, bar_start + h * 240,
+                                      bar_start + h * 240 + 120))
+        if b == ctx.section_bars - 1 and iv >= 0.80:  # phrase-boundary fill
+            for k in range(4):  # snare 16th roll across beat 4
+                t = bar_start + 1440 + k * 120
+                evs.append(MusicEvent(38, 95, t, t + 90))
     return evs
 
 

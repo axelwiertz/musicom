@@ -1,6 +1,25 @@
 # Rhythm Variation — Plan (2026-12-31)
 
-Status: **PLAN** (not built). Assess → tiers → build after approval.
+Status: **P0 + P1 BUILT** (2027-01-01). P2 remains a plan.
+
+Built artifacts (P0+P1):
+- `workflows/rhythm_curve.py` — `bar_intensity` / `curve_for_section` /
+  `subdivisions_per_bar` / `fill_pattern` / `subdivision_ladder` (pure, stdlib).
+- `CellContext.intensity` — opt-in `Callable[[int], float]` field (None = flat
+  legacy fill, byte-neutral).
+- `cell_engine._fill_lead/_fill_arp/_fill_rhythm` — intensity-aware subdivision
+  ramp + phrase-boundary snare fill + section-opening hat drop; legacy path
+  byte-identical when `intensity is None`.
+- `compose(..., intensity=None|"form"|callable)` — threads the per-section arc
+  into the fill spine. Default `None` unchanged (golden hashes green).
+- `tests/test_rhythm_curve.py` — 15 tests pin the curve math, filler ramp,
+  grid-lock + zero-drift, and byte-neutral default.
+
+Verified (real numbers, `verify_rhythm_ramp.py`, now removed): flat lead is a
+static 2-on/bar loop; `intensity="form"` lead ramps 2→4→8→16 within each section
+and section-average onset density reads Intro 2.69 → Verse 5.84 → Chorus 7.72 →
+Bridge 6.31 → Outro 2.69 (a real arc, not a flat line). 859 engine tests green,
+both golden gates (`test_realize_bridge` ABS hash + `test_harness_golden`) green.
 
 ## Problem
 

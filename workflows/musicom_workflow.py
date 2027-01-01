@@ -576,6 +576,7 @@ def _fill_method_cell(composer, vname, sname, ctx, role, method_id,
         bar_ticks=ctx.bar_ticks, seed=ctx.seed, style=ctx.style,
         voice_idx=voice_idx, instrument_name=instrument_name,
         harmony_plan=getattr(ctx, "harmony_plan", None),
+        intensity=getattr(ctx, "intensity", None),
     )
     method = registry_method(method_id)
     resolved = method.resolve_role(mctx)
@@ -609,6 +610,7 @@ def _role_events(ctx, role, method_id, voice_idx, instrument_name,
             bar_ticks=ctx.bar_ticks, seed=ctx.seed, style=ctx.style,
             voice_idx=voice_idx, instrument_name=instrument_name,
             harmony_plan=getattr(ctx, "harmony_plan", None),
+            intensity=getattr(ctx, "intensity", None),
         )
         method = registry_method(method_id)
         resolved = method.resolve_role(mctx)
@@ -624,7 +626,7 @@ def _role_events(ctx, role, method_id, voice_idx, instrument_name,
 def compose(style="pop", method=None, form=None, key="C", bpm=None,
             voices=None, num_bars=32, seed=None, out_dir=None,
             sections=None, loop=False, humanize=True, section_methods=None,
-            harmonizer=None, variation=None):
+            harmonizer=None, variation=None, intensity=None):
     """Compose a piece through the musicom engine (zero-drift guaranteed).
 
     Uses the UnitMatrixComposer with the requested voices. If `method` is
@@ -643,6 +645,12 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
     This entry point sets up the framework; a composition agent fills the
     cells (via the engine API) and calls to_midi. For a ready-to-run
     example see `examples/compose_demo.py`.
+
+    intensity (RHYTHM_VARIATION_PLAN.md P0, opt-in): None = off (byte-neutral
+    flat density, golden hashes pinned). ``"form"`` = derive a per-bar
+    intensity arc per section (``rhythm_curve.curve_for_section``) so the
+    rhythm layer breathes (subdivision ramp, phrase-boundary fills, section
+    drop). A callable ``bar -> float`` is used directly.
     """
     bpm = bpm or STYLE_REGISTRY.get(style, {}).get("bpm", 120)
     form = form or STYLE_REGISTRY.get(style, {}).get("form", "intro-verse-chorus-bridge-outro")
@@ -799,12 +807,21 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             chord_tones = [root_midi + i for i in ivs]
             harmony_plan = None
         section_len = section_bars * BAR
+        # per-bar rhythm intensity arc (RHYTHM_VARIATION_PLAN.md P0) — opt-in.
+        # None = flat legacy fill (byte-neutral). "form" derives a curve from
+        # the section's type/bars/index; a callable bar->float is used verbatim.
+        intensity_fn = None
+        if intensity == "form":
+            from workflows.rhythm_curve import curve_for_section
+            intensity_fn = curve_for_section(sname, section_bars, s)
+        elif callable(intensity):
+            intensity_fn = intensity
         ctx = CellContext(
             key=key, pattern="major", chord_tones=tuple(chord_tones),
             register=(0, 127), density=1.0, root_midi=root_midi,
             section_bars=section_bars, section_len=section_len, bar_ticks=BAR,
             seed=seed if seed is not None else 0, style=style,
-            harmony_plan=harmony_plan,
+            harmony_plan=harmony_plan, intensity=intensity_fn,
         )
         method_id = (section_methods or {}).get(sname)
 
