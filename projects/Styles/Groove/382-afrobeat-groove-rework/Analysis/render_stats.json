@@ -1,0 +1,35 @@
+[
+  {
+    "tag": "-phase1",
+    "duration_s": 54.37,
+    "silence_ratio": 0.2606,
+    "lufs": -13.59,
+    "true_peak_db": -1.0,
+    "wav_bytes": 9590316,
+    "ogg_bytes": 402223,
+    "soundfont": "FluidR3_GM.sf2",
+    "target_lufs": -13.0
+  },
+  {
+    "tag": "-perfect",
+    "duration_s": 54.94,
+    "silence_ratio": 0.0457,
+    "lufs": -13.93,
+    "true_peak_db": -1.0,
+    "wav_bytes": 9691948,
+    "ogg_bytes": 383757,
+    "soundfont": "FluidR3_GM.sf2",
+    "target_lufs": -13.0
+  },
+  {
+    "tag": "-humanized",
+    "duration_s": 54.94,
+    "silence_ratio": 0.0453,
+    "lufs": -14.01,
+    "true_peak_db": -1.0,
+    "wav_bytes": 9692204,
+    "ogg_bytes": 386830,
+    "soundfont": "FluidR3_GM.sf2",
+    "target_lufs": -13.0
+  }
+]

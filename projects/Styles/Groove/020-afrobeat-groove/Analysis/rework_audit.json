@@ -1,0 +1,24 @@
+{
+  "chosen": "/opt/data/projects/Styles/Groove/020-afrobeat-groove",
+  "genre": "afrobeat (Groove)",
+  "reworked_at": "2027-01-02",
+  "rework_project": "382-afrobeat-groove-rework",
+  "source_identity": {
+    "genre": "afrobeat / funk groove",
+    "key": "C minor (Cm-F-Bb-Eb dorian-ish vamp; bass C-E-G-Bb = C7)",
+    "bpm": 110,
+    "time_sig": "4/4",
+    "instrumentation": "drums, electric bass, electric piano, horn hits, muted guitar",
+    "form": "2-bar loop"
+  },
+  "standard_failures": {
+    "1_engine_authored": "FAIL — hand-rolled music21 note loop (create_afrobeat.py), not UnitMatrixComposer/compose",
+    "2_zero_drift": "FAIL — voice track absolute lengths unequal (90720/85680/70560 ticks at TPB=10080)",
+    "3_grid": "FAIL — TPB=10080 (not 480); onsets not on the 480-tick 16th grid",
+    "4_ge_4_voices": "PASS — 5 note voices + conductor",
+    "5_dual_phase": "FAIL — no -phase1.mid twin",
+    "6_provenance_index": "FAIL — index.html present but provenance.json missing"
+  },
+  "redesign_required": true,
+  "redesign_decision": "full redesign + extension: preserve genre(afrobeat/funk)/key(C minor)/tempo(110) identity; engine realizes structure, harmony, variation, dual-export, provenance."
+}

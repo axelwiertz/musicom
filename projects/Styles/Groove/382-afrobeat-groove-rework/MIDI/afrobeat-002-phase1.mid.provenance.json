@@ -1,0 +1,18 @@
+{
+  "artifact": "afrobeat-002-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom_workflow.compose_nightly(phase=1, method=002)",
+  "sources": [
+    "method:002"
+  ],
+  "parameters": {
+    "phase": 1,
+    "bpm": 110,
+    "seed": 382
+  },
+  "notes": "",
+  "sha256": "d06862485a9dab16122045b47863f2740cb3e4f05330b5584932063c95f0e1ea",
+  "bytes": 587,
+  "created_utc": "2027-01-02T01:05:33.752719+00:00",
+  "provenance_version": "1.0"
+}

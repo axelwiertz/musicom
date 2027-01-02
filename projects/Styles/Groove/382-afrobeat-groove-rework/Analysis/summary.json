@@ -1,0 +1,50 @@
+{
+  "project": "382-afrobeat-groove-rework",
+  "style": "afrobeat",
+  "method": "002",
+  "concrete": true,
+  "form": "intro-break-drop-outro",
+  "sections": [
+    "Intro",
+    "Break",
+    "Drop",
+    "Outro"
+  ],
+  "bars_per": [
+    4,
+    8,
+    8,
+    4
+  ],
+  "total_bars": 24,
+  "key": "Cm",
+  "bpm": 110,
+  "seed": 382,
+  "harmonizer": "functional",
+  "midi_path": "/opt/data/projects/Styles/Groove/382-afrobeat-groove-rework/MIDI/afrobeat-002-humanized.mid",
+  "perfect_midi_path": "/opt/data/projects/Styles/Groove/382-afrobeat-groove-rework/MIDI/afrobeat-002-perfect.mid",
+  "phase1_midi_path": "/opt/data/projects/Styles/Groove/382-afrobeat-groove-rework/MIDI/afrobeat-002-phase1.mid",
+  "provenance_path": "/opt/data/projects/Styles/Groove/382-afrobeat-groove-rework/MIDI/afrobeat-002-humanized.mid.provenance.json",
+  "voices": [
+    [
+      "Lead",
+      "clavi"
+    ],
+    [
+      "Pad",
+      "rhodes"
+    ],
+    [
+      "Bass",
+      "slap_bass"
+    ],
+    [
+      "Arp",
+      "clean_electric"
+    ],
+    [
+      "Drums",
+      "Drum Kit"
+    ]
+  ]
+}

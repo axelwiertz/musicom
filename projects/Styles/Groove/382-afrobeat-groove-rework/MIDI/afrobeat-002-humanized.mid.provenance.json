@@ -1,0 +1,141 @@
+{
+  "artifact": "afrobeat-002-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom_workflow.compose(style=afrobeat, method=002)",
+  "sources": [
+    "style_registry:afrobeat",
+    "method:002"
+  ],
+  "parameters": {
+    "bpm": 110,
+    "form": "intro-break-drop-outro",
+    "voices": [
+      [
+        "Lead",
+        "clavi"
+      ],
+      [
+        "Pad",
+        "rhodes"
+      ],
+      [
+        "Bass",
+        "slap_bass"
+      ],
+      [
+        "Arp",
+        "clean_electric"
+      ],
+      [
+        "Drums",
+        "Drum Kit"
+      ]
+    ],
+    "seed": 382,
+    "humanize": true,
+    "humanize_seed": 382,
+    "humanize_profiles": {
+      "Lead": {
+        "seed": 38582,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 5.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.015,
+          "layback_ms": 1.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 52,
+        "mean_abs_shift_ticks": 3.885,
+        "max_abs_shift_ticks": 11,
+        "mean_abs_vel_delta": 4.096,
+        "timing_sigma_ticks": 6.16
+      },
+      "Pad": {
+        "seed": 38583,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 5.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.015,
+          "layback_ms": 1.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 72,
+        "mean_abs_shift_ticks": 2.903,
+        "max_abs_shift_ticks": 10,
+        "mean_abs_vel_delta": 3.556,
+        "timing_sigma_ticks": 6.16
+      },
+      "Bass": {
+        "seed": 38584,
+        "profile": {
+          "timing_sigma_ms": 5.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.01,
+          "layback_ms": 8.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 39,
+        "mean_abs_shift_ticks": 7.102,
+        "max_abs_shift_ticks": 16,
+        "mean_abs_vel_delta": 3.18,
+        "timing_sigma_ticks": 4.4
+      },
+      "Arp": {
+        "seed": 38585,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 6.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.02,
+          "layback_ms": 1.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 46,
+        "mean_abs_shift_ticks": 4.739,
+        "max_abs_shift_ticks": 13,
+        "mean_abs_vel_delta": 4.87,
+        "timing_sigma_ticks": 6.16
+      },
+      "Drums": {
+        "seed": 38586,
+        "profile": {
+          "timing_sigma_ms": 2.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.008,
+          "layback_ms": 0.0,
+          "phrase_corr": 0.4,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 480,
+        "mean_abs_shift_ticks": 1.136,
+        "max_abs_shift_ticks": 5,
+        "mean_abs_vel_delta": 3.215,
+        "timing_sigma_ticks": 1.76
+      }
+    },
+    "perfect_midi_path": "/opt/data/projects/Styles/Groove/382-afrobeat-groove-rework/MIDI/afrobeat-002-perfect.mid"
+  },
+  "notes": "",
+  "sha256": "e44d36d21cde8b34cefb824f9e81699d21af880e1af2d0cb6f4335479fbbd6f5",
+  "bytes": 5528,
+  "created_utc": "2027-01-02T01:05:33.749586+00:00",
+  "provenance_version": "1.0"
+}
