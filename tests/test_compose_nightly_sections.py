@@ -41,3 +41,29 @@ def test_compose_nightly_explicit_method_stays_uniform(tmp_path):
                         emit_phase1=False)
     smap = _prov_section_methods(r)
     assert set(smap.values()) == {"002"}
+
+
+def test_compose_nightly_layered_abstract_drives_harmony(tmp_path):
+    r = compose_nightly(style="pop", method=None, key="C", sections=NAMES,
+                        layers=("abstract", "concrete", "absolute"),
+                        out_dir=tmp_path, seed=5, humanize=False,
+                        emit_phase1=False)
+    prov = json.loads(Path(r.provenance_path).read_text())
+    params = prov["parameters"]
+    assert params["abstract_method"].startswith("ABS"), params["abstract_method"]
+    assert params["layers"] == ["abstract", "concrete", "absolute"]
+    assert params["harmonizer"] == "abstract"
+    # concrete layer still family-diverse per section
+    smap = params["section_methods"]
+    assert len(set(smap.values())) >= 2, smap
+
+
+def test_compose_nightly_no_abstract_layer_no_enrichment(tmp_path):
+    r = compose_nightly(style="pop", method=None, key="C", sections=NAMES,
+                        layers=("concrete",),
+                        out_dir=tmp_path, seed=5, humanize=False,
+                        emit_phase1=False)
+    prov = json.loads(Path(r.provenance_path).read_text())
+    assert "abstract_method" not in prov["parameters"]
+    assert "layers" not in prov["parameters"]
+    assert prov["parameters"].get("harmonizer") is None

@@ -954,6 +954,7 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             "humanize_profiles": humanize_summary,
             "perfect_midi_path": perfect_midi_path or None,
             **({"section_methods": section_methods} if section_methods else {}),
+            **({"harmonizer": harmonizer} if harmonizer else {}),
         },
     )
     return ComposeResult(
@@ -1059,11 +1060,24 @@ def _emit_phase1(result, style, method_id, section_names, bars_per, key, bpm,
     return phase1_path
 
 
+def _enrich_provenance(prov_path: str, **extra) -> None:
+    """Merge ``extra`` keys into an existing provenance JSON (P1 layering)."""
+    import json
+    import os
+    if not prov_path or not os.path.exists(prov_path):
+        return
+    with open(prov_path, encoding="utf-8") as f:
+        record = json.load(f)
+    record.setdefault("parameters", {}).update(extra)
+    with open(prov_path, "w", encoding="utf-8") as f:
+        json.dump(record, f, indent=2)
+
+
 def compose_nightly(style="pop", method=None, form=None, key="C", bpm=None,
                     voices=None, seed=None, out_dir=None, harmonizer=None,
                     sections=None, raw_fn=None, intensity="form",
                     swing="form", variation="style-per-bar", humanize=True,
-                    emit_phase1=True):
+                    emit_phase1=True, layers=None):
     """Generic nightly composition — ONE engine entry point for BOTH cron jobs.
 
     Wraps ``compose()`` and turns ON the rhythm time-axis (intensity arc +
@@ -1124,6 +1138,23 @@ def compose_nightly(style="pop", method=None, form=None, key="C", bpm=None,
     else:
         section_methods = {sname: method for sname in section_names}
 
+    # P1 layered routing (MULTI_METHOD_VARIATION_PLAN.md): when ``layers``
+    # includes "abstract", pick an abstract-layer method via select_chain and
+    # let it drive the HARMONY (progression) — decoupled from the per-section
+    # concrete methods that realize the melody. ABS-* -> the "abstract"
+    # harmoniser (subset walk); a concrete-derived abstract -> "method:<id>".
+    abstract_method = None
+    if layers and "abstract" in layers and harmonizer is None:
+        from workflows.selector import TaskProfile, select_chain
+        chain = select_chain(
+            TaskProfile(headless=True, determinism=True, style=style,
+                        layers_needed=tuple(layers)), per_layer=1)
+        abs_sel = chain.get("abstract") or []
+        if abs_sel:
+            abstract_method = abs_sel[0].method_id
+            harmonizer = ("abstract" if str(abstract_method).startswith("ABS")
+                          else f"method:{abstract_method}")
+
     r = compose(
         style=style, method=method, form=_form, key=key, bpm=bpm,
         voices=voices, seed=seed, out_dir=out_dir, sections=section_names,
@@ -1131,6 +1162,11 @@ def compose_nightly(style="pop", method=None, form=None, key="C", bpm=None,
         variation=variation, intensity=intensity, swing=swing,
         humanize=humanize, raw_fn=raw_fn,
     )
+
+    if abstract_method is not None:
+        _enrich_provenance(r.provenance_path,
+                           abstract_method=abstract_method,
+                           layers=list(layers or ()))
 
     if emit_phase1:
         try:
