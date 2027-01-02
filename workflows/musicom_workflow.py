@@ -639,6 +639,25 @@ def _role_events(ctx, role, method_id, voice_idx, instrument_name,
     return style_fillers(getattr(ctx, "style", "") or "")[role](ctx)
 
 
+def _uniquify_sections(names):
+    """Guarantee unique section names (fill_voice_section resolves by
+    FIRST-match name, so a repeated form name like Verse..Verse collides onto one
+    column). Repeats get a numeric suffix (Verse, Verse2, Verse3). Already-unique
+    names pass through unchanged (idempotent, byte-neutral for the common case).
+    """
+    out = []
+    used = set()
+    for nm in names:
+        cand = nm
+        k = 2
+        while cand in used:
+            cand = f"{nm}{k}"
+            k += 1
+        used.add(cand)
+        out.append(cand)
+    return out
+
+
 def compose(style="pop", method=None, form=None, key="C", bpm=None,
             voices=None, num_bars=32, seed=None, out_dir=None,
             sections=None, loop=False, humanize=True, section_methods=None,
@@ -702,11 +721,6 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
     midi_path = midi_dir / f"{style}-{method}.mid"
 
     composer = UnitMatrixComposer(bpm=bpm, ticks_per_beat=480, beats_per_bar=4)
-    num_sections = 1 if loop else 5
-    composer.create_matrix(num_voices=len(voices), num_sections=num_sections)
-    for i, (vname, inst_name) in enumerate(voices):
-        label, prog, ch = _resolve_instrument(vname, inst_name, i)
-        composer.add_voice(label, program=prog, channel=ch)
 
     # sections per form (default pop: intro/verse/chorus/bridge/outro)
     if loop:
@@ -718,7 +732,17 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             section_names, bars_per = resolved
         else:
             section_names = sections or ["Intro", "Verse", "Chorus", "Bridge", "Outro"]
-            bars_per = [4, 8, 8, 4, 4] if len(section_names) == 5 else [num_bars // len(section_names)] * len(section_names)
+            bars_per = ([4, 8, 8, 4, 4] if len(section_names) == 5
+                        else [num_bars // len(section_names)] * len(section_names))
+    # F2: unique names + dynamic section count (was hardcoded 5 — 6-section
+    # forms IndexError'd and repeated-name forms collided).
+    section_names = _uniquify_sections(section_names)
+    num_sections = len(section_names)
+    composer.create_matrix(num_voices=len(voices), num_sections=num_sections)
+    for i, (vname, inst_name) in enumerate(voices):
+        label, prog, ch = _resolve_instrument(vname, inst_name, i)
+        composer.add_voice(label, program=prog, channel=ch)
+
     for sname, nbars in zip(section_names, bars_per):
         composer.add_section(sname, bars=nbars)
 
@@ -780,11 +804,6 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
         # provenance hook: the walk is embedded in the method string below
         method = f"{method}:subset_walk={','.join(walk)}"
     chord_roots = [degree_chord(d, key) for d in _prog_degrees]
-    # 5 sections × 4 bars each = 20 bars; repeat the progression per section
-    slots = []
-    for s in range(5):
-        for b in range(4):
-            slots.append(chord_roots[(b) % len(chord_roots)])
     # --- harmonization method (HARMONIZATION_METHOD_PLAN.md P0) -------------
     # When ``harmonizer`` is set, build a per-bar HarmonyPlan and let the fillers
     # + realize_spine snap to the chord active in each bar (instead of one chord
@@ -1118,6 +1137,7 @@ def compose_nightly(style="pop", method=None, form=None, key="C", bpm=None,
         section_names = sections or ["Intro", "Verse", "Chorus", "Bridge", "Outro"]
         bars_per = ([4, 8, 8, 4, 4] if len(section_names) == 5
                     else [4] * len(section_names))
+    section_names = _uniquify_sections(section_names)
 
     concrete = True
     try:

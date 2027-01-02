@@ -310,6 +310,7 @@ class AbstractHarmonizer(HarmonizationMethod):
     def plan(self, key, section_names, bars_per, style="", seed=0, phase1=None):
         from rules.subset_network import PatternNetwork, standard_patterns
         from rules.realize import realize_tonal_cluster
+        from rules.harmony import tonic_offset
         rng = __import__("random").Random(seed or 0)
         lib = PatternNetwork(standard_patterns())
         anchor_ids = ["maj0", "min9", "maj5", "min2", "dom70", "maj70"]
@@ -317,9 +318,12 @@ class AbstractHarmonizer(HarmonizationMethod):
         total = max(sum(bars_per), 2)
         curve = [1.5 * i / (total - 1) for i in range(total)]
         walk = net.walk("maj0", total, rng=rng, tension_curve=curve, home="maj0")
+        # F1: the subset walk is C-anchored (base C3). Transpose to the KEY so
+        # the progression centres on the key's tonic instead of always C.
+        shift = tonic_offset(key or "C")
         chords = []
         for pid in walk:
-            tones = tuple(realize_tonal_cluster(lib.patterns[pid]))
+            tones = tuple(t + shift for t in realize_tonal_cluster(lib.patterns[pid]))
             chords.append(Chord(root_midi=tones[0], quality="maj", tones=tones))
         return HarmonyPlan(chords=tuple(chords))
 

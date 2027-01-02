@@ -71,6 +71,31 @@ def _snap(raw_pitch: float, weight: str, scale_pcs: set,
     return pitch
 
 
+def _resnap_strong(events, plan, pcs, bar_ticks, strong_grid):
+    """F3: after time-transforming variation (rotate/permute/displace) moves
+    STRONG notes across per-bar chord changes, re-snap each strong note to the
+    chord active in its (new) bar so the in-chord invariant survives variation.
+
+    Idempotent when notes are already in-chord (snap is a fixed point); no-op
+    when ``plan`` is None. Pitch-0 landmarks are dropped (``_unit`` re-adds one).
+    """
+    if plan is None:
+        return events
+    out = []
+    for e in events:
+        if e.pitch <= 0:
+            continue
+        if _classify(e.start_tick, strong_grid, bar_ticks) == "strong":
+            bar = int(e.start_tick) // bar_ticks
+            ct = list(plan.chord_at(bar).chord_tones())
+            if ct:
+                p = _snap(float(e.pitch), "strong", pcs, ct)
+                if p != e.pitch:
+                    e = MusicEvent(p, e.volume, e.start_tick, e.end_tick)
+        out.append(e)
+    return out
+
+
 def realize(method_output: Sequence[MethodOutput], ctx: CellContext,
             role: str = "lead", grid: int = 240,
             scale_pcs: Optional[Sequence[int]] = None,
@@ -157,6 +182,7 @@ def realize(method_output: Sequence[MethodOutput], ctx: CellContext,
                 events, style=getattr(ctx, "style", ""), method_id=method_id,
                 seed=vseed, section_len=section_len, bar_ticks=ctx.bar_ticks,
                 scale_pcs=list(pcs), key=getattr(ctx, "key", "C"))
+            events = _resnap_strong(events, plan, pcs, ctx.bar_ticks, strong_grid)
             return _unit(events, section_len)
         if isinstance(variation, str):
             specs = resolve_variation(
@@ -172,6 +198,7 @@ def realize(method_output: Sequence[MethodOutput], ctx: CellContext,
         # _unit() below emits exactly ONE landmark (zero-drift invariant).
         events = [e for e in events if e.pitch > 0]
 
+    events = _resnap_strong(events, plan, pcs, ctx.bar_ticks, strong_grid)
     return _unit(events, section_len)
 
 
