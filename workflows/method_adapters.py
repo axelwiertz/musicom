@@ -396,19 +396,86 @@ class _StrangeAttractorMethod(_BaseMethod):
         return streams
 
 
+# --- 010 Hierarchical Diffusion (midpoint-displacement fractal contour) -------
+# De-aliased from Markov on 2027-01-02 (P2): 010 now emits a SELF-SIMILAR fractal
+# contour, not a chord-tone walk.
+
+class _DiffusionMethod(_BaseMethod):
+    """Midpoint-displacement fractal contour -> pitch (self-similar, 1/f-like)."""
+
+    def generate(self, ctx: CellContext, role: str) -> List[RawNote]:
+        from generators.nature_sim import midpoint_displacement
+        rng = _rng(ctx, role)
+        step = 480  # 8th
+        n = max(1, int(ctx.section_len // step))
+        contour = midpoint_displacement(n, rng=rng)
+        notes = []
+        t = 0
+        for i in range(n):
+            if rng.random() < _density_at(ctx, t):
+                notes.append(RawNote(pitch_index=contour[i], onset=float(t),
+                                     velocity=int(rng.randint(74, 100))))
+            t += step
+        return notes
+
+
+# --- 053 Lévy Flight (heavy-tailed jumps) ------------------------------------
+
+class _LevyFlightMethod(_BaseMethod):
+    """Heavy-tail Lévy flight: clusters of conjunct motion + rare register leaps."""
+
+    def generate(self, ctx: CellContext, role: str) -> List[RawNote]:
+        from generators.nature_sim import levy_flight
+        rng = _rng(ctx, role)
+        step = 240  # 16th
+        n = max(1, int(ctx.section_len // step))
+        contour = levy_flight(n, rng=rng)
+        notes = []
+        t = 0
+        for i in range(n):
+            if rng.random() < _density_at(ctx, t):
+                notes.append(RawNote(pitch_index=contour[i], onset=float(t),
+                                     velocity=int(rng.randint(72, 100))))
+            t += step
+        return notes
+
+
+# --- 049 IFS (chaos-game fractal point cloud) --------------------------------
+
+class _IFSMethod(_BaseMethod):
+    """Chaos-game IFS: fractal x-coordinate -> self-similar (gapped) pitch cloud."""
+
+    def generate(self, ctx: CellContext, role: str) -> List[RawNote]:
+        from generators.nature_sim import ifs_points
+        rng = _rng(ctx, role)
+        step = 240  # 16th
+        n = max(1, int(ctx.section_len // step))
+        pts = ifs_points(n, rng=rng)
+        notes = []
+        t = 0
+        for i in range(n):
+            if rng.random() < _density_at(ctx, t):
+                notes.append(RawNote(pitch_index=pts[i][0], onset=float(t),
+                                     velocity=int(rng.randint(72, 100))))
+            t += step
+        return notes
+
+
 # --- registry ----------------------------------------------------------------
 
 ADAPTERS = {
     "001": _SkeletonMethod,
     "002": _MarkovMethod,
     "003": _GeneticMethod,
-    "010": _MarkovMethod,     # Hierarchical Diffusion — Markov base
+    "010": _DiffusionMethod,     # Hierarchical Diffusion — real fractal head (P2)
     "012": _EuclideanMethod,
     "018": _SchillingerMethod,
     "023": _TendencyMethod,
     "037": _FitzhughNagumoMethod,     # P1 — nature-led, promoted
     "040": _PerlinMethod,
     "043": _StrangeAttractorMethod,   # P1 — nature-led, promoted
+    "049": _IFSMethod,                # P2 — IFS fractal point cloud
+    "053": _LevyFlightMethod,         # P2 — heavy-tailed Lévy flight
     "079": _TintinnabuliMethod,
 }
 

@@ -199,13 +199,15 @@ PARADIGM_BY_METHOD: Dict[str, str] = {
     "001": "rules",       # Skeleton-First
     "002": "stochastic",  # Markov
     "003": "stochastic",  # Genetic
-    "010": "stochastic",  # Hierarchical Diffusion (Markov base)
+    "010": "stochastic",  # Hierarchical Diffusion (fractal contour)
     "012": "rules",       # Euclidean
     "018": "rules",       # Schillinger
     "023": "stochastic",  # Tendency Masking
     "037": "nature",      # FitzHugh-Nagumo neural spiking
     "040": "stochastic",  # Perlin (smoothed random)
     "043": "nature",      # Strange Attractor trajectory
+    "049": "nature",      # IFS chaos-game fractal
+    "053": "nature",      # Lévy flight (heavy-tailed jumps)
     "079": "rules",       # Tintinnabuli
 }
 

@@ -15,8 +15,10 @@ from workflows.style_variation import PARADIGM_BY_METHOD
 
 
 def test_walk_cluster_shares_one_family():
-    for mid in ("001", "002", "003", "010", "023", "079"):
+    for mid in ("001", "002", "003", "023", "079"):
         assert family_of(mid) == "tonal-walk"
+    # 010 was de-aliased from Markov on 2027-01-02 (P2) — now its own family
+    assert family_of("010") == "diffusion"
 
 
 def test_distinct_methods_get_own_family():
@@ -26,6 +28,8 @@ def test_distinct_methods_get_own_family():
     assert family_of("012") == "012"
     assert family_of("018") == "018"
     assert family_of("040") == "040"
+    assert family_of("049") == "049"
+    assert family_of("053") == "053"
 
 
 def test_dedupe_families_keeps_one_walk():
@@ -49,6 +53,8 @@ def test_dedupe_families_is_default_off():
 def test_promoted_methods_are_nature_paradigm():
     assert PARADIGM_BY_METHOD["037"] == "nature"
     assert PARADIGM_BY_METHOD["043"] == "nature"
+    assert PARADIGM_BY_METHOD["049"] == "nature"
+    assert PARADIGM_BY_METHOD["053"] == "nature"
 
 
 def test_generative_signature_describes_walks_vs_nature():

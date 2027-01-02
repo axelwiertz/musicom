@@ -169,7 +169,9 @@ TRAITS: Dict[str, Dict] = {
     "048": {"gravity": "organic", "metric": "fluid", "corpus": False,
             "deterministic": False, "headless_ok": True},
     "053": {"gravity": "organic", "metric": "fluid", "corpus": False,
-            "deterministic": False, "headless_ok": True},
+            "deterministic": True, "headless_ok": True},
+    "049": {"gravity": "organic", "metric": "fluid", "corpus": False,
+            "deterministic": True, "headless_ok": True},
 }
 
 # Style -> human-craft method affinity (plan §4 Style fidelity factor)
@@ -246,7 +248,7 @@ METHOD_FAMILY: Dict[str, str] = {
     "001": "tonal-walk",
     "002": "tonal-walk",
     "003": "tonal-walk",
-    "010": "tonal-walk",
+    "010": "diffusion",
     "023": "tonal-walk",
     "079": "tonal-walk",
 }
@@ -265,13 +267,15 @@ METHOD_SIGNATURE: Dict[str, str] = {
     "001": "skeleton chord-tone walk @ 8th",
     "002": "Markov degree walk @ 8th",
     "003": "genetic fittest-chord walk @ 8th",
-    "010": "Markov-walk alias (diffusion base)",
+    "010": "hierarchical diffusion fractal contour @ 8th",
     "012": "Euclidean onset grid + chord-cycle pitch",
     "018": "Schillinger resultant rhythm + chord-cycle pitch",
     "023": "tendency corridor walk @ 8th",
     "037": "FHN neural-spike ISI contour @ 16th",
     "040": "Perlin smoothed contour @ 16th",
     "043": "strange-attractor (Lorenz) orbit @ 16th",
+    "049": "IFS chaos-game fractal point cloud @ 16th",
+    "053": "Lévy flight heavy-tail jumps @ 16th",
     "079": "tintinnabuli stepwise walk @ 8th",
 }
 

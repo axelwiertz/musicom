@@ -22,7 +22,8 @@ from __future__ import annotations
 import random as _random
 from typing import List, Tuple
 
-__all__ = ["lorenz", "rossler", "fitzhugh_nagumo_spikes"]
+__all__ = ["lorenz", "rossler", "fitzhugh_nagumo_spikes",
+           "midpoint_displacement", "levy_flight", "ifs_points"]
 
 
 # ---------------------------------------------------------------------------
@@ -116,3 +117,91 @@ def fitzhugh_nagumo_spikes(n_steps: int, dt: float = 0.1, a: float = 0.7,
             spikes.append(float(step))
             last_spike = step
     return spikes
+
+
+# ---------------------------------------------------------------------------
+# 010 — Hierarchical Diffusion (midpoint displacement fractal contour)
+# ---------------------------------------------------------------------------
+
+def midpoint_displacement(n: int, roughness: float = 0.5, rng=None) -> List[float]:
+    """1-D midpoint displacement -> self-similar (fractal) contour in [0,1].
+
+    "Hierarchical Diffusion" (010): a coarse random skeleton refined by
+    recursive subdivision with shrinking-amplitude noise — structure echoes at
+    multiple scales (1/f-like). Distinct from Markov (local transition walk) and
+    Perlin (anchor cosine-interpolation): the contour is *self-similar*, not a
+    smooth or memoryless walk. Deterministic per injected ``rng``.
+    """
+    rng = rng or _random.Random(0)
+    size = 1
+    while size < n - 1:
+        size *= 2
+    vals = [0.0] * (size + 1)
+    vals[0] = rng.uniform(0.0, 1.0)
+    vals[size] = rng.uniform(0.0, 1.0)
+    step = size
+    scale = 1.0
+    while step > 1:
+        half = step // 2
+        for i in range(half, size, step):
+            vals[i] = ((vals[i - half] + vals[i + half]) / 2.0
+                       + rng.uniform(-1.0, 1.0) * scale * roughness)
+        step = half
+        scale *= 0.5
+    lo, hi = min(vals), max(vals)
+    span = (hi - lo) or 1.0
+    return [(v - lo) / span for v in vals[:n]]
+
+
+# ---------------------------------------------------------------------------
+# 053 — Lévy flight (heavy-tailed step sizes)
+# ---------------------------------------------------------------------------
+
+def levy_flight(n: int, alpha: float = 1.0, rng=None) -> List[float]:
+    """Lévy flight -> normalized positions in [0,1] (heavy-tailed step sizes).
+
+    Accumulates power-law step magnitudes ``(1-u)^(-1/alpha)`` (heavy tail: rare
+    large jumps) then min-max normalizes the trajectory — matching the strange-
+    attractor's ``_norm`` approach. The result is a contour of clusters of small
+    (conjunct) motion punctuated by rare register-spanning leaps. Distinct from
+    Markov's uniform small steps and from Gaussian walks. Deterministic per
+    injected ``rng``.
+    """
+    rng = rng or _random.Random(0)
+    p = 0.0
+    raw: List[float] = []
+    scale = 0.03
+    for _ in range(n):
+        u = rng.random()
+        mag = (1.0 - u + 1e-9) ** (-1.0 / alpha)   # heavy tail
+        mag = min(mag, 15.0)
+        p += mag * scale * (1.0 if rng.random() < 0.5 else -1.0)
+        raw.append(p)
+    lo, hi = min(raw), max(raw)
+    span = (hi - lo) or 1.0
+    return [(v - lo) / span for v in raw]
+
+
+# ---------------------------------------------------------------------------
+# 049 — Iterated Function Systems (chaos-game fractal point cloud)
+# ---------------------------------------------------------------------------
+
+def ifs_points(n: int, rng=None) -> List[Tuple[float, float]]:
+    """Chaos-game IFS (Sierpinski-like) -> list of ``(x, y)`` in [0,1]^2.
+
+    Three contraction maps toward the vertices of a triangle produce a fractal
+    point cloud with self-similar gaps — motifs echo at multiple scales. The
+    x-coordinate is a strongly NON-uniform pitch driver (fractal, not a walk or
+    smooth contour). Deterministic per injected ``rng``.
+    """
+    rng = rng or _random.Random(0)
+    corners = [(0.0, 0.0), (1.0, 0.0), (0.5, 1.0)]
+    x = rng.uniform(0.0, 1.0)
+    y = rng.uniform(0.0, 1.0)
+    out: List[Tuple[float, float]] = []
+    for _ in range(n):
+        cx, cy = corners[rng.randrange(3)]
+        x = (x + cx) * 0.5
+        y = (y + cy) * 0.5
+        out.append((x, y))
+    return out

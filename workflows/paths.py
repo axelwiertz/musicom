@@ -65,7 +65,7 @@ METHOD_LEVELS = {
     "017": ("L4", False),  # Cascaded Diffusion Hierarchies (spec)
     "034": ("L4", False),  # PCFG Recursion (spec)
     "044": ("L4", False),  # Persistent Homology (spec)
-    "049": ("L4", False),  # IFS Fractal Generation (spec)
+    "049": ("L4", True),   # IFS Fractal Generation
     "066": ("L4", False),  # GTTM-HC (spec)
     "HC-001": ("L4", False),  # Partimento Schemata
     "HC-006": ("L4", False),  # Big Band Shout Chorus
@@ -113,7 +113,7 @@ METHOD_LEVELS = {
     "043": ("L2", True),   # Strange Attractors (generators/nature_sim)
     "048": ("L2", False),  # Reflected Brownian Motion — spec only
     "051": ("L2", False),  # Spectral Graph Laplacian
-    "053": ("L2", False),  # Levy Flight
+    "053": ("L2", True),   # Levy Flight
     "059": ("L2", False),  # ESN Reservoir
     "061": ("L2", False),  # Gaussian Process
     "068": ("L2", False),  # CME-SSA
