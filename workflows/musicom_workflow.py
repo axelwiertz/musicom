@@ -953,6 +953,7 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             "humanize_seed": humanize_seed,
             "humanize_profiles": humanize_summary,
             "perfect_midi_path": perfect_midi_path or None,
+            **({"section_methods": section_methods} if section_methods else {}),
         },
     )
     return ComposeResult(
@@ -1085,6 +1086,7 @@ def compose_nightly(style="pop", method=None, form=None, key="C", bpm=None,
     """
     from workflows.method_contract import registry_method
 
+    explicit_method = method            # None => caller wants a diverse per-section map
     method = method or "001"
     # resolve key mode (append "m" for minor styles) so _emit_phase1 sees the
     # same mode compose() will; compose() re-applies this idempotently.
@@ -1113,7 +1115,14 @@ def compose_nightly(style="pop", method=None, form=None, key="C", bpm=None,
             f"spec-only method {method!r} has no registry adapter — pass "
             f"raw_fn(ctx, section_name, section_idx, role) -> [RawNote]")
 
-    section_methods = {sname: method for sname in section_names}
+    if explicit_method is None:
+        # P0 (MULTI_METHOD_VARIATION_PLAN.md): one method per piece is the
+        # diversity bottleneck. Pick a family-diverse method per section instead.
+        from workflows.method_picker import pick_section_methods
+        section_methods = pick_section_methods(section_names, style=style,
+                                               seed=seed)
+    else:
+        section_methods = {sname: method for sname in section_names}
 
     r = compose(
         style=style, method=method, form=_form, key=key, bpm=bpm,
