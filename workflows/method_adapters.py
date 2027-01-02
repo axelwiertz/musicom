@@ -461,6 +461,67 @@ class _IFSMethod(_BaseMethod):
         return notes
 
 
+# --- 031 Flocking (Reynolds' boids — correlated multi-voice) ------------------
+
+class _FlockingMethod(_BaseMethod):
+    """Boids flocking: emergent CORRELATED multi-voice (generate_poly).
+
+    ``generate_poly`` returns one stream per boid (3 boids -> 3 correlated
+    voices); each note carries ``layer=k`` + the full ``(x, y)`` state in
+    ``field``. The correlation between boids is the method's identity — the
+    single-voice ``generate`` (the flock centroid) is a degenerate fallback.
+    """
+
+    _N_BOIDS = 3
+
+    def _contours(self, rng, n_slots):
+        from generators.nature_sim import flock
+        hist = flock(self._N_BOIDS, n_slots, rng=rng)
+        xs = [[p[0] for p in hist[k]] for k in range(self._N_BOIDS)]
+        lo = min(min(v) for v in xs)
+        hi = max(max(v) for v in xs)
+        span = (hi - lo) or 1.0
+        # shared lo/hi across ALL boids so the relative (correlated) positions
+        # are preserved, not per-boid normalized away.
+        return hist, [[(hist[k][s][0] - lo) / span for s in range(len(hist[k]))]
+                      for k in range(self._N_BOIDS)]
+
+    def generate(self, ctx: CellContext, role: str) -> List[RawNote]:
+        from generators.nature_sim import flock
+        rng = _rng(ctx, role)
+        step = 240  # 16th
+        n_slots = max(1, int(ctx.section_len // step))
+        hist, contours = self._contours(rng, n_slots)
+        notes = []
+        t = 0
+        for s in range(n_slots):
+            if rng.random() < _density_at(ctx, t):
+                # centroid = the flock's collective contour (degenerate single voice)
+                cx = sum(contours[k][s] for k in range(self._N_BOIDS)) / self._N_BOIDS
+                notes.append(RawNote(pitch_index=cx, onset=float(t),
+                                     velocity=int(rng.randint(72, 98))))
+            t += step
+        return notes
+
+    def generate_poly(self, ctx: CellContext, role: str) -> List[List[RawNote]]:
+        from generators.nature_sim import flock
+        rng = _rng(ctx, role)
+        step = 240  # 16th
+        n_slots = max(1, int(ctx.section_len // step))
+        hist, contours = self._contours(rng, n_slots)
+        streams: List[List[RawNote]] = [[] for _ in range(self._N_BOIDS)]
+        t = 0
+        for s in range(n_slots):
+            if rng.random() < _density_at(ctx, t):
+                for k in range(self._N_BOIDS):
+                    p = hist[k][s]
+                    streams[k].append(RawNote(
+                        pitch_index=contours[k][s], onset=float(t),
+                        layer=k, field=(p[0], p[1])))
+            t += step
+        return streams
+
+
 # --- registry ----------------------------------------------------------------
 
 ADAPTERS = {
@@ -471,6 +532,7 @@ ADAPTERS = {
     "012": _EuclideanMethod,
     "018": _SchillingerMethod,
     "023": _TendencyMethod,
+    "031": _FlockingMethod,               # P3 — Reynolds boids (correlated poly)
     "037": _FitzhughNagumoMethod,     # P1 — nature-led, promoted
     "040": _PerlinMethod,
     "043": _StrangeAttractorMethod,   # P1 — nature-led, promoted

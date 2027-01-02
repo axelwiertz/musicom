@@ -203,6 +203,7 @@ PARADIGM_BY_METHOD: Dict[str, str] = {
     "012": "rules",       # Euclidean
     "018": "rules",       # Schillinger
     "023": "stochastic",  # Tendency Masking
+    "031": "nature",      # Boids flocking (correlated polymethod)
     "037": "nature",      # FitzHugh-Nagumo neural spiking
     "040": "stochastic",  # Perlin (smoothed random)
     "043": "nature",      # Strange Attractor trajectory

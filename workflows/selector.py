@@ -162,6 +162,8 @@ TRAITS: Dict[str, Dict] = {
     "067": {"gravity": "organic", "metric": "fluid", "corpus": True,
             "deterministic": True, "headless_ok": True},
     # nature-led / stochastic contour methods
+    "031": {"gravity": "organic", "metric": "fluid", "corpus": False,
+            "deterministic": True, "headless_ok": True},
     "037": {"gravity": "organic", "metric": "fluid", "corpus": False,
             "deterministic": True, "headless_ok": True},
     "043": {"gravity": "organic", "metric": "fluid", "corpus": False,
@@ -272,6 +274,7 @@ METHOD_SIGNATURE: Dict[str, str] = {
     "018": "Schillinger resultant rhythm + chord-cycle pitch",
     "023": "tendency corridor walk @ 8th",
     "037": "FHN neural-spike ISI contour @ 16th",
+    "031": "Boids flocking — correlated 3-voice swarm @ 16th",
     "040": "Perlin smoothed contour @ 16th",
     "043": "strange-attractor (Lorenz) orbit @ 16th",
     "049": "IFS chaos-game fractal point cloud @ 16th",

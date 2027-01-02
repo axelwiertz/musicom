@@ -105,7 +105,7 @@ METHOD_LEVELS = {
     "020": ("L2", False),  # Sound-Mass Trajectory
     "023": ("L2", True),   # Tendency Masking
     "029": ("L2", False),  # Continuous Portamento Glide
-    "031": ("L2", False),  # Boids Flocking
+    "031": ("L2", True),   # Boids Flocking (generators/nature_sim)
     "036": ("L2", False),  # Abelian Sandpile
     "037": ("L2", True),   # FitzHugh-Nagumo Spiking (generators/nature_sim)
     "038": ("L2", False),  # Kuramoto Phase Sync

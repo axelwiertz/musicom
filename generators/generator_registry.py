@@ -26,6 +26,7 @@ GENERATOR_REGISTRY = {
     "018": ("generators.schillinger", "SchillingerGenerator", "Schillinger System of Musical Design"),
     "023": ("generators.tendency_masking", "TendencyMaskingGenerator", "Tendency Masking Stochastic Bounds"),
     "026": (None, None, "DPSM — spec only, NO shared code yet (was one-off project script)"),
+    "031": ("generators.nature_sim", "flock", "Boids Flocking (Reynolds swarm — correlated multi-voice) — nature-led"),
     "037": ("generators.nature_sim", "fitzhugh_nagumo_spikes", "FitzHugh-Nagumo Neural Spiking (ISI -> pitch) — nature-led"),
     "040": ("generators.pitchpattern", None, "Perlin Noise Composition (see pitchpattern.py)"),
     "043": ("generators.nature_sim", "lorenz", "Strange Attractor Trajectory (Lorenz/Rossler chaotic) — nature-led"),

@@ -604,6 +604,51 @@ def _fill_method_cell(composer, vname, sname, ctx, role, method_id,
     composer.fill_voice_section(vname, sname, unit)
 
 
+def _fill_poly_section(composer, sname, ctx, method_id, role_voice, filled,
+                       variation, section_idx):
+    """One correlated (poly) method -> N streams -> N pitched voices (P3).
+
+    GENERATION_DIVERSITY_PLAN.md §2b wiring: a method with ``generate_poly``
+    (strange attractor 043, flocking 031) emits N CORRELATED streams in one pass
+    — its identity is the *correlation between voices*, which the single-voice
+    ``generate`` path cannot carry. Here each stream maps to a distinct
+    method-driven pitch role (lead/pad/bass/arp, stable order, skipping
+    already-filled roles like the harmonizer's pad), is realized into that
+    role's register, and fills its voice — turning the poly method into a
+    genuinely multi-voice texture instead of collapsing it to one lead.
+    """
+    from workflows.cell_engine import CellContext as _CC
+    from workflows.method_adapters import ROLE_REGISTER
+    from workflows.method_contract import registry_method as _reg
+    from workflows.realize_spine import realize
+
+    method = _reg(method_id)
+    order = [r for r in ("lead", "pad", "bass", "arp") if r in role_voice]
+    roles = [r for r in order if r not in filled]
+    if not roles:
+        return
+    streams = method.generate_poly(ctx, roles[0])
+    for role, stream in zip(roles, streams):
+        vi, vname, inst_name = role_voice[role]
+        reg = ROLE_REGISTER.get(role, (48, 72))
+        mctx = _CC(
+            key=ctx.key, pattern=ctx.pattern, chord_tones=ctx.chord_tones,
+            register=reg, density=ctx.density, root_midi=ctx.root_midi,
+            section_bars=ctx.section_bars, section_len=ctx.section_len,
+            bar_ticks=ctx.bar_ticks, seed=ctx.seed, style=ctx.style,
+            voice_idx=vi, instrument_name=inst_name,
+            harmony_plan=getattr(ctx, "harmony_plan", None),
+            intensity=getattr(ctx, "intensity", None),
+            swing=getattr(ctx, "swing", None),
+            scale_pcs=getattr(ctx, "scale_pcs", None),
+        )
+        vseed = ((ctx.seed or 0) * 1009 + section_idx) if variation else None
+        unit = realize(stream, mctx, role, grid=120, variation=variation,
+                       method_id=method_id, variation_seed=vseed)
+        composer.fill_voice_section(vname, sname, unit)
+        filled.add(role)
+
+
 def _role_events(ctx, role, method_id, voice_idx, instrument_name,
                  variation=None, section_idx=0, raw_fn=None):
     """Generate (not fill) the concrete events for one role in a section.
@@ -919,6 +964,15 @@ def compose(style="pop", method=None, form=None, key="C", bpm=None,
             composer.fill_voice_section(
                 pname, sname, _unit_from_events(harm_events, section_len))
             filled.add("pad")
+
+        # --- poly method: one correlated generation -> N voices (P3) ---
+        if (method_id is not None and raw_fn is None
+                and harm_order != "lead-first"):
+            from workflows.method_contract import registry_method as _reg_method
+            _poly_m = _reg_method(method_id)
+            if hasattr(_poly_m, "generate_poly"):
+                _fill_poly_section(composer, sname, ctx, method_id, role_voice,
+                                   filled, variation, s)
 
         for vi, (vname, inst_name) in enumerate(voices):
             role = default_resolve_role(vi, inst_name, ctx)

@@ -23,7 +23,7 @@ import random as _random
 from typing import List, Tuple
 
 __all__ = ["lorenz", "rossler", "fitzhugh_nagumo_spikes",
-           "midpoint_displacement", "levy_flight", "ifs_points"]
+           "midpoint_displacement", "levy_flight", "ifs_points", "flock"]
 
 
 # ---------------------------------------------------------------------------
@@ -205,3 +205,58 @@ def ifs_points(n: int, rng=None) -> List[Tuple[float, float]]:
         y = (y + cy) * 0.5
         out.append((x, y))
     return out
+
+
+# ---------------------------------------------------------------------------
+# 031 — Reynolds' boids (flocking) — correlated multi-agent motion
+# ---------------------------------------------------------------------------
+
+def flock(n_boids: int, n_steps: int, rng=None):
+    """Reynolds' boids -> list of per-boid ``(x, y)`` histories.
+
+    Alignment (match neighbours' velocity) + cohesion (move toward the local
+    centre) + separation (avoid crowding) produce emergent, CORRELATED motion —
+    the swarm moves as a coherent group while individuals diverge. ``hist[k]``
+    = ``[(x, y), ...]`` for boid k. The correlation between boids is the method's
+    identity (method 031) — a single voice cannot carry it. Deterministic per
+    injected ``rng``.
+    """
+    rng = rng or _random.Random(0)
+    pos = [[rng.uniform(-1.0, 1.0), rng.uniform(-1.0, 1.0)]
+           for _ in range(n_boids)]
+    vel = [[rng.uniform(-0.04, 0.04), rng.uniform(-0.04, 0.04)]
+           for _ in range(n_boids)]
+    hist: List[List[Tuple[float, float]]] = [[] for _ in range(n_boids)]
+    n1 = max(1, n_boids - 1)
+    for _ in range(n_steps):
+        for i in range(n_boids):
+            sep_x = sep_y = ali_x = ali_y = coh_x = coh_y = 0.0
+            for j in range(n_boids):
+                if i == j:
+                    continue
+                dx = pos[i][0] - pos[j][0]
+                dy = pos[i][1] - pos[j][1]
+                d2 = dx * dx + dy * dy
+                if d2 < 0.02:              # separation
+                    d2 = max(d2, 1e-4)
+                    sep_x += dx / d2
+                    sep_y += dy / d2
+                ali_x += vel[j][0]         # alignment
+                ali_y += vel[j][1]
+                coh_x += pos[j][0]         # cohesion
+                coh_y += pos[j][1]
+            cx, cy = coh_x / n1, coh_y / n1
+            vx = (vel[i][0] + 0.06 * sep_x + 0.08 * (ali_x / n1 - vel[i][0])
+                  + 0.02 * (cx - pos[i][0]) - 0.004 * pos[i][0])
+            vy = (vel[i][1] + 0.06 * sep_y + 0.08 * (ali_y / n1 - vel[i][1])
+                  + 0.02 * (cy - pos[i][1]) - 0.004 * pos[i][1])
+            sp = (vx * vx + vy * vy) ** 0.5
+            if sp > 0.1:
+                vx *= 0.1 / sp
+                vy *= 0.1 / sp
+            vel[i] = [vx, vy]
+        for i in range(n_boids):
+            pos[i][0] += vel[i][0]
+            pos[i][1] += vel[i][1]
+            hist[i].append((pos[i][0], pos[i][1]))
+    return hist

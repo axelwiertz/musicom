@@ -20,12 +20,13 @@ from typing import Dict, List, Optional
 from workflows.selector import family_of
 
 
-# The 13 distinct concrete methods (13 adapters — 010 de-aliased from Markov).
-# Family map (selector.METHOD_FAMILY): 001/002/003/023/079 == "tonal-walk";
-# 010 == "diffusion"; 012/018/037/040/043/049/053 are each their own family.
+# The 14 distinct concrete methods (14 adapters — 010 de-aliased from Markov;
+# 031 flocking is a correlated poly method). Family map (selector.METHOD_FAMILY):
+# 001/002/003/023/079 == "tonal-walk"; 010 == "diffusion"; the rest are their
+# own family (031/012/018/037/040/043/049/053).
 _CONCRETE_METHODS: List[str] = [
-    "001", "002", "003", "010", "012", "018", "023", "037", "040", "043",
-    "049", "053", "079",
+    "001", "002", "003", "010", "012", "018", "023", "031", "037", "040",
+    "043", "049", "053", "079",
 ]
 
 # Section archetype -> preferred methods (ordered). Used to give each section a
@@ -34,7 +35,7 @@ _CONCRETE_METHODS: List[str] = [
 ARCHETYPE_PREFS: Dict[str, List[str]] = {
     "intro":  ["023", "037", "010"],   # sparse corridor / nature / fractal fill
     "verse":  ["002", "040", "053"],   # stepwise walk / smooth / Lévy contour
-    "chorus": ["040", "043", "049"],   # lift: contour / nature / IFS texture
+    "chorus": ["040", "031", "049"],   # lift: contour / flocking / IFS texture
     "bridge": ["018", "037", "049"],   # rhythm-deterministic / nature pulse / IFS
     "outro":  ["012", "001", "018"],   # decelerate / resolve
     "head":   ["002", "040", "079"],
