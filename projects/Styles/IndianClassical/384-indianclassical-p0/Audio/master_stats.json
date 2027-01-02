@@ -1,0 +1,29 @@
+{
+  "target_lufs": -18.0,
+  "renders": {
+    "perfect": {
+      "wav_bytes": 10730284,
+      "ogg_bytes": 431749,
+      "integrated_lufs": -18.0,
+      "true_peak_db": -2.68,
+      "silence_ratio": 0.0794,
+      "duration_s": 60.83
+    },
+    "humanized": {
+      "wav_bytes": 10730028,
+      "ogg_bytes": 440808,
+      "integrated_lufs": -18.0,
+      "true_peak_db": -2.02,
+      "silence_ratio": 0.0794,
+      "duration_s": 60.83
+    },
+    "phase1": {
+      "wav_bytes": 10231596,
+      "ogg_bytes": 512027,
+      "integrated_lufs": -18.0,
+      "true_peak_db": -7.75,
+      "silence_ratio": 0.1495,
+      "duration_s": 58.0
+    }
+  }
+}

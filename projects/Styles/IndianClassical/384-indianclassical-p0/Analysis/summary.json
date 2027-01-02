@@ -1,0 +1,19 @@
+{
+  "seed": 1317727206,
+  "style": "IndianClassical",
+  "method": null,
+  "form": "intro-verse-chorus-bridge-outro",
+  "harmonizer": "abstract",
+  "abstract_method": "ABS-001",
+  "section_methods": {
+    "Intro": "037",
+    "Verse": "002",
+    "Chorus": "043",
+    "Bridge": "018",
+    "Outro": "012"
+  },
+  "key": "B",
+  "bpm": 120,
+  "generative_signature": "ABS-001",
+  "project": "384-indianclassical-p0"
+}

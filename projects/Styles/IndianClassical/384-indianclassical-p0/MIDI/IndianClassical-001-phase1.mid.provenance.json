@@ -1,0 +1,18 @@
+{
+  "artifact": "IndianClassical-001-phase1.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom_workflow.compose_nightly(phase=1, method=001)",
+  "sources": [
+    "method:001"
+  ],
+  "parameters": {
+    "phase": 1,
+    "bpm": null,
+    "seed": 1317727206
+  },
+  "notes": "",
+  "sha256": "bbabdaffa466ce984c6ac9c52ffb2098cdea96886c695e7ee0614f7a38192a1e",
+  "bytes": 876,
+  "created_utc": "2027-01-02T11:33:16.160511+00:00",
+  "provenance_version": "1.0"
+}

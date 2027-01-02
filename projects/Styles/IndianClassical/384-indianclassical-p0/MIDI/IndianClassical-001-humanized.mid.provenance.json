@@ -1,0 +1,155 @@
+{
+  "artifact": "IndianClassical-001-humanized.mid",
+  "classification": "ai-assisted",
+  "generator": "musicom_workflow.compose(style=IndianClassical, method=001)",
+  "sources": [
+    "style_registry:IndianClassical",
+    "method:001"
+  ],
+  "parameters": {
+    "bpm": 120,
+    "form": "intro-verse-chorus-bridge-outro",
+    "voices": [
+      [
+        "Lead",
+        "sitar"
+      ],
+      [
+        "Pad",
+        "string_ensemble"
+      ],
+      [
+        "Bass",
+        "fretless_bass"
+      ],
+      [
+        "Arp",
+        "sitar"
+      ],
+      [
+        "Drums",
+        "Drum Kit"
+      ]
+    ],
+    "seed": 1317727206,
+    "humanize": true,
+    "humanize_seed": 1317727206,
+    "humanize_profiles": {
+      "Lead": {
+        "seed": 133090447806,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 6.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.02,
+          "layback_ms": 1.0,
+          "phrase_corr": 0.6,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 103,
+        "mean_abs_shift_ticks": 4.524,
+        "max_abs_shift_ticks": 21,
+        "mean_abs_vel_delta": 4.631,
+        "timing_sigma_ticks": 6.72
+      },
+      "Pad": {
+        "seed": 133090447807,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 6.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.03,
+          "layback_ms": 1.0,
+          "phrase_corr": 0.6,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 84,
+        "mean_abs_shift_ticks": 4.559,
+        "max_abs_shift_ticks": 12,
+        "mean_abs_vel_delta": 4.655,
+        "timing_sigma_ticks": 6.72
+      },
+      "Bass": {
+        "seed": 133090447808,
+        "profile": {
+          "timing_sigma_ms": 5.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.01,
+          "layback_ms": 8.0,
+          "phrase_corr": 0.6,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 106,
+        "mean_abs_shift_ticks": 8.208,
+        "max_abs_shift_ticks": 17,
+        "mean_abs_vel_delta": 3.255,
+        "timing_sigma_ticks": 4.8
+      },
+      "Arp": {
+        "seed": 133090447809,
+        "profile": {
+          "timing_sigma_ms": 7.0,
+          "velocity_sigma": 6.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.02,
+          "layback_ms": 1.0,
+          "phrase_corr": 0.6,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 103,
+        "mean_abs_shift_ticks": 4.592,
+        "max_abs_shift_ticks": 17,
+        "mean_abs_vel_delta": 4.301,
+        "timing_sigma_ticks": 6.72
+      },
+      "Drums": {
+        "seed": 133090447810,
+        "profile": {
+          "timing_sigma_ms": 2.0,
+          "velocity_sigma": 4.0,
+          "duration_scale": 1.0,
+          "duration_sigma": 0.008,
+          "layback_ms": 0.0,
+          "phrase_corr": 0.6,
+          "velocity_min": 20,
+          "velocity_max": 127,
+          "couple_thresh": 15.0
+        },
+        "n_notes": 28,
+        "mean_abs_shift_ticks": 0.75,
+        "max_abs_shift_ticks": 3,
+        "mean_abs_vel_delta": 3.214,
+        "timing_sigma_ticks": 1.92
+      }
+    },
+    "perfect_midi_path": "/opt/data/projects/Styles/IndianClassical/384-indianclassical-p0/MIDI/IndianClassical-001-perfect.mid",
+    "section_methods": {
+      "Intro": "037",
+      "Verse": "002",
+      "Chorus": "043",
+      "Bridge": "018",
+      "Outro": "012"
+    },
+    "harmonizer": "abstract",
+    "abstract_method": "ABS-001",
+    "layers": [
+      "abstract",
+      "concrete",
+      "absolute"
+    ]
+  },
+  "notes": "",
+  "sha256": "d4bde67b522ed7de7b47e5d2327fcb30f34ed70722d9bd65bea7cff22d37ad66",
+  "bytes": 3641,
+  "created_utc": "2027-01-02T11:33:16.154637+00:00",
+  "provenance_version": "1.0"
+}

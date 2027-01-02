@@ -1,0 +1,146 @@
+{
+  "seed": 1317727206,
+  "style": "IndianClassical",
+  "method": null,
+  "form": "intro-verse-chorus-bridge-outro",
+  "harmonizer": "abstract",
+  "abstract_method": "ABS-001",
+  "abstract_signature": "ABS-001",
+  "layers": [
+    "abstract",
+    "concrete",
+    "absolute"
+  ],
+  "section_methods": {
+    "Intro": "037",
+    "Verse": "002",
+    "Chorus": "043",
+    "Bridge": "018",
+    "Outro": "012"
+  },
+  "section_signatures": {
+    "Intro": "FHN neural-spike ISI contour @ 16th",
+    "Verse": "Markov degree walk @ 8th",
+    "Chorus": "strange-attractor (Lorenz) orbit @ 16th",
+    "Bridge": "Schillinger resultant rhythm + chord-cycle pitch",
+    "Outro": "Euclidean onset grid + chord-cycle pitch"
+  },
+  "key": "B",
+  "mode": "major",
+  "bpm": 120,
+  "project": "384-indianclassical-p0",
+  "proj_num": 384,
+  "section_names": [
+    "Intro",
+    "Verse",
+    "Chorus",
+    "Bridge",
+    "Outro"
+  ],
+  "bars_per": [
+    4,
+    8,
+    8,
+    4,
+    4
+  ],
+  "total_bars": 28,
+  "scale_pcs": [
+    11,
+    1,
+    3,
+    4,
+    6,
+    8,
+    10
+  ],
+  "voices": [
+    [
+      "Lead",
+      "sitar"
+    ],
+    [
+      "Pad",
+      "string_ensemble"
+    ],
+    [
+      "Bass",
+      "fretless_bass"
+    ],
+    [
+      "Arp",
+      "sitar"
+    ],
+    [
+      "Drums",
+      "Drum Kit"
+    ]
+  ],
+  "humanize_seed": 1317727206,
+  "key_fallback": null,
+  "grid_perfect": {
+    "off": 0,
+    "total": 396
+  },
+  "grid_humanized": {
+    "off": 364,
+    "total": 396
+  },
+  "zero_drift_perfect": {
+    "distinct": 1
+  },
+  "zero_drift_humanized": {
+    "distinct": 1
+  },
+  "harmony_perfect": {
+    "track_ch0": {
+      "drums": false,
+      "audible": 103,
+      "passes": true,
+      "untagged": 0,
+      "nonres": 0,
+      "strong": 0
+    },
+    "track_ch1": {
+      "drums": false,
+      "audible": 84,
+      "passes": true,
+      "untagged": 0,
+      "nonres": 0,
+      "strong": 0
+    },
+    "track_ch2": {
+      "drums": false,
+      "audible": 106,
+      "passes": true,
+      "untagged": 0,
+      "nonres": 0,
+      "strong": 0
+    },
+    "track_ch3": {
+      "drums": false,
+      "audible": 103,
+      "passes": true,
+      "untagged": 0,
+      "nonres": 0,
+      "strong": 0
+    },
+    "track_ch9": {
+      "drums": true,
+      "audible": 28,
+      "result": null
+    }
+  },
+  "rhythm_ramp": {
+    "Intro": 3.75,
+    "Verse": 2.5,
+    "Chorus": 7.62,
+    "Bridge": 1.0,
+    "Outro": 0.75
+  },
+  "paths": {
+    "perfect": "/opt/data/projects/Styles/IndianClassical/384-indianclassical-p0/MIDI/384-indianclassical-p0-perfect.mid",
+    "humanized": "/opt/data/projects/Styles/IndianClassical/384-indianclassical-p0/MIDI/384-indianclassical-p0-humanized.mid",
+    "phase1": "/opt/data/projects/Styles/IndianClassical/384-indianclassical-p0/MIDI/384-indianclassical-p0-phase1.mid"
+  }
+}
